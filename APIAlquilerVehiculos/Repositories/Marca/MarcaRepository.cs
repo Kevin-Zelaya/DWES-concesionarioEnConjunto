@@ -12,7 +12,7 @@ namespace APIAlquilerVehiculos.Repositories.Marcas;
 public class MarcaRepository : IMarcaRepository
 {
     /// <summary>
-    /// Conexion entre la base de datos y el programa.
+    /// Conexión entre la base de datos y el programa.
     /// </summary>
     public AppDbContext _context;
 
@@ -25,7 +25,8 @@ public class MarcaRepository : IMarcaRepository
     public async Task<List<Marca>> GetAllAsync(CancellationToken ct = default)
     {
         return await _context.Marcas
-            .Where(m => m.Activo == true)
+            .Where(m => m.Activo)
+            .OrderBy(m => m.Id)
             .ToListAsync(cancellationToken: ct);
     }
 
@@ -70,17 +71,21 @@ public class MarcaRepository : IMarcaRepository
     /// <inheritdoc cref="GetByIdAsync"/>
     public async Task<Marca?> GetByIdAsync(long id, CancellationToken ct = default)
     {
-        return await _context.Marcas .AsNoTracking() .FirstOrDefaultAsync(m => m.Id == id && m.Activo == true, cancellationToken: ct);
+        return await _context.Marcas
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                m => m.Id == id && m.Activo ,cancellationToken: ct);
     }
-   
+
     /// <inheritdoc cref="GetByNombreAsync"/>
     public async Task<Marca?> GetByNombreAsync(string nombre, CancellationToken ct = default)
     {
         return await _context.Marcas
             .AsNoTracking()
-            .FirstOrDefaultAsync(m => m.Nombre == nombre && m.Activo == true, cancellationToken: ct);
+            .FirstOrDefaultAsync(
+                m => m.Nombre == nombre && m.Activo, cancellationToken: ct);
     }
-    
+
     /// <inheritdoc cref="CreateAsync"/>
     public async Task<Marca> CreateAsync(Marca obj, CancellationToken ct = default)
     {
@@ -98,13 +103,17 @@ public class MarcaRepository : IMarcaRepository
     /// <inheritdoc cref="UpdateAsync"/>
     public async Task<Marca?> UpdateAsync(Marca obj, CancellationToken ct = default)
     {
-        var response = await _context.Marcas.FirstOrDefaultAsync(m => m.Id == obj.Id && m.Activo == true, cancellationToken: ct);
-        if (response == null) return null;
+        var response = await _context.Marcas
+            .FirstOrDefaultAsync(
+                m => m.Id == obj.Id && m.Activo, cancellationToken: ct);
 
-        var createdAt = response.CreatedAt;
-         _context.Entry(response).CurrentValues.SetValues(obj);
+        if (response == null)
+            return null;
 
-        response.CreatedAt = createdAt;
+        response.Nombre = obj.Nombre;
+        response.Pais = obj.Pais;
+        response.Wb = obj.Wb;
+
         response.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync(ct);
@@ -116,10 +125,11 @@ public class MarcaRepository : IMarcaRepository
     public async Task<bool> DeleteAsync(long id, CancellationToken ct = default)
     {
         var obj = await _context.Marcas
-            .FirstOrDefaultAsync(m =>
-                m.Id == id && m.Activo == true, cancellationToken: ct);
+            .FirstOrDefaultAsync(
+                m => m.Id == id && m.Activo, cancellationToken: ct);
 
-        if (obj == null) return false;
+        if (obj == null)
+            return false;
 
         obj.UpdatedAt = DateTime.UtcNow;
         obj.DeletedAt = DateTime.UtcNow;

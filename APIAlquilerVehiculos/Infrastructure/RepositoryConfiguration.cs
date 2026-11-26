@@ -4,6 +4,7 @@ using APIAlquilerVehiculos.Repositories.Taller;
 using APIAlquilerVehiculos.Repositories.Trabajadores;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using Serilog;
+using APIAlquilerVehiculos.Repositories.Marcas;
 
 /// <summary>
 /// Clase de cracion de instancias para repositorios
@@ -24,10 +25,12 @@ public static class RepositoryConfiguration
         services.AddScoped<IVehiculosRepository, VehiculoRepository>();
         services.AddScoped<ITrabajadorRepository, TrabajadorRepository>();
         services.AddScoped<IClienteRepository, ClienteRepository>();
+        services.AddScoped<IParteRepository, ParteRepository>();
         services.AddScoped<IPagoRepository, PagoRepository>();
         // Vehiculos
         services.AddScoped<IVehiculosRepository, VehiculoRepository>();
         services.AddScoped<IParteRepository, ParteRepository>();
+        services.AddScoped<IMarcaRepository, MarcaRepository>();
         return services;
     }
 }
