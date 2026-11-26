@@ -1,3 +1,4 @@
+using APIAlquilerVehiculos.Repositories.Vehiculos;
 using APIAlquilerVehiculos.Services;
 using APIAlquilerVehiculos.Services.Auth;
 using APIAlquilerVehiculos.Services.Clientes;
@@ -5,7 +6,11 @@ using APIAlquilerVehiculos.Services.Pagos;
 using APIAlquilerVehiculos.Services.Trabajadores;
 using Serilog;
 using APIAlquilerVehiculos.Services.Pagos;
+using APIAlquilerVehiculos.Services.Vehiculo;
 
+/// <summary>
+/// Clase de cracion de instancias para servicios
+/// </summary>
 public static class ServiceConfig
 {
     public static IServiceCollection AddServices(
@@ -25,6 +30,8 @@ public static class ServiceConfig
         services.AddScoped<IPasarelaPago, PasarelaPagoSimulada>();
         services.AddScoped<IPagoService, PagoService>();
         services.AddScoped<ICifradorTarjeta, CifradorTarjeta>();
+        //vehiculos
+        services.AddScoped<IVehiculoService, VehiculoService>();
         return services;
     }
 }

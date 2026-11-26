@@ -1,14 +1,11 @@
 using System.Text.Json.Serialization;
 using APIAlquilerVehiculos.Infrastructure.AutenticationJWTAutorization;
 using APIAlquilerVehiculos.Seed;
-using APIAlquilerVehiculos.Services;
-using APIAlquilerVehiculos.Services.Auth;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.Extensions.Options;
 using Serilog;
-using APIAlquilerVehiculos.Repositories.Marcas;
-using APIAlquilerVehiculos.Services.Marcas;
+
 
 var builder = WebApplication.CreateBuilder(args);
 

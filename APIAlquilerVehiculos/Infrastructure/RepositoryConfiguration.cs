@@ -1,9 +1,13 @@
 using APIAlquilerVehiculos.Repositories.Clientes;
 using APIAlquilerVehiculos.Repositories.Pagos;
+using APIAlquilerVehiculos.Repositories.Taller;
 using APIAlquilerVehiculos.Repositories.Trabajadores;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using Serilog;
 
+/// <summary>
+/// Clase de cracion de instancias para repositorios
+/// </summary>
 public static class RepositoryConfiguration
 {
     public static IServiceCollection AddRepositories(
@@ -21,6 +25,9 @@ public static class RepositoryConfiguration
         services.AddScoped<ITrabajadorRepository, TrabajadorRepository>();
         services.AddScoped<IClienteRepository, ClienteRepository>();
         services.AddScoped<IPagoRepository, PagoRepository>();
+        // Vehiculos
+        services.AddScoped<IVehiculosRepository, VehiculoRepository>();
+        services.AddScoped<IParteRepository, ParteRepository>();
         return services;
     }
 }

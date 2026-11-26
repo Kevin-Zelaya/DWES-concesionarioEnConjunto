@@ -3,6 +3,8 @@ using APIAlquilerVehiculos.Models.Enums;
 using APIAlquilerVehiculos.Services.Vehiculo;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace APIAlquilerVehiculos.Controllers;
 
@@ -30,7 +32,7 @@ public class VehiculosController(IVehiculoService service) : ControllerBase
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetById(string id, CancellationToken ct)
+    public async Task<IActionResult> GetById([FromQuery]string id, CancellationToken ct)
     {
         var result = await service.GetByIdAsync(id, ct);
 
@@ -48,7 +50,6 @@ public class VehiculosController(IVehiculoService service) : ControllerBase
     public async Task<IActionResult> GetByMatricula(string matricula, CancellationToken ct)
     {
         var result = await service.GetByMatriculaAsync(matricula, ct);
-
         return result.IsSuccess
             ? Ok(result.Value)
             : StatusCode((int)result.Error.StatusCode, result.Error);
