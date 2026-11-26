@@ -1,0 +1,21 @@
+info:
+  name: GetById
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://{{host}}:{{port}}/api/vehiculos/{{id}}
+  auth: inherit
+
+runtime:
+  variables:
+    - name: id
+      value: 3PYrGK1RGew
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

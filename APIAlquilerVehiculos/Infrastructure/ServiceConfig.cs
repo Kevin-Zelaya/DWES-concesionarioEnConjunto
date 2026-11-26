@@ -1,8 +1,14 @@
 using APIAlquilerVehiculos.Services;
 using APIAlquilerVehiculos.Services.Auth;
 using APIAlquilerVehiculos.Services.Clientes;
+using APIAlquilerVehiculos.Services.Pagos;
+using APIAlquilerVehiculos.Services.Taller;
 using APIAlquilerVehiculos.Services.Trabajadores;
 using Serilog;
+using APIAlquilerVehiculos.Services.Cassandra;
+using APIAlquilerVehiculos.Services.Marcas;
+using APIAlquilerVehiculos.Services.Pagos;
+using APIAlquilerVehiculos.Services.Usuarios;
 
 public static class ServiceConfig
 {
@@ -20,9 +26,18 @@ public static class ServiceConfig
         services.AddScoped<IClienteService, ClienteService>();
         services.AddScoped<ITrabajadorService, TrabajadorService>();
         services.AddScoped<IDisponibilidadService, DisponibilidadService>();
+        services.AddScoped<IParteService, ParteService>();
         services.AddScoped<IPasarelaPago, PasarelaPagoSimulada>();
         services.AddScoped<IPagoService, PagoService>();
         services.AddScoped<ICifradorTarjeta, CifradorTarjeta>();
+        services.AddSingleton<IncidenciaService>();
+        services.AddScoped<IExtraService, ExtraService>();
+        services.AddScoped<IPolizaService, PolizaService>();
+        services.AddScoped<IUsuarioService, UsuarioService>();
+        services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<INotificationService, NotificationService>();
+        services.AddSingleton<IReservaEventoService, ReservaEventoService>();
+        services.AddScoped<IMarcaService, MarcaService>();
         return services;
     }
 }

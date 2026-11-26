@@ -1,0 +1,12 @@
+info:
+  name: clientes
+  type: folder
+  seq: 1
+
+request:
+  auth:
+    type: bearer
+    token: ""
+  variables:
+    - name: matricula
+      value: 3456BCD
