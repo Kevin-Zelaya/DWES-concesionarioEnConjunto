@@ -1,17 +1,29 @@
 using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Services;
-using APIAlquilerVehiculos.Repositories;
+using APIAlquilerVehiculos.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 
-namespace APIAlquilerVehiculos.Tests.Infrastructure;
+namespace APIAlquilerVehiculos.Test.Infraestructure;
 
 public static class TestServices
 {
     public static ServiceProvider Build(string connectionString)
     {
         var services = new ServiceCollection();
+
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["EmailSettings:Server"] = "localhost",
+                ["EmailSettings:Port"] = "1025",
+                ["EmailSettings:SenderName"] = "Test Alquiler",
+                ["EmailSettings:SenderEmail"] = "noreply@funkoapi.com",
+                ["EmailSettings:UserName"] = "test",
+                ["EmailSettings:Password"] = "test",
+                ["EmailSettings:EnableSsl"] = "false"
+            })
+            .Build();
 
         services.AddLogging();
 
@@ -23,7 +35,7 @@ public static class TestServices
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         services.AddRepositories();
-        services.AddServices();
+        services.AddServices(configuration);
 
         return services.BuildServiceProvider();
     }

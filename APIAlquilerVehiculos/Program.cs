@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using APIAlquilerVehiculos.Infrastructure;
 using APIAlquilerVehiculos.Infrastructure.AutenticationJWTAutorization;
 using APIAlquilerVehiculos.Seed;
 using APIAlquilerVehiculos.Services;
@@ -54,12 +55,18 @@ builder.Services.AddControllers(options =>
 // ======= Infraestructura ==========
 builder.Services
     .AddDatabases(builder.Configuration)
-    .AddServices()
+    .AddServices(builder.Configuration)
     .AddRepositories()
     .AddAuthenticationConfing(builder.Configuration)
     .AddBackground()
     .AddStorage()
     .AddRedisConnection(builder.Configuration)
+    .AddMemoryCache();
+
+builder.Services.AddSignalR();
+
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+builder.Services.AddFluentValidationAutoValidation();
     .AddCassandraConnection(builder.Configuration)
     .AddMemoryCache()
     .AddSignalR();

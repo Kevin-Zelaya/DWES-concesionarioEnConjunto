@@ -1,6 +1,8 @@
+using APIAlquilerVehiculos.Configuration;
 using APIAlquilerVehiculos.Services;
 using APIAlquilerVehiculos.Services.Auth;
 using APIAlquilerVehiculos.Services.Clientes;
+using APIAlquilerVehiculos.Services.Email;
 using APIAlquilerVehiculos.Services.Pagos;
 using APIAlquilerVehiculos.Services.Taller;
 using APIAlquilerVehiculos.Services.Trabajadores;
@@ -9,12 +11,15 @@ using APIAlquilerVehiculos.Services.Cassandra;
 using APIAlquilerVehiculos.Services.Marcas;
 using APIAlquilerVehiculos.Services.Pagos;
 using APIAlquilerVehiculos.Services.Usuarios;
+using Serilog;
+
+namespace APIAlquilerVehiculos.Infrastructure;
 
 public static class ServiceConfig
 {
     public static IServiceCollection AddServices(
-        this IServiceCollection services
-    )
+        this IServiceCollection services,
+        IConfiguration configuration)
     {
         Log.Information("Configurando servicios...");
         // Reservas
@@ -34,6 +39,17 @@ public static class ServiceConfig
         services.AddScoped<IExtraService, ExtraService>();
         services.AddScoped<IPolizaService, PolizaService>();
         services.AddScoped<IUsuarioService, UsuarioService>();
+        services.AddScoped<INotificationService, NotificationService>();    
+        
+        // Email
+        services.AddOptions<EmailSettings>()
+            .Bind(configuration.GetSection(EmailSettings.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+        services.AddSingleton<IEmailQueue, EmailQueue>();
+        services.AddHostedService<EmailBackgroundWorker>();
+        services.AddScoped<IEmailService, EmailService>();
+        services.AddScoped<INotificationEmailService, NotificationEmailService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddSingleton<IReservaEventoService, ReservaEventoService>();
