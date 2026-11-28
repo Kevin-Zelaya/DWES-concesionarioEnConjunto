@@ -9,8 +9,11 @@ using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.Extensions.Options;
 using Serilog;
+using APIAlquilerVehiculos.Configuration;
 using APIAlquilerVehiculos.Repositories.Marcas;
 using APIAlquilerVehiculos.Services.Marcas;
+using APIAlquilerVehiculos.Configuration.Initializers;
+using APIAlquilerVehiculos.Validators.Auth.Documentos;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -56,6 +59,7 @@ builder.Services
     .AddRepositories()
     .AddAuthenticationConfing(builder.Configuration)
     .AddBackground()
+    .AddStorage()
     .AddRedisConnection(builder.Configuration)
     .AddMemoryCache();
 
@@ -63,13 +67,27 @@ builder.Services.AddSignalR();
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddFluentValidationAutoValidation();
+    .AddCassandraConnection(builder.Configuration)
+    .AddMemoryCache()
+    .AddSignalR();
 
+// Registrar el inicializador de Cassandra
+builder.Services.AddSingleton<CassandraInitializer>();
 // ======= FluentValidation =======
-builder.Services.AddValidatorsFromAssemblyContaining<SignupDtoValidator>();
+builder.Services.AddFluentAuto();
 
 // ======= MIDDLEWARES ==========
 
 var app = builder.Build();
+
+// Crear las tablas necesarias en Cassandra
+using (var scope = app.Services.CreateScope())
+{
+    var initializer = scope.ServiceProvider
+        .GetRequiredService<CassandraInitializer>();
+
+    initializer.Initialize();
+}
 app.UseGlobalExceptionHandler();
 var apiConfig = app.Services
     .GetRequiredService<IOptions<ApiConfig>>()
@@ -138,6 +156,7 @@ if (app.Environment.IsDevelopment())
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "API Alquiler Vehículos v1"));
 }
 // ======= Buscar todos los controladores ==========
+app.MapHub<CocheHubs>("/hubs/coche");
 app.MapControllers();
 
 
