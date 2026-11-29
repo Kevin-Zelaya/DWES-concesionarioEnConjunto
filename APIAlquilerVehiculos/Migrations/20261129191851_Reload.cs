@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace APIAlquilerVehiculos.Migrations
 {
     /// <inheritdoc />
-    public partial class TochaSolution : Migration
+    public partial class Reload : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -45,6 +45,28 @@ namespace APIAlquilerVehiculos.Migrations
                 type: "bigint",
                 nullable: false,
                 defaultValue: 0L);
+
+            migrationBuilder.AlterColumn<DateTime>(
+                name: "FechaRecogida",
+                table: "Reservas",
+                type: "timestamp with time zone",
+                nullable: false,
+                oldClrType: typeof(DateTime),
+                oldType: "timestamp without time zone");
+
+            migrationBuilder.AlterColumn<DateTime>(
+                name: "FechaDevolucion",
+                table: "Reservas",
+                type: "timestamp with time zone",
+                nullable: false,
+                oldClrType: typeof(DateTime),
+                oldType: "timestamp without time zone");
+
+            migrationBuilder.AddColumn<DateTime>(
+                name: "FechaExpiracionPago",
+                table: "Reservas",
+                type: "timestamp with time zone",
+                nullable: true);
 
             migrationBuilder.AlterColumn<string>(
                 name: "TarjetaCifrada",
@@ -166,6 +188,10 @@ namespace APIAlquilerVehiculos.Migrations
                 table: "Vehiculos");
 
             migrationBuilder.DropColumn(
+                name: "FechaExpiracionPago",
+                table: "Reservas");
+
+            migrationBuilder.DropColumn(
                 name: "Fecha",
                 table: "Pagos");
 
@@ -191,6 +217,22 @@ namespace APIAlquilerVehiculos.Migrations
                 type: "text",
                 nullable: false,
                 defaultValue: "");
+
+            migrationBuilder.AlterColumn<DateTime>(
+                name: "FechaRecogida",
+                table: "Reservas",
+                type: "timestamp without time zone",
+                nullable: false,
+                oldClrType: typeof(DateTime),
+                oldType: "timestamp with time zone");
+
+            migrationBuilder.AlterColumn<DateTime>(
+                name: "FechaDevolucion",
+                table: "Reservas",
+                type: "timestamp without time zone",
+                nullable: false,
+                oldClrType: typeof(DateTime),
+                oldType: "timestamp with time zone");
 
             migrationBuilder.AddColumn<long>(
                 name: "PagoId",

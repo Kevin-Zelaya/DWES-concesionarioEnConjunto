@@ -1,3 +1,4 @@
+
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Models;
 using Microsoft.EntityFrameworkCore;
@@ -21,42 +22,40 @@ public class MarcaRepository : IMarcaRepository
     }
 
     /// <inheritdoc cref="GetAllAsync"/>
-    public async Task<List<Marca>> GetAllAsync()
+    public async Task<List<Marca>> GetAllAsync(CancellationToken ct)
     {
         return await _context.Marcas
             .Where(m => m.Activo)
             .OrderBy(m => m.Id)
-            .ToListAsync();
+            .ToListAsync(ct);
     }
 
     /// <inheritdoc cref="GetPaginatedMarcasAsync"/>
     public async Task<(List<Marca> items, int count, int totalPages,
         bool HasPreviousPage, bool HasNextPage)>
-        GetPaginatedMarcasAsync(int pageNumber, int pageSize)
+        GetPaginatedMarcasAsync(
+            int pageNumber,
+            int pageSize,
+            CancellationToken ct)
     {
-        // Comprobar que los parámetros de paginación sean válidos
         if (pageNumber < 1 || pageSize < 1)
             throw new ArgumentException(
                 "Los parámetros de paginación deben ser mayores que 0.");
 
-        // Obtener todos los registros disponibles
         var query = _context.Marcas
             .AsNoTracking()
             .Where(m => m.Activo);
 
-        // Calcular el total de registros
-        int count = await query.CountAsync();
+        int count = await query.CountAsync(ct);
 
-        // Calcular el número total de páginas
         int totalPages = (int)Math.Ceiling(
             (double)count / pageSize);
 
-        // Obtener las marcas de la página solicitada
         List<Marca> marcas = await query
             .OrderBy(m => m.Id)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
-            .ToListAsync();
+            .ToListAsync(ct);
 
         bool hasPreviousPage = pageNumber > 1;
         bool hasNextPage = pageNumber < totalPages;
@@ -66,25 +65,31 @@ public class MarcaRepository : IMarcaRepository
     }
 
     /// <inheritdoc cref="GetByIdAsync"/>
-    public async Task<Marca?> GetByIdAsync(long id)
+    public async Task<Marca?> GetByIdAsync(
+        long id,
+        CancellationToken ct)
     {
         return await _context.Marcas
             .AsNoTracking()
             .FirstOrDefaultAsync(
-                m => m.Id == id && m.Activo);
+                m => m.Id == id && m.Activo, ct);
     }
 
     /// <inheritdoc cref="GetByNombreAsync"/>
-    public async Task<Marca?> GetByNombreAsync(string nombre)
+    public async Task<Marca?> GetByNombreAsync(
+        string nombre,
+        CancellationToken ct)
     {
         return await _context.Marcas
             .AsNoTracking()
             .FirstOrDefaultAsync(
-                m => m.Nombre == nombre && m.Activo);
+                m => m.Nombre == nombre && m.Activo, ct);
     }
 
     /// <inheritdoc cref="CreateAsync"/>
-    public async Task<Marca> CreateAsync(Marca obj)
+    public async Task<Marca> CreateAsync(
+        Marca obj,
+        CancellationToken ct)
     {
         obj.CreatedAt = DateTime.UtcNow;
         obj.UpdatedAt = DateTime.UtcNow;
@@ -92,17 +97,19 @@ public class MarcaRepository : IMarcaRepository
         obj.Activo = true;
 
         _context.Marcas.Add(obj);
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync(ct);
 
         return obj;
     }
 
     /// <inheritdoc cref="UpdateAsync"/>
-    public async Task<Marca?> UpdateAsync(Marca obj)
+    public async Task<Marca?> UpdateAsync(
+        Marca obj,
+        CancellationToken ct)
     {
         var response = await _context.Marcas
             .FirstOrDefaultAsync(
-                m => m.Id == obj.Id && m.Activo);
+                m => m.Id == obj.Id && m.Activo, ct);
 
         if (response == null)
             return null;
@@ -110,20 +117,21 @@ public class MarcaRepository : IMarcaRepository
         response.Nombre = obj.Nombre;
         response.Pais = obj.Pais;
         response.Wb = obj.Wb;
-
         response.UpdatedAt = DateTime.UtcNow;
 
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync(ct);
 
         return response;
     }
 
     /// <inheritdoc cref="DeleteAsync"/>
-    public async Task<bool> DeleteAsync(long id)
+    public async Task<bool> DeleteAsync(
+        long id,
+        CancellationToken ct)
     {
         var obj = await _context.Marcas
             .FirstOrDefaultAsync(
-                m => m.Id == id && m.Activo);
+                m => m.Id == id && m.Activo, ct);
 
         if (obj == null)
             return false;
@@ -132,7 +140,7 @@ public class MarcaRepository : IMarcaRepository
         obj.DeletedAt = DateTime.UtcNow;
         obj.Activo = false;
 
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync(ct);
 
         return true;
     }

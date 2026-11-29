@@ -183,6 +183,9 @@ namespace APIAlquilerVehiculos.Migrations
                     b.Property<DateTime>("FechaDevolucion")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("FechaExpiracionPago")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime>("FechaRecogida")
                         .HasColumnType("timestamp with time zone");
 

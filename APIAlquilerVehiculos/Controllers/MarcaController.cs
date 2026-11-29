@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using APIAlquilerVehiculos.DTOs.Marcas;
 using APIAlquilerVehiculos.Services.Marcas;
 using Microsoft.AspNetCore.Mvc;
@@ -7,7 +8,7 @@ namespace APIAlquilerVehiculos.Controllers;
 /// <summary>
 /// Controlador encargado de gestionar las operaciones relacionadas con las marcas.
 /// </summary>
-[Route("api/marcassss")]
+[Route("api/marcas")]
 [ApiController]
 public class MarcaController(IMarcaService service) : ControllerBase
 {
@@ -20,7 +21,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene todas las marcas activas.
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(CancellationToken ct)
     {
         var resultado = await _service.GetAllAsync();
 
@@ -34,9 +35,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene las marcas de forma paginada.
     /// </summary>
     [HttpGet("paginated")]
-    public async Task<IActionResult> GetPaginated(
-        [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = 10)
+    public async Task<IActionResult> GetPaginated(CancellationToken ct,[FromQuery] int pageNumber = 1,[FromQuery] int pageSize = 10)
     {
         var resultado = await _service.GetPaginatedMarcasAsync(pageNumber, pageSize);
 
@@ -50,7 +49,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene una marca por su identificador.
     /// </summary>
     [HttpGet("{id:long}")]
-    public async Task<IActionResult> GetById(long id)
+    public async Task<IActionResult> GetById(long id,CancellationToken ct)
     {
         var resultado = await _service.GetByIdAsync(id);
 
@@ -64,7 +63,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene una marca por su nombre.
     /// </summary>
     [HttpGet("nombre/{nombre}")]
-    public async Task<IActionResult> GetByNombre(string nombre)
+    public async Task<IActionResult> GetByNombre(string nombre,CancellationToken ct)
     {
         var resultado = await _service.GetByNombreAsync(nombre);
 
@@ -78,7 +77,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Crea una nueva marca.
     /// </summary>
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateMarcaDto dto)
+    public async Task<IActionResult> Create([FromBody] CreateMarcaDto dto, CancelEventArgs ct)
     {
         var resultado = await _service.CreateAsync(dto);
 
@@ -95,7 +94,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Actualiza los datos de una marca existente.
     /// </summary>
     [HttpPut("{id:long}")]
-    public async Task<IActionResult> Update(long id, [FromBody] UpdateMarcaDto dto)
+    public async Task<IActionResult> Update(long id, [FromBody] UpdateMarcaDto dto,CancellationToken ct)
     {
         var resultado = await _service.UpdateAsync(id, dto);
 
@@ -109,7 +108,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Elimina lógicamente una marca.
     /// </summary>
     [HttpDelete("{id:long}")]
-    public async Task<IActionResult> Delete(long id)
+    public async Task<IActionResult> Delete(long id, CancellationToken ct)
     {
         var resultado = await _service.DeleteAsync(id);
 

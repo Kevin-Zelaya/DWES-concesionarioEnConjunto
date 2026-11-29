@@ -50,8 +50,6 @@ public static class ServiceConfig
         services.AddHostedService<EmailBackgroundWorker>();
         services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<INotificationEmailService, NotificationEmailService>();
-        services.AddScoped<INotificationService, NotificationService>();
-        services.AddScoped<INotificationService, NotificationService>();
         services.AddSingleton<IReservaEventoService, ReservaEventoService>();
         services.AddScoped<IMarcaService, MarcaService>();
         return services;

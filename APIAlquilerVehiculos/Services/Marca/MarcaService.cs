@@ -1,3 +1,4 @@
+
 using System.Net;
 using APIAlquilerVehiculos.DTOs.Marcas;
 using APIAlquilerVehiculos.Errors.Common;
@@ -20,10 +21,10 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
     private readonly IMarcaRepository _repository = repository;
 
     /// <inheritdoc cref="GetAllAsync"/>
-    public async Task<Result<List<MarcaDto>, DomainError>> GetAllAsync()
+    public async Task<Result<List<MarcaDto>, DomainError>> GetAllAsync(CancellationToken ct)
     {
         // Obtenemos todas las marcas activas desde el repositorio.
-        var marcas = await _repository.GetAllAsync();
+        var marcas = await _repository.GetAllAsync(ct);
 
         // Convertimos las entidades Marca en objetos MarcaDto.
         var marcasDto = marcas.Select(m => new MarcaDto
@@ -40,7 +41,10 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
 
     /// <inheritdoc cref="GetPaginatedMarcasAsync"/>
     public async Task<Result<PaginatedResouce<MarcaDto>, DomainError>>
-        GetPaginatedMarcasAsync(int pageNumber, int pageSize)
+        GetPaginatedMarcasAsync(
+            int pageNumber,
+            int pageSize,
+            CancellationToken ct)
     {
         // Comprobamos que los parámetros sean válidos.
         if (pageNumber < 1 || pageSize < 1)
@@ -52,7 +56,7 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
 
         // Obtenemos las marcas paginadas del repositorio.
         var response = await _repository.GetPaginatedMarcasAsync(
-            pageNumber, pageSize);
+            pageNumber, pageSize, ct);
 
         // Convertimos las entidades a DTOs.
         var marcasDto = response.items.Select(m => new MarcaDto
@@ -76,10 +80,12 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
     }
 
     /// <inheritdoc cref="GetByIdAsync"/>
-    public async Task<Result<MarcaDto, DomainError>> GetByIdAsync(long id)
+    public async Task<Result<MarcaDto, DomainError>> GetByIdAsync(
+        long id,
+        CancellationToken ct)
     {
         // Buscamos una marca por su identificador.
-        var marca = await _repository.GetByIdAsync(id);
+        var marca = await _repository.GetByIdAsync(id, ct);
 
         // Si no existe, devolvemos un error 404 (Not Found).
         if (marca == null)
@@ -99,10 +105,12 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
     }
 
     /// <inheritdoc cref="GetByNombreAsync"/>
-    public async Task<Result<MarcaDto, DomainError>> GetByNombreAsync(string nombre)
+    public async Task<Result<MarcaDto, DomainError>> GetByNombreAsync(
+        string nombre,
+        CancellationToken ct)
     {
         // Buscamos una marca por su nombre.
-        var marca = await _repository.GetByNombreAsync(nombre);
+        var marca = await _repository.GetByNombreAsync(nombre, ct);
 
         // Si no encontramos ninguna marca, devolvemos un error 404.
         if (marca == null)
@@ -122,7 +130,9 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
     }
 
     /// <inheritdoc cref="CreateAsync"/>
-    public async Task<Result<MarcaDto, DomainError>> CreateAsync(CreateMarcaDto dto)
+    public async Task<Result<MarcaDto, DomainError>> CreateAsync(
+        CreateMarcaDto dto,
+        CancellationToken ct)
     {
         // Creamos una nueva entidad Marca a partir de los datos recibidos.
         var marca = new Marca
@@ -133,7 +143,7 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
         };
 
         // Enviamos la nueva marca al repositorio para guardarla en la base de datos.
-        var creada = await _repository.CreateAsync(marca);
+        var creada = await _repository.CreateAsync(marca, ct);
 
         // Convertimos la marca creada a DTO para devolverla.
         return Result.Success<MarcaDto, DomainError>(new MarcaDto
@@ -148,7 +158,8 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
     /// <inheritdoc cref="UpdateAsync"/>
     public async Task<Result<MarcaDto, DomainError>> UpdateAsync(
         long id,
-        UpdateMarcaDto dto)
+        UpdateMarcaDto dto,
+        CancellationToken ct)
     {
         // Creamos una entidad con el identificador recibido
         // y los nuevos datos proporcionados por el usuario.
@@ -161,7 +172,7 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
         };
 
         // Solicitamos al repositorio que actualice la marca.
-        var actualizada = await _repository.UpdateAsync(marca);
+        var actualizada = await _repository.UpdateAsync(marca, ct);
 
         // Si no existe una marca activa con ese identificador,
         // devolvemos un error 404 (Not Found).
@@ -182,11 +193,13 @@ public class MarcaService(IMarcaRepository repository) : IMarcaService
     }
 
     /// <inheritdoc cref="DeleteAsync"/>
-    public async Task<Result<bool, DomainError>> DeleteAsync(long id)
+    public async Task<Result<bool, DomainError>> DeleteAsync(
+        long id,
+        CancellationToken ct)
     {
         // Solicitamos al repositorio que elimine lógicamente la marca.
         // El repositorio la desactiva, pero no la borra físicamente.
-        var eliminada = await _repository.DeleteAsync(id);
+        var eliminada = await _repository.DeleteAsync(id, ct);
 
         // Si no se ha encontrado la marca, devolvemos un error 404.
         if (!eliminada)
