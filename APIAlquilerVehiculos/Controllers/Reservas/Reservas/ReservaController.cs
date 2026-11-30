@@ -51,7 +51,7 @@ public class ReservaController(
     // =========================================================
 
     [HttpGet("{id:long}")]
-    [Authorize(Roles = $"{Roles.Cliente},{Roles.Operario},{Roles.Responsable}")]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Operario},{Roles.Responsable}")]
     [SwaggerOperation(
         Summary = "Obtener una reserva por ID",
         Description = "Devuelve los datos de una reserva identificada por su ID."
@@ -73,7 +73,7 @@ public class ReservaController(
     }
 
     [HttpGet("codigo/{codigo}", Name = "GetReservaByCodigoReferencia")]
-    [Authorize(Roles = $"{Roles.Cliente},{Roles.Operario},{Roles.Responsable}")]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Operario},{Roles.Responsable}")]
     [SwaggerOperation(
         Summary = "Obtener una reserva por código de referencia",
         Description = "Devuelve los datos de una reserva mediante su código de referencia."
@@ -95,7 +95,7 @@ public class ReservaController(
     }
 
     [HttpGet("all")]
-    [Authorize(Roles = $"{Roles.Operario},{Roles.Mecanico},{Roles.Responsable}")]
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Administrador},{Roles.Responsable}")]
     [SwaggerOperation(
         Summary = "Obtener todas las reservas",
         Description = "Devuelve el listado completo de reservas."
@@ -216,12 +216,96 @@ public class ReservaController(
             : response.Error.ToHttpResult<PaginatedResouce<Reserva>>();
     }
 
+    [HttpGet("me")]
+    [Authorize(Roles = $"{Roles.Cliente}")]
+    [SwaggerOperation(
+        Summary = "Obtener mis reservas",
+        Description = "Devuelve las reservas del cliente autenticado de forma paginada."
+    )]
+    [SwaggerResponse(200, "Reservas del cliente obtenidas correctamente.", typeof(PaginatedResouce<Reserva>))]
+    [SwaggerResponse(400, "El número de página o el tamaño son inválidos.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar estas reservas.")]
+    public async Task<ActionResult<PaginatedResouce<Reserva>>> GetPaginatedReservasByMe(
+        [FromQuery, SwaggerParameter("Número de página (mínimo 1).")]
+        int pageNumber = 1,
+
+        [FromQuery, SwaggerParameter("Cantidad de elementos por página (mínimo 1).")]
+        int pageSize = 5,
+
+        CancellationToken ct = default)
+    {
+        // Busca el id que se guarda como subject del usuario, si no lo tiene retorna un unauthorize
+        if (!long.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Sub), out var id))
+            return Unauthorized();
+
+        if (pageNumber < 1 || pageSize < 1)
+            return BadRequest("La página y el tamaño deben ser mayores que 0.");
+
+        var response = await _service.GetPaginatedReservasByCustomerIdAsync(
+            id, pageNumber, pageSize, ct);
+
+        return response.IsSuccess
+            ? Ok(response.Value)
+            : response.Error.ToHttpResult<PaginatedResouce<Reserva>>();
+    }
+
+    [HttpGet("me/{id:long}")]
+    [Authorize(Roles = Roles.Cliente)]
+    [SwaggerOperation(
+        Summary = "Obtener mi reserva por ID",
+        Description = "Devuelve una reserva del cliente autenticado mediante su identificador. Solo permite consultar reservas que pertenecen al cliente."
+    )]
+    [SwaggerResponse(200, "Reserva encontrada.", typeof(Reserva))]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar esta reserva.")]
+    [SwaggerResponse(404, "No se ha encontrado la reserva.")]
+    public async Task<ActionResult<Reserva>> GetReservaByIdForMe(
+        [SwaggerParameter("Identificador de la reserva.")]
+        long id,
+        CancellationToken ct)
+    {
+        // Busca el id que se guarda como subject del usuario, si no lo tiene retorna un unauthorize
+        if (!long.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Sub), out var userId))
+            return Unauthorized();
+        var response = await _service.GetReservaByIdForMeAsync(userId, id, ct);
+
+        return response.IsSuccess
+            ? Ok(response.Value)
+            : response.Error.ToHttpResult<Reserva>();
+    }
+
+    [HttpGet("me/codigo/{codigo}", Name = "GetReservaByCodigoReferenciaForMe")]
+    [Authorize(Roles = Roles.Cliente)]
+    [SwaggerOperation(
+        Summary = "Obtener mi reserva por código de referencia",
+        Description = "Devuelve una reserva del cliente autenticado mediante su código de referencia. Solo permite consultar reservas que pertenecen al cliente."
+    )]
+    [SwaggerResponse(200, "Reserva encontrada.", typeof(Reserva))]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar esta reserva.")]
+    [SwaggerResponse(404, "No se ha encontrado la reserva.")]
+    public async Task<ActionResult<Reserva>> GetReservaByCodigoReferenciaForMe(
+        [SwaggerParameter("Código de referencia de la reserva.")]
+        string codigo,
+        CancellationToken ct)
+    {
+        // Busca el id que se guarda como subject del usuario, si no lo tiene retorna un unauthorize
+        if (!long.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Sub), out var userId))
+            return Unauthorized();
+        var response = await _service.GetReservaByCodigoReferenciaForMeAsync(userId, codigo, ct);
+
+        return response.IsSuccess
+            ? Ok(response.Value)
+            : response.Error.ToHttpResult<Reserva>();
+    }
+    
     // =========================================================
     // UPDATE
     // =========================================================
 
     [HttpPatch("{codigo}/nota")]
-    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable}")]
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable},{Roles.Administrador}")]
     [SwaggerOperation(
         Summary = "Actualizar las notas de una reserva",
         Description = "Modifica las notas de una reserva."

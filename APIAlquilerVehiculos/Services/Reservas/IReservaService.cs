@@ -25,6 +25,15 @@ public interface IReservaService
     Task<Result<Reserva, DomainError>> GetReservaByIdAsync(long id, CancellationToken ct = default);
 
     /// <summary>
+    /// Obtiene una reserva por su identificador perteneciente al cliente autenticado.
+    /// </summary>
+    /// <param name="clienteId">Identificador del cliente.</param>
+    /// <param name="id">Identificador de la reserva.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
+    Task<Result<Reserva, DomainError>> GetReservaByIdForMeAsync(long clienteId, long id, CancellationToken ct = default);
+
+    /// <summary>
     /// Obtiene una reserva mediante su código de referencia.
     /// </summary>
     /// <param name="codigo">Código de referencia de la reserva.</param>
@@ -32,6 +41,15 @@ public interface IReservaService
     /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
     Task<Result<Reserva, DomainError>> GetReservaByCodigoReferenciaAsync(string codigo, CancellationToken ct = default);
 
+    /// <summary>
+    /// Obtiene una reserva mediante su código de referencia perteneciente al cliente autenticado.
+    /// </summary>
+    /// <param name="clienteId">Identificador del cliente.</param>
+    /// <param name="codigo">Código de referencia de la reserva.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
+    Task<Result<Reserva, DomainError>> GetReservaByCodigoReferenciaForMeAsync(long clienteId, string codigo, CancellationToken ct = default);
+    
     /// <summary>
     /// Obtiene todas las reservas registradas.
     /// </summary>

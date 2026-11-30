@@ -36,6 +36,18 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .Include(r => r.Vehiculo)
             .FirstOrDefaultAsync(r => r.CodigoRefencia == codigo);
     }
+    /// <inheritdoc cref="IReservaRepository.GetReservaByCodigoReferenciaForMeAsync(long, string, CancellationToken)"/>
+    public async Task<Reserva?> GetReservaByCodigoReferenciaForMeAsync(
+        long clienteId,
+        string codigo, 
+        CancellationToken ct = default)
+    {
+        return await _context.Reservas
+            .Include(r => r.Lineas)
+            .Include(r => r.Pagos)
+            .Include(r => r.Vehiculo)
+            .FirstOrDefaultAsync(r => r.CodigoRefencia == codigo && r.ClienteId == clienteId);
+    }
     /// <inheritdoc cref="IReservaRepository.GetByIdAsync(long, CancellationToken)"/>
     public async Task<Reserva?> GetByIdAsync(
         long id,
@@ -46,6 +58,19 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .Include(r => r.Pagos)
             .Include(r => r.Vehiculo)
             .FirstOrDefaultAsync(r => r.Id == id, ct);
+    }
+
+    /// <inheritdoc cref="IReservaRepository.GetByIdForMeAsync(long, long, CancellationToken)"/>
+    public async Task<Reserva?> GetByIdForMeAsync(
+        long clienteId,
+        long id,
+        CancellationToken ct = default)
+    {
+        return await _context.Reservas
+            .Include(r => r.Lineas)
+            .Include(r => r.Pagos)
+            .Include(r => r.Vehiculo)
+            .FirstOrDefaultAsync(r => r.Id == id && r.ClienteId == clienteId, ct);
     }
     /// <inheritdoc cref="IReservaRepository.GetPaginatedReservasAsync(int, int, CancellationToken)"/>
     public async Task<(List<Reserva> items, int count, int totalPages, bool HasPreviousPage, bool HasNextPage)> GetPaginatedReservasAsync
@@ -139,8 +164,8 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
     {
         var response = await _context.Reservas.FirstOrDefaultAsync(r => r.CodigoRefencia == CodigoReferencia);
         if (response is null) return null;
-        response.FechaRecogida = request.FechaRecogida;
-        response.FechaDevolucion = request.FechaDevolucion;
+        response.FechaRecogida = DateTimeHelper.ConvertirAUtc(request.FechaRecogida);
+        response.FechaDevolucion = DateTimeHelper.ConvertirAUtc(request.FechaDevolucion);
         return await UpdateAsync(response, request.RowVersion, ct);
     }
     /// <inheritdoc cref="IReservaRepository.UpdateStatusAsync(string, ReservaUpdateStatusRequestDto, CancellationToken)"/>
@@ -226,9 +251,10 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
                     r.Estado == Estado.EnCurso
                 ) &&
                 (reservaIdExcluir == null || r.Id != reservaIdExcluir) &&
-                r.FechaRecogida < fechaDevolucion &&
-                r.FechaDevolucion > fechaRecogida,
+                r.FechaRecogida < DateTimeHelper.ConvertirAUtc(fechaDevolucion) &&
+                r.FechaDevolucion > DateTimeHelper.ConvertirAUtc(fechaRecogida),
                 ct);
+                
     }
 
     /// =======================

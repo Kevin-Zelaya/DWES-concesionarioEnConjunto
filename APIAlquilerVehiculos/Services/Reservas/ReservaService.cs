@@ -310,6 +310,32 @@ public class ReservaService(
                 "[SERVICE-GET] Reserva {Codigo} recuperada correctamente.",
                 r.CodigoRefencia));
     }
+    /// <inheritdoc cref="IReservaService.GetReservaByIdAsync(long, CancellationToken)"/>
+    public async Task<Result<Reserva, DomainError>> GetReservaByIdForMeAsync(
+        long clienteId,
+        long id,
+        CancellationToken ct = default)
+    {
+        _logger.LogDebug(
+            "[SERVICE-GET] Buscando reserva con ID {Id}.",
+            id);
+
+        var response = await _repository.GetByIdForMeAsync(clienteId, id, ct);
+
+        if (response is null)
+        {
+            return Result.Failure<Reserva, DomainError>(
+                ReservaErrors.NotFound(id))
+                .Tap(_ => _logger.LogWarning(
+                    "[SERVICE-GET] No se encontró la reserva con ID {Id}.",
+                    id));
+        }
+
+        return Result.Success<Reserva, DomainError>(response)
+            .Tap(r => _logger.LogInformation(
+                "[SERVICE-GET] Reserva {Codigo} recuperada correctamente.",
+                r.CodigoRefencia));
+    }
 
     /// <inheritdoc cref="IReservaService.GetReservaByCodigoReferenciaAsync(string, CancellationToken)"/>
     public async Task<Result<Reserva, DomainError>> GetReservaByCodigoReferenciaAsync(
@@ -323,6 +349,32 @@ public class ReservaService(
         var response = await _repository.GetReservaByCodigoReferenciaAsync(
             codigo,
             ct);
+
+        if (response is null)
+        {
+            return Result.Failure<Reserva, DomainError>(
+                ReservaErrors.NotFound(codigo))
+                .Tap(_ => _logger.LogWarning(
+                    "[SERVICE-GET] No se encontró la reserva con código {Codigo}.",
+                    codigo));
+        }
+
+        return Result.Success<Reserva, DomainError>(response)
+            .Tap(r => _logger.LogInformation(
+                "[SERVICE-GET] Reserva {Codigo} recuperada correctamente.",
+                r.CodigoRefencia));
+    }
+    /// <inheritdoc cref="IReservaService.GetReservaByCodigoReferenciaAsync(string, CancellationToken)"/>
+    public async Task<Result<Reserva, DomainError>> GetReservaByCodigoReferenciaForMeAsync(
+        long clienteId,
+        string codigo,
+        CancellationToken ct = default)
+    {
+        _logger.LogDebug(
+            "[SERVICE-GET] Buscando reserva con código {Codigo}.",
+            codigo);
+
+        var response = await _repository.GetReservaByCodigoReferenciaForMeAsync(clienteId, codigo, ct);
 
         if (response is null)
         {

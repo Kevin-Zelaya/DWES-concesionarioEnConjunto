@@ -1,7 +1,7 @@
 info:
-  name: PATCHESTADO200 copy
+  name: PATCHFECHAS200
   type: http
-  seq: 10
+  seq: 6
 
 http:
   method: PATCH
@@ -12,7 +12,7 @@ http:
       {
         "fechaRecogida": "2026-12-28T10:00:00",
         "fechaDevolucion": "2026-12-30T18:00:00",
-        "rowVersion": 822
+        "rowVersion": 794
       }
   auth: inherit
 
