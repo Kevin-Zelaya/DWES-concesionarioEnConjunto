@@ -56,6 +56,10 @@ public class ReservaYRelacionadosConfigure
                 .HasColumnType("timestamp with time zone");
 
             entity.Property(r => r.FechaDevolucion)
+                .IsRequired(false)
+                .HasColumnType("timestamp with time zone");
+
+            entity.Property(r => r.FechaExpiracionPago)
                 .IsRequired()
                 .HasColumnType("timestamp with time zone");
 
