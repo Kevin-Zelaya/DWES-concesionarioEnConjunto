@@ -23,3 +23,15 @@
 referencia perteneciente al cliente autenticado | Cliente | Ruta: `codigo` (string) | 200, 401, 403, 404 |
 
 | PATCH | `/api/reservas/{codigo}/nota` | Actualizar las notas de una reserva | Operario, Responsable | Ruta: `codigo` (string). Body: `ReservaUpdateNotaRequestDto` | 200, 401, 403, 404 |
+
+| PATCH | `/api/reservas/{codigo}/fechas` | Actualizar las fechas de recogida y devolución de una reserva | Cliente, Operario, Responsable | Ruta: `codigo` (string). Body: `ReservaUpdateFechaRequestDto` | 200, 400, 401, 403, 404, 409 |
+
+| PATCH | `/api/reservas/{codigo}/estado` | Actualizar el estado de una reserva | Operario, Responsable | Ruta: `codigo` (string). Body: `ReservaUpdateStatusRequestDto` | 200, 400, 401, 403, 404 |
+
+| PATCH | `/api/reservas/{codigo}/vehiculo` | Cambiar el vehículo asignado a una reserva | Operario, Responsable | Ruta: `codigo` (string). Body: `ReservaUpdateVehicleRequestDto` | 200, 400, 401, 403, 404, 409 |
+
+| PATCH | `/api/reservas/{codigo}/recogida` | Confirmar la recogida del vehículo y actualizar el estado de la reserva | Operario, Responsable | Ruta: `codigo` (string). Sin body | 200, 401, 403, 404, 409 |
+
+| PATCH | `/api/reservas/{codigo}/devolucion` | Confirmar la devolución del vehículo y finalizar la reserva | Operario, Responsable | Ruta: `codigo` (string). Sin body | 200, 401, 403, 404, 409 |
+
+| GET | `/api/reservas/{id}/exists` | Comprobar si existe una reserva mediante su ID | Operario, Mecánico, Responsable | Ruta: `id` (long) | 200, 401, 403 |

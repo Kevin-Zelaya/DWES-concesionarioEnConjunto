@@ -1,7 +1,7 @@
 info:
   name: PATCHESTADO200 copy
   type: http
-  seq: 5
+  seq: 6
 
 http:
   method: PATCH
@@ -10,9 +10,9 @@ http:
     type: json
     data: |-
       {
-        "fechaRecogida": "2026-12-28T10:00:00",
-        "fechaDevolucion": "2026-12-30T18:00:00",
-        "rowVersion": 794
+        "fechaRecogida": "2028-1-28T10:00:00",
+        "fechaDevolucion": "2028-1-30T18:00:00",
+        "rowVersion": 805
       }
   auth: inherit
 

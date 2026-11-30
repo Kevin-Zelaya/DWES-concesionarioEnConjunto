@@ -5,14 +5,14 @@ info:
 
 http:
   method: PATCH
-  url: http://{{host}}:{{port}}/api/reservas/KOMZCU/nota
+  url: http://{{host}}:{{port}}/api/reservas/DW86DK/nota
   body:
     type: json
     data: |
       
       {
-        "nota": "Prueba chaval",
-        "rowVersion": 817
+        "nota": "Prueba s",
+        "rowVersion": 810
       }
   auth: inherit
 

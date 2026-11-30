@@ -242,7 +242,7 @@ public class ReservaController(
         if (pageNumber < 1 || pageSize < 1)
             return BadRequest("La página y el tamaño deben ser mayores que 0.");
 
-        var response = await _service.GetPaginatedReservasByCustomerIdAsync(
+        var response = await _service.GetPaginatedReservasByUserIdAsync(
             id, pageNumber, pageSize, ct);
 
         return response.IsSuccess

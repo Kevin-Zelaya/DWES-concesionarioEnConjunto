@@ -103,6 +103,7 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
         // Obtener todos los registros disponibles por el id del trabajador
         var query = _context.Reservas
             .Include(r => r.Lineas)
+            .Include(r => r.Pagos)
             .AsNoTracking();
 
         if (id > 0) // si se le asigna un id se aplica un filtrado por id

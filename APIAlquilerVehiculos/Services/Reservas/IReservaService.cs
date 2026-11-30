@@ -77,6 +77,16 @@ public interface IReservaService
     Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByCustomerIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
 
     /// <summary>
+    /// Obtiene las reservas de un cliente de forma paginada.
+    /// </summary>
+    /// <param name="id">Identificador del cliente.</param>
+    /// <param name="pageNumber">Número de página que se desea consultar.</param>
+    /// <param name="pageSize">Cantidad de reservas por página.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>El resultado de la consulta paginada de reservas del cliente o un error de dominio.</returns>
+    Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByUserIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
+
+    /// <summary>
     /// Obtiene las reservas de un trabajador de forma paginada.
     /// </summary>
     /// <param name="id">Identificador del trabajador.</param>

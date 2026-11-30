@@ -10,7 +10,6 @@ using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Repositories.Clientes;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using CSharpFunctionalExtensions;
-using Microsoft.EntityFrameworkCore;
 using APIAlquilerVehiculos.Entities.Cassandra;
 using APIAlquilerVehiculos.Services.Cassandra;
 using System.Linq;
@@ -319,8 +318,10 @@ public class ReservaService(
         _logger.LogDebug(
             "[SERVICE-GET] Buscando reserva con ID {Id}.",
             id);
-
-        var response = await _repository.GetByIdForMeAsync(clienteId, id, ct);
+        var cliente = await _clienteRepository.FindByUserId(clienteId, ct);
+        if(cliente is null) 
+            return Result.Failure<Reserva, DomainError>(NotFoundError.FromResource("Cliente", clienteId.ToString()));
+        var response = await _repository.GetByIdForMeAsync(cliente.Id, id, ct);
 
         if (response is null)
         {
@@ -373,8 +374,10 @@ public class ReservaService(
         _logger.LogDebug(
             "[SERVICE-GET] Buscando reserva con código {Codigo}.",
             codigo);
-
-        var response = await _repository.GetReservaByCodigoReferenciaForMeAsync(clienteId, codigo, ct);
+        var cliente = await _clienteRepository.FindByUserId(clienteId, ct);
+        if(cliente is null) 
+            return Result.Failure<Reserva, DomainError>(NotFoundError.FromResource("Cliente", clienteId.ToString()));
+        var response = await _repository.GetReservaByCodigoReferenciaForMeAsync(cliente.Id, codigo, ct);
 
         if (response is null)
         {
@@ -442,7 +445,21 @@ public class ReservaService(
                 r.Count,
                 pageNumber));
     }
+    public async Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByUserIdAsync(
+        long id,
+        int pageNumber,
+        int pageSize,
+        CancellationToken ct = default)
+    {
+        var cliente = await _clienteRepository.FindByUserId(id, ct);
 
+        if (cliente is null)
+            return Result.Failure<PaginatedResouce<Reserva>, DomainError>(
+                NotFoundError.FromResource("Cliente", id.ToString()));
+
+        return await GetPaginatedReservasByCustomerIdAsync(cliente.Id, pageNumber, pageSize, ct);
+    }
+    
     /// <inheritdoc cref="IReservaService.GetPaginatedReservasByCustomerIdAsync(long, int, int, CancellationToken)"/>
     public async Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByCustomerIdAsync(
         long id,
