@@ -5,23 +5,12 @@ info:
 
 http:
   method: POST
-  url: http://{{host}}:{{port}}/api/reservas
+  url: http://{{host}}:{{port}}/api/pagos/reserva/2
   body:
     type: json
     data: |-
       {
-        "clienteId": 5,
-        "categoria": "Descapotable",
-        "vehiculoId": "AuJ4BWW0LGr",
-        "fechaRecogida": "2026-12-25T10:00:00",
-        "fechaDevolucion": "2026-12-28T10:00:00",
-        "lineas": [
-          {
-            "tipo": "Poliza",
-            "tipoId": 1,
-            "cantidad": 1
-          }
-        ]
+        "NumeroTarjeta": "4242 4242 4242 4242"
       }
   auth: inherit
 

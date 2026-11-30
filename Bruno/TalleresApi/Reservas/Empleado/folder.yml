@@ -1,0 +1,9 @@
+info:
+  name: Empleado
+  type: folder
+  seq: 1
+
+request:
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJvcGVyYXJpb0BhbHF1aWxlci5jb20iLCJqdGkiOiI4ZWYzNzRiMC1jN2NmLTQ3ODMtOTQ0MS04N2QwMzVhOWUyYmIiLCJpYXQiOjE3OTYwNzQ3ODYsInJvbGUiOiJPcGVyYXJpbyIsInRpcG9fdHJhYmFqbyI6Ik9wZXJhcmlvIiwibmJmIjoxNzk2MDc0Nzg2LCJleHAiOjE3OTYwODE5ODYsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.-kvKwjv45vu_GwBDoL61_GGFLieg3lwfhRGPQQlZn4Q
