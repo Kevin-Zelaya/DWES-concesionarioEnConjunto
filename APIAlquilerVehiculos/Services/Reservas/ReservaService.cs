@@ -142,7 +142,7 @@ public class ReservaService(
                 CodigoReferencia = reservaTS.CodigoRefencia ?? string.Empty,
                 TipoEvento = "ReservaCreada",
                 FechaEvento = DateTime.UtcNow,
-                VehiculoId = vehiculo.Id,
+                VehiculoId = vehiculo.Id!,
                 Modelo = vehiculo.Modelo,
                 Categoria = vehiculo.categoria.ToString(),
                 Polizas = lineasCreadas.Value
@@ -169,7 +169,7 @@ public class ReservaService(
                             {
                                 Resource = "Reserva",
                                 Action = "Creada",
-                                ResourceId = reservaTS.CodigoRefencia,
+                                ResourceId = reservaTS.CodigoRefencia!,
                                 Message = "Tienes una nueva reserva pendiente de pago",
                                 Data = new
                                 {
@@ -1112,7 +1112,7 @@ public class ReservaService(
                 reserva.Id,
                 reserva.CodigoRefencia ?? string.Empty,
                 reserva.ClienteId,
-                reserva.VehiculoId,
+                reserva.VehiculoId!,
                 TipoIncidencia.DevolucionTardia,
                 "El vehículo no ha sido devuelto en la fecha prevista.",
                 ahoraUtc

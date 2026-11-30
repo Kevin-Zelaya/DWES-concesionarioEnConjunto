@@ -84,14 +84,14 @@ public class ParteService : IParteService
                 TallerErrors.VehiculoRetirado(vehiculo.Matricula));
         }
 
-        if (vehiculo.Estado == EstadoEnum.EnMantenimiento || await _repository.TieneParteAbiertoAsync(vehiculo.Id))
+        if (vehiculo.Estado == EstadoEnum.EnMantenimiento || await _repository.TieneParteAbiertoAsync(vehiculo.Id!))
         {
             return Result.Failure<ParteResponseDto, DomainError>(
                 TallerErrors.ParteYaAbierto(vehiculo.Matricula));
         }
 
         // 3. Verificar que no tenga reservas vivas sin resolver (RF-07)
-        var reservasVivas = (await _repository.GetReservasVivasByVehiculoIdAsync(vehiculo.Id))
+        var reservasVivas = (await _repository.GetReservasVivasByVehiculoIdAsync(vehiculo.Id!))
             .Where(r => EstadosReservaViva.Contains(r.Estado))
             .ToList();
 
@@ -99,7 +99,7 @@ public class ParteService : IParteService
         {
             var codigos = reservasVivas.Select(r => r.CodigoRefencia);
             return Result.Failure<ParteResponseDto, DomainError>(
-                TallerErrors.VehiculoConReservasActivas(vehiculo.Matricula, codigos));
+                TallerErrors.VehiculoConReservasActivas(vehiculo.Matricula, codigos!));
         }
 
         // 4. Crear el parte Abierto y pasar el coche a Mantenimiento (RF-08)
@@ -108,7 +108,7 @@ public class ParteService : IParteService
             FechaApertura = DateTime.UtcNow,
             QuienLoTramitaId = trabajador.Id,
             Descripcion = request.Descripcion.Trim(),
-            VehiculoId = vehiculo.Id,
+            VehiculoId = vehiculo.Id!,
             Vehiculo = vehiculo,
             Estado = EstadoParte.Abierto
         };

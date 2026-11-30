@@ -25,7 +25,8 @@ public class VehiculoValidator : AbstractValidator<VehiculoCreateDto>
         
         RuleFor(x => x.Categoria)
             .NotEmpty()
-            .Must(x => x is CategoriaEnum);
+            .IsInEnum();
+            // .Must(x => x is CategoriaEnum);
         
         RuleFor(x => x.Color).NotEmpty()
             .WithMessage("El campo color no debe ser nulo");
