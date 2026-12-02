@@ -73,8 +73,6 @@ builder.Services.AddFluentValidationAutoValidation();
 
 // Registrar el inicializador de Cassandra
 builder.Services.AddSingleton<CassandraInitializer>();
-// ======= FluentValidation =======
-builder.Services.AddFluentAuto();
 
 // ======= MIDDLEWARES ==========
 

@@ -5,7 +5,7 @@ info:
 
 http:
   method: PATCH
-  url: http://{{host}}:{{port}}/api/reservas/2GBAT4/recogida
+  url: http://{{host}}:{{port}}/api/reservas/Z87OT2/recogida
   auth: inherit
 
 settings:

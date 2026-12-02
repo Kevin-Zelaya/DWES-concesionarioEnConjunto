@@ -5,7 +5,7 @@ info:
 
 http:
   method: PATCH
-  url: http://{{host}}:{{port}}/api/reservas/2GBAT4/devolucion
+  url: http://{{host}}:{{port}}/api/reservas/Z87OT2/devolucion
   auth: inherit
 
 settings:

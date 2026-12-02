@@ -50,6 +50,7 @@ public static class ServiceConfig
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddSingleton<IReservaEventoService, ReservaEventoService>();
+        services.AddScoped<EmailTemplates>();
         services.AddScoped<IMarcaService, MarcaService>();
         return services;
     }
