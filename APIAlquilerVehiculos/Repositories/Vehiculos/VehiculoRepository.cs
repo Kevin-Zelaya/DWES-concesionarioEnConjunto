@@ -102,12 +102,12 @@ public class VehiculoRepository : IVehiculosRepository
             return null;
 
         var createdAt = response.CreatedAt;
-
+        
+        obj.CreatedAt = createdAt;
+        obj.UpdatedAt = DateTime.UtcNow;
+        
         _context.Entry(response).CurrentValues.SetValues(obj);
-
-        response.CreatedAt = createdAt;
-        response.UpdatedAt = DateTime.UtcNow;
-
+        
         await _context.SaveChangesAsync(ct);
 
         return response;

@@ -55,25 +55,25 @@ public class VehiculoService : IVehiculoService
     (string matricula, CancellationToken ct = default)
     {
         // Buscamos en la caché, si no se encuentra se busca en el repositorio
-        var rest = await _vehiculosRepository.GetByMatriculaAsync(matricula);
+        var rest = await _cache.GetTAsync<Models.Vehiculo>(matricula) ?? await _vehiculosRepository.GetByMatriculaAsync(matricula, ct);
         
         // Almacenamos en la cache en caso de no ser nulo
         if (rest != null) await _cache.SetAsync(rest.Matricula,rest);
         
         // Devolvemos un erro en caso de no encontrarlo y el vehículo en caso de encontrarlo 
         return rest == null
-            ? Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.Messagee($"No existe un vehiculo con la matricula{matricula}"))
-            : Result.Success<VehiculoResponseDto, DomainError>(VehiculoMapper.ToResponseDto(rest));
+            ? Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.Messagee($"No existe un vehiculo con la matricula {matricula}"))
+            : Result.Success<VehiculoResponseDto, DomainError>(rest.ToResponseDto());
     }
 
     /// <inheritdoc cref="CreateAsync"/>
     public async Task<Result<VehiculoResponseDto, DomainError>> CreateAsync(VehiculoCreateDto dto, CancellationToken ct = default)
     {
-        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula); 
+        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula, ct); 
         if (existMatricula != null)
             return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.Messagee($"Ya existe un vehiculo con la matricula {dto.Matricula}"));
 
-        var vehiculo = await _vehiculosRepository.CreateAsync(VehiculoMapper.ToVehiculo(dto));
+        var vehiculo = await _vehiculosRepository.CreateAsync(VehiculoMapper.ToVehiculo(dto), ct);
         var response = VehiculoMapper.ToResponseDto(vehiculo);
         return Result.Success<VehiculoResponseDto, DomainError>(response);
     }
@@ -82,7 +82,7 @@ public class VehiculoService : IVehiculoService
     public async Task<Result<VehiculoResponseDto, DomainError>> UpdateAsync(string id, VehiculoUpdateDto dto, CancellationToken ct = default)
     {
         //conflicto por matriculate repetida
-        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula); 
+        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula, ct); 
         if (existMatricula != null)
             return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.Messagee($"Ya existe un vehiculo con la matricula {dto.Matricula}"));
 
@@ -93,9 +93,25 @@ public class VehiculoService : IVehiculoService
         
         //no se podr cambiar el estado en un update se devera usar update estado
         dto.Estado = exist.Estado;
+        
+        dto.Acriss ??= exist.Acriss;
+        dto.Matricula ??= exist.Matricula;
+        dto.Activo ??= exist.Activo;
+        dto.Autonomia ??= exist.Autonomia;
+        dto.Color ??= exist.Color;
+        dto.Combustible ??= exist.Combustible;
+        dto.Maletero ??= exist.Maletero;
+        dto.NumeroPlazas ??= exist.NumeroPlazas;
+        dto.PrecioPorDia ??= exist.precioPorDia;
+        dto.UltimaRevision ??= exist.UltimaRevision;
+        dto.MarcaId ??= exist.MarcaId;
+        dto.ConcesionarioId ??= exist.Concesionario_id;
+        dto.Imagenes ??= exist.Imagenes;
+        dto.Categoria ??= exist.categoria;
+        
         var vehiculo = VehiculoMapper.ToVehiculo(dto);
         vehiculo.Id = id;
-
+         
         await _vehiculosRepository.UpdateAsync(vehiculo);
         
         await _cache.SetAsync(id, vehiculo);

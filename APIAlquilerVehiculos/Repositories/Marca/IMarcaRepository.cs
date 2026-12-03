@@ -24,7 +24,7 @@ public interface IMarcaRepository : ICrudRepository<Marca, long>
         bool HasPreviousPage, bool HasNextPage)>
         GetPaginatedMarcasAsync(
             int pageNumber,
-            int pageSize);
+            int pageSize, CancellationToken ct = default);
 
     /// <summary>
     /// Obtiene una marca por su nombre.

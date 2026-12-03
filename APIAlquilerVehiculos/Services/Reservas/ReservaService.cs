@@ -848,7 +848,7 @@ public class ReservaService(
                     if (reservaActual.Vehiculo.Estado.PuedeTransicionarA(
                         nuevoEstadoVehiculo))
                     {
-                        await _vehiculoRepository.UpdateEstadoAsync(
+                        await _vehiculoRepository.UpdateEstado(
                             reservaActual.VehiculoId,
                             nuevoEstadoVehiculo,
                             ct);

@@ -25,22 +25,7 @@ public class VehiculosController(IVehiculoService service) : ControllerBase
             ? Ok(result.Value)
             : StatusCode((int)result.Error.StatusCode, result.Error);
     }
-
-    /// <summary>
-    /// Obtiene un vehículo por id
-    /// </summary>
-    [HttpGet("{id}")]
-    [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetById([FromQuery]string id, CancellationToken ct)
-    {
-        var result = await service.GetByIdAsync(id, ct);
-
-        return result.IsSuccess
-            ? Ok(result.Value)
-            : StatusCode((int)result.Error.StatusCode, result.Error);
-    }
-
+    
     /// <summary>
     /// Obtiene un vehículo por matrícula
     /// </summary>
@@ -50,11 +35,28 @@ public class VehiculosController(IVehiculoService service) : ControllerBase
     public async Task<IActionResult> GetByMatricula(string matricula, CancellationToken ct)
     {
         var result = await service.GetByMatriculaAsync(matricula, ct);
+        
         return result.IsSuccess
             ? Ok(result.Value)
             : StatusCode((int)result.Error.StatusCode, result.Error);
     }
 
+    /// <summary>
+    /// Obtiene un vehículo por id
+    /// </summary>
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetById(string id, CancellationToken ct)
+    {
+        var result = await service.GetByIdAsync(id, ct);
+
+        return result.IsSuccess
+            ? Ok(result.Value)
+            : StatusCode((int)result.Error.StatusCode, result.Error);
+    }
+    
+    
     /// <summary>
     /// Crea un vehículo
     /// </summary>
