@@ -1,3 +1,5 @@
+using APIAlquilerVehiculos.Dtos.Email;
+using APIAlquilerVehiculos.Services.Email;
 using Serilog;
 
 public class ReservaIncidenciaBackgroundService(
@@ -19,7 +21,10 @@ public class ReservaIncidenciaBackgroundService(
                     .GetRequiredService<IncidenciaService>();
 
                 var notificationService = scope.ServiceProvider
-                    .GetRequiredService<NotificationService>();
+                    .GetRequiredService<INotificationService>();
+
+                var emailService = scope.ServiceProvider
+                    .GetRequiredService<INotificationEmailService>();
 
                 // Obtener todas las incidencias registradas.
                 var incidencias = incidenciaService.GetAll();
@@ -50,6 +55,19 @@ public class ReservaIncidenciaBackgroundService(
                             },
                             CreatedAt = toNotificate.FechaDeteccion
                         });
+
+                    // Notificar por correo 
+                    await emailService.EnviarAsync(new ReservaEstadoNotificationDto(
+                        toNotificate.Email,
+                        toNotificate.Nombre,
+                        toNotificate.CodigoReferencia,
+                        "Incidencia en su reserva",
+                        toNotificate.Tipo == TipoIncidencia.DevolucionTardia
+                            ? "No ha realizado la devolución del vehículo a la hora prevista"
+                            : "El vehículo que se le ha asignado aún no ha sido devuelto por otro usuario",
+                        toNotificate.Descripcion,
+                        TipoAvisoEmail.Peligro
+                    ));
 
                     // Actualizar la fecha de la última notificación.
                     toNotificate = toNotificate with

@@ -7,9 +7,9 @@ namespace APIAlquilerVehiculos.Services.Email;
 /// <summary>
 /// Plantillas HTML comunes para los correos de Alquiler de Vehículos.
 /// </summary>
-public static class EmailTemplates
+public class EmailTemplates
 {
-    public static string CreateBase(string title, string content)
+    public string CreateBase(string title, string content)
     {
         return $@"<!DOCTYPE html>
 <html lang='es'>
@@ -33,15 +33,18 @@ public static class EmailTemplates
     /// <summary>
     /// Punto único de entrada: recibe cualquier DTO de notificación, pinta su cuerpo y le aplica la plantilla base.
     /// </summary>
-    public static string GenerarHtml(IEmailNotificacionDto dto) => dto switch
+    public string GenerarHtml(IEmailNotificacionDto dto) => dto switch
     {
         NotificacionEmailDto generico => GenerarDesdeGenerico(generico),
         ParteTallerEmailDto parte     => GenerarParteTaller(parte),
+        ReservaNotificationDto reserva => this.NotificacionReserva(reserva),
+        ReservaEstadoNotificationDto estado => this.NotificacionReservaEstado(estado),
+        ReservaUpdatedNotificationDto updated => this.NotificacionReservaUpdated(updated),
         // Cada compañero añade aquí su línea: AltaReservaEmailDto alta => GenerarAltaReserva(alta),
         _ => throw new NotSupportedException($"No hay plantilla definida para el DTO {dto.GetType().Name}")
     };
 
-    private static string GenerarParteTaller(ParteTallerEmailDto dto)
+    private string GenerarParteTaller(ParteTallerEmailDto dto)
     {
         var campos = new Dictionary<string, string>
         {
@@ -60,7 +63,7 @@ public static class EmailTemplates
         return CreateBase("Actualización de tu reserva por revisión en taller", cuerpo);
     }
 
-    private static string GenerarDesdeGenerico(NotificacionEmailDto dto)
+    private string GenerarDesdeGenerico(NotificacionEmailDto dto)
     {
         var cuerpo = PintarTablaYCaja(dto.NombreCliente, dto.CamposTabla, dto.MensajeDestacado, dto.TipoAviso);
         return CreateBase(dto.TituloCabecera, cuerpo);

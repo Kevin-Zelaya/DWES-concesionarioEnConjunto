@@ -1,4 +1,6 @@
-﻿namespace APIAlquilerVehiculos.Services.Email;
+﻿using Serilog;
+
+namespace APIAlquilerVehiculos.Services.Email;
 
 public class EmailBackgroundWorker(
     IEmailQueue emailQueue,
@@ -17,7 +19,8 @@ public class EmailBackgroundWorker(
             {
                 using var scope = scopeFactory.CreateScope();
                 var emailService = scope.ServiceProvider.GetRequiredService<IEmailService>();
-
+                logger.LogInformation($"Enviando correo a {mensaje.ToEmail} | Asunto: '{mensaje.Subject}' | Intento: {mensaje.Intentos + 1}/{MaxReintentos}");
+                Console.WriteLine($"Enviando correo a {mensaje.ToEmail} | Asunto: '{mensaje.Subject}' | Intento: {mensaje.Intentos + 1}/{MaxReintentos}");
                 var resultado = await emailService.SendEmailAsync(
                     mensaje.ToEmail,
                     mensaje.Subject,

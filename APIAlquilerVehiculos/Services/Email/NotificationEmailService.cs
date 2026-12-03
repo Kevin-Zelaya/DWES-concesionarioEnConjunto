@@ -4,13 +4,16 @@ namespace APIAlquilerVehiculos.Services.Email;
 
 public class NotificationEmailService(
     IEmailQueue emailQueue,
-    ILogger<NotificationEmailService> logger) : INotificationEmailService
+    ILogger<NotificationEmailService> logger,
+    EmailTemplates _emailTemplates
+    ) : INotificationEmailService
 {
     public async Task EnviarAsync(IEmailNotificacionDto dto, CancellationToken ct = default)
     {
         try
         {
-            var html = EmailTemplates.GenerarHtml(dto);
+            var html = _emailTemplates.GenerarHtml(dto);
+            Console.WriteLine(html+"------------"+dto.EmailDestino);
             await emailQueue.EnqueueAsync(dto.EmailDestino, dto.Asunto, html, ct);
         }
         catch (Exception ex)
