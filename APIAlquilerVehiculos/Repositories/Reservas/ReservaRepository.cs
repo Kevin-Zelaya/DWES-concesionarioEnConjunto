@@ -268,7 +268,8 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
     {
         return await _context.Oficinas
             .AsNoTracking()
-            .FirstOrDefaultAsync(o => o.Id == id);
+            .Include(o => o.Responsable)
+            .FirstOrDefaultAsync(o => o.Id == id, ct);
     }
     /// <inheritdoc cref="IReservaRepository.ExistsReservasActivasAsync(string, long, CancellationToken)"/>
     public async Task<bool> ExistsReservasActivasAsync(

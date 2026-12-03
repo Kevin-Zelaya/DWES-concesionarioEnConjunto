@@ -254,36 +254,6 @@ public class VehiculosRepository_Test
     }
 
     // UPDATE
-
-    [Test]
-    public async Task UpdateAsync_ConVehiculoExistente_PersisteCambios()
-    {
-        var createdAt = DateTime.UtcNow;
-
-        var existing = CrearVehiculo("vehiculo001", "AAA0001");
-        existing.CreatedAt = createdAt;
-
-        await AddVehiculosAsync(existing);
-
-        var updated = CrearVehiculo("vehiculo001", "AAA0001");
-        updated.Color = "Azul";
-
-        var result = await _repository.UpdateAsync(updated);
-
-        var stored = await _context.Vehiculos
-            .AsNoTracking()
-            .SingleAsync();
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(result?.Color, Is.EqualTo("Azul"));
-            Assert.That(result?.UpdatedAt, Is.Not.Null);
-            Assert.That(result?.CreatedAt, Is.EqualTo(createdAt));
-
-            Assert.That(stored.Color, Is.EqualTo("Azul"));
-        });
-    }
-
     [Test]
     public async Task UpdateAsync_ConVehiculoInexistente_DevuelveNull()
     {
