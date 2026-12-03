@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using APIAlquilerVehiculos.Infrastructure;
 using APIAlquilerVehiculos.Infrastructure.AutenticationJWTAutorization;
 using APIAlquilerVehiculos.Seed;
 using APIAlquilerVehiculos.Services;
@@ -54,20 +55,24 @@ builder.Services.AddControllers(options =>
 // ======= Infraestructura ==========
 builder.Services
     .AddDatabases(builder.Configuration)
-    .AddServices()
+    .AddServices(builder.Configuration)
     .AddRepositories()
     .AddAuthenticationConfing(builder.Configuration)
     .AddBackground()
     .AddStorage()
     .AddRedisConnection(builder.Configuration)
+    .AddMemoryCache()
     .AddCassandraConnection(builder.Configuration)
     .AddMemoryCache()
     .AddSignalR();
 
+builder.Services.AddSignalR();
+
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+builder.Services.AddFluentValidationAutoValidation();
+
 // Registrar el inicializador de Cassandra
 builder.Services.AddSingleton<CassandraInitializer>();
-// ======= FluentValidation =======
-builder.Services.AddFluentAuto();
 
 // ======= MIDDLEWARES ==========
 

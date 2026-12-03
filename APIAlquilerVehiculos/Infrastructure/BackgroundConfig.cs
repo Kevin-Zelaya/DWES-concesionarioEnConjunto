@@ -1,3 +1,4 @@
+using APIAlquilerVehiculos.Services.Email;
 using Serilog;
 
 public static class BackgroundConfig
@@ -9,6 +10,8 @@ public static class BackgroundConfig
     {
         Log.Information("Configurando servicios en segundo plano...");
         services.AddHostedService<ReservaBackgroundService>();
+        services.AddHostedService<ReservaIncidenciaBackgroundService>();
+        services.AddHostedService<EmailBackgroundWorker>();
         return services;
     }
 }
