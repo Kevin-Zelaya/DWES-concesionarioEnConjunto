@@ -35,6 +35,9 @@ public static class AuthErrors
     public static NotFoundError UserNotFound() =>
         NotFoundError.Messagee("Usuario autenticado no encontrado");
     
+    public static NotFoundError EmailNotFound() =>
+        NotFoundError.Messagee("Este correo no se encuentra registrado");
+    
     //500 Internal Error 
     public static InternalError ErrorServer(string message) =>
         InternalError.ErrorServer(message);

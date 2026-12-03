@@ -23,10 +23,10 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
     /// </summary>
     /// <param name="request">DTO de petición datos y contraseña del cliente.</param>
     /// <returns>Devuelve los datos del cliente sin la contraseña</returns>
-   public async Task<Result<UsuarioResponseDto, DomainError>> SignupAsync(SignupDto request)
+   public async Task<Result<UsuarioResponseDto, DomainError>> SignupAsync(SignupDto request, CancellationToken cancellationToken)
     {
         // Ejecutamos FluentValidation
-        var validationResult = await validatorSignupAsync.ValidateAsync(request);
+        var validationResult = await validatorSignupAsync.ValidateAsync(request, cancellationToken);
         if (!validationResult.IsValid)
         {
             var errores = string.Join(" | ", validationResult.Errors.Select(e => e.ErrorMessage));
@@ -43,7 +43,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         if (await dbContext.Clientes.AnyAsync(c =>
                 (dniNorm != null && c.Dni == dniNorm) ||
                 (nieNorm != null && c.Nie == nieNorm) ||
-                (pasaporteNorm != null && c.Pasaporte == pasaporteNorm)))
+                (pasaporteNorm != null && c.Pasaporte == pasaporteNorm), cancellationToken))
         {
             var docDuplicado = dniNorm ?? nieNorm ?? pasaporteNorm ?? string.Empty;
             return Result.Failure<UsuarioResponseDto, DomainError>(AuthErrors.DuplicateDocument(docDuplicado));
@@ -58,7 +58,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
             );
         }
         
-        await using var transaction = await dbContext.Database.BeginTransactionAsync();
+        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
 
         try
         {
@@ -73,7 +73,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
             var result = await userManager.CreateAsync(user, request.Contraseña);
             if (!result.Succeeded)
             {
-                await transaction.RollbackAsync();
+                await transaction.RollbackAsync(cancellationToken);
                 var erroresIdentity = result.Errors.Select(e => e.Description).ToList();
                 logger.LogWarning("Error de registro de Cliente");
                 return Result.Failure<UsuarioResponseDto, DomainError>(
@@ -84,7 +84,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
             var roleResult = await userManager.AddToRoleAsync(user, Roles.Cliente);
             if (!roleResult.Succeeded)
             {
-                await transaction.RollbackAsync();
+                await transaction.RollbackAsync(cancellationToken);
                 logger.LogError("No se pudo asignar el rol {Rol} al usuario {UserId}", Roles.Cliente, user.Id);
 
                 return Result.Failure<UsuarioResponseDto, DomainError>(
@@ -107,8 +107,8 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
             };
 
             dbContext.Clientes.Add(cliente);
-            await dbContext.SaveChangesAsync();
-            await transaction.CommitAsync();
+            await dbContext.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
 
             logger.LogInformation("Cliente {ClienteId} y Usuario {UserId} registrados correctamente", cliente.Id, user.Id);
 
@@ -124,7 +124,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         }
         catch (Exception ex)
         {
-            await transaction.RollbackAsync();
+            await transaction.RollbackAsync(cancellationToken);
             logger.LogError(ex, "Error inesperado durante el registro del cliente");
             return Result.Failure<UsuarioResponseDto, DomainError>(AuthErrors.ErrorServer("Error inesperado durante el registro del cliente"));
         }
@@ -138,14 +138,14 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
     /// Devuelve un token y su fecha de expicción, ademas de datos del usuario.
     /// Si no da errores 
     /// </returns>
-    public async Task<Result<AuthResponseDto, DomainError>> LoginAsync(LoginDto request)
+    public async Task<Result<AuthResponseDto, DomainError>> LoginAsync(LoginDto request, CancellationToken cancellationToken)
     {
         // Cargamos Usuario junto con Cliente y Trabajador para evitar NullReferenceException y comprobar IsActivo
         var user = await userManager.Users
             .IgnoreQueryFilters()
             .Include(u => u.Cliente)
             .Include(u => u.Trabajador)
-            .FirstOrDefaultAsync(u => u.Email == request.Email);
+            .FirstOrDefaultAsync(u => u.Email == request.Email, cancellationToken);
 
         if (user is null)
         {
@@ -171,6 +171,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         if (!result.Succeeded)
         {
             logger.LogWarning("Contraseña incorrecta del usuario {UserId}", user.Id);
+            logger.LogWarning("¿Te has olvidado de la contraseña? visita api/auth/contrasena para recuperarla");
             return Result.Failure<AuthResponseDto, DomainError>(AuthErrors.InvalidCredentials());
         }
         
@@ -225,12 +226,35 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         return Result.Success<AuthResponseDto, DomainError>(new AuthResponseDto(tokenString, expiresAt, usuarioDto));
     }
 
+    public async Task<Result<AuthResponseDto, DomainError>> RecuperarContrasena(RecuperarContrasena request,
+        CancellationToken cancellationToken)
+    {
+        var usuario = await userManager.FindByEmailAsync(request.Email);
+        // Comprobamos que existe el Email
+        if (usuario is null)
+        {
+            logger.LogInformation("No existe este email {Email}", request.Email);
+            return Result.Failure<AuthResponseDto, DomainError>(AuthErrors.EmailNotFound());
+        }
+        
+        //Cambiar contraseña a una aleatoria siguiendo los principios requeridos de esta
+        // Al menos un número (0-9) - Al menos una minúscula (a-z) - Al menos una mayúscula (A-Z) - Al menos un carácter especial (!, ?, @, #...) - Mínimo de caracteres (8)
+        userManager.Get
+        usuario.PasswordHash = null;
+
+        var nuevaContra = "";
+        
+        
+
+    }
+
+
     /// <summary>
     /// Se obtiene la información del perfil propio
     /// </summary>
     /// <param name="principal">Es el contexto de la seguridad</param>
     /// <returns>Devuelve los datos del usuario</returns>
-    public async Task<Result<UsuarioResponseDto, DomainError>> GetCurrentUserAsync(ClaimsPrincipal principal)
+    public async Task<Result<UsuarioResponseDto, DomainError>> GetCurrentUserAsync(ClaimsPrincipal principal, CancellationToken cancellationToken)
     {
         var userIdStr = principal.FindFirstValue(ClaimTypes.NameIdentifier) 
                         ?? principal.FindFirstValue(JwtRegisteredClaimNames.Sub);
@@ -243,7 +267,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         var user = await userManager.Users
             .Include(u => u.Cliente)
             .Include(u => u.Trabajador)
-            .FirstOrDefaultAsync(u => u.Id == userId);
+            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
 
         if (user is null)
         {
