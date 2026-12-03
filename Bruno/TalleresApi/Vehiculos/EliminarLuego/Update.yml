@@ -1,0 +1,36 @@
+info:
+  name: Update
+  type: http
+  seq: 8
+
+http:
+  method: PUT
+  url: http://{{host}}:{{port}}/api/vehiculos/uPNvFjJt8Np
+  body:
+    type: json
+    data: |-
+      {
+        "matricula": "5789XWD",
+        "marcaId": 4,
+        "modelo": "Passat Variant",
+        "acriss": "FKMD",
+        "categoria": "Furgoneta",
+        "concesionarioId": 1,
+        "color": "Azul",
+        "combustible": "Electrico",
+        "maletero": 650,
+        "numeroPlazas": 5,
+        "autonomia": 1000,
+        "imagenes": 0,
+        "estado": 2,
+        "ultimaRevision": "0001-01-01T00:00:00",
+        "precioPorDia": 55
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

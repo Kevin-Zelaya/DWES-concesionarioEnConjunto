@@ -6,7 +6,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace APIAlquilerVehiculos.Test.Infraestructure;
 
-public static class TestServices
+public static class 
+    TestServices
 {
     public static ServiceProvider Build(string connectionString)
     {

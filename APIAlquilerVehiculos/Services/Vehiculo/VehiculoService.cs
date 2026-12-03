@@ -1,38 +1,33 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Net;
-using APIAlquilerVehiculos.DTOs.Marcas;
+﻿using System.Net;
 using APIAlquilerVehiculos.Dtos.Vehiculo;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Mappers.Vehiculos;
 using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Repositories.Marcas;
+using APIAlquilerVehiculos.Repositories.Taller;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using CSharpFunctionalExtensions;
-using FluentValidation;
 
 namespace APIAlquilerVehiculos.Services.Vehiculo;
 
 public class VehiculoService : IVehiculoService
 {
-    private ICache _cache;
-    private IVehiculosRepository _vehiculosRepository;
-    private IValidator<VehiculoCreateDto> _validatorCreate;
-    // cambiar por reservas y añadir partes
-    private IMarcaRepository _marcaRepository;
+    private readonly ICache _cache;
+    private readonly IVehiculosRepository _vehiculosRepository;
+    // cambiar por reservas
+    private readonly IParteRepository _parteRepository;
     
-    public VehiculoService(ICache cache, IVehiculosRepository vehiculosRepository, IValidator<VehiculoCreateDto> validatorCreate, IMarcaRepository marcaRepository)
+    public VehiculoService(ICache cache, IVehiculosRepository vehiculosRepository, IParteRepository parteRepository)
     {
         _cache = cache;
         _vehiculosRepository = vehiculosRepository;
-        _validatorCreate = validatorCreate;
-        // cambiar por reservas y añadir partes
-        _marcaRepository = marcaRepository;
+        // cambiar por reservas
+        _parteRepository = parteRepository;
     }
     
     /// <inheritdoc cref="GetAllAsync"/>
     public async Task<Result<List<VehiculoResponseDto>, DomainError>> GetAllAsync(CancellationToken ct = default)
     {
-        //Buscamos en el reositorio los datos
+        //Buscamos en el repository los datos
         var all = await _vehiculosRepository.GetAllAsync();
         //Los pasamos a dtos de respuesta 
         var all3 = all.Select(v => VehiculoMapper.ToResponseDto(v)).ToList();
@@ -60,25 +55,25 @@ public class VehiculoService : IVehiculoService
     (string matricula, CancellationToken ct = default)
     {
         // Buscamos en la caché, si no se encuentra se busca en el repositorio
-        var rest = await _vehiculosRepository.GetByMatriculaAsync(matricula);
+        var rest = await _cache.GetTAsync<Models.Vehiculo>(matricula) ?? await _vehiculosRepository.GetByMatriculaAsync(matricula, ct);
         
         // Almacenamos en la cache en caso de no ser nulo
         if (rest != null) await _cache.SetAsync(rest.Matricula,rest);
         
         // Devolvemos un erro en caso de no encontrarlo y el vehículo en caso de encontrarlo 
         return rest == null
-            ? Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.Messagee($"No existe un vehiculo con la mtricula{matricula}"))
-            : Result.Success<VehiculoResponseDto, DomainError>(VehiculoMapper.ToResponseDto(rest));
+            ? Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.Messagee($"No existe un vehiculo con la matricula {matricula}"))
+            : Result.Success<VehiculoResponseDto, DomainError>(rest.ToResponseDto());
     }
 
     /// <inheritdoc cref="CreateAsync"/>
     public async Task<Result<VehiculoResponseDto, DomainError>> CreateAsync(VehiculoCreateDto dto, CancellationToken ct = default)
     {
-        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula); 
+        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula, ct); 
         if (existMatricula != null)
             return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.Messagee($"Ya existe un vehiculo con la matricula {dto.Matricula}"));
 
-        var vehiculo = await _vehiculosRepository.CreateAsync(VehiculoMapper.ToVehiculo(dto));
+        var vehiculo = await _vehiculosRepository.CreateAsync(VehiculoMapper.ToVehiculo(dto), ct);
         var response = VehiculoMapper.ToResponseDto(vehiculo);
         return Result.Success<VehiculoResponseDto, DomainError>(response);
     }
@@ -86,8 +81,8 @@ public class VehiculoService : IVehiculoService
     /// <inheritdoc cref="UpdateAsync"/>
     public async Task<Result<VehiculoResponseDto, DomainError>> UpdateAsync(string id, VehiculoUpdateDto dto, CancellationToken ct = default)
     {
-        //conflicto por matrricula repetida
-        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula); 
+        //conflicto por matriculate repetida
+        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula, ct); 
         if (existMatricula != null)
             return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.Messagee($"Ya existe un vehiculo con la matricula {dto.Matricula}"));
 
@@ -96,23 +91,27 @@ public class VehiculoService : IVehiculoService
         if (exist == null)
             return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.FromResource("vehiculo", $"{id}"));
         
-        // si se cambia el estado a retirado se cambia el activo a false
-        if (dto.Estado == EstadoEnum.Retirado)
-            dto.Activo = false;
+        //no se podr cambiar el estado en un update se devera usar update estado
+        dto.Estado = exist.Estado;
         
-        // no se puede poner el coche como disponible si tiene partes activos o esta siendo alquilado
-        
-        // no se puede modificar el estado a retirado con partes abiertos o una reserva vigente 
-        
-        // no se puede cambiar el estado a en manteniemineto si tiene reservas activas
-        
-        // no se puede poner en alquiler si toiene partes sin resolver o ya esta siendo alquilado
-        
-        // no se puede reservar si esta con partes abiertos
+        dto.Acriss ??= exist.Acriss;
+        dto.Matricula ??= exist.Matricula;
+        dto.Activo ??= exist.Activo;
+        dto.Autonomia ??= exist.Autonomia;
+        dto.Color ??= exist.Color;
+        dto.Combustible ??= exist.Combustible;
+        dto.Maletero ??= exist.Maletero;
+        dto.NumeroPlazas ??= exist.NumeroPlazas;
+        dto.PrecioPorDia ??= exist.precioPorDia;
+        dto.UltimaRevision ??= exist.UltimaRevision;
+        dto.MarcaId ??= exist.MarcaId;
+        dto.ConcesionarioId ??= exist.Concesionario_id;
+        dto.Imagenes ??= exist.Imagenes;
+        dto.Categoria ??= exist.categoria;
         
         var vehiculo = VehiculoMapper.ToVehiculo(dto);
         vehiculo.Id = id;
-
+         
         await _vehiculosRepository.UpdateAsync(vehiculo);
         
         await _cache.SetAsync(id, vehiculo);
@@ -130,16 +129,16 @@ public class VehiculoService : IVehiculoService
         // no eliminar en caso de que no este en estado disponible
         if (exist.Estado != EstadoEnum.Disponible )
             return UnitResult.Failure<DomainError>(ConflictError.Business($"No se puede eliminar un vehiculo que no este en estado Disponible"));
-        // no eliminar en caso de que existan reservas de este vehiculo
-        var marcaExist = await _marcaRepository.GetByIdAsync(exist.MarcaId);
-        if (marcaExist != null)
+        // no eliminar en caso de que existan partes abiertos
+        var marcaExist = await _parteRepository.TieneParteAbiertoAsync(id);
+        if (marcaExist)
             return UnitResult.Failure<DomainError>(NotFoundError.Messagee($"No se puede eliminar"));
 
         // no eliminar en caso de que existan partes activos de este vehiculo
         
-        var deletd = await _vehiculosRepository.DeleteAsync(id);
+        var deleted = await _vehiculosRepository.DeleteAsync(id);
 
-        if (deletd == false)
+        if (deleted == false)
             return UnitResult.Failure<DomainError>(NotFoundError.FromResource("vehiculo", $"{id}"));
 
         return UnitResult.Success<DomainError>();
@@ -171,5 +170,44 @@ public class VehiculoService : IVehiculoService
             bool HasPreviousPage, bool HasNextPage), DomainError>(
             (vehiculosDto, resultado.count, resultado.totalPages,
                 resultado.HasPreviousPage, resultado.HasNextPage));
+    }
+    
+    /// <inheritdoc cref="GetPaginatedVehiculosAsync"/>
+    public async Task<Result<VehiculoResponseDto, DomainError>> UpdateEstado(string id, EstadoEnum estadoEnum, CancellationToken ct = default)
+    {
+        //conflicto por la falta de existencia del objeto a actualizar
+        var exist = await _vehiculosRepository.GetByIdAsync(id);
+        if (exist == null)
+            return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.FromResource("vehiculo", $"{id}"));
+        
+        // no se puede pasar a disponible con partes abiertos o reservas abiertas
+        if (estadoEnum == EstadoEnum.Disponible && await _parteRepository.TieneParteAbiertoAsync(id) && exist.Estado == EstadoEnum.Reservado)
+            return new DomainError(
+                "No se puede pasar a disponible un vehiculo con reservas o partes activos",
+                HttpStatusCode.BadRequest);
+        // no se puede pasar ha reservado con partes abiertos
+        if (estadoEnum == EstadoEnum.Reservado && await _parteRepository.TieneParteAbiertoAsync(id))
+            return new DomainError(
+                "No se puede pasar a reservado un vehiculo con partes activos",
+                HttpStatusCode.BadRequest);
+        // no se puede pasar a en alquiler si teiene partes abiertas
+        if (estadoEnum == EstadoEnum.EnAlquiler && await _parteRepository.TieneParteAbiertoAsync(id))
+            return new DomainError(
+                "No se puede pasar a EnAlquiler un vehiculo con partes activos",
+                HttpStatusCode.BadRequest);
+        // no puede pasar a Mantenimiento con reservas aviertas
+        if (estadoEnum == EstadoEnum.EnMantenimiento && exist.Estado == EstadoEnum.Reservado )
+            return new DomainError(
+                "No se puede pasar a Mantenimiento un vehiculo con reservas activas",
+                HttpStatusCode.BadRequest);
+        // no puede pasar ha retirado con reservas y partes aviertos
+        if (estadoEnum == EstadoEnum.Retirado && await _parteRepository.TieneParteAbiertoAsync(id) && exist.Estado == EstadoEnum.Reservado)
+            return new DomainError(
+                "No se puede pasar a retirado un vehiculo con reservas o partes activos",
+                HttpStatusCode.BadRequest);
+
+        var hev = await _vehiculosRepository.UpdateEstado(id, estadoEnum);
+        
+        return Result.Success<VehiculoResponseDto, DomainError>(VehiculoMapper.ToResponseDto(hev));
     }
 }

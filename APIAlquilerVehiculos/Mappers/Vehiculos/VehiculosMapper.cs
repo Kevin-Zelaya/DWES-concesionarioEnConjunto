@@ -2,6 +2,7 @@
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
 
+
 namespace APIAlquilerVehiculos.Mappers.Vehiculos;
 
 public static class VehiculoMapper
@@ -59,22 +60,22 @@ public static class VehiculoMapper
     {
         return  new Vehiculo()
         {
-            Matricula = dto.Matricula,
-            MarcaId = dto.MarcaId,
-            Modelo = dto.Modelo,
-            Acriss = dto.Acriss,
-            categoria = dto.Categoria,
-            Concesionario_id = dto.ConcesionarioId,
-            Color = dto.Color,
-            Combustible = dto.Combustible,
-            Maletero = dto.Maletero,
-            NumeroPlazas = dto.NumeroPlazas,
-            Autonomia = dto.Autonomia,
-            Imagenes = dto.Imagenes,
-            Estado = dto.Estado,
-            precioPorDia = dto.PrecioPorDia,
-            UltimaRevision = dto.UltimaRevision,
-            Activo = dto.Activo
+            Matricula = (string)dto.Matricula!,
+            MarcaId = (int)dto.MarcaId!,
+            Modelo = (string)dto.Modelo!,
+            Acriss = (string)dto.Acriss!,
+            categoria = (CategoriaEnum)dto.Categoria!,
+            Concesionario_id = (int)dto.ConcesionarioId!,
+            Color = dto.Color!,
+            Combustible = (CombustibleEnum)dto.Combustible!,
+            Maletero = (double)dto.Maletero!,
+            NumeroPlazas = (int)dto.NumeroPlazas!,
+            Autonomia = (double)dto.Autonomia!,
+            Imagenes = (long)dto.Imagenes!,
+            Estado = (EstadoEnum)dto.Estado!,
+            precioPorDia = (decimal)dto.PrecioPorDia!,
+            UltimaRevision = (DateTime)dto.UltimaRevision!,
+            Activo = (bool)dto.Activo!
         };
         
     }

@@ -1,6 +1,10 @@
 ﻿using APIAlquilerVehiculos.Dtos.Vehiculo;
+using APIAlquilerVehiculos.Models.Enums;
 using APIAlquilerVehiculos.Services.Vehiculo;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace APIAlquilerVehiculos.Controllers;
 
@@ -21,6 +25,21 @@ public class VehiculosController(IVehiculoService service) : ControllerBase
             ? Ok(result.Value)
             : StatusCode((int)result.Error.StatusCode, result.Error);
     }
+    
+    /// <summary>
+    /// Obtiene un vehículo por matrícula
+    /// </summary>
+    [HttpGet("matricula/{matricula}")]
+    [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetByMatricula(string matricula, CancellationToken ct)
+    {
+        var result = await service.GetByMatriculaAsync(matricula, ct);
+        
+        return result.IsSuccess
+            ? Ok(result.Value)
+            : StatusCode((int)result.Error.StatusCode, result.Error);
+    }
 
     /// <summary>
     /// Obtiene un vehículo por id
@@ -36,22 +55,8 @@ public class VehiculosController(IVehiculoService service) : ControllerBase
             ? Ok(result.Value)
             : StatusCode((int)result.Error.StatusCode, result.Error);
     }
-
-    /// <summary>
-    /// Obtiene un vehículo por matrícula
-    /// </summary>
-    [HttpGet("matricula/{matricula}")]
-    [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetByMatricula(string matricula, CancellationToken ct)
-    {
-        var result = await service.GetByMatriculaAsync(matricula, ct);
-
-        return result.IsSuccess
-            ? Ok(result.Value)
-            : StatusCode((int)result.Error.StatusCode, result.Error);
-    }
-
+    
+    
     /// <summary>
     /// Crea un vehículo
     /// </summary>
@@ -87,6 +92,26 @@ public class VehiculosController(IVehiculoService service) : ControllerBase
         CancellationToken ct)
     {
         var result = await service.UpdateAsync(id, dto, ct);
+
+        return result.IsSuccess
+            ? Ok(result.Value)
+            : StatusCode((int)result.Error.StatusCode, result.Error);
+    }
+    
+    /// <summary>
+    /// Actualiza un el estado de un vehículo
+    /// </summary>
+    [HttpPut("{id}/{estado}")]
+    [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> Update(
+        string id,
+        EstadoEnum estado,
+        [FromBody] VehiculoUpdateDto dto,
+        CancellationToken ct)
+    {
+        var result = await service.UpdateEstado(id, estado, ct);
 
         return result.IsSuccess
             ? Ok(result.Value)
