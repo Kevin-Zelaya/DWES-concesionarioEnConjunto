@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace APIAlquilerVehiculos.Dtos.Auth;
 
-public record RecuperarContrasena(
+public record RecuperarContrasenaDto(
     
     [property: JsonPropertyName("email")]
     [Required(ErrorMessage = "El email es obligatorio")] 

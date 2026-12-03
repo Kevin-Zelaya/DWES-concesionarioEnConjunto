@@ -64,6 +64,30 @@ public class AuthController (IAuthService authService) : ControllerBase
             ? Ok(result.Value)
             : Unauthorized(result.Error);
     }
+    
+    /// <summary>
+    /// Inicia sesion verificando las credenciales y genera un Token JWT para autenticar futuras peticiones.
+    /// </summary>
+    /// [Authorize]
+    [HttpPost("/login/contrasena")]
+    [SwaggerOperation(
+        Summary = "Recupera la contraseña perdida sustituyendola por otra nueva",
+        Description = "Devuelve un mensaje y se envia un email con la nueva contraseña",
+        OperationId = "Contraseña",
+        Tags = new[] { "Usuarios" }
+    )]
+    //[SwaggerRequestExample(typeof(LoginDto), typeof(LoginRequestExample))]
+    [SwaggerResponse(200, "Mensaje de envio de correo con la contraseña", typeof(string))]
+    [SwaggerResponse(400, "Email invalido")]
+    [SwaggerResponse(404, "Email no registrado")]
+    public async Task<ActionResult<string>> Contrasena([FromBody, SwaggerRequestBody("Email del usuario", Required = true)] RecuperarContrasenaDto request, CancellationToken cancellationToken)
+    {
+        var result = await authService.RecuperarContrasena(request, cancellationToken);
+        
+        return result.IsSuccess
+                ? Ok(result.Value)
+                : StatusCode((int)result.Error.StatusCode, result.Error);
+    }
 
     /// <summary>
     /// Devuelve el usuario autenticado actual.

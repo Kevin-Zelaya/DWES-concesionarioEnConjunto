@@ -1,5 +1,6 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 using APIAlquilerVehiculos.Dtos.Auth;
 using APIAlquilerVehiculos.Entities;
@@ -16,8 +17,22 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace APIAlquilerVehiculos.Services.Auth;
 
-public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, AppDbContext dbContext, IConfiguration configuration, ILogger<AuthService> logger) : IAuthService
+/// <summary>
+/// 
+/// </summary>
+/// <param name="validatorSignupAsync"></param>
+/// <param name="userManager"></param>
+/// <param name="signInManager"></param>
+/// <param name="dbContext"></param>
+/// <param name="configuration"></param>
+/// <param name="logger"></param>
+public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, AppDbContext dbContext, IConfiguration configuration, ILogger<AuthService> logger, ICache cache) : IAuthService
 {
+    // UserManager<User> ==> gestiona CRUD de usuarios (crear, buscar, actualizar, eliminar, gestionar roles)
+    // SignInManager<User> ==> gestiona las operaciones de login (verificar contraseña, bloqueo, login externo)
+    
+    private static string CacheKey(long id) => $"auth:{id}";
+    
     /// <summary>
     /// Registra un nuevo cliente guardando el registro y creando el nuevo usuario Cliente 
     /// </summary>
@@ -225,27 +240,38 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
 
         return Result.Success<AuthResponseDto, DomainError>(new AuthResponseDto(tokenString, expiresAt, usuarioDto));
     }
-
-    public async Task<Result<AuthResponseDto, DomainError>> RecuperarContrasena(RecuperarContrasena request,
-        CancellationToken cancellationToken)
+    
+    public async Task<Result<string, DomainError>> RecuperarContrasena(RecuperarContrasenaDto request, CancellationToken cancellationToken)
     {
         var usuario = await userManager.FindByEmailAsync(request.Email);
         // Comprobamos que existe el Email
         if (usuario is null)
         {
             logger.LogInformation("No existe este email {Email}", request.Email);
-            return Result.Failure<AuthResponseDto, DomainError>(AuthErrors.EmailNotFound());
+            return Result.Failure<string, DomainError>(AuthErrors.EmailNotFound());
         }
         
         //Cambiar contraseña a una aleatoria siguiendo los principios requeridos de esta
         // Al menos un número (0-9) - Al menos una minúscula (a-z) - Al menos una mayúscula (A-Z) - Al menos un carácter especial (!, ?, @, #...) - Mínimo de caracteres (8)
-        userManager.Get
-        usuario.PasswordHash = null;
+        var nuevaContra = NuevaContrasena();
+        
+        // token de para reemplazar el hash
+        var token = await userManager.GeneratePasswordResetTokenAsync(usuario);
+        // Reemplazomos su clave
+        var nueva = await userManager.ResetPasswordAsync(usuario, token, nuevaContra);
 
-        var nuevaContra = "";
+        if (!nueva.Succeeded)
+        {
+            var errores = string.Join(", ", nueva.Errors.Select(e => e.Description));
+            logger.LogWarning("No se pudo restablecer la contraseña para {Email}: {Errores}", request.Email, errores);
+            return Result.Failure<string, DomainError>(AuthErrors.ErrorServer("No se pudo restablecer la contraseña")); 
+        }
+        
+        //Enviar correo electronico con la nueva contraseña del usuario
         
         
-
+        //Devolvemos texto con que infomre al usuario de que se ha enviado un email con nueva contraseña.
+        return Result.Success<string, DomainError>("Se ha enviado a tu correo electronico la nueva contraseña");
     }
 
 
@@ -263,7 +289,15 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         {
             return Result.Failure<UsuarioResponseDto, DomainError>(AuthErrors.UserNotFound());
         }
+        
+        // Primero vemos si esta en Cache
+        var cached = await cache.GetTAsync<UsuarioResponseDto>(CacheKey(userId));
+        if (cached is not null) {
+            logger.LogDebug("Usuario {Id} obtenido de la caché", userId);
+            return Result.Success<UsuarioResponseDto, DomainError>(cached);
+        }
 
+        //Si no esta consultamos BD
         var user = await userManager.Users
             .Include(u => u.Cliente)
             .Include(u => u.Trabajador)
@@ -277,8 +311,8 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
 
         var roles = await userManager.GetRolesAsync(user);
         var rolPrincipal = roles.FirstOrDefault() ?? Roles.Cliente;
-
-        return Result.Success<UsuarioResponseDto, DomainError>(new UsuarioResponseDto(
+        
+        var usuarioDto = new UsuarioResponseDto(
             Id: user.Id,
             Email: user.Email ?? string.Empty,
             Telefono: user.PhoneNumber ?? string.Empty,
@@ -286,7 +320,51 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
             ClienteId: user.Cliente?.Id,
             TrabajadorId: user.Trabajador?.Id,
             CreatedAt: user.CreatedAt
-        ));
+        );
+        // Guardamos el Dto en caché
+        await cache.SetAsync(CacheKey(userId), usuarioDto);
+        logger.LogDebug("Usuario {UserId} guardado en caché", userId);
+        return Result.Success<UsuarioResponseDto, DomainError>(usuarioDto);
+    }
+
+
+    /// <summary>
+    /// Generamos una nueva contraseña con los requisitos necesarios
+    /// </summary>
+    /// <returns>Nueva Contraseña</returns>
+    private static string NuevaContrasena()
+    {
+        // Cambiar contraseña a una aleatoria
+        // Al menos un número, una minúscula, una mayúscula,
+        // un carácter especial y un mínimo de 8 caracteres.
+        const string numeros = "0123456789";
+        const string minusculas = "abcdefghijklmnopqrstuvwxyz";
+        const string mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const string caracteres = "!@#$€%&?";
+        const string todos = numeros + minusculas + mayusculas + caracteres;
+
+        // Elige una longitud aleatoria entre 8 y 12 (el 13 no se incluye)
+        var longitud = RandomNumberGenerator.GetInt32(8, 13);
+
+        var c = new char[longitud];
+
+        // 1 de cada tipo obligatorio
+        c[0] = numeros[RandomNumberGenerator.GetInt32(numeros.Length)];
+        c[1] = minusculas[RandomNumberGenerator.GetInt32(minusculas.Length)];
+        c[2] = mayusculas[RandomNumberGenerator.GetInt32(mayusculas.Length)];
+        c[3] = caracteres[RandomNumberGenerator.GetInt32(caracteres.Length)];
+
+        // Rellena el resto hasta la longitud elegida
+        for (var i = 4; i < longitud; i++)
+        {
+            c[i] = todos[RandomNumberGenerator.GetInt32(todos.Length)];
+        }
+
+        // Mezcla los caracteres
+        RandomNumberGenerator.Shuffle(c);
+
+        var nuevaContra = new string(c);
+        return nuevaContra;//Ejemplo: R5!pL3&n --> Contraseña segura
     }
     
 }

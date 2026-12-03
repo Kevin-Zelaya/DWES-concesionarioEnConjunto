@@ -41,4 +41,6 @@ public static class AuthErrors
     //500 Internal Error 
     public static InternalError ErrorServer(string message) =>
         InternalError.ErrorServer(message);
+    
+    
 }
