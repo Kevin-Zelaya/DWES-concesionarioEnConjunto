@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
@@ -9,43 +9,66 @@ public class CocheHubs : Hub
 {
     public override async Task OnConnectedAsync()
     {
-        var userId = Context.User?.FindFirstValue(ClaimTypes.NameIdentifier);
-        var email = Context.User?.FindFirstValue(ClaimTypes.Email);
+        var userId = Context.User?.FindFirstValue(JwtRegisteredClaimNames.Sub);
+        var email = Context.User?.FindFirstValue(JwtRegisteredClaimNames.Email);
         var isAdmin = Context.User?.IsInRole("ADMIN") ?? false;
 
-        Log.Information("Usuario conectado: {Email} (ID: {UserId})", email, userId);
+        // Añadimos al usuario a su grupo personal
+        if (!string.IsNullOrEmpty(userId))
+        {
+            await Groups.AddToGroupAsync(Context.ConnectionId, $"user-{userId}");
+        }
+
+        // Añadimos al grupo de administradores
         if (isAdmin)
         {
             await Groups.AddToGroupAsync(Context.ConnectionId, "admins");
-            Log.Debug("Usuario {UserId} agregado a grupo admins", userId);
         }
+
+        Log.Information("Usuario conectado: {Email} (ID: {UserId})", email, userId);
+
         await base.OnConnectedAsync();
     }
+
     public override async Task OnDisconnectedAsync(Exception? exception)
     {
         var userId = Context.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+
         Log.Information("Usuario desconectado: {UserId}", userId);
 
         await base.OnDisconnectedAsync(exception);
     }
 
+    /// <summary>
+    /// Unirse a un grupo de categoría.
+    /// </summary>
     public async Task JoinCategoriaGroup(long categoriaId)
     {
+        if (categoriaId <= 0)
+            return;
+
         var groupName = $"categoria-{categoriaId}";
+
         await Groups.AddToGroupAsync(Context.ConnectionId, groupName);
-        Log.Debug("Conexion {ConnectionId} unida a grupo {Group}", Context.ConnectionId, groupName);
+
+        Log.Debug("Conexión {ConnectionId} unida al grupo {Group}", Context.ConnectionId, groupName);
 
         await Clients.Caller.SendAsync("JoinedGroup", groupName);
     }
 
     /// <summary>
-    /// Salir de un grupo de categoria.
+    /// Salir de un grupo de categoría.
     /// </summary>
     public async Task LeaveCategoriaGroup(long categoriaId)
     {
+        if (categoriaId <= 0)
+            return;
+
         var groupName = $"categoria-{categoriaId}";
+
         await Groups.RemoveFromGroupAsync(Context.ConnectionId, groupName);
-        Log.Debug("Conexion {ConnectionId} eliminada del grupo {Group}", Context.ConnectionId, groupName);
+
+        Log.Debug("Conexión {ConnectionId} eliminada del grupo {Group}", Context.ConnectionId, groupName);
 
         await Clients.Caller.SendAsync("LeftGroup", groupName);
     }

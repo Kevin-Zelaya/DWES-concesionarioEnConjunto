@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using APIAlquilerVehiculos.Infrastructure;
 using APIAlquilerVehiculos.Infrastructure.AutenticationJWTAutorization;
 using APIAlquilerVehiculos.Seed;
 using APIAlquilerVehiculos.Services;
@@ -12,6 +13,7 @@ using APIAlquilerVehiculos.Configuration;
 using APIAlquilerVehiculos.Repositories.Marcas;
 using APIAlquilerVehiculos.Services.Marcas;
 using APIAlquilerVehiculos.Configuration.Initializers;
+using APIAlquilerVehiculos.Validators.Auth.Documentos;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,19 +55,24 @@ builder.Services.AddControllers(options =>
 // ======= Infraestructura ==========
 builder.Services
     .AddDatabases(builder.Configuration)
-    .AddServices()
+    .AddServices(builder.Configuration)
     .AddRepositories()
     .AddAuthenticationConfing(builder.Configuration)
+    .AddBackground()
+    .AddStorage()
     .AddRedisConnection(builder.Configuration)
-    .AddCassandraConnection(builder.Configuration);
+    .AddMemoryCache()
+    .AddCassandraConnection(builder.Configuration)
+    .AddMemoryCache()
+    .AddSignalR();
 
-// Registrar el inicializador de Cassandra
-builder.Services.AddSingleton<CassandraInitializer>();
+builder.Services.AddSignalR();
+
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddFluentValidationAutoValidation();
 
-// ======= FluentValidation =======
-builder.Services.AddValidatorsFromAssemblyContaining<SignupDtoValidator>();
+// Registrar el inicializador de Cassandra
+builder.Services.AddSingleton<CassandraInitializer>();
 
 // ======= MIDDLEWARES ==========
 
@@ -85,7 +92,7 @@ var apiConfig = app.Services
     .Value;
 
 // Inicializar bases de datos
-await app.InitializeDatabasesAsync();
+// await app.InitializeDatabasesAsync();
 
 if (apiConfig.shouldRecreateDb)
 {
@@ -120,6 +127,14 @@ using (var scope = app.Services.CreateScope())
         logger,
         1
     );
+    await CatalogoSeeder.SeedExtrasAsync(
+        scope.ServiceProvider,
+        logger
+    );
+    await CatalogoSeeder.SeedRecargosAsync(
+        scope.ServiceProvider,
+        logger
+    );
 }
 //app.UseHttpsRedirection();
 
@@ -139,6 +154,7 @@ if (app.Environment.IsDevelopment())
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "API Alquiler Vehículos v1"));
 }
 // ======= Buscar todos los controladores ==========
+app.MapHub<CocheHubs>("/hubs/coche");
 app.MapControllers();
 
 

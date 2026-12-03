@@ -181,10 +181,13 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime>("FechaDevolucion")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaExpiracionPago")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("FechaRecogida")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Notas")
                         .HasMaxLength(500)
@@ -204,7 +207,6 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<string>("VehiculoId")
-                        .IsRequired()
                         .HasColumnType("character varying(11)");
 
                     b.HasKey("Id");
@@ -950,8 +952,7 @@ namespace APIAlquilerVehiculos.Migrations
                     b.HasOne("APIAlquilerVehiculos.Models.Vehiculo", "Vehiculo")
                         .WithMany()
                         .HasForeignKey("VehiculoId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Vehiculo");
                 });

@@ -29,7 +29,7 @@ public class ReservaYRelacionadosConfigure
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Relación con cliente
-            entity.HasOne<Cliente>()
+            entity.HasOne(r => r.Cliente)
                 .WithMany()
                 .HasForeignKey(r => r.ClienteId)
                 .OnDelete(DeleteBehavior.Restrict);
@@ -48,15 +48,20 @@ public class ReservaYRelacionadosConfigure
             // Fechas
             entity.Property(r => r.FechaCreacion)
                 .IsRequired()
-                .HasDefaultValueSql("CURRENT_TIMESTAMP");
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnType("timestamp with time zone");
 
             entity.Property(r => r.FechaRecogida)
                 .IsRequired()
-                .HasColumnType("timestamp without time zone");
+                .HasColumnType("timestamp with time zone");
 
             entity.Property(r => r.FechaDevolucion)
                 .IsRequired()
-                .HasColumnType("timestamp without time zone");
+                .HasColumnType("timestamp with time zone");
+
+            entity.Property(r => r.FechaExpiracionPago)
+                .IsRequired(false)
+                .HasColumnType("timestamp with time zone");
 
             // Estado de la reserva
             entity.Property(r => r.Estado)
