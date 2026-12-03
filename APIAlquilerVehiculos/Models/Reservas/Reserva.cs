@@ -1,4 +1,5 @@
 using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Usuarios;
 
 namespace APIAlquilerVehiculos.Models.Reservas;
 
@@ -13,6 +14,7 @@ public class Reserva
     public long Id {get; set;}
     public string? CodigoRefencia {get; set;}
     public long ClienteId {get; set;}
+    public Cliente? Cliente {get; set;} 
     // Trabajador que lo crea
     public long? TrabajadorId {get; set;}
     public CategoriaEnum Categoria {get; set;}

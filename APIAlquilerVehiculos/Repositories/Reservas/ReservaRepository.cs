@@ -298,6 +298,8 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .Where(r =>
                 r.Estado == Estado.Confirmada &&
                 r.FechaRecogida < fecha)
+            .Include(r => r.Cliente)
+            .Include(r => r.Cliente!.Usuario)
             .ToListAsync(ct);
     }
     /// <inheritdoc cref="IReservaRepository.GetReservasConDevolucionTardiaAsync(DateTime, CancellationToken)"/>
@@ -309,6 +311,8 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .AsNoTracking()
             .Where(r => r.Estado == Estado.EnCurso &&
                         r.FechaDevolucion < fecha)
+            .Include(r => r.Cliente)
+            .Include(r => r.Cliente.Usuario)
             .ToListAsync(ct);
     }
     /// <inheritdoc cref="IReservaRepository.GetReservasConVehiculoNoDisponibleAsync(DateTime, DateTime, CancellationToken)"/>
@@ -334,6 +338,9 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
     {
         return await _context.Reservas
             .Where(r => r.Estado == Estado.Pendiente)
+            .Include(r => r.Cliente)
+            .Include(r => r.Cliente!.Usuario)
+            .Include(r => r.Vehiculo)
             .ToListAsync(ct);
     }
 }

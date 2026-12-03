@@ -18,7 +18,7 @@ VALUES
     1,
     1,
     'Descapotable',
-    'MVs4n8PYCff',
+    'FMYyKGG_Xx7',
     NOW(),
     '2026-11-23 10:00:00+00',
     '2026-11-28 10:00:00+00',

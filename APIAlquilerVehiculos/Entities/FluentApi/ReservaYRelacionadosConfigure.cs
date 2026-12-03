@@ -29,7 +29,7 @@ public class ReservaYRelacionadosConfigure
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Relación con cliente
-            entity.HasOne<Cliente>()
+            entity.HasOne(r => r.Cliente)
                 .WithMany()
                 .HasForeignKey(r => r.ClienteId)
                 .OnDelete(DeleteBehavior.Restrict);

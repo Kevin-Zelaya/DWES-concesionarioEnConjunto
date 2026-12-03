@@ -44,7 +44,6 @@ public static class ServiceConfig
             .ValidateDataAnnotations()
             .ValidateOnStart();
         services.AddSingleton<IEmailQueue, EmailQueue>();
-        services.AddHostedService<EmailBackgroundWorker>();
         services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<INotificationEmailService, NotificationEmailService>();
         services.AddScoped<INotificationService, NotificationService>();

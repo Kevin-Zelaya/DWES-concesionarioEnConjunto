@@ -634,7 +634,7 @@ public class ReservaService(
             await _notificationEmailService.EnviarAsync(new ReservaUpdatedNotificationDto(
                 user.Value.Email,
                 cliente.Nombre,
-                reserva.CodigoRefencia,
+                reserva.CodigoRefencia!,
                 "Actualización de fechas de reserva",
                 "Las fechas de su reserva han sido actualizadas correctamente.",
                 "Estimado/a cliente, le informamos que las fechas de su reserva han sido actualizadas correctamente. A continuación, encontrará los detalles de la actualización:",
@@ -1215,6 +1215,7 @@ public class ReservaService(
                 // Marcar la reserva como no presentada.
                 reservaActual.Estado = Estado.NoPresentado;
 
+
                 // Comprobar si el vehículo está reservado.
                 if (reservaActual.Vehiculo is not null &&
                     reservaActual.Vehiculo.Estado == EstadoEnum.Reservado)
@@ -1238,6 +1239,25 @@ public class ReservaService(
                             ct);
                     }
                 }
+                // Notificar usuario
+                await _notificationService.NotifyUserAsync(
+                        reserva.Cliente!.IdUsuario.ToString(),
+                        new ResourceNotification<string>
+                        {
+                            Resource = "Reserva",
+                            Action = "Creada",
+                            ResourceId = reserva.CodigoRefencia!,
+                            Message = "No te has presentado a recoger a una reserva",
+                            Data = new
+                            {
+                                reserva.FechaRecogida,
+                                reserva.FechaDevolucion,
+                                reserva.Estado
+                            },
+                            CreatedAt = reserva.FechaCreacion
+                        });
+                // Notificar por email 
+                await NotificarByEmailCambioEstadoAsync(reserva, Estado.NoPresentado, ct);
 
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitTransactionAsync();
@@ -1269,6 +1289,8 @@ public class ReservaService(
                 reserva.Id,
                 reserva.CodigoRefencia ?? string.Empty,
                 reserva.ClienteId,
+                reserva.Cliente!.Nombre,
+                reserva.Cliente.Usuario!.Email!,
                 reserva.VehiculoId!,
                 TipoIncidencia.DevolucionTardia,
                 "El vehículo no ha sido devuelto en la fecha prevista.",
@@ -1296,6 +1318,8 @@ public class ReservaService(
                 reserva.Id,
                 reserva.CodigoRefencia ?? string.Empty,
                 reserva.ClienteId,
+                reserva.Cliente!.Nombre,
+                reserva.Cliente.Usuario!.Email!,
                 reserva.VehiculoId!,
                 TipoIncidencia.VehiculoNoDisponible,
                 "El vehículo reservado todavía se encuentra en alquiler."
@@ -1332,7 +1356,7 @@ public class ReservaService(
         foreach (var reserva in reservasCaducadas)
         {
             await _notificationService.NotifyUserAsync(
-                reserva.ClienteId.ToString(),
+                reserva.Cliente!.IdUsuario.ToString(),
                 new ResourceNotification<string>
                 {
                     Resource = "Reserva",
@@ -1348,6 +1372,9 @@ public class ReservaService(
                     },
                     CreatedAt = ahora
                 });
+
+                // Notificar por email
+                await NotificarByEmailCambioEstadoAsync(reserva, Estado.Caducada, ct);
 
         }
     }

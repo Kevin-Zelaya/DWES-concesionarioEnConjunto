@@ -24,7 +24,7 @@ public class ReservaBackgroundService(
                 // Procesar vehiculos no disponibles
                 await reservaService.ProcesarVehiculosNoDisponiblesAsync(ct);
                 // Procesar reservas no pagadas
-                await reservaService.ProcesarReservasPendientesAsync(ct);
+                await reservaService.ProcesarReservasPendientesDePagoAsync(ct);
             }
             catch (OperationCanceledException)
                 when (ct.IsCancellationRequested)

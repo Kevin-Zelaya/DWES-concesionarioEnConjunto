@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: http://{{host}}:{{port}}/api/reservas/DW86DK/cancelar
+  url: http://{{host}}:{{port}}/api/reservas/WW48R8/cancelar
   auth: inherit
 
 settings:
