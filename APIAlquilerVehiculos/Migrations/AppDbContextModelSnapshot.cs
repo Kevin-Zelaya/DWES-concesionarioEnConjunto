@@ -207,7 +207,6 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<string>("VehiculoId")
-                        .IsRequired()
                         .HasColumnType("character varying(11)");
 
                     b.HasKey("Id");
@@ -953,8 +952,7 @@ namespace APIAlquilerVehiculos.Migrations
                     b.HasOne("APIAlquilerVehiculos.Models.Vehiculo", "Vehiculo")
                         .WithMany()
                         .HasForeignKey("VehiculoId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Vehiculo");
                 });

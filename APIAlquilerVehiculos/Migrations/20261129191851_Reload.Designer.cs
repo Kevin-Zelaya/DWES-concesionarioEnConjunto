@@ -12,8 +12,13 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace APIAlquilerVehiculos.Migrations
 {
     [DbContext(typeof(AppDbContext))]
+<<<<<<<< HEAD:APIAlquilerVehiculos/Migrations/20261129191851_Reload.Designer.cs
     [Migration("20261129191851_Reload")]
     partial class Reload
+========
+    [Migration("20261130112116_InitialCreate")]
+    partial class InitialCreate
+>>>>>>>> 4854c97c47cdb2b80df56d39aac2fd15e4d6e774:APIAlquilerVehiculos/Migrations/20261130112116_InitialCreate.Designer.cs
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

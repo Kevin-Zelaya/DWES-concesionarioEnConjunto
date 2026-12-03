@@ -9,10 +9,7 @@ using APIAlquilerVehiculos.Services.Trabajadores;
 using Serilog;
 using APIAlquilerVehiculos.Services.Cassandra;
 using APIAlquilerVehiculos.Services.Marcas;
-using APIAlquilerVehiculos.Services.Pagos;
 using APIAlquilerVehiculos.Services.Usuarios;
-using Serilog;
-
 namespace APIAlquilerVehiculos.Infrastructure;
 
 public static class ServiceConfig
@@ -51,6 +48,7 @@ public static class ServiceConfig
         services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<INotificationEmailService, NotificationEmailService>();
         services.AddSingleton<IReservaEventoService, ReservaEventoService>();
+        services.AddScoped<EmailTemplates>();
         services.AddScoped<IMarcaService, MarcaService>();
         return services;
     }

@@ -16,7 +16,7 @@ public class Reserva
     // Trabajador que lo crea
     public long? TrabajadorId {get; set;}
     public CategoriaEnum Categoria {get; set;}
-    public string VehiculoId {get; set;}
+    public string? VehiculoId {get; set;}
     public Vehiculo? Vehiculo {get; set;}
     public DateTime FechaCreacion {get; set;}
     public DateTime FechaRecogida {get; set;}

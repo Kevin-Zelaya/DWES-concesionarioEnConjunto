@@ -62,7 +62,10 @@ builder.Services
     .AddStorage()
     .AddCassandraConnection(builder.Configuration)
     .AddRedisConnection(builder.Configuration)
-    .AddMemoryCache();
+    .AddMemoryCache()
+    .AddCassandraConnection(builder.Configuration)
+    .AddMemoryCache()
+    .AddSignalR();
 
 builder.Services.AddSignalR();
 
@@ -71,8 +74,6 @@ builder.Services.AddFluentValidationAutoValidation();
 
 // Registrar el inicializador de Cassandra
 builder.Services.AddSingleton<CassandraInitializer>();
-// ======= FluentValidation =======
-builder.Services.AddFluentAuto();
 
 // ======= MIDDLEWARES ==========
 

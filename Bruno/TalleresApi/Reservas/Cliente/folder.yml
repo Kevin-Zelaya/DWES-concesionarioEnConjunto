@@ -1,0 +1,9 @@
+info:
+  name: Cliente
+  type: folder
+  seq: 2
+
+request:
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2IiwiZW1haWwiOiJrZW5ycm8yMDAzQGdtYWlsLmNvbSIsImp0aSI6IjRmM2NmNmQ4LTI5NjUtNDA2OS1hNTRhLTVkMDI1OTk3YWQ3MSIsImlhdCI6MTc5NjE5NjQwOSwicm9sZSI6IkNsaWVudGUiLCJuYmYiOjE3OTYxOTY0MDksImV4cCI6MTc5NjIwMzYwOSwiaXNzIjoiQWxxdWlsZXJWZWhpY3Vsb3NBcGkiLCJhdWQiOiJBbHF1aWxlclZlaGljdWxvc0NsaWVudCJ9.b5SvKv4xsHLHsDhhOBqjQFwPiNz8v2awnCxlxhmDkqo

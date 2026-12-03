@@ -1,0 +1,1224 @@
+2026-11-30 12:02:18.237 [INF] Iniciando aplicación...
+2026-11-30 12:02:19.143 [INF] Configurando servicios...
+2026-11-30 12:02:19.145 [INF] Configurando servicios...
+2026-11-30 12:02:19.226 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:02:19.227 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:02:19.228 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:02:19.374 [INF] Configurando la conexión a Redis...
+2026-11-30 12:02:19.512 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 12:02:19.620 [INF] Configurando la conexión a Cassandra...
+2026-11-30 12:02:19.885 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 12:02:21.126 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:02:21.129 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:02:21.130 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:02:22.353 [INF] Todas las marcas seed ya existen.
+2026-11-30 12:02:22.360 [INF] Todas las pólizas seed ya existen.
+2026-11-30 12:02:22.390 [INF] Todos los vehículos seed ya existen.
+2026-11-30 12:02:22.397 [INF] Todos los extras seed ya existen.
+2026-11-30 12:02:22.403 [INF] Todos los recargos seed ya existen.
+2026-11-30 12:02:22.581 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:02:22.582 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 12:02:22.731 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:03:22.750 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:03:22.760 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:03:41.708 [INF] Usuario 3 ha iniciado sesion
+2026-11-30 12:04:13.801 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-11-30 12:04:22.765 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:04:22.769 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:06:07.429 [INF] Iniciando aplicación...
+2026-11-30 12:06:07.478 [INF] Configurando servicios...
+2026-11-30 12:06:07.479 [INF] Configurando servicios...
+2026-11-30 12:06:07.492 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:06:07.493 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:06:07.493 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:06:07.495 [INF] Configurando la conexión a Redis...
+2026-11-30 12:06:15.681 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 12:06:15.683 [INF] Configurando la conexión a Cassandra...
+2026-11-30 12:07:00.804 [INF] Iniciando aplicación...
+2026-11-30 12:07:00.861 [INF] Configurando servicios...
+2026-11-30 12:07:00.862 [INF] Configurando servicios...
+2026-11-30 12:07:00.876 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:07:00.877 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:07:00.877 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:07:00.880 [INF] Configurando la conexión a Redis...
+2026-11-30 12:07:00.995 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 12:07:01.001 [INF] Configurando la conexión a Cassandra...
+2026-11-30 12:07:01.769 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 12:07:02.568 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:07:02.572 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:07:02.572 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:07:02.905 [ERR] Failed executing DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-11-30 12:07:03.225 [ERR] Failed executing DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+    ALTER TABLE "Reservas"
+    ADD CONSTRAINT "EX_Reservas_Vehiculo_Fechas"
+    EXCLUDE USING gist (
+        "VehiculoId" WITH =,
+        tstzrange(
+            "FechaRecogida",
+            "FechaDevolucion",
+            '[)'
+        ) WITH &&
+    )
+    WHERE ("Estado" IN (
+        'Pendiente',
+        'Confirmada',
+        'EnCurso'
+    ));
+2026-11-30 12:07:57.202 [INF] Iniciando aplicación...
+2026-11-30 12:07:57.263 [INF] Configurando servicios...
+2026-11-30 12:07:57.265 [INF] Configurando servicios...
+2026-11-30 12:07:57.279 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:07:57.279 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:07:57.280 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:07:57.282 [INF] Configurando la conexión a Redis...
+2026-11-30 12:09:21.259 [INF] Iniciando aplicación...
+2026-11-30 12:09:21.306 [INF] Configurando servicios...
+2026-11-30 12:09:21.308 [INF] Configurando servicios...
+2026-11-30 12:09:21.321 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:09:21.322 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:09:21.323 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:09:21.325 [INF] Configurando la conexión a Redis...
+2026-11-30 12:09:21.424 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 12:09:21.426 [INF] Configurando la conexión a Cassandra...
+2026-11-30 12:09:21.920 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 12:09:23.271 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:09:23.275 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:09:23.276 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:09:23.607 [ERR] Failed executing DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-11-30 12:09:23.927 [ERR] Failed executing DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+    ALTER TABLE "Reservas"
+    ADD CONSTRAINT "EX_Reservas_Vehiculo_Fechas"
+    EXCLUDE USING gist (
+        "VehiculoId" WITH =,
+        tstzrange(
+            "FechaRecogida",
+            "FechaDevolucion",
+            '[)'
+        ) WITH &&
+    )
+    WHERE ("Estado" IN (
+        'Pendiente',
+        'Confirmada',
+        'EnCurso'
+    ));
+2026-11-30 12:14:57.605 [INF] Iniciando aplicación...
+2026-11-30 12:14:57.663 [INF] Configurando servicios...
+2026-11-30 12:14:57.664 [INF] Configurando servicios...
+2026-11-30 12:14:57.676 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:14:57.677 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:14:57.677 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:14:57.680 [INF] Configurando la conexión a Redis...
+2026-11-30 12:14:57.788 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 12:14:57.791 [INF] Configurando la conexión a Cassandra...
+2026-11-30 12:14:58.031 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 12:19:13.982 [INF] Iniciando aplicación...
+2026-11-30 12:19:14.036 [INF] Configurando servicios...
+2026-11-30 12:19:14.037 [INF] Configurando servicios...
+2026-11-30 12:19:14.056 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:19:14.057 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:19:14.057 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:19:14.061 [INF] Configurando la conexión a Redis...
+2026-11-30 12:19:14.192 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 12:19:14.193 [INF] Configurando la conexión a Cassandra...
+2026-11-30 12:19:14.375 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 12:21:14.551 [INF] Iniciando aplicación...
+2026-11-30 12:21:14.592 [INF] Configurando servicios...
+2026-11-30 12:21:14.593 [INF] Configurando servicios...
+2026-11-30 12:21:14.606 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:21:14.606 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:21:14.607 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:21:14.608 [INF] Configurando la conexión a Redis...
+2026-11-30 12:21:14.708 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 12:21:14.709 [INF] Configurando la conexión a Cassandra...
+2026-11-30 12:21:14.885 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 12:21:15.575 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:21:15.578 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:21:15.579 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:22:56.397 [INF] Iniciando aplicación...
+2026-11-30 12:22:56.441 [INF] Configurando servicios...
+2026-11-30 12:22:56.442 [INF] Configurando servicios...
+2026-11-30 12:22:56.454 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:22:56.455 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:22:56.455 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:22:56.457 [INF] Configurando la conexión a Redis...
+2026-11-30 12:22:56.565 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 12:22:56.566 [INF] Configurando la conexión a Cassandra...
+2026-11-30 12:22:56.740 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 12:22:57.415 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:22:57.418 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:22:57.419 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:26:10.292 [INF] Iniciando aplicación...
+2026-11-30 12:26:10.340 [INF] Configurando servicios...
+2026-11-30 12:26:10.341 [INF] Configurando servicios...
+2026-11-30 12:26:10.355 [INF] Configurando servicios en segundo plano...
+2026-11-30 12:26:10.356 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 12:26:10.356 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 12:26:10.359 [INF] Configurando la conexión a Redis...
+2026-11-30 12:26:10.465 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 12:26:10.467 [INF] Configurando la conexión a Cassandra...
+2026-11-30 12:26:10.694 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 12:26:11.322 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:26:11.324 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:26:11.325 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 12:26:12.200 [INF] Rol creado en Identity: Cliente
+2026-11-30 12:26:12.206 [INF] Rol creado en Identity: Operario
+2026-11-30 12:26:12.210 [INF] Rol creado en Identity: Mecanico
+2026-11-30 12:26:12.216 [INF] Rol creado en Identity: Responsable
+2026-11-30 12:26:12.220 [INF] Rol creado en Identity: Administrador
+2026-11-30 12:26:12.401 [INF] Usuario seed creado: admin@alquiler.com con roles [Administrador]
+2026-11-30 12:26:12.474 [INF] Usuario seed creado: responsable@alquiler.com con roles [Operario, Responsable]
+2026-11-30 12:26:12.573 [INF] Usuario seed creado: operario@alquiler.com con roles [Operario]
+2026-11-30 12:26:12.643 [INF] Usuario seed creado: mecanico@alquiler.com con roles [Mecanico]
+2026-11-30 12:26:12.705 [INF] Usuario seed creado: cliente@alquiler.com con roles [Cliente]
+2026-11-30 12:26:12.845 [INF] Se han creado 17 marcas seed.
+2026-11-30 12:26:12.867 [INF] Se han creado 4 pólizas seed.
+2026-11-30 12:26:12.946 [INF] Se han creado 9 vehículos seed.
+2026-11-30 12:26:12.972 [INF] Se han creado 4 extras seed.
+2026-11-30 12:26:12.993 [INF] Se han creado 2 recargos seed.
+2026-11-30 12:26:13.157 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 12:26:13.167 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:26:13.278 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:26:47.056 [INF] Usuario 3 ha iniciado sesion
+2026-11-30 12:27:13.293 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:27:13.302 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:27:50.800 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-11-30 12:27:50.951 [INF] [SERVICE-CREATE] Se han creado 2 líneas correctamente para la reserva 1.
+2026-11-30 12:27:50.993 [INF] [SERVICE-CREATE] Reserva creada correctamente con ID 1 y código DW86DK.
+2026-11-30 12:27:50.996 [INF] Notificación Reserva - Creada enviada al grupo user-5
+2026-11-30 12:28:13.319 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:28:13.323 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:28:17.289 [INF] Usuario 5 ha iniciado sesion
+2026-11-30 12:29:13.333 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:29:13.338 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:30:13.345 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:30:13.350 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:31:13.353 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:31:13.416 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:31:54.088 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 12:31:54.157 [INF] [SERVICE-UPDATE] Estado de la reserva DW86DK actualizado correctamente.
+2026-11-30 12:32:13.428 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:32:13.433 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:33:00.205 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 12:33:00.249 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 12:33:13.443 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:33:13.448 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:34:13.460 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:34:13.467 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:35:13.469 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:35:13.475 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:35:52.084 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 12:36:13.490 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:36:13.496 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:36:18.316 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 12:36:18.405 [INF] [SERVICE-GETALL] Se recuperaron 1 reservas.
+2026-11-30 12:36:27.721 [INF] [SERVICE-GETALL] Se recuperaron 1 reservas.
+2026-11-30 12:36:34.305 [INF] PageNumber: 1, PageSize: 5
+2026-11-30 12:36:34.368 [INF] [SERVICE-GETPAGINATED] Se recuperaron 1 reservas de la página 1.
+2026-11-30 12:37:13.510 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:37:13.515 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:38:13.521 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:38:13.527 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:39:13.532 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:39:13.541 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:40:13.554 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:40:13.576 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:41:13.588 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:41:13.592 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:42:13.608 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:42:13.669 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:43:13.679 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:43:13.684 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:44:13.692 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:44:13.697 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:45:13.713 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:45:13.716 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:46:13.723 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:46:13.729 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:47:13.744 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:47:13.748 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:48:13.761 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:48:13.826 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:49:13.840 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:49:13.844 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:50:13.860 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:50:13.863 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:51:13.868 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:51:13.872 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:52:13.883 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 12:52:13.886 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:37:24.784 [INF] Iniciando aplicación...
+2026-11-30 13:37:24.847 [INF] Configurando servicios...
+2026-11-30 13:37:24.849 [INF] Configurando servicios...
+2026-11-30 13:37:24.863 [INF] Configurando servicios en segundo plano...
+2026-11-30 13:37:24.864 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 13:37:24.865 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 13:37:24.868 [INF] Configurando la conexión a Redis...
+2026-11-30 13:37:24.976 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 13:37:24.978 [INF] Configurando la conexión a Cassandra...
+2026-11-30 13:37:25.211 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 13:37:25.844 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:37:25.847 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:37:25.848 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:37:26.836 [INF] Todas las marcas seed ya existen.
+2026-11-30 13:37:26.844 [INF] Todas las pólizas seed ya existen.
+2026-11-30 13:37:26.871 [INF] Todos los vehículos seed ya existen.
+2026-11-30 13:37:26.876 [INF] Todos los extras seed ya existen.
+2026-11-30 13:37:26.885 [INF] Todos los recargos seed ya existen.
+2026-11-30 13:39:56.823 [INF] Iniciando aplicación...
+2026-11-30 13:39:56.891 [INF] Configurando servicios...
+2026-11-30 13:39:56.892 [INF] Configurando servicios...
+2026-11-30 13:39:56.909 [INF] Configurando servicios en segundo plano...
+2026-11-30 13:39:56.910 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 13:39:56.911 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 13:39:56.914 [INF] Configurando la conexión a Redis...
+2026-11-30 13:39:57.039 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 13:39:57.042 [INF] Configurando la conexión a Cassandra...
+2026-11-30 13:39:57.260 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 13:39:57.864 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:39:57.867 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:39:57.868 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:39:58.781 [INF] Todas las marcas seed ya existen.
+2026-11-30 13:39:58.787 [INF] Todas las pólizas seed ya existen.
+2026-11-30 13:39:58.810 [INF] Todos los vehículos seed ya existen.
+2026-11-30 13:39:58.816 [INF] Todos los extras seed ya existen.
+2026-11-30 13:39:58.822 [INF] Todos los recargos seed ya existen.
+2026-11-30 13:40:36.219 [INF] Iniciando aplicación...
+2026-11-30 13:40:36.273 [INF] Configurando servicios...
+2026-11-30 13:40:36.274 [INF] Configurando servicios...
+2026-11-30 13:40:36.290 [INF] Configurando servicios en segundo plano...
+2026-11-30 13:40:36.290 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 13:40:36.291 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 13:40:36.293 [INF] Configurando la conexión a Redis...
+2026-11-30 13:40:36.409 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 13:40:36.412 [INF] Configurando la conexión a Cassandra...
+2026-11-30 13:40:36.622 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 13:40:37.384 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:40:37.387 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:40:37.388 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:40:38.354 [INF] Todas las marcas seed ya existen.
+2026-11-30 13:40:38.359 [INF] Todas las pólizas seed ya existen.
+2026-11-30 13:40:38.386 [INF] Todos los vehículos seed ya existen.
+2026-11-30 13:40:38.392 [INF] Todos los extras seed ya existen.
+2026-11-30 13:40:38.398 [INF] Todos los recargos seed ya existen.
+2026-11-30 13:40:38.527 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 13:40:38.530 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:40:38.660 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:40:46.416 [INF] Usuario 3 ha iniciado sesion
+2026-11-30 13:41:19.039 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 13:41:19.095 [INF] [SERVICE-GETALL] Se recuperaron 1 reservas.
+2026-11-30 13:41:35.535 [INF] [SERVICE-GETALL] Se recuperaron 1 reservas.
+2026-11-30 13:41:38.670 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:41:38.675 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:41:54.841 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 13:41:54.946 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 13:42:26.330 [INF] PageNumber: 1, PageSize: 5
+2026-11-30 13:42:26.372 [INF] [SERVICE-GETPAGINATED] Se recuperaron 1 reservas de la página 1.
+2026-11-30 13:42:38.685 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:42:38.689 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:42:40.279 [INF] [SERVICE-GETPAGINATED] Se recuperaron 1 reservas del trabajador 3.
+2026-11-30 13:43:07.420 [INF] [SERVICE-GETALL] Se recuperaron 1 reservas.
+2026-11-30 13:43:31.701 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 13:43:38.704 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:43:38.708 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:43:59.273 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-11-30 13:43:59.307 [ERR] Failed executing DbCommand (3ms) [Parameters=[@vehiculoId='?', @reservaIdExcluir='?' (DbType = Int64), @fechaDevolucion='?' (DbType = DateTime), @fechaRecogida='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Reservas" AS r
+    WHERE r."VehiculoId" = @vehiculoId AND r."Estado" IN ('Pendiente', 'Confirmada', 'EnCurso') AND r."Id" <> @reservaIdExcluir AND r."FechaRecogida" < @fechaDevolucion AND r."FechaDevolucion" > @fechaRecogida)
+2026-11-30 13:43:59.325 [ERR] An exception occurred while iterating over the results of a query for context type 'APIAlquilerVehiculos.Entities.AppDbContext'.
+System.ArgumentException: Cannot write DateTime with Kind=Unspecified to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(DateTime value, Nullable`1 expectedPgTypeId, Boolean validateOnly)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver.<>c.<CreateResolver>b__0_0(DateTimeConverterResolver`1 resolver, DateTime value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(T value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgConverterResolver`1.GetAsObjectInternal(PgTypeInfo typeInfo, Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgResolverTypeInfo.GetResolutionAsObject(Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgTypeInfo.GetObjectResolution(Object value)
+   at Npgsql.NpgsqlParameter.ResolveConverter(PgTypeInfo typeInfo)
+   at Npgsql.NpgsqlParameter.ResolveTypeInfo(PgSerializerOptions options, IDbTypeResolver dbTypeResolver)
+   at Npgsql.NpgsqlParameterCollection.ProcessParameters(ReloadableState reloadableState, Boolean validateValues, CommandType commandType)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.ArgumentException: Cannot write DateTime with Kind=Unspecified to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(DateTime value, Nullable`1 expectedPgTypeId, Boolean validateOnly)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver.<>c.<CreateResolver>b__0_0(DateTimeConverterResolver`1 resolver, DateTime value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(T value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgConverterResolver`1.GetAsObjectInternal(PgTypeInfo typeInfo, Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgResolverTypeInfo.GetResolutionAsObject(Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgTypeInfo.GetObjectResolution(Object value)
+   at Npgsql.NpgsqlParameter.ResolveConverter(PgTypeInfo typeInfo)
+   at Npgsql.NpgsqlParameter.ResolveTypeInfo(PgSerializerOptions options, IDbTypeResolver dbTypeResolver)
+   at Npgsql.NpgsqlParameterCollection.ProcessParameters(ReloadableState reloadableState, Boolean validateValues, CommandType commandType)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-11-30 13:43:59.330 [ERR] [SERVICE-UPDATE] Error al actualizar las fechas de la reserva DW86DK.
+System.ArgumentException: Cannot write DateTime with Kind=Unspecified to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(DateTime value, Nullable`1 expectedPgTypeId, Boolean validateOnly)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver.<>c.<CreateResolver>b__0_0(DateTimeConverterResolver`1 resolver, DateTime value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(T value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgConverterResolver`1.GetAsObjectInternal(PgTypeInfo typeInfo, Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgResolverTypeInfo.GetResolutionAsObject(Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgTypeInfo.GetObjectResolution(Object value)
+   at Npgsql.NpgsqlParameter.ResolveConverter(PgTypeInfo typeInfo)
+   at Npgsql.NpgsqlParameter.ResolveTypeInfo(PgSerializerOptions options, IDbTypeResolver dbTypeResolver)
+   at Npgsql.NpgsqlParameterCollection.ProcessParameters(ReloadableState reloadableState, Boolean validateValues, CommandType commandType)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at ReservaRepository.ExistsReservaSolapadaAsync(String vehiculoId, DateTime fechaRecogida, DateTime fechaDevolucion, Nullable`1 reservaIdExcluir, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 244
+   at DisponibilidadService.EstaDisponibleAsync(String vehiculoId, DateTime fechaRecogida, DateTime fechaDevolucion, Nullable`1 reservaIdExcluir, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Disponibilidad\DisponibilidadService.cs:line 31
+   at ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 575
+2026-11-30 13:43:59.355 [ERR] Excepción no manejada. ErrorId: fb41ef6c
+System.ArgumentException: Cannot write DateTime with Kind=Unspecified to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(DateTime value, Nullable`1 expectedPgTypeId, Boolean validateOnly)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver.<>c.<CreateResolver>b__0_0(DateTimeConverterResolver`1 resolver, DateTime value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(T value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgConverterResolver`1.GetAsObjectInternal(PgTypeInfo typeInfo, Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgResolverTypeInfo.GetResolutionAsObject(Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgTypeInfo.GetObjectResolution(Object value)
+   at Npgsql.NpgsqlParameter.ResolveConverter(PgTypeInfo typeInfo)
+   at Npgsql.NpgsqlParameter.ResolveTypeInfo(PgSerializerOptions options, IDbTypeResolver dbTypeResolver)
+   at Npgsql.NpgsqlParameterCollection.ProcessParameters(ReloadableState reloadableState, Boolean validateValues, CommandType commandType)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at ReservaRepository.ExistsReservaSolapadaAsync(String vehiculoId, DateTime fechaRecogida, DateTime fechaDevolucion, Nullable`1 reservaIdExcluir, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 244
+   at DisponibilidadService.EstaDisponibleAsync(String vehiculoId, DateTime fechaRecogida, DateTime fechaDevolucion, Nullable`1 reservaIdExcluir, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Disponibilidad\DisponibilidadService.cs:line 31
+   at ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 575
+   at ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 612
+   at ReservaController.UpdateFechas(String codigo, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 347
+   at lambda_method1077(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-11-30 13:44:38.717 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:44:38.721 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:45:38.725 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:45:38.790 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:46:38.804 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:46:38.808 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:47:38.816 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:47:38.820 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:48:38.824 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:48:38.849 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:49:38.860 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:49:38.866 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:50:38.869 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:50:38.873 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:51:38.882 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:51:38.946 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:52:38.951 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:52:38.956 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:53:38.964 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:53:38.968 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:54:38.981 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:54:38.985 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:55:38.997 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:55:39.018 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:56:39.033 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:56:39.063 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:57:10.405 [INF] Iniciando aplicación...
+2026-11-30 13:57:10.458 [INF] Configurando servicios...
+2026-11-30 13:57:10.459 [INF] Configurando servicios...
+2026-11-30 13:57:10.476 [INF] Configurando servicios en segundo plano...
+2026-11-30 13:57:10.477 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 13:57:10.477 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 13:57:10.479 [INF] Configurando la conexión a Redis...
+2026-11-30 13:57:10.588 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 13:57:10.591 [INF] Configurando la conexión a Cassandra...
+2026-11-30 13:57:10.769 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 13:57:11.445 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:57:11.448 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:57:11.449 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 13:57:12.394 [INF] Todas las marcas seed ya existen.
+2026-11-30 13:57:12.399 [INF] Todas las pólizas seed ya existen.
+2026-11-30 13:57:12.424 [INF] Todos los vehículos seed ya existen.
+2026-11-30 13:57:12.431 [INF] Todos los extras seed ya existen.
+2026-11-30 13:57:12.439 [INF] Todos los recargos seed ya existen.
+2026-11-30 13:57:12.567 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 13:57:12.571 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:57:12.686 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:57:16.758 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 13:57:16.921 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-11-30 13:57:16.961 [ERR] Failed executing DbCommand (1ms) [Parameters=[@vehiculoId='?', @reservaIdExcluir='?' (DbType = Int64), @fechaDevolucion='?' (DbType = DateTime), @fechaRecogida='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Reservas" AS r
+    WHERE r."VehiculoId" = @vehiculoId AND r."Estado" IN ('Pendiente', 'Confirmada', 'EnCurso') AND r."Id" <> @reservaIdExcluir AND r."FechaRecogida" < @fechaDevolucion AND r."FechaDevolucion" > @fechaRecogida)
+2026-11-30 13:57:16.974 [ERR] An exception occurred while iterating over the results of a query for context type 'APIAlquilerVehiculos.Entities.AppDbContext'.
+System.ArgumentException: Cannot write DateTime with Kind=Unspecified to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(DateTime value, Nullable`1 expectedPgTypeId, Boolean validateOnly)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver.<>c.<CreateResolver>b__0_0(DateTimeConverterResolver`1 resolver, DateTime value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(T value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgConverterResolver`1.GetAsObjectInternal(PgTypeInfo typeInfo, Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgResolverTypeInfo.GetResolutionAsObject(Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgTypeInfo.GetObjectResolution(Object value)
+   at Npgsql.NpgsqlParameter.ResolveConverter(PgTypeInfo typeInfo)
+   at Npgsql.NpgsqlParameter.ResolveTypeInfo(PgSerializerOptions options, IDbTypeResolver dbTypeResolver)
+   at Npgsql.NpgsqlParameterCollection.ProcessParameters(ReloadableState reloadableState, Boolean validateValues, CommandType commandType)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.ArgumentException: Cannot write DateTime with Kind=Unspecified to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(DateTime value, Nullable`1 expectedPgTypeId, Boolean validateOnly)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver.<>c.<CreateResolver>b__0_0(DateTimeConverterResolver`1 resolver, DateTime value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(T value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgConverterResolver`1.GetAsObjectInternal(PgTypeInfo typeInfo, Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgResolverTypeInfo.GetResolutionAsObject(Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgTypeInfo.GetObjectResolution(Object value)
+   at Npgsql.NpgsqlParameter.ResolveConverter(PgTypeInfo typeInfo)
+   at Npgsql.NpgsqlParameter.ResolveTypeInfo(PgSerializerOptions options, IDbTypeResolver dbTypeResolver)
+   at Npgsql.NpgsqlParameterCollection.ProcessParameters(ReloadableState reloadableState, Boolean validateValues, CommandType commandType)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-11-30 13:57:16.978 [ERR] [SERVICE-UPDATE] Error al actualizar las fechas de la reserva DW86DK.
+System.ArgumentException: Cannot write DateTime with Kind=Unspecified to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(DateTime value, Nullable`1 expectedPgTypeId, Boolean validateOnly)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver.<>c.<CreateResolver>b__0_0(DateTimeConverterResolver`1 resolver, DateTime value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(T value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgConverterResolver`1.GetAsObjectInternal(PgTypeInfo typeInfo, Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgResolverTypeInfo.GetResolutionAsObject(Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgTypeInfo.GetObjectResolution(Object value)
+   at Npgsql.NpgsqlParameter.ResolveConverter(PgTypeInfo typeInfo)
+   at Npgsql.NpgsqlParameter.ResolveTypeInfo(PgSerializerOptions options, IDbTypeResolver dbTypeResolver)
+   at Npgsql.NpgsqlParameterCollection.ProcessParameters(ReloadableState reloadableState, Boolean validateValues, CommandType commandType)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at ReservaRepository.ExistsReservaSolapadaAsync(String vehiculoId, DateTime fechaRecogida, DateTime fechaDevolucion, Nullable`1 reservaIdExcluir, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 244
+   at DisponibilidadService.EstaDisponibleAsync(String vehiculoId, DateTime fechaRecogida, DateTime fechaDevolucion, Nullable`1 reservaIdExcluir, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Disponibilidad\DisponibilidadService.cs:line 31
+   at ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 575
+2026-11-30 13:57:17.018 [ERR] Excepción no manejada. ErrorId: 80c4197b
+System.ArgumentException: Cannot write DateTime with Kind=Unspecified to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(DateTime value, Nullable`1 expectedPgTypeId, Boolean validateOnly)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver.<>c.<CreateResolver>b__0_0(DateTimeConverterResolver`1 resolver, DateTime value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.Converters.DateTimeConverterResolver`1.Get(T value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgConverterResolver`1.GetAsObjectInternal(PgTypeInfo typeInfo, Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgResolverTypeInfo.GetResolutionAsObject(Object value, Nullable`1 expectedPgTypeId)
+   at Npgsql.Internal.PgTypeInfo.GetObjectResolution(Object value)
+   at Npgsql.NpgsqlParameter.ResolveConverter(PgTypeInfo typeInfo)
+   at Npgsql.NpgsqlParameter.ResolveTypeInfo(PgSerializerOptions options, IDbTypeResolver dbTypeResolver)
+   at Npgsql.NpgsqlParameterCollection.ProcessParameters(ReloadableState reloadableState, Boolean validateValues, CommandType commandType)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at ReservaRepository.ExistsReservaSolapadaAsync(String vehiculoId, DateTime fechaRecogida, DateTime fechaDevolucion, Nullable`1 reservaIdExcluir, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 244
+   at DisponibilidadService.EstaDisponibleAsync(String vehiculoId, DateTime fechaRecogida, DateTime fechaDevolucion, Nullable`1 reservaIdExcluir, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Disponibilidad\DisponibilidadService.cs:line 31
+   at ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 575
+   at ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 612
+   at ReservaController.UpdateFechas(String codigo, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 347
+   at lambda_method435(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-11-30 13:58:12.703 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:58:12.710 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:59:12.719 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 13:59:12.726 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:00:12.739 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:00:12.744 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:00:27.634 [INF] Iniciando aplicación...
+2026-11-30 14:00:27.694 [INF] Configurando servicios...
+2026-11-30 14:00:27.697 [INF] Configurando servicios...
+2026-11-30 14:00:27.718 [INF] Configurando servicios en segundo plano...
+2026-11-30 14:00:27.719 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 14:00:27.720 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 14:00:27.724 [INF] Configurando la conexión a Redis...
+2026-11-30 14:00:27.889 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 14:00:27.892 [INF] Configurando la conexión a Cassandra...
+2026-11-30 14:00:28.125 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 14:00:28.796 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 14:00:28.799 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 14:00:28.800 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 14:00:29.725 [INF] Todas las marcas seed ya existen.
+2026-11-30 14:00:29.731 [INF] Todas las pólizas seed ya existen.
+2026-11-30 14:00:29.761 [INF] Todos los vehículos seed ya existen.
+2026-11-30 14:00:29.767 [INF] Todos los extras seed ya existen.
+2026-11-30 14:00:29.774 [INF] Todos los recargos seed ya existen.
+2026-11-30 14:00:29.930 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 14:00:29.956 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:00:30.087 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:00:33.371 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 14:00:33.590 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-11-30 14:00:33.819 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: DW86DK
+2026-11-30 14:00:33.821 [ERR] [SERVICE-UPDATE] Error al actualizar las fechas de la reserva DW86DK.
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 210
+   at ReservaRepository.UpdateFechasAsync(String CodigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 169
+   at ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 589
+2026-11-30 14:00:33.858 [ERR] Excepción no manejada. ErrorId: e251d97c
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 210
+   at ReservaRepository.UpdateFechasAsync(String CodigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 169
+   at ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 589
+   at ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 612
+   at ReservaController.UpdateFechas(String codigo, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 347
+   at lambda_method435(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-11-30 14:00:43.603 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 14:00:43.640 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 14:01:03.618 [INF] [SERVICE-UPDATE] Fechas de la reserva DW86DK actualizadas correctamente.
+2026-11-30 14:01:30.096 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:01:30.103 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:02:30.115 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:02:30.122 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:03:30.128 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:03:30.137 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:04:30.154 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:04:30.160 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:05:30.162 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:05:30.226 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:06:30.235 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:06:30.250 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:07:30.266 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:07:30.270 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:08:30.271 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:08:30.276 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:09:30.287 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:09:30.291 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:10:30.293 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:10:30.297 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:11:30.307 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:11:30.369 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:12:30.376 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:12:30.379 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:13:30.382 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:13:30.385 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:14:30.388 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:14:30.396 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:15:30.406 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:15:30.411 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:16:30.419 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:16:30.424 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:17:30.431 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:17:30.499 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:18:30.513 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:18:30.520 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:19:30.524 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:19:30.531 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:20:30.539 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:20:30.546 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:21:30.560 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:21:30.565 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:22:30.568 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:22:30.573 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:23:30.590 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:23:30.653 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:24:30.660 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:24:30.666 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:25:30.671 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:25:30.678 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:26:30.694 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:26:30.701 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:27:30.704 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:27:30.709 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:28:30.724 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:28:30.728 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:29:30.735 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:29:30.797 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:30:30.805 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:30:30.811 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:31:30.820 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:31:30.826 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:32:30.828 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:32:30.834 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:33:30.848 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:33:30.853 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:34:30.860 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:34:30.864 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:35:30.870 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:35:30.934 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:36:30.949 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:36:30.955 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:37:30.971 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:37:30.982 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:38:30.997 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:38:31.000 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:39:31.009 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:39:31.014 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:40:31.021 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:40:31.024 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:41:31.034 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:41:31.094 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:42:31.099 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:42:31.102 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:43:31.116 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:43:31.120 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:44:31.133 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:44:31.140 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:45:31.150 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:45:31.155 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:46:31.157 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:46:31.163 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:47:31.164 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:47:31.227 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:48:31.229 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:48:31.232 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:49:31.240 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:49:31.246 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:50:31.250 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:50:31.254 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:51:31.269 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 14:51:31.274 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:37:42.473 [INF] Iniciando aplicación...
+2026-11-30 22:37:43.364 [INF] Configurando servicios...
+2026-11-30 22:37:43.365 [INF] Configurando servicios...
+2026-11-30 22:37:43.444 [INF] Configurando servicios en segundo plano...
+2026-11-30 22:37:43.445 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 22:37:43.446 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 22:37:43.598 [INF] Configurando la conexión a Redis...
+2026-11-30 22:37:43.718 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 22:37:43.822 [INF] Configurando la conexión a Cassandra...
+2026-11-30 22:37:44.097 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 22:37:45.222 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 22:37:45.225 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 22:37:45.226 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 22:37:46.405 [INF] Todas las marcas seed ya existen.
+2026-11-30 22:37:46.412 [INF] Todas las pólizas seed ya existen.
+2026-11-30 22:37:46.443 [INF] Todos los vehículos seed ya existen.
+2026-11-30 22:37:46.451 [INF] Todos los extras seed ya existen.
+2026-11-30 22:37:46.460 [INF] Todos los recargos seed ya existen.
+2026-11-30 22:37:46.668 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:37:46.669 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 22:37:46.807 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:38:46.823 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:38:46.830 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:39:46.841 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:39:46.847 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:39:46.970 [INF] Usuario 3 ha iniciado sesion
+2026-11-30 22:40:11.578 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 22:40:11.626 [INF] [SERVICE-GETALL] Se recuperaron 1 reservas.
+2026-11-30 22:40:36.882 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 22:40:37.062 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 22:40:46.854 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:40:46.859 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:41:13.195 [INF] PageNumber: 1, PageSize: 5
+2026-11-30 22:41:13.263 [INF] [SERVICE-GETPAGINATED] Se recuperaron 1 reservas de la página 1.
+2026-11-30 22:41:23.448 [INF] [SERVICE-GETPAGINATED] Se recuperaron 1 reservas del trabajador 3.
+2026-11-30 22:41:39.799 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 22:41:39.849 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-11-30 22:41:39.967 [INF] [SERVICE-UPDATE] Fechas de la reserva DW86DK actualizadas correctamente.
+2026-11-30 22:41:42.259 [INF] [SERVICE-UPDATE] Fechas de la reserva DW86DK actualizadas correctamente.
+2026-11-30 22:41:46.867 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:41:46.871 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:42:13.490 [INF] [SERVICE-UPDATE] Fechas de la reserva DW86DK actualizadas correctamente.
+2026-11-30 22:42:15.258 [INF] [SERVICE-UPDATE] Fechas de la reserva DW86DK actualizadas correctamente.
+2026-11-30 22:42:46.875 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:42:46.935 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:43:39.053 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 22:43:46.951 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:43:46.960 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:44:46.985 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:44:46.993 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:45:36.340 [INF] [SERVICE-UPDATE] Notas de la reserva DW86DK actualizadas correctamente.
+2026-11-30 22:45:40.467 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: DW86DK
+2026-11-30 22:45:40.495 [ERR] Excepción no manejada. ErrorId: ea344d81
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 210
+   at ReservaRepository.UpdateNotaAsync(String CodigoReferencia, ReservaUpdateNotaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 155
+   at ReservaService.UpdateNotaAsync(String codigoReferencia, ReservaUpdateNotaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 524
+   at ReservaController.UpdateNota(String codigo, ReservaUpdateNotaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 323
+   at lambda_method1500(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-11-30 22:45:47.009 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:45:47.013 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:46:11.030 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 22:46:47.014 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:46:47.018 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:47:21.000 [INF] [SERVICE-UPDATE] Estado de la reserva DW86DK actualizado correctamente.
+2026-11-30 22:47:47.032 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:47:47.043 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:48:47.051 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:48:47.063 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:49:12.704 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 22:49:47.073 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:49:47.077 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:49:55.792 [INF] Usuario 5 ha iniciado sesion
+2026-11-30 22:50:47.083 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:50:47.089 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:50:59.461 [INF] [SERVICE-GETPAGINATED] Se recuperaron 0 reservas del cliente 5.
+2026-11-30 22:51:47.100 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:51:47.117 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:52:47.124 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:52:47.127 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:53:47.131 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:53:47.195 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:54:47.208 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:54:47.211 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:55:47.214 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:55:47.218 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:56:47.235 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:56:47.239 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:57:47.255 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:57:47.275 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:58:47.291 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:58:47.295 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:59:47.304 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 22:59:47.371 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:00:47.382 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:00:47.385 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:01:47.393 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:01:47.400 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:02:47.407 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:02:47.414 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:03:47.428 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:03:47.434 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:04:47.449 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:04:47.452 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:05:29.301 [INF] Iniciando aplicación...
+2026-11-30 23:05:29.356 [INF] Configurando servicios...
+2026-11-30 23:05:29.357 [INF] Configurando servicios...
+2026-11-30 23:05:29.370 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:05:29.371 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:05:29.371 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:05:29.374 [INF] Configurando la conexión a Redis...
+2026-11-30 23:05:29.479 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:05:29.481 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:05:29.754 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:05:30.456 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:05:30.460 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:05:30.461 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:05:31.424 [INF] Todas las marcas seed ya existen.
+2026-11-30 23:05:31.429 [INF] Todas las pólizas seed ya existen.
+2026-11-30 23:05:31.479 [INF] Todos los vehículos seed ya existen.
+2026-11-30 23:05:31.489 [INF] Todos los extras seed ya existen.
+2026-11-30 23:05:31.506 [INF] Todos los recargos seed ya existen.
+2026-11-30 23:05:31.634 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 23:05:31.637 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:05:31.751 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:05:52.497 [INF] [SERVICE-GETPAGINATED] Se recuperaron 0 reservas del cliente 5.
+2026-11-30 23:06:31.774 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:06:31.781 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:07:31.798 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:07:31.802 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:08:31.814 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:08:31.818 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:09:31.829 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:09:31.833 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:09:51.710 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 23:09:51.879 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 23:09:57.728 [INF] [SERVICE-GETPAGINATED] Se recuperaron 0 reservas del cliente 5.
+2026-11-30 23:10:31.845 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:10:31.905 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:11:31.922 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:11:31.929 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:12:31.935 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:12:31.938 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:13:31.955 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:13:31.962 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:14:05.633 [INF] Iniciando aplicación...
+2026-11-30 23:14:05.692 [INF] Configurando servicios...
+2026-11-30 23:14:05.694 [INF] Configurando servicios...
+2026-11-30 23:14:05.714 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:14:05.715 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:14:05.716 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:14:05.718 [INF] Configurando la conexión a Redis...
+2026-11-30 23:14:05.851 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:14:05.854 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:14:06.062 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:14:06.749 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:14:06.752 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:14:06.753 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:14:07.846 [INF] Todas las marcas seed ya existen.
+2026-11-30 23:14:07.851 [INF] Todas las pólizas seed ya existen.
+2026-11-30 23:14:07.879 [INF] Todos los vehículos seed ya existen.
+2026-11-30 23:14:07.885 [INF] Todos los extras seed ya existen.
+2026-11-30 23:14:07.894 [INF] Todos los recargos seed ya existen.
+2026-11-30 23:14:08.041 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 23:14:08.041 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:14:08.170 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:14:10.931 [INF] [SERVICE-GETPAGINATED] Se recuperaron 0 reservas del cliente 5.
+2026-11-30 23:14:11.836 [INF] [SERVICE-GETPAGINATED] Se recuperaron 0 reservas del cliente 5.
+2026-11-30 23:15:08.179 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:15:08.183 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:16:08.194 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:16:08.198 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:17:08.200 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:17:08.206 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:17:38.530 [INF] Iniciando aplicación...
+2026-11-30 23:17:38.586 [INF] Configurando servicios...
+2026-11-30 23:17:38.589 [INF] Configurando servicios...
+2026-11-30 23:17:38.604 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:17:38.606 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:17:38.607 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:17:38.612 [INF] Configurando la conexión a Redis...
+2026-11-30 23:17:38.740 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:17:38.744 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:17:38.951 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:17:39.718 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:17:39.723 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:17:39.724 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:17:40.827 [INF] Todas las marcas seed ya existen.
+2026-11-30 23:17:40.833 [INF] Todas las pólizas seed ya existen.
+2026-11-30 23:17:40.864 [INF] Todos los vehículos seed ya existen.
+2026-11-30 23:17:40.869 [INF] Todos los extras seed ya existen.
+2026-11-30 23:17:40.877 [INF] Todos los recargos seed ya existen.
+2026-11-30 23:17:41.001 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 23:17:41.003 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:17:41.121 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:17:42.414 [INF] [SERVICE-GETPAGINATED] Se recuperaron 1 reservas del cliente 1.
+2026-11-30 23:17:49.779 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 23:17:49.934 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 23:17:52.990 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 23:18:24.293 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 23:18:41.134 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:18:41.141 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:19:41.146 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:19:41.151 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:20:41.159 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:20:41.168 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:20:48.109 [INF] Iniciando aplicación...
+2026-11-30 23:20:48.169 [INF] Configurando servicios...
+2026-11-30 23:20:48.171 [INF] Configurando servicios...
+2026-11-30 23:20:48.184 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:20:48.185 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:20:48.186 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:20:48.189 [INF] Configurando la conexión a Redis...
+2026-11-30 23:20:48.297 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:20:48.299 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:20:48.498 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:20:49.221 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:20:49.225 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:20:49.225 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:20:50.214 [INF] Todas las marcas seed ya existen.
+2026-11-30 23:20:50.220 [INF] Todas las pólizas seed ya existen.
+2026-11-30 23:20:50.246 [INF] Todos los vehículos seed ya existen.
+2026-11-30 23:20:50.251 [INF] Todos los extras seed ya existen.
+2026-11-30 23:20:50.258 [INF] Todos los recargos seed ya existen.
+2026-11-30 23:20:50.389 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 23:20:50.391 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:20:50.509 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:21:10.415 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 23:21:10.577 [INF] [SERVICE-GET] Reserva DW86DK recuperada correctamente.
+2026-11-30 23:21:13.951 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 23:21:13.980 [INF] [SERVICE-GETPAGINATED] Se recuperaron 1 reservas del cliente 1.
+2026-11-30 23:21:50.518 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:21:50.524 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:22:50.533 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:22:50.543 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:23:50.552 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:23:50.560 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:24:50.569 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:24:50.576 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:25:37.373 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-11-30 23:25:50.592 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:25:50.653 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:26:46.677 [INF] [SERVICE-CREATE] Se han creado 2 líneas correctamente para la reserva 2.
+2026-11-30 23:26:46.767 [INF] [SERVICE-CREATE] Reserva creada correctamente con ID 2 y código 2GBAT4.
+2026-11-30 23:26:46.774 [INF] Notificación Reserva - Creada enviada al grupo user-5
+2026-11-30 23:26:50.658 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:26:50.662 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:27:50.674 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:27:50.678 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:28:04.716 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-30 23:28:04.792 [INF] [SERVICE-UPDATE] Estado de la reserva 2GBAT4 actualizado correctamente.
+2026-11-30 23:28:16.106 [INF] [SERVICE-GETPAGINATED] Se recuperaron 2 reservas del cliente 1.
+2026-11-30 23:28:50.688 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:28:50.693 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:29:50.709 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:29:50.712 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:30:24.695 [INF] [SERVICE-CONFIRMAR-RECOGIDA] Recogida confirmada correctamente para la reserva 2GBAT4.
+2026-11-30 23:30:50.720 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:30:50.723 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:31:05.929 [INF] [SERVICE-CONFIRMAR-DEVOLUCION] Devolución confirmada correctamente para la reserva 2GBAT4.
+2026-11-30 23:31:50.732 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:31:50.736 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:38:47.133 [INF] Iniciando aplicación...
+2026-11-30 23:38:47.190 [INF] Configurando servicios...
+2026-11-30 23:38:47.191 [INF] Configurando servicios...
+2026-11-30 23:38:47.205 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:38:47.206 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:38:47.207 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:38:47.209 [INF] Configurando la conexión a Redis...
+2026-11-30 23:38:47.311 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:38:47.314 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:38:47.512 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:38:48.221 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:38:48.224 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:38:48.225 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:38:49.257 [INF] Todas las marcas seed ya existen.
+2026-11-30 23:38:49.262 [INF] Todas las pólizas seed ya existen.
+2026-11-30 23:38:49.287 [INF] Todos los vehículos seed ya existen.
+2026-11-30 23:38:49.292 [INF] Todos los extras seed ya existen.
+2026-11-30 23:38:49.300 [INF] Todos los recargos seed ya existen.
+2026-11-30 23:38:49.398 [INF] Worker de envío de correos iniciado.
+2026-11-30 23:38:49.431 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 23:38:49.434 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:38:49.565 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:41:44.075 [INF] Iniciando aplicación...
+2026-11-30 23:41:44.130 [INF] Configurando servicios...
+2026-11-30 23:41:44.132 [INF] Configurando servicios...
+2026-11-30 23:41:44.149 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:41:44.150 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:41:44.151 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:41:44.153 [INF] Configurando la conexión a Redis...
+2026-11-30 23:41:44.272 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:41:44.275 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:41:44.472 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:41:45.258 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:41:45.262 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:41:45.263 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:41:45.804 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:41:45.805 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:41:45.806 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:44:33.615 [INF] Iniciando aplicación...
+2026-11-30 23:44:33.670 [INF] Configurando servicios...
+2026-11-30 23:44:33.671 [INF] Configurando servicios...
+2026-11-30 23:44:33.684 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:44:33.685 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:44:33.686 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:44:33.688 [INF] Configurando la conexión a Redis...
+2026-11-30 23:44:33.794 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:44:33.797 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:44:34.058 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:44:34.738 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:44:34.741 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:44:34.743 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:44:35.294 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:44:35.295 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:44:35.296 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:45:53.849 [INF] Iniciando aplicación...
+2026-11-30 23:45:53.906 [INF] Configurando servicios...
+2026-11-30 23:45:53.908 [INF] Configurando servicios...
+2026-11-30 23:45:53.921 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:45:53.922 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:45:53.922 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:45:53.924 [INF] Configurando la conexión a Redis...
+2026-11-30 23:45:54.033 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:45:54.035 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:45:54.217 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:45:54.899 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:45:54.903 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:45:54.904 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:47:29.776 [INF] Iniciando aplicación...
+2026-11-30 23:47:29.831 [INF] Configurando servicios...
+2026-11-30 23:47:29.833 [INF] Configurando servicios...
+2026-11-30 23:47:29.846 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:47:29.846 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:47:29.847 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:47:29.850 [INF] Configurando la conexión a Redis...
+2026-11-30 23:47:30.061 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:47:30.066 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:48:08.729 [INF] Iniciando aplicación...
+2026-11-30 23:48:08.779 [INF] Configurando servicios...
+2026-11-30 23:48:08.780 [INF] Configurando servicios...
+2026-11-30 23:48:08.797 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:48:08.798 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:48:08.798 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:48:08.801 [INF] Configurando la conexión a Redis...
+2026-11-30 23:48:08.955 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:48:08.959 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:48:09.495 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:48:10.551 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:48:10.554 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:48:10.555 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:48:10.919 [ERR] Failed executing DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-11-30 23:48:11.097 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:48:11.098 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:48:11.098 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:06.012 [INF] Iniciando aplicación...
+2026-11-30 23:49:06.058 [INF] Configurando servicios...
+2026-11-30 23:49:06.059 [INF] Configurando servicios...
+2026-11-30 23:49:06.070 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:49:06.070 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:49:06.071 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:49:06.072 [INF] Configurando la conexión a Redis...
+2026-11-30 23:49:06.185 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:49:06.187 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:49:06.377 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:49:07.050 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:07.053 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:07.054 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:46.283 [INF] Iniciando aplicación...
+2026-11-30 23:49:46.326 [INF] Configurando servicios...
+2026-11-30 23:49:46.328 [INF] Configurando servicios...
+2026-11-30 23:49:46.340 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:49:46.341 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:49:46.342 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:49:46.344 [INF] Configurando la conexión a Redis...
+2026-11-30 23:49:46.446 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:49:46.448 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:49:46.631 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:49:47.330 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:47.333 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:47.334 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:47.656 [ERR] Failed executing DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-11-30 23:49:53.852 [INF] Iniciando aplicación...
+2026-11-30 23:49:53.901 [INF] Configurando servicios...
+2026-11-30 23:49:53.903 [INF] Configurando servicios...
+2026-11-30 23:49:53.916 [INF] Configurando servicios en segundo plano...
+2026-11-30 23:49:53.916 [INF] Configurando el almacenamiento de archivos...
+2026-11-30 23:49:53.917 [INF] Almacenamiento de archivos configurado correctamente.
+2026-11-30 23:49:53.919 [INF] Configurando la conexión a Redis...
+2026-11-30 23:49:54.027 [INF] Conexión a Redis configurada correctamente.
+2026-11-30 23:49:54.030 [INF] Configurando la conexión a Cassandra...
+2026-11-30 23:49:54.235 [INF] Conexión a Cassandra configurada correctamente.
+2026-11-30 23:49:54.877 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:54.880 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:54.881 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-11-30 23:49:55.859 [INF] Rol creado en Identity: Cliente
+2026-11-30 23:49:55.866 [INF] Rol creado en Identity: Operario
+2026-11-30 23:49:55.871 [INF] Rol creado en Identity: Mecanico
+2026-11-30 23:49:55.876 [INF] Rol creado en Identity: Responsable
+2026-11-30 23:49:55.880 [INF] Rol creado en Identity: Administrador
+2026-11-30 23:49:56.076 [INF] Usuario seed creado: admin@alquiler.com con roles [Administrador]
+2026-11-30 23:49:56.151 [INF] Usuario seed creado: responsable@alquiler.com con roles [Operario, Responsable]
+2026-11-30 23:49:56.249 [INF] Usuario seed creado: operario@alquiler.com con roles [Operario]
+2026-11-30 23:49:56.325 [INF] Usuario seed creado: mecanico@alquiler.com con roles [Mecanico]
+2026-11-30 23:49:56.386 [INF] Usuario seed creado: cliente@alquiler.com con roles [Cliente]
+2026-11-30 23:49:56.507 [INF] Se han creado 17 marcas seed.
+2026-11-30 23:49:56.533 [INF] Se han creado 4 pólizas seed.
+2026-11-30 23:49:56.625 [INF] Se han creado 9 vehículos seed.
+2026-11-30 23:49:56.655 [INF] Se han creado 4 extras seed.
+2026-11-30 23:49:56.676 [INF] Se han creado 2 recargos seed.
+2026-11-30 23:49:56.794 [INF] Worker de envío de correos iniciado.
+2026-11-30 23:49:56.836 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-11-30 23:49:56.853 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-11-30 23:49:56.976 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.

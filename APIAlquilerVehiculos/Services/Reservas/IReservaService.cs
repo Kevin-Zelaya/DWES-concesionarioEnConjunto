@@ -25,6 +25,15 @@ public interface IReservaService
     Task<Result<Reserva, DomainError>> GetReservaByIdAsync(long id, CancellationToken ct = default);
 
     /// <summary>
+    /// Obtiene una reserva por su identificador perteneciente al cliente autenticado.
+    /// </summary>
+    /// <param name="clienteId">Identificador del cliente.</param>
+    /// <param name="id">Identificador de la reserva.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
+    Task<Result<Reserva, DomainError>> GetReservaByIdForMeAsync(long clienteId, long id, CancellationToken ct = default);
+
+    /// <summary>
     /// Obtiene una reserva mediante su código de referencia.
     /// </summary>
     /// <param name="codigo">Código de referencia de la reserva.</param>
@@ -32,6 +41,15 @@ public interface IReservaService
     /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
     Task<Result<Reserva, DomainError>> GetReservaByCodigoReferenciaAsync(string codigo, CancellationToken ct = default);
 
+    /// <summary>
+    /// Obtiene una reserva mediante su código de referencia perteneciente al cliente autenticado.
+    /// </summary>
+    /// <param name="clienteId">Identificador del cliente.</param>
+    /// <param name="codigo">Código de referencia de la reserva.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
+    Task<Result<Reserva, DomainError>> GetReservaByCodigoReferenciaForMeAsync(long clienteId, string codigo, CancellationToken ct = default);
+    
     /// <summary>
     /// Obtiene todas las reservas registradas.
     /// </summary>
@@ -57,6 +75,16 @@ public interface IReservaService
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la consulta paginada de reservas del cliente o un error de dominio.</returns>
     Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByCustomerIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
+
+    /// <summary>
+    /// Obtiene las reservas de un cliente de forma paginada.
+    /// </summary>
+    /// <param name="id">Identificador del cliente.</param>
+    /// <param name="pageNumber">Número de página que se desea consultar.</param>
+    /// <param name="pageSize">Cantidad de reservas por página.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>El resultado de la consulta paginada de reservas del cliente o un error de dominio.</returns>
+    Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByUserIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
 
     /// <summary>
     /// Obtiene las reservas de un trabajador de forma paginada.
