@@ -441,6 +441,33 @@ public class ReservaController(
             ? Ok(response.Value)
             : response.Error.ToHttpResult<Reserva>();
     }
+    
+    [HttpDelete("{codigo}/cancelar")]
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable}")]
+    [SwaggerOperation(
+        Summary = "Cancelar una reserva confirmada",
+        Description = "Cancela una reserva confirmada y actualiza el estado del vehículo según corresponda."
+    )]
+    [SwaggerResponse(200, "Reserva cancelada correctamente.", typeof(Reserva))]
+    [SwaggerResponse(400, "La reserva no se encuentra en un estado válido para ser cancelada.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para cancelar esta reserva.")]
+    [SwaggerResponse(404, "No se ha encontrado la reserva.")]
+    [SwaggerResponse(409, "Conflicto al cancelar la reserva.")]
+    public async Task<ActionResult<Reserva>> CancelarReservaConfirmada(
+        [SwaggerParameter("Código de referencia de la reserva.")]
+        string codigo,
+        CancellationToken ct)
+    {
+        var response = await _service.CancelarReservaAsync(codigo, ct);
+
+        return response.IsSuccess
+            ? Ok(response.Value)
+            : response.Error.ToHttpResult<Reserva>();
+    }
+
+
+
     // =========================================================
     // EXISTS
     // =========================================================

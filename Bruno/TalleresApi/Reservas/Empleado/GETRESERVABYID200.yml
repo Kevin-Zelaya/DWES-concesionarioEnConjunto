@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://{{host}}:{{port}}/api/reservas/1
+  url: http://{{host}}:{{port}}/api/reservas/6
   auth: inherit
 
 settings:

@@ -22,4 +22,18 @@ public class PagoRepository(AppDbContext context) : IPagoRepository
 
         await context.SaveChangesAsync(ct);
     }
+
+    public async Task DevolverPagoAsync(
+        long reservaId,
+        CancellationToken ct = default)
+    {
+        var pago = await context.Pagos
+            .FirstOrDefaultAsync(p => p.ReservaId == reservaId, ct);
+
+        if (pago != null)
+        {
+            pago.Estado = EstadoPago.Reembolsado;
+            await context.SaveChangesAsync(ct);
+        }
+    }
 }

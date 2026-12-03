@@ -149,6 +149,14 @@ public interface IReservaService
     Task<Result<Reserva, DomainError>> ConfirmarDevolucionAsync(string codigoReferencia, CancellationToken ct = default);
 
     /// <summary>
+    /// Permite cancelar una reserva en estado confirmada y devolver el importe relacionado
+    /// </summary>
+    /// <param name="codigoReferencia"></param>
+    /// <param name="ct"></param>
+    /// <returns></returns>
+    Task<Result<Reserva, DomainError>> CancelarReservaAsync(string codigoReferencia, CancellationToken ct = default);
+
+    /// <summary>
     /// Actualiza el vehículo asignado a una reserva.
     /// </summary>
     /// <param name="codigoReferencia">Código de referencia de la reserva que se desea actualizar.</param>

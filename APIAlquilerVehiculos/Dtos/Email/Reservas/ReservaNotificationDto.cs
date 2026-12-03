@@ -28,3 +28,16 @@ public record ReservaEstadoNotificationDto(
 {
     public string Asunto => $"Actualización de tu reserva {CodigoReserva}";
 };
+public record ReservaUpdatedNotificationDto(
+    string EmailDestino,
+    string NombreCliente,
+    string CodigoReserva,
+    string Titulo,
+    string MensajeEstado,
+    string Mensaje,
+    TipoAvisoEmail TipoAviso,
+    object? DetallesActualizacion
+) : IEmailNotificacionDto
+{
+    public string Asunto => $"Actualización de tu reserva {CodigoReserva}";
+};

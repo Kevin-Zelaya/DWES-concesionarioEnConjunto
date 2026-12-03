@@ -39,6 +39,7 @@ public class EmailTemplates
         ParteTallerEmailDto parte     => GenerarParteTaller(parte),
         ReservaNotificationDto reserva => this.NotificacionReserva(reserva),
         ReservaEstadoNotificationDto estado => this.NotificacionReservaEstado(estado),
+        ReservaUpdatedNotificationDto updated => this.NotificacionReservaUpdated(updated),
         // Cada compañero añade aquí su línea: AltaReservaEmailDto alta => GenerarAltaReserva(alta),
         _ => throw new NotSupportedException($"No hay plantilla definida para el DTO {dto.GetType().Name}")
     };

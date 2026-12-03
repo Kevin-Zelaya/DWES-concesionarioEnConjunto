@@ -1,18 +1,17 @@
 info:
-  name: PATCHESTADO200 copy
+  name: PATCHVEHICULO200
   type: http
-  seq: 6
+  seq: 12
 
 http:
   method: PATCH
-  url: http://{{host}}:{{port}}/api/reservas/DW86DK/fechas
+  url: http://{{host}}:{{port}}/api/reservas/ZQNM05/vehiculo
   body:
     type: json
     data: |-
       {
-        "fechaRecogida": "2028-1-28T10:00:00",
-        "fechaDevolucion": "2028-1-30T18:00:00",
-        "rowVersion": 805
+        "VehiculoId": "5luLsZyg1kv",
+        "rowVersion": 879
       }
   auth: inherit
 
