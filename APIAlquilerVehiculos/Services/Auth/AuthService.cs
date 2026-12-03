@@ -3,11 +3,13 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using APIAlquilerVehiculos.Dtos.Auth;
+using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Errors.Email;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Usuarios;
+using APIAlquilerVehiculos.Services.Email;
 using CSharpFunctionalExtensions;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
@@ -26,7 +28,7 @@ namespace APIAlquilerVehiculos.Services.Auth;
 /// <param name="dbContext"></param>
 /// <param name="configuration"></param>
 /// <param name="logger"></param>
-public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, AppDbContext dbContext, IConfiguration configuration, ILogger<AuthService> logger, ICache cache) : IAuthService
+public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, AppDbContext dbContext, IConfiguration configuration, ILogger<AuthService> logger, ICache cache, INotificationEmailService notificationEmail) : IAuthService
 {
     // UserManager<User> ==> gestiona CRUD de usuarios (crear, buscar, actualizar, eliminar, gestionar roles)
     // SignInManager<User> ==> gestiona las operaciones de login (verificar contraseña, bloqueo, login externo)
@@ -243,13 +245,25 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
     
     public async Task<Result<string, DomainError>> RecuperarContrasena(RecuperarContrasenaDto request, CancellationToken cancellationToken)
     {
-        var usuario = await userManager.FindByEmailAsync(request.Email);
+        var email = request.Email.Trim();
+        var usuario = await userManager.FindByEmailAsync(email);
         // Comprobamos que existe el Email
         if (usuario is null)
         {
-            logger.LogInformation("No existe este email {Email}", request.Email);
+            logger.LogInformation("No existe este email {Email}", email);
             return Result.Failure<string, DomainError>(AuthErrors.EmailNotFound());
         }
+        
+        var user = await userManager.Users
+            .Include(u => u.Cliente)
+            .Include(u => u.Trabajador)
+            .FirstOrDefaultAsync(u => u.Id == usuario.Id, cancellationToken);
+
+        var nombreDestinatario = user?.Cliente?.Nombre
+                                 ?? user?.Trabajador?.Nombre
+                                 ?? user?.UserName
+                                 ?? "Admin";
+       
         
         //Cambiar contraseña a una aleatoria siguiendo los principios requeridos de esta
         // Al menos un número (0-9) - Al menos una minúscula (a-z) - Al menos una mayúscula (A-Z) - Al menos un carácter especial (!, ?, @, #...) - Mínimo de caracteres (8)
@@ -263,12 +277,16 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         if (!nueva.Succeeded)
         {
             var errores = string.Join(", ", nueva.Errors.Select(e => e.Description));
-            logger.LogWarning("No se pudo restablecer la contraseña para {Email}: {Errores}", request.Email, errores);
+            logger.LogWarning("No se pudo restablecer la contraseña para {Email}: {Errores}", email, errores);
             return Result.Failure<string, DomainError>(AuthErrors.ErrorServer("No se pudo restablecer la contraseña")); 
         }
         
         //Enviar correo electronico con la nueva contraseña del usuario
-        
+        await notificationEmail.EnviarAsync(new RecuperaContrasenaEmailDto(
+            EmailDestino: email,
+            NombreCliente: nombreDestinatario,
+            ContraNueva: nuevaContra
+        ), cancellationToken);
         
         //Devolvemos texto con que infomre al usuario de que se ha enviado un email con nueva contraseña.
         return Result.Success<string, DomainError>("Se ha enviado a tu correo electronico la nueva contraseña");

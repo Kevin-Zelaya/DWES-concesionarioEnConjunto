@@ -51,6 +51,20 @@ public record ParteTallerEmailDto(
     public string Asunto => $"Aviso sobre tu reserva {CodigoReferencia} - Revisión en taller";
 }
 
+/// <summary>
+/// Patilla de datos para envio de email con datos al restablecer contraseña
+/// </summary>
+/// <param name="EmailDestino"></param>
+/// <param name="NombreCliente"></param>
+/// <param name="ContraNueva"></param>
+public record RecuperaContrasenaEmailDto(
+    string EmailDestino,
+    string NombreCliente,
+    string ContraNueva
+) : IEmailNotificacionDto
+{
+    public string Asunto => $"Mensaje de recuperación de contraseña de usuario {EmailDestino} - Contraseña restablecida";
+}
 // TODO (Compañero Reservas): Añadir aquí AltaReservaEmailDto, CancelacionReservaEmailDto, RecogidaEmailDto, DevolucionEmailDto
 // TODO (Compañero Pagos): Añadir aquí PagoAprobadoEmailDto, ReembolsoEmailDto
 // TODO (Compañero Tareas): Añadir aquí CaducidadReservaEmailDto
