@@ -1,7 +1,9 @@
 info:
   name: Trabajadores
   type: folder
-  seq: 1
+  seq: 2
 
 request:
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{tokenOperario}}"

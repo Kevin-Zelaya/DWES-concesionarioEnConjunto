@@ -12,6 +12,7 @@ using APIAlquilerVehiculos.Configuration;
 using APIAlquilerVehiculos.Repositories.Marcas;
 using APIAlquilerVehiculos.Services.Marcas;
 using APIAlquilerVehiculos.Configuration.Initializers;
+using APIAlquilerVehiculos.Extensions;
 using APIAlquilerVehiculos.Validators.Auth.Documentos;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -69,6 +70,12 @@ builder.Services.AddSingleton<CassandraInitializer>();
 // ======= FluentValidation =======
 builder.Services.AddFluentAuto();
 
+// Registrar el filtro de acción ValidateOficeHoursExtension
+// Esto permite que el filtro se inyecte en los controladores y se aplique a las acciones que lo requieran
+// Se usa para validar si la oficina está abierta antes de ejecutar ciertas acciones del controlador
+// Vasta con agregar el atributo [ValidateOficeHoursExtension] en el controlador o acción deseada
+builder.Services.AddScoped<ValidateOficeHoursExtension>();
+
 // ======= MIDDLEWARES ==========
 
 var app = builder.Build();
@@ -121,6 +128,10 @@ using (var scope = app.Services.CreateScope())
         scope.ServiceProvider,
         logger,
         1
+    );
+    await CatalogoSeeder.SeedImagenesVehiculosAsync(
+        scope.ServiceProvider,
+        logger
     );
     await CatalogoSeeder.SeedExtrasAsync(
         scope.ServiceProvider,

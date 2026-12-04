@@ -1,29 +1,28 @@
 info:
-  name: Create
+  name: Create400BadRequest
   type: http
-  seq: 10
+  seq: 2
 
 http:
   method: POST
-  url: http://{{host}}:{{port}}/api/vehiculos
+  url: "{{baseUrl}}/api/vehiculos"
   body:
     type: json
     data: |-
       {
-        "matricula": "5687DWD",
+        "matricula": "ABC",
         "marcaId": 4,
-        "modelo": "Passat Variant",
-        "acriss": "FKMD",
+        "modelo": "",
+        "acriss": "ZZZZ",
         "categoria": "Furgoneta",
         "concesionarioId": 1,
-        "color": "Azul",
+        "color": "",
         "combustible": "Diesel",
-        "maletero": 650,
-        "numeroPlazas": 5,
-        "autonomia": 1000,
-        "imagenes": 0,
+        "maletero": -5,
+        "numeroPlazas": 0,
+        "autonomia": 0,
         "estado": "Disponible",
-        "precioPorDia": 55
+        "precioPorDia": 0
       }
   auth: inherit
 

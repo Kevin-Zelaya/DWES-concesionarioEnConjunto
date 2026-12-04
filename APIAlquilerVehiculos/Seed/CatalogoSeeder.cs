@@ -1,6 +1,7 @@
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Imagenes;
 using APIAlquilerVehiculos.Validators.ValueGenerators;
 using Microsoft.EntityFrameworkCore;
 
@@ -188,6 +189,142 @@ public static class CatalogoSeeder
         var db = services.GetRequiredService<AppDbContext>();
 
         await EnsureVehiculosExistAsync(db, logger, concesionarioId);
+    }
+
+    /// <summary>
+    /// Crea álbumes para los vehículos de ejemplo y registra sus imágenes, si están disponibles.
+    /// Los archivos se leen desde Seed/ImagenesVehiculos/{matricula}.
+    /// </summary>
+    public static async Task SeedImagenesVehiculosAsync(
+        IServiceProvider services,
+        ILogger logger)
+    {
+        var db = services.GetRequiredService<AppDbContext>();
+        var environment = services.GetRequiredService<IWebHostEnvironment>();
+        var configuration = services.GetRequiredService<IConfiguration>();
+        var matriculasSeed = new[]
+        {
+            "1234BCD", "2345BCD", "3456BCD", "4567BCD", "5678BCD",
+            "6789BCD", "7890BCD", "8901BCD", "9012BCD"
+        };
+
+        var vehiculos = await db.Vehiculos
+            .Where(v => matriculasSeed.Contains(v.Matricula))
+            .ToListAsync();
+
+        if (vehiculos.Count == 0)
+        {
+            logger.LogInformation("No se encontraron vehículos seed para asociar imágenes.");
+            return;
+        }
+
+        var albumIds = vehiculos
+            .Where(v => v.Imagenes != 0)
+            .Select(v => v.Imagenes)
+            .Distinct()
+            .ToArray();
+        var albums = await db.Albums
+            .Include(a => a.Imagenes)
+            .Where(a => albumIds.Contains(a.Id))
+            .ToDictionaryAsync(a => a.Id);
+        var nuevosAlbums = new List<(Vehiculo Vehiculo, Album Album)>();
+
+        foreach (var vehiculo in vehiculos)
+        {
+            if (vehiculo.Imagenes != 0 && albums.ContainsKey(vehiculo.Imagenes))
+                continue;
+
+            var nuevoAlbum = new Album
+            {
+                Active = true,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+            db.Albums.Add(nuevoAlbum);
+            nuevosAlbums.Add((vehiculo, nuevoAlbum));
+        }
+
+        if (nuevosAlbums.Count > 0)
+        {
+            await db.SaveChangesAsync();
+
+            foreach (var (vehiculo, album) in nuevosAlbums)
+            {
+                vehiculo.Imagenes = album.Id;
+                albums.Add(album.Id, album);
+            }
+
+            await db.SaveChangesAsync();
+        }
+
+        var sourceRoot = Path.Combine(
+            environment.ContentRootPath,
+            "Seed",
+            "ImagenesVehiculos");
+        if (!Directory.Exists(sourceRoot))
+        {
+            logger.LogInformation(
+                "No existe la carpeta de imágenes seed {Carpeta}; se han preparado los álbumes de vehículos.",
+                sourceRoot);
+            return;
+        }
+
+        var webRoot = environment.WebRootPath ?? environment.ContentRootPath;
+        var uploadPath = configuration["Storage:UploadPath"] ?? "uploads";
+        var destinationRoot = Path.Combine(webRoot, uploadPath, "imagenes");
+        var uploadPathUrl = uploadPath.Replace('\\', '/').Trim('/');
+        var extensionesPermitidas = new HashSet<string>(
+            [".jpg", ".jpeg", ".png", ".gif"],
+            StringComparer.OrdinalIgnoreCase);
+        var imagenesNuevas = 0;
+
+        foreach (var vehiculo in vehiculos)
+        {
+            var carpetaVehiculo = Path.Combine(sourceRoot, vehiculo.Matricula);
+            if (!Directory.Exists(carpetaVehiculo))
+                continue;
+
+            var album = albums[vehiculo.Imagenes];
+            foreach (var archivoOrigen in Directory.GetFiles(carpetaVehiculo).Order())
+            {
+                var extension = Path.GetExtension(archivoOrigen);
+                if (!extensionesPermitidas.Contains(extension))
+                {
+                    logger.LogWarning(
+                        "Se omite el archivo seed {Archivo}: extensión no permitida.",
+                        archivoOrigen);
+                    continue;
+                }
+
+                var nombreArchivo = $"{vehiculo.Matricula}_{Path.GetFileName(archivoOrigen)}";
+                var rutaRelativa = $"/{uploadPathUrl}/imagenes/{nombreArchivo}";
+                var rutaDestino = Path.Combine(destinationRoot, nombreArchivo);
+
+                Directory.CreateDirectory(destinationRoot);
+                File.Copy(archivoOrigen, rutaDestino, overwrite: true);
+
+                if (album.Imagenes.Any(i =>
+                        string.Equals(i.FileName, rutaRelativa, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+
+                var ahora = DateTime.UtcNow;
+                album.Imagenes.Add(new Imagen
+                {
+                    FileName = rutaRelativa,
+                    Active = true,
+                    CreatedAt = ahora,
+                    UpdatedAt = ahora
+                });
+                imagenesNuevas++;
+            }
+        }
+
+        if (imagenesNuevas > 0)
+            await db.SaveChangesAsync();
+
+        logger.LogInformation(
+            "Seed de imágenes de vehículos completado: {Cantidad} imágenes nuevas registradas.",
+            imagenesNuevas);
     }
 
     /// <summary>

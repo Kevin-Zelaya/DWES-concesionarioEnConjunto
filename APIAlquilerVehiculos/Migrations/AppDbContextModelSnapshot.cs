@@ -23,6 +23,67 @@ namespace APIAlquilerVehiculos.Migrations
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "btree_gist");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Album", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Albums");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Imagen", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<long?>("AlbumId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlbumId");
+
+                    b.ToTable("Imagenes");
+                });
+
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Marca", b =>
                 {
                     b.Property<long>("Id")
@@ -468,8 +529,7 @@ namespace APIAlquilerVehiculos.Migrations
 
                     b.Property<string>("Matricula")
                         .IsRequired()
-                        .HasMaxLength(7)
-                        .HasColumnType("character varying(7)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Modelo")
                         .IsRequired()
@@ -844,6 +904,13 @@ namespace APIAlquilerVehiculos.Migrations
                     b.ToTable("Recargos");
                 });
 
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Imagen", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Imagenes.Album", null)
+                        .WithMany("Imagenes")
+                        .HasForeignKey("AlbumId");
+                });
+
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Oficina", b =>
                 {
                     b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Trabajador", "Responsable")
@@ -1060,6 +1127,11 @@ namespace APIAlquilerVehiculos.Migrations
                         .IsRequired();
 
                     b.Navigation("Reserva");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Album", b =>
+                {
+                    b.Navigation("Imagenes");
                 });
 
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Reservas.Reserva", b =>

@@ -171,4 +171,12 @@ public interface IReservaRepository
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>Lista de reservas cuyo vehículo todavía no está disponible.</returns>
     Task<List<Reserva>> GetReservasConVehiculoNoDisponibleAsync(DateTime fechaInicio, DateTime fechaFin, CancellationToken ct = default);
+
+    /// <summary>
+    /// Comprueba si un vehículo tiene reservas activas.
+    /// </summary>
+    /// <param name="vehiculo">El vehículo a comprobar.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>True si existen reservas activas; en caso contrario, false.</returns>
+    Task<bool> ExistenReservasActivasAsync(Vehiculo vehiculo, CancellationToken ct = default);
 }
