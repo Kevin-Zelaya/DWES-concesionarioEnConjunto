@@ -161,6 +161,7 @@ public static class UserRoleSeeder {
         {
             db.Oficinas.Add(new Oficina
             {
+                Id = 1,
                 Name = "Oficina Central Leganés",
                 Telefono = "910000000",
                 Horario = "08:00-20:00",

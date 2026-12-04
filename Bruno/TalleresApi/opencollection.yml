@@ -23,6 +23,8 @@ request:
     - name: port
       value: "8080"
       disabled: true
+    - name: baseUrl
+      value: http://{{host}}:{{port}}
 bundled: false
 extensions:
   bruno:

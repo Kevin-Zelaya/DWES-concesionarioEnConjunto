@@ -1,0 +1,35 @@
+info:
+  name: Create409MatriculaDuplicada
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/vehiculos"
+  body:
+    type: json
+    data: |-
+      {
+        "matricula": "1234BCD",
+        "marcaId": 4,
+        "modelo": "Passat Variant",
+        "acriss": "FKMD",
+        "categoria": "Furgoneta",
+        "concesionarioId": 1,
+        "color": "Azul",
+        "combustible": "Diesel",
+        "maletero": 650,
+        "numeroPlazas": 5,
+        "autonomia": 1000,
+        "estado": "Disponible",
+        "precioPorDia": 55,
+        "activo": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

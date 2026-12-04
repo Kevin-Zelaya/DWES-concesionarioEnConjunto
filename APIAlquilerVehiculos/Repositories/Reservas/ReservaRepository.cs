@@ -359,4 +359,19 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             r.FechaDevolucion > fechaInicio)
         .ToListAsync(ct);
 }
+    
+    /// <inheritdoc cref="IReservaRepository.ExistenReservasActivasAsync"/>
+    public async Task<bool> ExistenReservasActivasAsync(Vehiculo vehiculo, CancellationToken ct = default)
+    {
+        return await _context.Reservas
+            .AsNoTracking()
+            .AnyAsync(r =>
+                r.VehiculoId == vehiculo.Id &&
+                (
+                    r.Estado == Estado.Pendiente ||
+                    r.Estado == Estado.Confirmada ||
+                    r.Estado == Estado.EnCurso
+                ),
+                ct);
+    }
 }

@@ -1,0 +1,16 @@
+info:
+  name: GetByMatricula401Unauthorized
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/vehiculos/matricula/1234BCD?recogida=2027-01-15T10:00:00&devolucion=2027-01-18T10:00:00"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

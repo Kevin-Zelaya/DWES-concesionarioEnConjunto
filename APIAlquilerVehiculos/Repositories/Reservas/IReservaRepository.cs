@@ -198,6 +198,7 @@ public interface IReservaRepository
     Task<List<Reserva>> GetReservasPendientesDePagoAsync(CancellationToken ct = default);
 
     /// <summary>
+<<<<<<< HEAD
 /// Obtiene las reservas que se solapan con el intervalo de fechas indicado
 /// para utilizarlas en el cálculo de las estadísticas de ocupación.
 /// </summary>
@@ -209,4 +210,12 @@ Task<List<Reserva>> GetReservasParaEstadisticasAsync(
     DateTime fechaInicio,
     DateTime fechaFin,
     CancellationToken ct = default);
+=======
+    /// Comprueba si un vehículo tiene reservas activas.
+    /// </summary>
+    /// <param name="vehiculo">El vehículo a comprobar.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>True si existen reservas activas; en caso contrario, false.</returns>
+    Task<bool> ExistenReservasActivasAsync(Vehiculo vehiculo, CancellationToken ct = default);
+>>>>>>> 88fb95ae1adcfd33bb8d173e16ffff03f4c21156
 }
