@@ -13,6 +13,7 @@ using APIAlquilerVehiculos.Services.Marcas;
 using APIAlquilerVehiculos.Services.Usuarios;
 using APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
 using APIAlquilerVehiculos.Services.Vehiculo;
+using APIAlquilerVehiculos.Services.Reservas;
 namespace APIAlquilerVehiculos.Infrastructure;
 
 /// <summary>

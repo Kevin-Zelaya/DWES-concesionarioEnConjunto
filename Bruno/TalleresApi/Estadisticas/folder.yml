@@ -4,4 +4,6 @@ info:
   seq: 10
 
 request:
-  auth: inherit
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBhbHF1aWxlci5jb20iLCJqdGkiOiJhZWI1NmUyYi05Zjg1LTQwMTAtYWI4MC1hZmUzZGYyYzBkNzQiLCJpYXQiOjE3OTYzOTI4MTYsInJvbGUiOiJBZG1pbmlzdHJhZG9yIiwibmJmIjoxNzk2MzkyODE2LCJleHAiOjE3OTY0MDAwMTYsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.xpbf7kst1nZOijvaoh9zlIbDUDVIoEh2Jse5jkQP39E

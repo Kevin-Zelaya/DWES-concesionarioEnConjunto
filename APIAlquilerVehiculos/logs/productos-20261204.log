@@ -809,3 +809,131 @@ System.InvalidOperationException: An exception has been raised that is likely du
    at ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 793
    at ReservaBackgroundService.ExecuteAsync(CancellationToken ct) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Services\Background\ReservaBackgroundService.cs:line 21
 >>>>>>> 88fb95ae1adcfd33bb8d173e16ffff03f4c21156
+2026-12-04 14:57:42.801 [INF] Iniciando aplicación...
+2026-12-04 14:57:42.856 [INF] Configurando servicios...
+2026-12-04 14:57:42.857 [INF] Configurando servicios...
+2026-12-04 14:57:42.868 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:57:42.869 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:57:42.870 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:57:42.872 [INF] Configurando la conexión a Redis...
+2026-12-04 14:57:42.965 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:57:42.967 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:57:43.126 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:57:44.895 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:57:44.898 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:57:44.899 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:57:44.900 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:57:45.818 [INF] Todas las marcas seed ya existen.
+2026-12-04 14:57:45.824 [INF] Todas las pólizas seed ya existen.
+2026-12-04 14:57:45.852 [INF] Todos los vehículos seed ya existen.
+2026-12-04 14:57:46.144 [INF] No existe la carpeta de imágenes seed C:\Users\sergi\Desktop\Asignaturas-Daw\Entorno-Servicio\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 14:57:46.149 [INF] Todos los extras seed ya existen.
+2026-12-04 14:57:46.159 [INF] Todos los recargos seed ya existen.
+2026-12-04 14:57:46.417 [INF] Worker de envío de correos iniciado.
+2026-12-04 14:57:46.417 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:57:46.425 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 14:57:46.450 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:57:46.648 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 14:57:46.649 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 14:57:47.205 [WRN] The WebRootPath was not found: C:\Users\sergi\Desktop\Asignaturas-Daw\Entorno-Servicio\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 14:58:01.006 [INF] Usuario 3 ha iniciado sesion
+2026-12-04 14:58:46.426 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:58:46.603 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:59:42.351 [WRN] Credenciales invalidas del usuario
+2026-12-04 14:59:46.441 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:59:46.662 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:59:58.577 [WRN] Credenciales invalidas del usuario
+2026-12-04 15:00:16.057 [INF] Usuario 1 ha iniciado sesion
+2026-12-04 15:00:46.454 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:00:46.687 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:00:51.503 [INF] Usuario 3 ha iniciado sesion
+2026-12-04 15:01:46.475 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:01:46.708 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:02:30.677 [INF] Storage service inicializado en: C:\Users\sergi\Desktop\Asignaturas-Daw\Entorno-Servicio\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\uploads
+2026-12-04 15:02:46.487 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:02:46.737 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:02:51.450 [INF] Buscando usuario 5
+2026-12-04 15:02:51.535 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-12-04 15:03:33.233 [INF] Buscando usuario 5
+2026-12-04 15:03:33.542 [INF] [SERVICE-CREATE] Se han creado 2 líneas correctamente para la reserva 1.
+2026-12-04 15:03:33.687 [INF] Buscando usuario 5
+2026-12-04 15:03:33.707 [INF] [SERVICE-CREATE] Reserva creada correctamente con ID 1 y código 1EUK76.
+2026-12-04 15:03:33.708 [INF] Enviando correo a cliente@alquiler.com | Asunto: 'Actualización de tu reserva 1EUK76' | Intento: 1/3
+2026-12-04 15:03:33.721 [INF] Notificación Reserva - Creada enviada al grupo user-5
+2026-12-04 15:03:36.316 [INF] Correo enviado correctamente a cliente@alquiler.com | Asunto: 'Actualización de tu reserva 1EUK76' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-04 15:03:46.504 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:03:46.815 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:04:46.506 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:04:46.865 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:05:09.391 [INF] Iniciando aplicación...
+2026-12-04 15:05:09.436 [INF] Configurando servicios...
+2026-12-04 15:05:09.437 [INF] Configurando servicios...
+2026-12-04 15:05:09.448 [INF] Configurando servicios en segundo plano...
+2026-12-04 15:05:09.449 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 15:05:09.450 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 15:05:09.452 [INF] Configurando la conexión a Redis...
+2026-12-04 15:05:09.543 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 15:05:09.545 [INF] Configurando la conexión a Cassandra...
+2026-12-04 15:05:09.707 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 15:05:10.292 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 15:05:10.295 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 15:05:10.295 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 15:05:10.296 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 15:05:11.083 [INF] Todas las marcas seed ya existen.
+2026-12-04 15:05:11.088 [INF] Todas las pólizas seed ya existen.
+2026-12-04 15:05:11.110 [INF] Todos los vehículos seed ya existen.
+2026-12-04 15:05:11.271 [INF] No existe la carpeta de imágenes seed C:\Users\sergi\Desktop\Asignaturas-Daw\Entorno-Servicio\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 15:05:11.276 [INF] Todos los extras seed ya existen.
+2026-12-04 15:05:11.282 [INF] Todos los recargos seed ya existen.
+2026-12-04 15:05:11.400 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:05:11.400 [INF] Worker de envío de correos iniciado.
+2026-12-04 15:05:11.403 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:05:11.424 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:05:11.688 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:05:11.690 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 15:05:11.845 [WRN] The WebRootPath was not found: C:\Users\sergi\Desktop\Asignaturas-Daw\Entorno-Servicio\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 15:06:11.409 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:06:11.630 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:06:11.708 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:06:11.882 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:06:11.883 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 15:07:11.423 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:07:11.711 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:07:11.889 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:07:12.002 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:07:12.004 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 15:08:11.442 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:08:11.737 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:08:12.016 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:08:12.302 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:08:12.304 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 15:09:11.469 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:09:11.766 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:09:12.309 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:09:12.432 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:09:12.433 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 15:10:11.471 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:10:11.799 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:10:12.435 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:10:12.561 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:10:12.562 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 15:11:11.486 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:11:11.874 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:11:12.569 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:11:12.665 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:11:12.666 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 15:12:11.487 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:12:11.907 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:12:12.681 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:12:12.913 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:12:12.915 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 15:13:11.504 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:13:11.924 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:13:12.931 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:13:13.015 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:13:13.016 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-04 15:14:11.509 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 15:14:11.945 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 15:14:13.026 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 15:14:13.116 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 15:14:13.117 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.

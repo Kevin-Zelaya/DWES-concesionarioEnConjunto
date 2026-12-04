@@ -50,7 +50,7 @@ public class EstadisticasBackgroundService(
             }
 
             // Esperar hasta la siguiente ejecución.
-            await Task.Delay(TimeSpan.FromHours(24), ct);
+            await Task.Delay(TimeSpan.FromMinutes(1), ct);
         }
     }
 }
