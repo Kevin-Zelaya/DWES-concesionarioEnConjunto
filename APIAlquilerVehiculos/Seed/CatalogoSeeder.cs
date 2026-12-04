@@ -257,7 +257,7 @@ public static class CatalogoSeeder
             await db.SaveChangesAsync();
         }
 
-        var sourceRoot = Path.Combine(
+        var sourceRoot = System.IO.Path.Combine(
             environment.ContentRootPath,
             "Seed",
             "ImagenesVehiculos");
@@ -271,7 +271,7 @@ public static class CatalogoSeeder
 
         var webRoot = environment.WebRootPath ?? environment.ContentRootPath;
         var uploadPath = configuration["Storage:UploadPath"] ?? "uploads";
-        var destinationRoot = Path.Combine(webRoot, uploadPath, "imagenes");
+        var destinationRoot = System.IO.Path.Combine(webRoot, uploadPath, "imagenes");
         var uploadPathUrl = uploadPath.Replace('\\', '/').Trim('/');
         var extensionesPermitidas = new HashSet<string>(
             [".jpg", ".jpeg", ".png", ".gif"],
@@ -280,14 +280,14 @@ public static class CatalogoSeeder
 
         foreach (var vehiculo in vehiculos)
         {
-            var carpetaVehiculo = Path.Combine(sourceRoot, vehiculo.Matricula);
+            var carpetaVehiculo = System.IO.Path.Combine(sourceRoot, vehiculo.Matricula);
             if (!Directory.Exists(carpetaVehiculo))
                 continue;
 
             var album = albums[vehiculo.Imagenes];
             foreach (var archivoOrigen in Directory.GetFiles(carpetaVehiculo).Order())
             {
-                var extension = Path.GetExtension(archivoOrigen);
+                var extension = System.IO.Path.GetExtension(archivoOrigen);
                 if (!extensionesPermitidas.Contains(extension))
                 {
                     logger.LogWarning(
@@ -296,9 +296,9 @@ public static class CatalogoSeeder
                     continue;
                 }
 
-                var nombreArchivo = $"{vehiculo.Matricula}_{Path.GetFileName(archivoOrigen)}";
+                var nombreArchivo = $"{vehiculo.Matricula}_{System.IO.Path.GetFileName(archivoOrigen)}";
                 var rutaRelativa = $"/{uploadPathUrl}/imagenes/{nombreArchivo}";
-                var rutaDestino = Path.Combine(destinationRoot, nombreArchivo);
+                var rutaDestino = System.IO.Path.Combine(destinationRoot, nombreArchivo);
 
                 Directory.CreateDirectory(destinationRoot);
                 File.Copy(archivoOrigen, rutaDestino, overwrite: true);

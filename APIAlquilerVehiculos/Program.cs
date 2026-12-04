@@ -1,4 +1,6 @@
 using System.Text.Json.Serialization;
+using APIAlquilerVehiculos.GraphQL;
+using APIAlquilerVehiculos.GraphQL.Types;
 using APIAlquilerVehiculos.Infrastructure;
 using APIAlquilerVehiculos.Infrastructure.AutenticationJWTAutorization;
 using APIAlquilerVehiculos.Seed;
@@ -7,6 +9,9 @@ using APIAlquilerVehiculos.Services.Auth;
 using APIAlquilerVehiculos.Validators.Auth;
 using FluentValidation;
 using FluentValidation.AspNetCore;
+using HotChocolate;
+using HotChocolate.AspNetCore;
+using HotChocolate.Types;
 using Microsoft.Extensions.Options;
 using Serilog;
 using APIAlquilerVehiculos.Configuration;
@@ -68,6 +73,27 @@ builder.Services
     .AddSignalR();
 
 builder.Services.AddSignalR();
+
+// ======= GraphQL (RF-41: API de administración, solo lectura) ==========
+var graphQLBuilder = builder.Services
+    .AddGraphQLServer()
+    .AddQueryType<Query>()
+    .AddType<VehiculoAdminType>()
+    .AddType<ClienteAdminType>()
+    .AddType<LineaReservaAdminType>()
+    .AddType<PagoAdminType>()
+    .AddType<ReservaAdminType>()
+    .AddType<VehiculoMantenimientoType>()
+    .AddType<FacturacionCategoriaMesType>()
+    .AddAuthorization()
+    .ModifyRequestOptions(options =>
+        options.IncludeExceptionDetails = builder.Environment.IsDevelopment());
+
+// La introspección expone el esquema completo: solo en desarrollo
+if (!builder.Environment.IsDevelopment())
+{
+    graphQLBuilder.DisableIntrospection();
+}
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddFluentValidationAutoValidation();
@@ -167,6 +193,7 @@ if (app.Environment.IsDevelopment())
 // ======= Buscar todos los controladores ==========
 app.MapHub<CocheHubs>("/hubs/coche");
 app.MapControllers();
+app.MapGraphQL();
 
 
 // TODO: Falta vaciar la BD en el caso de Mongo
