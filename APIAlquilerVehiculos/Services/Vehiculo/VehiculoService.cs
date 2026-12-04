@@ -92,7 +92,7 @@ public class VehiculoService : IVehiculoService
         var rest = await _cache.GetTAsync<Models.Vehiculo>(id) ?? await _vehiculosRepository.GetByIdAsync(id);
 
         // Almacenamos en la cache en caso de no ser nulo
-        if (rest != null) await _cache.SetAsync(rest.Id,rest);
+        if (rest != null) await _cache.SetAsync(rest.Id!,rest);
         
         // Devolvemos un erro en caso de no encontrarlo y el vehículo en caso de encontrarlo 
         return rest == null

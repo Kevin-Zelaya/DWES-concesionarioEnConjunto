@@ -13,7 +13,7 @@ namespace APIAlquilerVehiculos.Controlleres;
 [ApiController]
 [Route("api/auth")]
 [SwaggerTag("Gestion de usuarios y Tokens")]
-public class AuthController (IAuthService authService, ILogger<AuthController> logger) : ControllerBase
+public class AuthController (IAuthService authService) : ControllerBase
 {
     // UserManager<User> ==> gestiona CRUD de usuarios (crear, buscar, actualizar, eliminar, gestionar roles)
     // SignInManager<User> ==> gestiona las operaciones de login (verificar contraseña, bloqueo, login externo)

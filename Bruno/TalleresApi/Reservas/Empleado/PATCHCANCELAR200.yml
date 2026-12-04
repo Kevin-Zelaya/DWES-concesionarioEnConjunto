@@ -1,0 +1,16 @@
+info:
+  name: PATCHCANCELAR200
+  type: http
+  seq: 13
+
+http:
+  method: DELETE
+  url: http://{{host}}:{{port}}/api/reservas/WW48R8/cancelar
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

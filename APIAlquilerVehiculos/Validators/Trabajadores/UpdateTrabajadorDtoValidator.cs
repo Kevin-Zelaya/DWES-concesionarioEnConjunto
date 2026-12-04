@@ -27,8 +27,9 @@ public class UpdateTrabajadorDtoValidator : AbstractValidator<UpdateTrabajadorDt
             .MinimumLength(2)
             .MaximumLength(150);
 
-        RuleFor(x => x.Dni!) 
-            .SetValidator(new DniValidator()) 
+        RuleFor(x => x.Dni!)
+            .Must(ValidacionDocumentos.EsDniValido)
+            .WithMessage("El DNI no es válido. Debe tener 8 dígitos y la letra de control correcta.")
             .When(x => !string.IsNullOrWhiteSpace(x.Dni));
         
         RuleFor(x => x.FechaIngreso)
