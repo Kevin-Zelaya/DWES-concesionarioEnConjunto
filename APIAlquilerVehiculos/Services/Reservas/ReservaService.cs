@@ -17,6 +17,9 @@ using APIAlquilerVehiculos.Services.Email;
 using APIAlquilerVehiculos.Services.Usuarios;
 using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Repositories.Pagos;
+using APIAlquilerVehiculos.Entities.Cassandra;
+using APIAlquilerVehiculos.Services.Cassandra;
+using APIAlquilerVehiculos.Models.Reservas;
 
 /// <summary>
 /// Implementación de <see cref="IReservaService"/> para gestionar las reservas.
@@ -823,6 +826,26 @@ public class ReservaService(
 
             // Notificar al cliente por correo electrónico sobre el cambio de estado
             await NotificarByEmailCambioEstadoAsync(reserva, Estado.EnCurso, ct);
+           // Registrar evento de recogida en Cassandra.
+            var evento = new ReservaEvento
+            {
+                EventoId = Guid.NewGuid(),
+                ReservaId = reserva.Id,
+                CodigoReferencia = reserva.CodigoRefencia ?? string.Empty,
+                TipoEvento = "VehiculoRecogido",
+                FechaEvento = DateTime.UtcNow,
+                VehiculoId = reserva.VehiculoId,
+                Modelo = reserva.Vehiculo?.Modelo ?? string.Empty,
+                Categoria = reserva.Vehiculo?.categoria.ToString() ?? string.Empty,
+                Polizas = reserva.Lineas
+                    .Where(l => l.Tipo == TipoLinea.Poliza)
+                    .Select(l => l.Concepto)
+                    .ToList(),
+                FechaRecogida = reserva.FechaRecogida,
+                FechaDevolucion = reserva.FechaDevolucion
+            };
+
+            await _reservaEventoService.RegistrarEventoAsync(evento);
 
             return Result.Success<Reserva, DomainError>(response)
                 .Tap(r => _logger.LogInformation(
@@ -910,11 +933,31 @@ public class ReservaService(
 
             // Notificar al cliente por correo electrónico sobre el cambio de estado
             await NotificarByEmailCambioEstadoAsync(reserva, Estado.Finalizada, ct);
-            return Result.Success<Reserva, DomainError>(response)
-                .Tap(r => _logger.LogInformation(
-                    "[SERVICE-CONFIRMAR-DEVOLUCION] Devolución confirmada correctamente para la reserva {Codigo}.",
-                    r.CodigoRefencia));
-        }
+            // Registrar evento de devolución en Cassandra.
+            var evento = new ReservaEvento
+            {
+                EventoId = Guid.NewGuid(),
+                ReservaId = reserva.Id,
+                CodigoReferencia = reserva.CodigoRefencia ?? string.Empty,
+                TipoEvento = "VehiculoDevuelto",
+                FechaEvento = DateTime.UtcNow,
+                VehiculoId = reserva.VehiculoId,
+                Modelo = reserva.Vehiculo?.Modelo ?? string.Empty,
+                Categoria = reserva.Vehiculo?.categoria.ToString() ?? string.Empty,
+                Polizas = reserva.Lineas
+                    .Where(l => l.Tipo == TipoLinea.Poliza)
+                    .Select(l => l.Concepto)
+                    .ToList(),
+                FechaRecogida = reserva.FechaRecogida,
+                FechaDevolucion = reserva.FechaDevolucion
+            };
+
+            await _reservaEventoService.RegistrarEventoAsync(evento);
+                        return Result.Success<Reserva, DomainError>(response)
+                            .Tap(r => _logger.LogInformation(
+                                "[SERVICE-CONFIRMAR-DEVOLUCION] Devolución confirmada correctamente para la reserva {Codigo}.",
+                                r.CodigoRefencia));
+                    }
         catch (Exception ex)
         {
             _logger.LogError(
@@ -995,6 +1038,26 @@ public class ReservaService(
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
+            // Registrar evento de cancelación en Cassandra.
+            var evento = new ReservaEvento
+            {
+                EventoId = Guid.NewGuid(),
+                ReservaId = reserva.Id,
+                CodigoReferencia = reserva.CodigoRefencia ?? string.Empty,
+                TipoEvento = "ReservaCancelada",
+                FechaEvento = DateTime.UtcNow,
+                VehiculoId = reserva.VehiculoId,
+                Modelo = reserva.Vehiculo?.Modelo ?? string.Empty,
+                Categoria = reserva.Vehiculo?.categoria.ToString() ?? string.Empty,
+                Polizas = reserva.Lineas
+                    .Where(l => l.Tipo == TipoLinea.Poliza)
+                    .Select(l => l.Concepto)
+                    .ToList(),
+                FechaRecogida = reserva.FechaRecogida,
+                FechaDevolucion = reserva.FechaDevolucion
+            };
+
+            await _reservaEventoService.RegistrarEventoAsync(evento);
 
             // Notificar al cliente por correo electrónico sobre la cancelación
             await NotificarByEmailCambioEstadoAsync(reserva, Estado.Cancelada, ct);

@@ -7,7 +7,7 @@ namespace APIAlquilerVehiculos.Controllers;
 /// <summary>
 /// Controlador encargado de gestionar las operaciones relacionadas con las marcas.
 /// </summary>
-[Route("api/marcassss")]
+[Route("api/marcas")]
 [ApiController]
 public class MarcaController(IMarcaService service) : ControllerBase
 {

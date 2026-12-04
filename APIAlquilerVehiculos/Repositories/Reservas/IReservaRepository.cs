@@ -196,4 +196,17 @@ public interface IReservaRepository
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>Lista de reservas pendientes de pago.</returns>
     Task<List<Reserva>> GetReservasPendientesDePagoAsync(CancellationToken ct = default);
+
+    /// <summary>
+/// Obtiene las reservas que se solapan con el intervalo de fechas indicado
+/// para utilizarlas en el cálculo de las estadísticas de ocupación.
+/// </summary>
+/// <param name="fechaInicio">Fecha de inicio del intervalo de búsqueda.</param>
+/// <param name="fechaFin">Fecha de finalización del intervalo de búsqueda.</param>
+/// <param name="ct">Token para cancelar la operación.</param>
+/// <returns>Lista de reservas que se solapan con el intervalo indicado.</returns>
+Task<List<Reserva>> GetReservasParaEstadisticasAsync(
+    DateTime fechaInicio,
+    DateTime fechaFin,
+    CancellationToken ct = default);
 }

@@ -11,13 +11,16 @@ namespace APIAlquilerVehiculos.Services.Cassandra;
 public class ReservaEventoService : IReservaEventoService
 {
     private readonly global::Cassandra.ISession _session;
-    private readonly PreparedStatement _insertStatement;
 
-    public ReservaEventoService(global::Cassandra.ISession session)  
-      {
+    private readonly PreparedStatement _insertReservaStatement;
+    private readonly PreparedStatement _insertDiaStatement;
+
+    public ReservaEventoService(global::Cassandra.ISession session)
+    {
         _session = session;
 
-        _insertStatement = _session.Prepare(@"
+        // Inserta el evento en el historial de una reserva.
+        _insertReservaStatement = _session.Prepare(@"
             INSERT INTO reserva_eventos (
                 reserva_id,
                 fecha_evento,
@@ -33,14 +36,34 @@ public class ReservaEventoService : IReservaEventoService
             )
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
+
+        // Inserta el evento agrupado por día.
+        _insertDiaStatement = _session.Prepare(@"
+            INSERT INTO eventos_por_dia (
+                fecha_dia,
+                fecha_evento,
+                evento_id,
+                reserva_id,
+                codigo_referencia,
+                tipo_evento,
+                vehiculo_id,
+                modelo,
+                categoria,
+                polizas,
+                fecha_recogida,
+                fecha_devolucion
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ");
     }
 
     /// <summary>
-    /// Guarda un evento de reserva en Cassandra.
+    /// Guarda un evento de reserva en las dos tablas de Cassandra.
     /// </summary>
     public async Task RegistrarEventoAsync(ReservaEvento evento)
     {
-        var statement = _insertStatement.Bind(
+        // Primera inserción: historial de la reserva.
+        var reservaStatement = _insertReservaStatement.Bind(
             evento.ReservaId,
             evento.FechaEvento,
             evento.EventoId,
@@ -54,6 +77,30 @@ public class ReservaEventoService : IReservaEventoService
             evento.FechaDevolucion
         );
 
-        await _session.ExecuteAsync(statement);
+        // Obtenemos el día del evento para agruparlo.
+        var fechaDia = new LocalDate(
+            evento.FechaEvento.Year,
+            evento.FechaEvento.Month,
+            evento.FechaEvento.Day
+        );
+
+        // Segunda inserción: eventos agrupados por día.
+        var diaStatement = _insertDiaStatement.Bind(
+            fechaDia,
+            evento.FechaEvento,
+            evento.EventoId,
+            evento.ReservaId,
+            evento.CodigoReferencia,
+            evento.TipoEvento,
+            evento.VehiculoId,
+            evento.Modelo,
+            evento.Categoria,
+            evento.Polizas,
+            evento.FechaRecogida,
+            evento.FechaDevolucion
+        );
+
+        await _session.ExecuteAsync(reservaStatement);
+        await _session.ExecuteAsync(diaStatement);
     }
 }
