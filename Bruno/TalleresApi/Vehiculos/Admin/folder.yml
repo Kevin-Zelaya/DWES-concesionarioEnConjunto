@@ -6,4 +6,4 @@ info:
 request:
   auth:
     type: bearer
-    token: "{{tokenAdmin}}"
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBhbHF1aWxlci5jb20iLCJqdGkiOiI4MmM0YzNjMy1kOThlLTQxY2MtOGQ2ZS03ZWZhNTA3MjMyYWMiLCJpYXQiOjE3OTYzODc1MDEsInJvbGUiOiJBZG1pbmlzdHJhZG9yIiwibmJmIjoxNzk2Mzg3NTAxLCJleHAiOjE3OTYzOTQ3MDEsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.UXhoo_4tnB_XoRcS1zp3lxdS7SZv_nGj-SN5SqYBYq4

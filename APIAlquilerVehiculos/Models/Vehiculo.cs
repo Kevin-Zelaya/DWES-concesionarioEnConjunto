@@ -1,5 +1,6 @@
 ﻿using System;
 using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Imagenes;
 
 namespace APIAlquilerVehiculos.Models;
 
@@ -74,7 +75,8 @@ public class Vehiculo
     /// <summary>
     /// Lista de imágenes asociadas al vehículo.
     /// </summary>
-    public long Imagenes { get; set; }
+    public long AlbumId { get; set; }
+    public Album Album { get; set; } = null!;
     
     /// <summary>
     /// Estado actual del vehículo.

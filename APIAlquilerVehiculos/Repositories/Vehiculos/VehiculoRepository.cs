@@ -23,7 +23,10 @@ public class VehiculoRepository : IVehiculosRepository
     /// <inheritdoc cref="GetAllAsync"/>
     public async Task<List<Vehiculo>> GetAllAsync(CancellationToken ct = default)
     {
-        return await _context.Vehiculos.Where(v=> v.Activo == true ).AsNoTracking().ToListAsync(ct);
+        return await _context.Vehiculos.AsNoTracking().Where(v=> v.Activo == true )
+        .Include(v => v.Album)
+        .ThenInclude(a => a.Imagenes)
+        .ToListAsync(ct);
     }
     
     /// <inheritdoc cref="GetPaginatedVehiculosAsync"/>
@@ -32,7 +35,7 @@ public class VehiculoRepository : IVehiculosRepository
         (int pageNumber, int pageSize, CancellationToken ct = default)
     {
         // Obtener todos los registros disponibles
-        var query = _context.Vehiculos.AsNoTracking().Where(v => v.Activo);
+        var query = _context.Vehiculos.AsNoTracking().Where(v => v.Activo).Include(v => v.Album).ThenInclude(a => a.Imagenes);
 
         // Calcular el total de registros
         int count = await query.CountAsync(ct);
@@ -56,7 +59,10 @@ public class VehiculoRepository : IVehiculosRepository
     /// <inheritdoc cref="GetByIdAsync"/>
     public async Task<Vehiculo?> GetByIdAsync(string id,  CancellationToken ct = default)
     {
-        return await _context.Vehiculos.AsNoTracking().FirstOrDefaultAsync(v => v.Id == id && v.Activo == true,ct);
+        return await _context.Vehiculos.AsNoTracking()
+            .Include(v => v.Album)
+            .ThenInclude(a => a.Imagenes)
+            .FirstOrDefaultAsync(v => v.Id == id && v.Activo == true,ct);
     }
 
     public async Task<List<Vehiculo>> GetByCategoriaAsync(CategoriaEnum categoria, CancellationToken ct = default)

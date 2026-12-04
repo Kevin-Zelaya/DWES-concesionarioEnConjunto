@@ -176,7 +176,7 @@ public class VehiculoService : IVehiculoService
         dto.UltimaRevision ??= exist.UltimaRevision;
         dto.MarcaId ??= exist.MarcaId;
         dto.ConcesionarioId ??= exist.Concesionario_id;
-        dto.Imagenes = exist.Imagenes;
+        dto.Imagenes = exist.AlbumId;
         dto.Categoria ??= exist.categoria;
         
         var vehiculo = VehiculoMapper.ToVehiculo(dto);
@@ -217,7 +217,7 @@ public class VehiculoService : IVehiculoService
         await _cache.RemoveAsync(id);
         
         // Eliminamos el album de imagenes asociado al vehiculo
-        await _imagenRepository.DeleteAlbumAsync(exist.Imagenes);
+        await _imagenRepository.DeleteAlbumAsync(exist.AlbumId);
         
         return UnitResult.Success<DomainError>();
     }
@@ -299,7 +299,7 @@ public class VehiculoService : IVehiculoService
     public async Task<Result<VehiculoResponseDto, DomainError>> AñadirImagen(string id, string imagen, CancellationToken ct = default)
     {
         var vehiculo = await _vehiculosRepository.GetByIdAsync(id, ct);
-        var result = await _imagenRepository.AddImagenAsync(imagen, vehiculo.Imagenes, ct);
+        var result = await _imagenRepository.AddImagenAsync(imagen, vehiculo.AlbumId, ct);
         
         if(result == null)
             return Result.Failure<VehiculoResponseDto, DomainError>(ConflictError.Business("No se pudo añadir la imagen al vehiculo"));
@@ -312,10 +312,10 @@ public class VehiculoService : IVehiculoService
     public async Task<Result<VehiculoResponseDto, DomainError>> BorrarImagen(string id, Guid imagen, CancellationToken ct = default)
     {
         var vehiculo = await _vehiculosRepository.GetByIdAsync(id, ct);
-        if(vehiculo!.Imagenes == null)
+        if(vehiculo!.AlbumId == null)
             return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.FromResource("vehiculo", $"{id}"));
             
-        var result = await _imagenRepository.DeleteImagenAsync(imagen, vehiculo.Imagenes, ct);
+        var result = await _imagenRepository.DeleteImagenAsync(imagen, vehiculo.AlbumId, ct);
         
         if(result)
             return Result.Failure<VehiculoResponseDto, DomainError>(ConflictError.Business("No se pudo eliminar la imagen al vehiculo"));
