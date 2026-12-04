@@ -1,11 +1,13 @@
-﻿namespace APIAlquilerVehiculos.Dtos.Auth;
+﻿using System.Text.Json.Serialization;
+
+namespace APIAlquilerVehiculos.Dtos.Auth;
 
 public record UsuarioResponseDto (
     long Id,
     string Email, 
     string? Telefono,
     string Rol, 
-    long? ClienteId,
-    long? TrabajadorId, 
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? ClienteId,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? TrabajadorId,
     DateTime CreatedAt
 );

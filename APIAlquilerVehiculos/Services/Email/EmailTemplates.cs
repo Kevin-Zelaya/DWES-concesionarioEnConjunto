@@ -40,6 +40,7 @@ public class EmailTemplates
         ReservaNotificationDto reserva => this.NotificacionReserva(reserva),
         ReservaEstadoNotificationDto estado => this.NotificacionReservaEstado(estado),
         ReservaUpdatedNotificationDto updated => this.NotificacionReservaUpdated(updated),
+        RecuperaContrasenaEmailDto contra     => GenerarNuevaContrasena(contra),
         // Cada compañero añade aquí su línea: AltaReservaEmailDto alta => GenerarAltaReserva(alta),
         _ => throw new NotSupportedException($"No hay plantilla definida para el DTO {dto.GetType().Name}")
     };
@@ -109,6 +110,26 @@ public class EmailTemplates
         }
 
         return sb.ToString();
+    }
+    
+    /// <summary>
+    /// Envio de correo eectronico al restablecer la contraseña de usuario
+    /// </summary>
+    /// <param name="dto"></param>
+    /// <returns></returns>
+    private string GenerarNuevaContrasena(RecuperaContrasenaEmailDto dto)
+    {
+        var html = $"""
+                        <p>Estimado/a {dto.NombreCliente},</p>
+                        <p>Su contraseña ha sido restablecida</p>
+                        <p>Si usted no ha originado el restablecimiento, por favor contactenos.</p>
+                        <p>Nueva contraseña: {dto.ContraNueva}</p>
+                        <strong>No la comparta con nadie</strong>
+                        <p>Saludos,</p>
+                        <p>Alquiler de Vehículos</p>
+                    """;
+
+        return CreateBase("Contraseña restablecida", html);
     }
 
     private static string Encode(string? text) => WebUtility.HtmlEncode(text ?? string.Empty);

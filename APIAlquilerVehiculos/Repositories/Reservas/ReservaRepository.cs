@@ -344,6 +344,21 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .Include(r => r.Vehiculo)
             .ToListAsync(ct);
     }
+    public async Task<List<Reserva>> GetReservasParaEstadisticasAsync(
+    DateTime fechaInicio,
+    DateTime fechaFin,
+    CancellationToken ct = default)
+{
+    return await _context.Reservas
+        .AsNoTracking()
+        .Where(r =>
+            r.Estado != Estado.Cancelada &&
+            r.Estado != Estado.Caducada &&
+            r.Estado != Estado.NoPresentado &&
+            r.FechaRecogida < fechaFin &&
+            r.FechaDevolucion > fechaInicio)
+        .ToListAsync(ct);
+}
     
     /// <inheritdoc cref="IReservaRepository.ExistenReservasActivasAsync"/>
     public async Task<bool> ExistenReservasActivasAsync(Vehiculo vehiculo, CancellationToken ct = default)

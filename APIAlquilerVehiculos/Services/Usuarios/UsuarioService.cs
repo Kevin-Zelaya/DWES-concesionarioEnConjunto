@@ -187,5 +187,8 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
 
         return Result.Success<UsuarioDetalleDto, DomainError>(response);
     }
+
+    
+
     
 }
