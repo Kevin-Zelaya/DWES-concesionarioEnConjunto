@@ -413,3 +413,29 @@ System.ArgumentException: Cannot write DateTime with Kind=Unspecified to Postgre
 2026-12-04 13:57:01.494 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
 2026-12-04 14:16:34.943 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
 2026-12-04 14:16:35.747 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:24:18.867 [INF] Iniciando aplicación...
+2026-12-04 14:24:18.912 [INF] Configurando servicios...
+2026-12-04 14:24:18.913 [INF] Configurando servicios...
+2026-12-04 14:24:18.923 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:24:18.924 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:24:18.925 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:24:18.927 [INF] Configurando la conexión a Redis...
+2026-12-04 14:24:19.013 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:24:19.015 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:24:19.182 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:24:19.704 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:24:19.706 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:24:19.707 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:24:19.708 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:24:20.492 [INF] Todas las marcas seed ya existen.
+2026-12-04 14:24:20.497 [INF] Todas las pólizas seed ya existen.
+2026-12-04 14:24:20.520 [INF] Todos los vehículos seed ya existen.
+2026-12-04 14:24:20.526 [INF] Todos los extras seed ya existen.
+2026-12-04 14:24:20.535 [INF] Todos los recargos seed ya existen.
+2026-12-04 14:24:20.620 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:24:20.621 [INF] Worker de envío de correos iniciado.
+2026-12-04 14:24:20.625 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-04 14:24:20.636 [WRN] The WebRootPath was not found: C:\Users\sergi\Desktop\Asignaturas-Daw\Entorno-Servicio\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 14:24:20.646 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:24:20.829 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-04 14:24:20.830 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
