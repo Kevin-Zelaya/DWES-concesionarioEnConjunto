@@ -24,7 +24,7 @@ public static class VehiculoYRelacionadosConfig
                 .OnDelete(DeleteBehavior.Restrict);            // Matrícula única
             entity.HasIndex(v => v.Matricula).IsUnique();
 
-            entity.Property(v => v.Matricula).IsRequired().HasMaxLength(7);
+            entity.Property(v => v.Matricula).IsRequired();
 
             // Código ACRISS
             entity.Property(v => v.Acriss).IsRequired().HasMaxLength(4);

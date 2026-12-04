@@ -9,6 +9,7 @@ using APIAlquilerVehiculos.Services.Trabajadores;
 using Serilog;
 using APIAlquilerVehiculos.Services.Cassandra;
 using APIAlquilerVehiculos.Services.Marcas;
+using APIAlquilerVehiculos.Services.Reservas;
 using APIAlquilerVehiculos.Services.Usuarios;
 using APIAlquilerVehiculos.Services.Vehiculo;
 namespace APIAlquilerVehiculos.Infrastructure;

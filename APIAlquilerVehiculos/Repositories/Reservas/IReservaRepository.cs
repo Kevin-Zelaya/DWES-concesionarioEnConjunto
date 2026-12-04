@@ -196,4 +196,12 @@ public interface IReservaRepository
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>Lista de reservas pendientes de pago.</returns>
     Task<List<Reserva>> GetReservasPendientesDePagoAsync(CancellationToken ct = default);
+
+    /// <summary>
+    /// Comprueba si un vehículo tiene reservas activas.
+    /// </summary>
+    /// <param name="vehiculo">El vehículo a comprobar.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>True si existen reservas activas; en caso contrario, false.</returns>
+    Task<bool> ExistenReservasActivasAsync(Vehiculo vehiculo, CancellationToken ct = default);
 }

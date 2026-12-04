@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
@@ -119,9 +114,15 @@ public class VehiculoRepository : IVehiculosRepository
         var response = await _context.Vehiculos.FirstOrDefaultAsync(v=> v.Id == id && v.Activo == true,ct); 
         if (response == null) return null;
 
-        response.UpdatedAt = DateTime.Now;
+        response.UpdatedAt = DateTime.UtcNow;
         response.Estado = estadoEnum;
-        
+
+        if (estadoEnum == EstadoEnum.Retirado)
+        {
+            response.DeletedAt = DateTime.UtcNow;
+            response.Activo = false;
+        }
+
         _context.Entry(response).CurrentValues.SetValues(response);
         await _context.SaveChangesAsync(ct);
 
@@ -134,6 +135,7 @@ public class VehiculoRepository : IVehiculosRepository
         var objt = await _context.Vehiculos.FirstOrDefaultAsync(v=> v.Id == id && v.Activo == true,ct); 
         if (objt == null) return false;
 
+        objt.Matricula = $"{objt.Matricula}(ELIMINADO)";
         objt.UpdatedAt = DateTime.UtcNow;
         objt.DeletedAt = DateTime.UtcNow;
         objt.Activo = false;
