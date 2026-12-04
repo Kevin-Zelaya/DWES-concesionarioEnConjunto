@@ -68,8 +68,7 @@ public class AuthController (IAuthService authService) : ControllerBase
     /// <summary>
     /// Inicia sesion verificando las credenciales y genera un Token JWT para autenticar futuras peticiones.
     /// </summary>
-    /// [Authorize]
-    [HttpPost("/login/contrasena")]
+    [HttpPost("login/contrasena")]
     [SwaggerOperation(
         Summary = "Recupera la contraseña perdida sustituyendola por otra nueva",
         Description = "Devuelve un mensaje y se envia un email con la nueva contraseña",

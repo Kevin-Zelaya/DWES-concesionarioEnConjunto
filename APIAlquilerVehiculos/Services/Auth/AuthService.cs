@@ -250,15 +250,21 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         // Comprobamos que existe el Email
         if (usuario is null)
         {
-            logger.LogInformation("No existe este email {Email}", email);
+            logger.LogWarning("No existe este email {Email}", email);
             return Result.Failure<string, DomainError>(AuthErrors.EmailNotFound());
         }
         
         var user = await userManager.Users
-            .Include(u => u.Cliente)
-            .Include(u => u.Trabajador)
+            .AsNoTracking().Include(u => u.Cliente)
+            .AsNoTracking().Include(u => u.Trabajador)
             .FirstOrDefaultAsync(u => u.Id == usuario.Id, cancellationToken);
 
+        if(user is null)
+        {
+            logger.LogWarning("No existe este email {Email}", email);
+            return Result.Failure<string, DomainError>(AuthErrors.EmailNotFound());
+        }
+        
         var nombreDestinatario = user?.Cliente?.Nombre
                                  ?? user?.Trabajador?.Nombre
                                  ?? user?.UserName
@@ -288,6 +294,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
             ContraNueva: nuevaContra
         ), cancellationToken);
         
+        logger.LogInformation("Contraseña cambiada del usuario {Email}", email);
         //Devolvemos texto con que infomre al usuario de que se ha enviado un email con nueva contraseña.
         return Result.Success<string, DomainError>("Se ha enviado a tu correo electronico la nueva contraseña");
     }
