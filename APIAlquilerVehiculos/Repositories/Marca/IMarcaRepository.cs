@@ -1,3 +1,4 @@
+
 using APIAlquilerVehiculos.Models;
 
 namespace APIAlquilerVehiculos.Repositories.Marcas;
@@ -23,10 +24,11 @@ public interface IMarcaRepository : ICrudRepository<Marca, long>
         bool HasPreviousPage, bool HasNextPage)>
         GetPaginatedMarcasAsync(
             int pageNumber,
-            int pageSize);
+            int pageSize, CancellationToken ct = default);
 
     /// <summary>
     /// Obtiene una marca por su nombre.
     /// </summary>
-    Task<Marca?> GetByNombreAsync(string nombre);
+    public Task<Marca?> GetByNombreAsync(string nombre, CancellationToken ct = default);
 }
+

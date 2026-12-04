@@ -1,5 +1,8 @@
 using APIAlquilerVehiculos.DTOs.Marcas;
+using APIAlquilerVehiculos.Extensions.Atributos;
+using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Services.Marcas;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace APIAlquilerVehiculos.Controllers;
@@ -20,6 +23,8 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene todas las marcas activas.
     /// </summary>
     [HttpGet]
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     public async Task<IActionResult> GetAll()
     {
         var resultado = await _service.GetAllAsync();
@@ -34,6 +39,8 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene las marcas de forma paginada.
     /// </summary>
     [HttpGet("paginated")]
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     public async Task<IActionResult> GetPaginated(
         [FromQuery] int pageNumber = 1,
         [FromQuery] int pageSize = 10)
@@ -50,6 +57,8 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene una marca por su identificador.
     /// </summary>
     [HttpGet("{id:long}")]
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     public async Task<IActionResult> GetById(long id)
     {
         var resultado = await _service.GetByIdAsync(id);
@@ -64,6 +73,8 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene una marca por su nombre.
     /// </summary>
     [HttpGet("nombre/{nombre}")]
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     public async Task<IActionResult> GetByNombre(string nombre)
     {
         var resultado = await _service.GetByNombreAsync(nombre);
@@ -78,6 +89,8 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Crea una nueva marca.
     /// </summary>
     [HttpPost]
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador}")]
     public async Task<IActionResult> Create([FromBody] CreateMarcaDto dto)
     {
         var resultado = await _service.CreateAsync(dto);
@@ -95,6 +108,8 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Actualiza los datos de una marca existente.
     /// </summary>
     [HttpPut("{id:long}")]
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador}")]
     public async Task<IActionResult> Update(long id, [FromBody] UpdateMarcaDto dto)
     {
         var resultado = await _service.UpdateAsync(id, dto);
@@ -109,6 +124,8 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Elimina lógicamente una marca.
     /// </summary>
     [HttpDelete("{id:long}")]
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador}")]
     public async Task<IActionResult> Delete(long id)
     {
         var resultado = await _service.DeleteAsync(id);

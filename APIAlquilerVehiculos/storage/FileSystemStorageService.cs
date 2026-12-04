@@ -2,6 +2,8 @@ using System.Net;
 using APIAlquilerVehiculos.Errors.Common;
 using CSharpFunctionalExtensions;
 
+namespace APIAlquilerVehiculos.storage;
+
 /// <summary>
 /// Implementación concreta del servicio de almacenamiento de archivos utilizando el sistema de archivos local del servidor.
 /// </summary>
@@ -155,7 +157,7 @@ public class FileSystemStorageService : IStorageService
     /// <summary>
     /// Construye la ruta web relativa para exponer el recurso públicamente.
     /// </summary>
-     public string GetRelativePath(string filename, string folder = "productos")
+    public string GetRelativePath(string filename, string folder = "productos")
     {
         return $"/{_uploadPath}/{folder}/{filename}";
     }

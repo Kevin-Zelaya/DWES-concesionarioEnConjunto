@@ -1,0 +1,34 @@
+info:
+  name: Create400BadRequest
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/vehiculos"
+  body:
+    type: json
+    data: |-
+      {
+        "matricula": "ABC",
+        "marcaId": 4,
+        "modelo": "",
+        "acriss": "ZZZZ",
+        "categoria": "Furgoneta",
+        "concesionarioId": 1,
+        "color": "",
+        "combustible": "Diesel",
+        "maletero": -5,
+        "numeroPlazas": 0,
+        "autonomia": 0,
+        "estado": "Disponible",
+        "precioPorDia": 0
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

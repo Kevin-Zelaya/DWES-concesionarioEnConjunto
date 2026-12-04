@@ -10,9 +10,14 @@ using APIAlquilerVehiculos.Services.Trabajadores;
 using Serilog;
 using APIAlquilerVehiculos.Services.Cassandra;
 using APIAlquilerVehiculos.Services.Marcas;
+using APIAlquilerVehiculos.Services.Reservas;
 using APIAlquilerVehiculos.Services.Usuarios;
+using APIAlquilerVehiculos.Services.Vehiculo;
 namespace APIAlquilerVehiculos.Infrastructure;
 
+/// <summary>
+/// Clase de cracion de instancias para servicios
+/// </summary>
 public static class ServiceConfig
 {
     public static IServiceCollection AddServices(
@@ -53,6 +58,8 @@ public static class ServiceConfig
         services.AddScoped<EmailTemplates>();
         services.AddScoped<IMarcaService, MarcaService>();
         services.AddScoped<IAdminGraphQLService, AdminGraphQLService>();
+        //vehiculos
+        services.AddScoped<IVehiculoService, VehiculoService>();
         return services;
     }
 }
