@@ -1,5 +1,6 @@
 using APIAlquilerVehiculos.Configuration;
 using APIAlquilerVehiculos.Services;
+using APIAlquilerVehiculos.Services.Admin;
 using APIAlquilerVehiculos.Services.Auth;
 using APIAlquilerVehiculos.Services.Clientes;
 using APIAlquilerVehiculos.Services.Email;
@@ -56,6 +57,7 @@ public static class ServiceConfig
         services.AddSingleton<IReservaEventoService, ReservaEventoService>();
         services.AddScoped<EmailTemplates>();
         services.AddScoped<IMarcaService, MarcaService>();
+        services.AddScoped<IAdminGraphQLService, AdminGraphQLService>();
         //vehiculos
         services.AddScoped<IVehiculoService, VehiculoService>();
         return services;
