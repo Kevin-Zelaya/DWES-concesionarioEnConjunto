@@ -63,6 +63,8 @@ public sealed record UnauthorizedError(string Message, HttpStatusCode StatusCode
 {
     public static UnauthorizedError InvalidCredentials() => new("Credenciales inválidas", HttpStatusCode.Unauthorized);
     
+    public static UnauthorizedError InvalidPassword() => new("Credenciales inválidas. ¿Te has olvidado de la contraseña? visita api/auth/login/contrasena para recuperarla", HttpStatusCode.Unauthorized);
+    
     public static UnauthorizedError InactiveAccount() => new("La cuenta de usuario se encuentra desactivada", HttpStatusCode.Unauthorized);
 }
 

@@ -24,6 +24,9 @@ public static class AuthErrors
     // 401 Unauthorized
     public static UnauthorizedError InvalidCredentials() =>
         UnauthorizedError.InvalidCredentials();
+    
+    public static UnauthorizedError InvalidPassword() =>
+        UnauthorizedError.InvalidPassword();
 
     public static UnauthorizedError InactiveAccount() =>
         UnauthorizedError.InactiveAccount();

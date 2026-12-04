@@ -42,6 +42,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
     /// <returns>Devuelve los datos del cliente sin la contraseña</returns>
    public async Task<Result<UsuarioResponseDto, DomainError>> SignupAsync(SignupDto request, CancellationToken cancellationToken)
     {
+        var emailMejor = request.Email.Trim().ToLowerInvariant();
         // Ejecutamos FluentValidation
         var validationResult = await validatorSignupAsync.ValidateAsync(request, cancellationToken);
         if (!validationResult.IsValid)
@@ -67,11 +68,11 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         }
         
         // Comprobamos que no existe otro Email identico
-        if (await userManager.FindByEmailAsync(request.Email) is not null)
+        if (await userManager.FindByEmailAsync(emailMejor) is not null)
         {
-            logger.LogInformation("Email duplicado: {Email}", request.Email);
+            logger.LogInformation("Email duplicado: {Email}", emailMejor);
             return Result.Failure<UsuarioResponseDto, DomainError>(
-                AuthErrors.DuplicateEmail(request.Email)
+                AuthErrors.DuplicateEmail(emailMejor)
             );
         }
         
@@ -81,8 +82,8 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         {
             var user = new Usuario
             {
-                UserName = request.Email,
-                Email = request.Email,
+                UserName = emailMejor,
+                Email = emailMejor,
                 PhoneNumber = request.Telefono,
                 CreatedAt = DateTime.UtcNow
             };
@@ -93,8 +94,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
                 await transaction.RollbackAsync(cancellationToken);
                 var erroresIdentity = result.Errors.Select(e => e.Description).ToList();
                 logger.LogWarning("Error de registro de Cliente");
-                return Result.Failure<UsuarioResponseDto, DomainError>(
-                    AuthErrors.IdentityError(erroresIdentity)
+                return Result.Failure<UsuarioResponseDto, DomainError>(AuthErrors.IdentityError(erroresIdentity)
                 );
             }
 
@@ -129,7 +129,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
 
             logger.LogInformation("Cliente {ClienteId} y Usuario {UserId} registrados correctamente", cliente.Id, user.Id);
 
-            return Result.Success<UsuarioResponseDto, DomainError>(new UsuarioResponseDto(
+            var newCliente = new UsuarioResponseDto(
                 Id: user.Id,
                 Email: user.Email ?? string.Empty,
                 Telefono: user.PhoneNumber ?? string.Empty,
@@ -137,7 +137,32 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
                 ClienteId: cliente.Id,
                 TrabajadorId: null,
                 CreatedAt: user.CreatedAt
-            ));
+            );
+
+            var email = user.Email;
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                logger.LogError("Error inesperado durante el registro del cliente {UserId}: Email vacío", user.Id);
+                return Result.Failure<UsuarioResponseDto, DomainError>(
+                    AuthErrors.ErrorServer("Error interno: Email no cargado"));
+            }
+                
+            try
+            {
+                // Enviar correo de bienvenida al nuevo cliente
+                await notificationEmail.EnviarAsync(new NuevoClienteDto(
+                    EmailDestino: email,
+                    NombreCliente: cliente.Nombre
+                ), cancellationToken);
+
+                logger.LogInformation("Correo de bienvenida enviado a {Email}", user.Email);
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "El usuario {UserId} se registró, pero falló el envío del correo a {Email}", user.Id, user.Email);
+            }
+
+            return Result.Success<UsuarioResponseDto, DomainError>(newCliente);
         }
         catch (Exception ex)
         {
@@ -188,10 +213,10 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         if (!result.Succeeded)
         {
             logger.LogWarning("Contraseña incorrecta del usuario {UserId}", user.Id);
-            logger.LogWarning("¿Te has olvidado de la contraseña? visita api/auth/contrasena para recuperarla");
-            return Result.Failure<AuthResponseDto, DomainError>(AuthErrors.InvalidCredentials());
+            logger.LogWarning("Restablcer contraseña en api/auth/login/contrasena");
+            return Result.Failure<AuthResponseDto, DomainError>(AuthErrors.InvalidPassword());
         }
-        
+
         var rolPrincipal = roles.FirstOrDefault() ?? Roles.Cliente;
 
         var claims = new List<Claim>
@@ -243,6 +268,12 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         return Result.Success<AuthResponseDto, DomainError>(new AuthResponseDto(tokenString, expiresAt, usuarioDto));
     }
     
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="request"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
     public async Task<Result<string, DomainError>> RecuperarContrasena(RecuperarContrasenaDto request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim();
