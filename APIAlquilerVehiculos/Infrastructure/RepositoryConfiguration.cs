@@ -1,4 +1,5 @@
 using APIAlquilerVehiculos.Repositories.Clientes;
+using APIAlquilerVehiculos.Repositories.ImagenRepository;
 using APIAlquilerVehiculos.Repositories.Pagos;
 using APIAlquilerVehiculos.Repositories.Taller;
 using APIAlquilerVehiculos.Repositories.Trabajadores;
@@ -31,6 +32,7 @@ public static class RepositoryConfiguration
         services.AddScoped<IVehiculosRepository, VehiculoRepository>();
         services.AddScoped<IParteRepository, ParteRepository>();
         services.AddScoped<IMarcaRepository, MarcaRepository>();
+        services.AddScoped<IImagenRepository, ImagenRepository>();
         return services;
     }
 }

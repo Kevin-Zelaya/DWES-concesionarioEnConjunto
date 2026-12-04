@@ -1,16 +1,16 @@
 info:
-  name: Create AlreadyExist
+  name: Create409MatriculaDuplicada
   type: http
-  seq: 11
+  seq: 3
 
 http:
   method: POST
-  url: http://{{host}}:{{port}}/api/vehiculos
+  url: "{{baseUrl}}/api/vehiculos"
   body:
     type: json
     data: |-
       {
-        "matricula": "5687DWD",
+        "matricula": "1234BCD",
         "marcaId": 4,
         "modelo": "Passat Variant",
         "acriss": "FKMD",
@@ -21,9 +21,9 @@ http:
         "maletero": 650,
         "numeroPlazas": 5,
         "autonomia": 1000,
-        "imagenes": 0,
         "estado": "Disponible",
-        "precioPorDia": 55
+        "precioPorDia": 55,
+        "activo": true
       }
   auth: inherit
 

@@ -1,11 +1,15 @@
 info:
-  name: Delete NonExist
+  name: UpdateEstado200Ok
   type: http
-  seq: 7
+  seq: 8
 
 http:
-  method: DELETE
-  url: http://{{host}}:{{port}}/api/vehiculos/4rKda4zf_l6
+  method: PUT
+  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}/EnMantenimiento"
+  body:
+    type: json
+    data: |-
+      {}
   auth: inherit
 
 settings:
