@@ -1,3 +1,5 @@
+using APIAlquilerVehiculos.Models.Usuarios;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 
@@ -5,16 +7,26 @@ using Swashbuckle.AspNetCore.Annotations;
 /// Controlador encargado de gestionar los recargos.
 /// </summary>
 [ApiController]
-[Route("api/[controller]")]
-public class RecargoController(IRecargoService _service) : ControllerBase
+[Route("api/recargos")]
+public class RecargoController(
+    IRecargoService _service
+) : ControllerBase
 {
-    /// <summary>
-    /// Obtiene todos los recargos activos.
-    /// </summary>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Listado de recargos.</returns>
+    // =========================================================
+    // READ
+    // =========================================================
+
     [HttpGet]
-    public async Task<ActionResult<List<RecargoResponseDto>>> GetAll(CancellationToken ct)
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable},{Roles.Administrador}")]
+    [SwaggerOperation(
+        Summary = "Obtener todos los recargos",
+        Description = "Devuelve el listado de todos los recargos activos."
+    )]
+    [SwaggerResponse(200, "Listado de recargos obtenido correctamente.", typeof(List<RecargoResponseDto>))]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar los recargos.")]
+    public async Task<ActionResult<List<RecargoResponseDto>>> GetAll(
+        CancellationToken ct)
     {
         var response = await _service.GetAllAsync(ct);
 
@@ -23,14 +35,20 @@ public class RecargoController(IRecargoService _service) : ControllerBase
             : response.Error.ToHttpResult<List<RecargoResponseDto>>();
     }
 
-    /// <summary>
-    /// Obtiene un recargo por su identificador.
-    /// </summary>
-    /// <param name="id">Identificador del recargo.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Recargo encontrado.</returns>
     [HttpGet("{id:long}")]
-    public async Task<ActionResult<RecargoResponseDto>> GetById([SwaggerParameter("Identificador del recargo.")] long id, CancellationToken ct)
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable},{Roles.Administrador}")]
+    [SwaggerOperation(
+        Summary = "Obtener un recargo por identificador",
+        Description = "Devuelve los datos de un recargo a partir de su identificador."
+    )]
+    [SwaggerResponse(200, "Recargo encontrado correctamente.", typeof(RecargoResponseDto))]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar este recargo.")]
+    [SwaggerResponse(404, "No se ha encontrado el recargo.")]
+    public async Task<ActionResult<RecargoResponseDto>> GetById(
+        [SwaggerParameter("Identificador del recargo.")]
+        long id,
+        CancellationToken ct)
     {
         var response = await _service.GetByIdAsync(id, ct);
 
@@ -39,14 +57,24 @@ public class RecargoController(IRecargoService _service) : ControllerBase
             : response.Error.ToHttpResult<RecargoResponseDto>();
     }
 
-    /// <summary>
-    /// Crea un nuevo recargo.
-    /// </summary>
-    /// <param name="request">Datos del recargo que se desea crear.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Recargo creado.</returns>
+    // =========================================================
+    // CREATE
+    // =========================================================
+
     [HttpPost]
-    public async Task<ActionResult<RecargoResponseDto>> Create([FromBody] RecargoCreateRequestDto request, CancellationToken ct)
+    [Authorize(Roles = Roles.Administrador)]
+    [SwaggerOperation(
+        Summary = "Crear un recargo",
+        Description = "Registra un nuevo recargo en el sistema."
+    )]
+    [SwaggerResponse(201, "Recargo creado correctamente.", typeof(RecargoResponseDto))]
+    [SwaggerResponse(400, "Los datos proporcionados no son válidos.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para crear recargos.")]
+    [SwaggerResponse(409, "Ya existe un recargo con los datos proporcionados.")]
+    public async Task<ActionResult<RecargoResponseDto>> Create(
+        [FromBody] RecargoCreateRequestDto request,
+        CancellationToken ct)
     {
         var response = await _service.CreateAsync(request, ct);
 
@@ -55,15 +83,27 @@ public class RecargoController(IRecargoService _service) : ControllerBase
             : response.Error.ToHttpResult<RecargoResponseDto>();
     }
 
-    /// <summary>
-    /// Actualiza los datos de un recargo.
-    /// </summary>
-    /// <param name="id">Identificador del recargo.</param>
-    /// <param name="request">Nuevos datos del recargo.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Recargo actualizado.</returns>
+    // =========================================================
+    // UPDATE
+    // =========================================================
+
     [HttpPut("{id:long}")]
-    public async Task<ActionResult<RecargoResponseDto>> Update([SwaggerParameter("Identificador del recargo.")] long id, [FromBody] RecargoUpdateRequestDto request, CancellationToken ct)
+    [Authorize(Roles = Roles.Administrador)]
+    [SwaggerOperation(
+        Summary = "Actualizar un recargo",
+        Description = "Actualiza los datos de un recargo existente."
+    )]
+    [SwaggerResponse(200, "Recargo actualizado correctamente.", typeof(RecargoResponseDto))]
+    [SwaggerResponse(400, "Los datos proporcionados no son válidos.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para actualizar recargos.")]
+    [SwaggerResponse(404, "No se ha encontrado el recargo.")]
+    [SwaggerResponse(409, "No se ha podido actualizar el recargo por un conflicto.")]
+    public async Task<ActionResult<RecargoResponseDto>> Update(
+        [SwaggerParameter("Identificador del recargo.")]
+        long id,
+        [FromBody] RecargoUpdateRequestDto request,
+        CancellationToken ct)
     {
         var response = await _service.UpdateAsync(id, request, ct);
 
@@ -72,14 +112,24 @@ public class RecargoController(IRecargoService _service) : ControllerBase
             : response.Error.ToHttpResult<RecargoResponseDto>();
     }
 
-    /// <summary>
-    /// Desactiva un recargo mediante una baja lógica.
-    /// </summary>
-    /// <param name="id">Identificador del recargo.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Confirmación de la operación.</returns>
+    // =========================================================
+    // DELETE
+    // =========================================================
+
     [HttpDelete("{id:long}")]
-    public async Task<ActionResult<bool>> Delete([SwaggerParameter("Identificador del recargo.")] long id, CancellationToken ct)
+    [Authorize(Roles = Roles.Administrador)]
+    [SwaggerOperation(
+        Summary = "Desactivar un recargo",
+        Description = "Realiza una baja lógica de un recargo mediante su identificador."
+    )]
+    [SwaggerResponse(204, "Recargo desactivado correctamente.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para desactivar recargos.")]
+    [SwaggerResponse(404, "No se ha encontrado el recargo.")]
+    public async Task<ActionResult<bool>> Delete(
+        [SwaggerParameter("Identificador del recargo.")]
+        long id,
+        CancellationToken ct)
     {
         var response = await _service.DeleteAsync(id, ct);
 

@@ -1,3 +1,5 @@
+using APIAlquilerVehiculos.Models.Usuarios;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 
@@ -5,16 +7,26 @@ using Swashbuckle.AspNetCore.Annotations;
 /// Controlador encargado de gestionar las pólizas.
 /// </summary>
 [ApiController]
-[Route("api/[controller]")]
-public class PolizaController(IPolizaService _service) : ControllerBase
+[Route("api/polizas")]
+public class PolizaController(
+    IPolizaService _service
+) : ControllerBase
 {
-    /// <summary>
-    /// Obtiene todas las pólizas activas.
-    /// </summary>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Listado de pólizas.</returns>
+    // =========================================================
+    // READ
+    // =========================================================
+
     [HttpGet]
-    public async Task<ActionResult<List<PolizaResponseDto>>> GetAll(CancellationToken ct)
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable},{Roles.Administrador}")]
+    [SwaggerOperation(
+        Summary = "Obtener todas las pólizas",
+        Description = "Devuelve el listado de todas las pólizas activas."
+    )]
+    [SwaggerResponse(200, "Listado de pólizas obtenido correctamente.", typeof(List<PolizaResponseDto>))]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar las pólizas.")]
+    public async Task<ActionResult<List<PolizaResponseDto>>> GetAll(
+        CancellationToken ct)
     {
         var response = await _service.GetAllAsync(ct);
 
@@ -23,13 +35,16 @@ public class PolizaController(IPolizaService _service) : ControllerBase
             : response.Error.ToHttpResult<List<PolizaResponseDto>>();
     }
 
-    /// <summary>
-    /// Obtiene una póliza por su identificador.
-    /// </summary>
-    /// <param name="id">Identificador de la póliza.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Póliza encontrada.</returns>
     [HttpGet("{id:long}")]
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable},{Roles.Administrador}")]
+    [SwaggerOperation(
+        Summary = "Obtener una póliza por identificador",
+        Description = "Devuelve los datos de una póliza a partir de su identificador."
+    )]
+    [SwaggerResponse(200, "Póliza encontrada correctamente.", typeof(PolizaResponseDto))]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar esta póliza.")]
+    [SwaggerResponse(404, "No se ha encontrado la póliza.")]
     public async Task<ActionResult<PolizaResponseDto>> GetById(
         [SwaggerParameter("Identificador de la póliza.")]
         long id,
@@ -42,13 +57,21 @@ public class PolizaController(IPolizaService _service) : ControllerBase
             : response.Error.ToHttpResult<PolizaResponseDto>();
     }
 
-    /// <summary>
-    /// Crea una nueva póliza.
-    /// </summary>
-    /// <param name="request">Datos de la póliza que se desea crear.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Póliza creada.</returns>
+    // =========================================================
+    // CREATE
+    // =========================================================
+
     [HttpPost]
+    [Authorize(Roles = Roles.Administrador)]
+    [SwaggerOperation(
+        Summary = "Crear una póliza",
+        Description = "Registra una nueva póliza en el sistema."
+    )]
+    [SwaggerResponse(201, "Póliza creada correctamente.", typeof(PolizaResponseDto))]
+    [SwaggerResponse(400, "Los datos proporcionados no son válidos.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para crear pólizas.")]
+    [SwaggerResponse(409, "Ya existe una póliza con los datos proporcionados.")]
     public async Task<ActionResult<PolizaResponseDto>> Create(
         [FromBody] PolizaCreateRequestDto request,
         CancellationToken ct)
@@ -60,14 +83,22 @@ public class PolizaController(IPolizaService _service) : ControllerBase
             : response.Error.ToHttpResult<PolizaResponseDto>();
     }
 
-    /// <summary>
-    /// Actualiza los datos de una póliza.
-    /// </summary>
-    /// <param name="id">Identificador de la póliza.</param>
-    /// <param name="request">Nuevos datos de la póliza.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Póliza actualizada.</returns>
+    // =========================================================
+    // UPDATE
+    // =========================================================
+
     [HttpPut("{id:long}")]
+    [Authorize(Roles = Roles.Administrador)]
+    [SwaggerOperation(
+        Summary = "Actualizar una póliza",
+        Description = "Actualiza los datos de una póliza existente."
+    )]
+    [SwaggerResponse(200, "Póliza actualizada correctamente.", typeof(PolizaResponseDto))]
+    [SwaggerResponse(400, "Los datos proporcionados no son válidos.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para actualizar pólizas.")]
+    [SwaggerResponse(404, "No se ha encontrado la póliza.")]
+    [SwaggerResponse(409, "No se ha podido actualizar la póliza por un conflicto.")]
     public async Task<ActionResult<PolizaResponseDto>> Update(
         [SwaggerParameter("Identificador de la póliza.")]
         long id,
@@ -81,13 +112,20 @@ public class PolizaController(IPolizaService _service) : ControllerBase
             : response.Error.ToHttpResult<PolizaResponseDto>();
     }
 
-    /// <summary>
-    /// Desactiva una póliza mediante una baja lógica.
-    /// </summary>
-    /// <param name="id">Identificador de la póliza.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Confirmación de la operación.</returns>
+    // =========================================================
+    // DELETE
+    // =========================================================
+
     [HttpDelete("{id:long}")]
+    [Authorize(Roles = Roles.Administrador)]
+    [SwaggerOperation(
+        Summary = "Desactivar una póliza",
+        Description = "Realiza una baja lógica de una póliza mediante su identificador."
+    )]
+    [SwaggerResponse(204, "Póliza desactivada correctamente.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para desactivar pólizas.")]
+    [SwaggerResponse(404, "No se ha encontrado la póliza.")]
     public async Task<ActionResult<bool>> Delete(
         [SwaggerParameter("Identificador de la póliza.")]
         long id,

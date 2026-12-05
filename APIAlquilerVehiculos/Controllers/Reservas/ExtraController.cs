@@ -1,3 +1,5 @@
+using APIAlquilerVehiculos.Models.Usuarios;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 
@@ -5,16 +7,26 @@ using Swashbuckle.AspNetCore.Annotations;
 /// Controlador encargado de gestionar los extras.
 /// </summary>
 [ApiController]
-[Route("api/[controller]")]
-public class ExtraController(IExtraService _service) : ControllerBase
+[Route("api/extras")]
+public class ExtraController(
+    IExtraService _service
+) : ControllerBase
 {
-    /// <summary>
-    /// Obtiene todos los extras activos.
-    /// </summary>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Listado de extras.</returns>
+    // =========================================================
+    // READ
+    // =========================================================
+
     [HttpGet]
-    public async Task<ActionResult<List<ExtraResponseDto>>> GetAll(CancellationToken ct)
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable},{Roles.Administrador}")]
+    [SwaggerOperation(
+        Summary = "Obtener todos los extras",
+        Description = "Devuelve el listado de todos los extras activos."
+    )]
+    [SwaggerResponse(200, "Listado de extras obtenido correctamente.", typeof(List<ExtraResponseDto>))]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar los extras.")]
+    public async Task<ActionResult<List<ExtraResponseDto>>> GetAll(
+        CancellationToken ct)
     {
         var response = await _service.GetAllAsync(ct);
 
@@ -23,13 +35,16 @@ public class ExtraController(IExtraService _service) : ControllerBase
             : response.Error.ToHttpResult<List<ExtraResponseDto>>();
     }
 
-    /// <summary>
-    /// Obtiene un extra por su identificador.
-    /// </summary>
-    /// <param name="id">Identificador del extra.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Extra encontrado.</returns>
     [HttpGet("{id:long}")]
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable},{Roles.Administrador}")]
+    [SwaggerOperation(
+        Summary = "Obtener un extra por identificador",
+        Description = "Devuelve los datos de un extra a partir de su identificador."
+    )]
+    [SwaggerResponse(200, "Extra encontrado correctamente.", typeof(ExtraResponseDto))]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar este extra.")]
+    [SwaggerResponse(404, "No se ha encontrado el extra.")]
     public async Task<ActionResult<ExtraResponseDto>> GetById(
         [SwaggerParameter("Identificador del extra.")]
         long id,
@@ -42,13 +57,21 @@ public class ExtraController(IExtraService _service) : ControllerBase
             : response.Error.ToHttpResult<ExtraResponseDto>();
     }
 
-    /// <summary>
-    /// Crea un nuevo extra.
-    /// </summary>
-    /// <param name="request">Datos del extra que se desea crear.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Extra creado.</returns>
+    // =========================================================
+    // CREATE
+    // =========================================================
+
     [HttpPost]
+    [Authorize(Roles = Roles.Administrador)]
+    [SwaggerOperation(
+        Summary = "Crear un extra",
+        Description = "Registra un nuevo extra en el sistema."
+    )]
+    [SwaggerResponse(201, "Extra creado correctamente.", typeof(ExtraResponseDto))]
+    [SwaggerResponse(400, "Los datos proporcionados no son válidos.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para crear extras.")]
+    [SwaggerResponse(409, "Ya existe un extra con los datos proporcionados.")]
     public async Task<ActionResult<ExtraResponseDto>> Create(
         [FromBody] ExtraCreateRequestDto request,
         CancellationToken ct)
@@ -60,14 +83,22 @@ public class ExtraController(IExtraService _service) : ControllerBase
             : response.Error.ToHttpResult<ExtraResponseDto>();
     }
 
-    /// <summary>
-    /// Actualiza los datos de un extra.
-    /// </summary>
-    /// <param name="id">Identificador del extra.</param>
-    /// <param name="request">Nuevos datos del extra.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Extra actualizado.</returns>
+    // =========================================================
+    // UPDATE
+    // =========================================================
+
     [HttpPut("{id:long}")]
+    [Authorize(Roles = Roles.Administrador)]
+    [SwaggerOperation(
+        Summary = "Actualizar un extra",
+        Description = "Actualiza los datos de un extra existente."
+    )]
+    [SwaggerResponse(200, "Extra actualizado correctamente.", typeof(ExtraResponseDto))]
+    [SwaggerResponse(400, "Los datos proporcionados no son válidos.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para actualizar extras.")]
+    [SwaggerResponse(404, "No se ha encontrado el extra.")]
+    [SwaggerResponse(409, "No se ha podido actualizar el extra por un conflicto.")]
     public async Task<ActionResult<ExtraResponseDto>> Update(
         [SwaggerParameter("Identificador del extra.")]
         long id,
@@ -81,13 +112,20 @@ public class ExtraController(IExtraService _service) : ControllerBase
             : response.Error.ToHttpResult<ExtraResponseDto>();
     }
 
-    /// <summary>
-    /// Desactiva un extra mediante una baja lógica.
-    /// </summary>
-    /// <param name="id">Identificador del extra.</param>
-    /// <param name="ct">Token para cancelar la operación.</param>
-    /// <returns>Confirmación de la operación.</returns>
+    // =========================================================
+    // DELETE
+    // =========================================================
+
     [HttpDelete("{id:long}")]
+    [Authorize(Roles = Roles.Administrador)]
+    [SwaggerOperation(
+        Summary = "Desactivar un extra",
+        Description = "Realiza una baja lógica de un extra mediante su identificador."
+    )]
+    [SwaggerResponse(204, "Extra desactivado correctamente.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para desactivar extras.")]
+    [SwaggerResponse(404, "No se ha encontrado el extra.")]
     public async Task<ActionResult<bool>> Delete(
         [SwaggerParameter("Identificador del extra.")]
         long id,
