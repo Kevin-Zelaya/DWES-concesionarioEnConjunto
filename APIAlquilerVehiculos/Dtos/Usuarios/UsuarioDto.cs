@@ -60,5 +60,8 @@ public record UsuarioDetalleDto
     DateTime CreatedAt,
     
     [property: SwaggerSchema(Description = "Fecha de registro en formato UTC de modificacón del usuario", Format = "DateTime")]
-    DateTime? UpdatedAt
+    DateTime? UpdatedAt,
+    
+    [property: SwaggerSchema(Description = "Fecha de registro en formato UTC de eliminación del usuario", Format = "DateTime" , Nullable = true)]
+    DateTime? DeletedAt
 );

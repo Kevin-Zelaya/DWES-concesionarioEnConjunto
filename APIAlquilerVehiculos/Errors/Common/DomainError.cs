@@ -54,6 +54,10 @@ public sealed record ValidationError(string Message, IDictionary<string, string[
     
     public static ValidationError Create(string message, IDictionary<string, string[]>? errors = null) =>
         new(message, errors ?? new Dictionary<string, string[]>());
+    
+    public static ValidationError Passwords(IDictionary<string, string[]> errors) =>
+        new("Errores de validación de contraseñas", errors);
+
 }
 
 /// <summary>

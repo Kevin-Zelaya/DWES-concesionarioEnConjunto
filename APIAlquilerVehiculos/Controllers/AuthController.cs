@@ -97,7 +97,7 @@ public class AuthController (IAuthService authService) : ControllerBase
         Summary = "Perfil de datos del usuario",
         Description = "Devuelve el usuario autenticado actual",
         OperationId = "GetCurrent",
-        Tags = new[] { "User" }
+        Tags = new[] { "Usuarios" }
     )]
     [SwaggerResponse(200, "Datos del usuario y fecha de creación y de inicio de sesión", typeof(UsuarioResponseDto))]
     [SwaggerResponse(404, "Usuario no encontrado")]
@@ -109,5 +109,29 @@ public class AuthController (IAuthService authService) : ControllerBase
         return result.IsSuccess
             ? Ok(result.Value)
             : NotFound(result.Error);
+    } 
+    
+    /// <summary>
+    /// Devuelve el usuario autenticado actual.
+    /// </summary>
+    [Authorize] 
+    [HttpPost("me/cambio-contrasena")]
+    [SwaggerOperation(
+        Summary = "Cambio de contraseña",
+        Description = "Devuelve un NoContent indicando que si se cambio la contraseña",
+        OperationId = "UpdatePasswordAsync",
+        Tags = new[] { "Usuarios" }
+    )]
+    [SwaggerResponse(204, "Contraseña actualizada correctamente")]
+    [SwaggerResponse(404, "Usuario no encontrado")]
+    [SwaggerResponse(401, "Usuario no autorizado")]
+    public async Task<IActionResult> UpdatePassword([FromBody, SwaggerRequestBody("Contraseña actualizada del usuario", Required = true)] UsuarioContrasenaDto request, CancellationToken cancellationToken)
+    {
+        var result = await authService.UpdatePasswordAsync(User, request, cancellationToken);
+
+        if (result.IsFailure)
+            return StatusCode((int)result.Error.StatusCode, result.Error);
+
+        return NoContent();
     } 
 }
