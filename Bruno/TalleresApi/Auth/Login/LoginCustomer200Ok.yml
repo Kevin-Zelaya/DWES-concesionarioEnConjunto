@@ -1,7 +1,7 @@
 info:
   name: LoginCustomer200Ok
   type: http
-  seq: 5
+  seq: 6
 
 http:
   method: POST

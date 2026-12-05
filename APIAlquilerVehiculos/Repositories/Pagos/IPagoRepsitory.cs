@@ -9,5 +9,5 @@ public interface IPagoRepository
 
     Task AddPagoAsync(Pago pago, CancellationToken ct = default);
 
-    Task DevolverPagoAsync(long reservaId, CancellationToken ct = default);
+    Task DevolverPagoAsync(decimal penalizacion, long reservaId, CancellationToken ct = default);
 }

@@ -12,15 +12,26 @@ http:
       {
         "clienteId": 6,
         "categoria": "Descapotable",
-        "vehiculoId": "CFPsG2pi17-",
-        "fechaRecogida": "2026-12-25T10:00:00",
-        "fechaDevolucion": "2026-12-28T10:00:00",
+        "vehiculoId": "gPFPjqtZNVU",
+        "fechaRecogida": "2026-12-14T12:00:00",
+        "fechaDevolucion": "2026-12-18T10:00:00",
         "lineas": [
           {
             "tipo": "Poliza",
-            "tipoId": 1,
+            "tipoId": 3,
+            "cantidad": 1
+          },
+          {
+            "tipo": "Extra",
+            "tipoId": 3,
+            "cantidad": 1
+          },
+          {
+            "tipo": "Recargo",
+            "tipoId": 2,
             "cantidad": 1
           }
+          
         ]
       }
   auth: inherit

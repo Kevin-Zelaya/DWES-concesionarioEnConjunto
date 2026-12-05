@@ -1,6 +1,7 @@
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Models.Reservas;
 using Microsoft.EntityFrameworkCore;
+using RESPite.Messages;
 
 namespace APIAlquilerVehiculos.Repositories.Pagos;
 
@@ -14,6 +15,8 @@ public class PagoRepository(AppDbContext context) : IPagoRepository
             .FirstOrDefaultAsync(r => r.Id == reservaId, ct);
     }
 
+    
+
     public async Task AddPagoAsync(
         Pago pago,
         CancellationToken ct = default)
@@ -24,6 +27,7 @@ public class PagoRepository(AppDbContext context) : IPagoRepository
     }
 
     public async Task DevolverPagoAsync(
+        decimal penalizacion,
         long reservaId,
         CancellationToken ct = default)
     {
@@ -32,6 +36,7 @@ public class PagoRepository(AppDbContext context) : IPagoRepository
 
         if (pago != null)
         {
+            pago.Importe = penalizacion;
             pago.Estado = EstadoPago.Reembolsado;
             await context.SaveChangesAsync(ct);
         }

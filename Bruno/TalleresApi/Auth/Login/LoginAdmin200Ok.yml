@@ -1,5 +1,5 @@
 info:
-  name: Login200Ok
+  name: LoginAdmin200Ok
   type: http
   seq: 1
 

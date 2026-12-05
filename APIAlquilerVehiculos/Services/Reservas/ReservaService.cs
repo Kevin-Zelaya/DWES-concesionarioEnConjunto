@@ -93,7 +93,6 @@ public class ReservaService(
                 await _unitOfWork.RollbackTransactionAsync(ct);
                 return Result.Failure<ReservaDto, DomainError>(disponibilidad.Error);
             }
-
             var vehiculo = disponibilidad.Value;
 
             // Generamos las líneas de la reserva
@@ -135,7 +134,6 @@ public class ReservaService(
             // Actualizamos el estado del vehículo
             vehiculo.Estado = EstadoEnum.Reservado;
            
-
             // Guardamos los cambios y confirmamos la transacción
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
@@ -222,10 +220,9 @@ public class ReservaService(
         };
         if (cliente.CalcularEdad() < 25)
         {
-            var lj = await CrearLineaJoven(vehiculo.precioPorDia, ct);
+            var lj = await CrearLineaJoven(vehiculo.precioPorDia, dias, ct);
             lineasFd.Add(lj);
         }
-
         foreach (var linea in lineas)
         {   
             // como las lineas de vehículo y recargo por jogen las hacemo nosotros las sltamos
@@ -233,7 +230,7 @@ public class ReservaService(
                 continue;
             if(linea.Tipo == TipoLinea.Recargo && linea.TipoId == 1)
                 continue;
-
+            
             var resultado = await _lineaReservaFactory.CreateAsync(
                 linea,
                 ct);
@@ -243,7 +240,9 @@ public class ReservaService(
                 return Result.Failure<List<LineaReserva>, DomainError>(
                     resultado.Error);
             }
-
+            // si el tipo de precio es diario la cantidad que se le pasó es indiferentes y se hace
+            // a partir de la cantidad de días
+            if(resultado.Value.TipoPrecio == TipoPrecio.Diario) resultado.Value.Cantidad = dias;
             lineasFd.Add(resultado.Value);
         }
 
@@ -270,6 +269,7 @@ public class ReservaService(
     }
     private async Task<LineaReserva> CrearLineaJoven(
         decimal precioVehículo,
+        int dias,
         CancellationToken ct)
     {
         var recargo = await _recargoRepository.GetByIdAsync(1, ct);
@@ -278,7 +278,7 @@ public class ReservaService(
         {
             Tipo = TipoLinea.Recargo,
             Concepto = recargo?.Nombre ?? "Recargo conductor joven",
-            Cantidad = 1,
+            Cantidad = dias,
             PrecioUnitario = recargo is not null 
                 ?precioVehículo*(recargo!.Importe/100) // El importe es realmente el porcentaje que se le aplica al precio
                 :precioVehículo*0.25m, // por ejemplo si el precio es 80 sería. 80*0.25 = 20 €
@@ -987,9 +987,8 @@ public class ReservaService(
                 nuevoEstadoVehiculo,
                 ct);
 
-            // Devolver importe del pago
-            await _pagoRepository.DevolverPagoAsync(reserva.Id, ct);
-
+            // Devolver importe del pago sin penalización
+            await _pagoRepository.DevolverPagoAsync(0, reserva.Id, ct);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
@@ -1093,13 +1092,13 @@ public class ReservaService(
                 new
                 {
                     NuevoVehiculoId = request.VehiculoId,
-                    Marca = disponibilidad.Value.Marca,
-                    Modelo = disponibilidad.Value.Modelo,
-                    Categoria = disponibilidad.Value.categoria,
+                    disponibilidad.Value.Marca,
+                    disponibilidad.Value.Modelo,
+                    disponibilidad.Value.categoria,
                     maletero = disponibilidad.Value.Maletero,
                     plazas = disponibilidad.Value.NumeroPlazas,
-                    FechaRecogida = reserva.FechaRecogida,
-                    FechaDevolucion = reserva.FechaDevolucion,
+                    reserva.FechaRecogida,
+                    reserva.FechaDevolucion,
                 }
             ), ct);
 
@@ -1150,31 +1149,12 @@ public class ReservaService(
     public async Task ProcesarReservasPendientesAsync(
         CancellationToken ct = default)
     {
-        _logger.LogInformation("[BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.");
+        _logger.LogInformation(
+            "[BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.");
 
-        // Obtener el comienzo del día actual en Madrid.
-        var zonaHoraria = TimeZoneInfo.FindSystemTimeZoneById(
-            "Europe/Madrid");
+        var ahoraUtc = DateTime.UtcNow;
 
-        var ahoraMadrid = TimeZoneInfo.ConvertTime(
-            DateTimeOffset.UtcNow,
-            zonaHoraria);
-
-        var inicioDiaMadrid = new DateTimeOffset(
-            ahoraMadrid.Year,
-            ahoraMadrid.Month,
-            ahoraMadrid.Day,
-            0, 0, 0,
-            ahoraMadrid.Offset);
-
-        // Convertir el comienzo del día a UTC.
-        var inicioDiaUtc = inicioDiaMadrid
-            .ToUniversalTime()
-            .UtcDateTime;
-
-        var reservas = await _repository.GetReservasNoPresentadasAsync(
-            inicioDiaUtc,
-            ct);
+        var reservas = await _repository.GetReservasNoPresentadasAsync(ahoraUtc, ct);
 
         if (reservas.Count == 0)
         {
@@ -1192,18 +1172,16 @@ public class ReservaService(
 
             try
             {
-                // Bloquear el vehículo.
                 await _vehiculoRepository.BloquearVehiculoAsync(
                     reserva.VehiculoId!,
                     ct);
 
-                // Recuperar nuevamente la reserva.
                 var reservaActual = await _repository.GetByIdAsync(
                     reserva.Id,
                     ct);
 
                 if (reservaActual is null ||
-                    reservaActual.FechaRecogida >= inicioDiaUtc ||
+                    reservaActual.FechaRecogida.AddHours(1) > ahoraUtc ||
                     !reservaActual.Estado.PuedeTransicionarA(Estado.NoPresentado))
                 {
                     await _unitOfWork.RollbackTransactionAsync(ct);
@@ -1213,8 +1191,7 @@ public class ReservaService(
                 // Marcar la reserva como no presentada.
                 reservaActual.Estado = Estado.NoPresentado;
 
-
-                // Comprobar si el vehículo está reservado.
+                // Comprobar si el vehículo tiene otras reservas activas.
                 if (reservaActual.Vehiculo is not null &&
                     reservaActual.Vehiculo.Estado == EstadoEnum.Reservado)
                 {
@@ -1232,40 +1209,52 @@ public class ReservaService(
                             nuevoEstadoVehiculo))
                     {
                         await _vehiculoRepository.UpdateEstado(
-                            reservaActual.VehiculoId,
+                            reservaActual.VehiculoId!,
                             nuevoEstadoVehiculo,
                             ct);
                     }
                 }
-                // Notificar usuario
+                // Calculos de la penalización
+                var penalizaciion = reserva.PrecioTotal / reserva.CalcularDiasAlquiler();
+                // Devolver importe del pago sin penalización
+                await _pagoRepository.DevolverPagoAsync(penalizaciion, reserva.Id, ct);
+
+                // Notificar usuario.
                 await _notificationService.NotifyUserAsync(
-                    reserva.Cliente!.IdUsuario.ToString(),
+                    reservaActual.Cliente!.IdUsuario.ToString(),
                     new ResourceNotification<string>
                     {
                         Resource = "Reserva",
-                        Action = "Creada",
-                        ResourceId = reserva.CodigoRefencia!,
-                        Message = "No te has presentado a recoger a una reserva",
+                        Action = "Actualizada",
+                        ResourceId = reservaActual.CodigoRefencia!,
+                        Message = "No te has presentado a recoger tu reserva.",
                         Data = new
                         {
-                            reserva.FechaRecogida,
-                            reserva.FechaDevolucion,
-                            reserva.Estado
+                            reservaActual.FechaRecogida,
+                            reservaActual.FechaDevolucion,
+                            Estado = reservaActual.Estado
                         },
-                        CreatedAt = reserva.FechaCreacion
+                        CreatedAt = DateTime.UtcNow
                     });
-                // Notificar por email 
-                await NotificarByEmailCambioEstadoAsync(reserva, Estado.NoPresentado, ct);
 
-                await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitTransactionAsync();
+                // Notificar por email.
+                await NotificarByEmailCambioEstadoAsync(
+                    reservaActual,
+                    Estado.NoPresentado,
+                    ct);
 
-                _logger.LogInformation("[BACKGROUND-RESERVAS] Reserva {Codigo} marcada como NoPresentado.",
+                await _unitOfWork.SaveChangesAsync(ct);
+                await _unitOfWork.CommitTransactionAsync(ct);
+
+                _logger.LogInformation(
+                    "[BACKGROUND-RESERVAS] Reserva {Codigo} marcada como NoPresentado.",
                     reservaActual.CodigoRefencia);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "[BACKGROUND-RESERVAS] Error al procesar la reserva {Id}.",
+                _logger.LogError(
+                    ex,
+                    "[BACKGROUND-RESERVAS] Error al procesar la reserva {Id}.",
                     reserva.Id);
 
                 await _unitOfWork.RollbackTransactionAsync(ct);
@@ -1435,7 +1424,7 @@ public class ReservaService(
             case Estado.NoPresentado:
                 campos["Titulo"] = "Reserva No Presentada";
                 campos["MensajeEstado"] = "No se ha presentado para recoger su reserva.";
-                campos["Mensaje"] = "Lamentablemente, no se ha presentado para recoger su reserva. Por favor, póngase en contacto con nosotros si tiene alguna pregunta o desea realizar una nueva reserva.";
+                campos["Mensaje"] = "Lamentablemente, no se ha presentado para recoger su reserva. Se le devolvera el importe menos un día como penalización. Por favor, póngase en contacto con nosotros si tiene alguna pregunta o desea realizar una nueva reserva.";
                 campos["tipoAviso"] = TipoAvisoEmail.Advertencia.ToString();
                 break;
             case Estado.Pendiente:
@@ -1471,7 +1460,6 @@ public class ReservaService(
             default:
                 break;
         }
-        Console.WriteLine("------------------------ segundo punto");
         await _notificationEmailService.EnviarAsync(
             new ReservaEstadoNotificationDto(
                 usuario.Value.Email,
