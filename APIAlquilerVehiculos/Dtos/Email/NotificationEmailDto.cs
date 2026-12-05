@@ -65,6 +65,19 @@ public record RecuperaContrasenaEmailDto(
 {
     public string Asunto => $"Mensaje de recuperación de contraseña de usuario {EmailDestino} - Contraseña restablecida";
 }
+
+/// <summary>
+/// Patilla de datos para envio de email con datos al restablecer contraseña
+/// </summary>
+/// <param name="EmailDestino"></param>
+/// <param name="NombreCliente"></param>
+public record NuevoClienteDto(
+    string EmailDestino,
+    string NombreCliente
+) : IEmailNotificacionDto
+{
+    public string Asunto => $"Bienvenido a Alquiler de Vehículos";
+}
 // TODO (Compañero Reservas): Añadir aquí AltaReservaEmailDto, CancelacionReservaEmailDto, RecogidaEmailDto, DevolucionEmailDto
 // TODO (Compañero Pagos): Añadir aquí PagoAprobadoEmailDto, ReembolsoEmailDto
 // TODO (Compañero Tareas): Añadir aquí CaducidadReservaEmailDto
