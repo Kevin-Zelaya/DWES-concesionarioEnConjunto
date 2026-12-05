@@ -27,7 +27,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
     public async Task<Result<PaginatedResouce<UsuarioDto>, DomainError>> GetPaginatedUsuariosAsync(
         int pageNumber,
         int pageSize,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         //Validamos paginacion
         var page = pageNumber < 1 ? 1 : pageNumber;
@@ -107,7 +107,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
     /// <param name="id">Identificador del usuario</param>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <returns></returns>
-    public async Task<Result<UsuarioDetalleDto, DomainError>> GetByIdAsync(long id, CancellationToken cancellationToken)
+    public async Task<Result<UsuarioDetalleDto, DomainError>> GetByIdAsync(long id, CancellationToken cancellationToken = default)
     {
         logger.LogInformation("Buscando usuario {Id}", id);
 

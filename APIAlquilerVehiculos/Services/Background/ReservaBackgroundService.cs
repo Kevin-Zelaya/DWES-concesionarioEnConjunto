@@ -7,7 +7,7 @@ public class ReservaBackgroundService(
 ) : BackgroundService
 {
     protected override async Task ExecuteAsync(
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         while (!ct.IsCancellationRequested)
         {

@@ -23,7 +23,7 @@ public class Query
         [GraphQLDescription("Fecha de inicio del periodo, formato yyyy-MM-dd (inclusive)")] string desde,
         [GraphQLDescription("Fecha de fin del periodo, formato yyyy-MM-dd (inclusive)")] string hasta,
         [Service] IAdminGraphQLService service,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var (inicio, fin) = ParsePeriodo(desde, hasta);
         return await service.GetReservasPorPeriodoAsync(inicio, fin, ct);
@@ -35,7 +35,7 @@ public class Query
     [GraphQLDescription("Vehículos en mantenimiento con su fecha de entrada")]
     public async Task<IReadOnlyList<VehiculoMantenimientoDto>> VehiculosEnMantenimiento(
         [Service] IAdminGraphQLService service,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         return await service.GetVehiculosEnMantenimientoAsync(ct);
     }
@@ -48,7 +48,7 @@ public class Query
         [GraphQLDescription("Fecha de inicio del periodo, formato yyyy-MM-dd (inclusive)")] string desde,
         [GraphQLDescription("Fecha de fin del periodo, formato yyyy-MM-dd (inclusive)")] string hasta,
         [Service] IAdminGraphQLService service,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var (inicio, fin) = ParsePeriodo(desde, hasta);
         return await service.GetFacturacionPorCategoriaYMesAsync(inicio, fin, ct);
@@ -61,7 +61,7 @@ public class Query
     public async Task<IReadOnlyList<ReservaAdminDto>> HistorialCliente(
         [GraphQLDescription("Identificador del cliente")] long clienteId,
         [Service] IAdminGraphQLService service,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         return await service.GetHistorialClienteAsync(clienteId, ct);
     }

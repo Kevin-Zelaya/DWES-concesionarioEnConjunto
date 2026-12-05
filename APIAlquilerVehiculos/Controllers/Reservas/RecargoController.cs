@@ -26,7 +26,7 @@ public class RecargoController(
     [SwaggerResponse(401, "No autenticado.")]
     [SwaggerResponse(403, "No tienes permisos para consultar los recargos.")]
     public async Task<ActionResult<List<RecargoResponseDto>>> GetAll(
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.GetAllAsync(ct);
 
@@ -48,7 +48,7 @@ public class RecargoController(
     public async Task<ActionResult<RecargoResponseDto>> GetById(
         [SwaggerParameter("Identificador del recargo.")]
         long id,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.GetByIdAsync(id, ct);
 
@@ -74,7 +74,7 @@ public class RecargoController(
     [SwaggerResponse(409, "Ya existe un recargo con los datos proporcionados.")]
     public async Task<ActionResult<RecargoResponseDto>> Create(
         [FromBody] RecargoCreateRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.CreateAsync(request, ct);
 
@@ -103,7 +103,7 @@ public class RecargoController(
         [SwaggerParameter("Identificador del recargo.")]
         long id,
         [FromBody] RecargoUpdateRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.UpdateAsync(id, request, ct);
 
@@ -129,7 +129,7 @@ public class RecargoController(
     public async Task<ActionResult<bool>> Delete(
         [SwaggerParameter("Identificador del recargo.")]
         long id,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.DeleteAsync(id, ct);
 

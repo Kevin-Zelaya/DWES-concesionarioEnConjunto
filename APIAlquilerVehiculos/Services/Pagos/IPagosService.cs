@@ -6,8 +6,16 @@ namespace APIAlquilerVehiculos.Services.Pagos;
 
 public interface IPagoService
 {
-    Task<Result<PagoResponse, DomainError>> CrearPagoAsync(
+    Task<Result<PagoResponseDto, DomainError>> CrearPagoAsync(
         long reservaId,
-        CrearPagoRequestDto request,
+        decimal importe,
+        TipoOperacionPago tipoOperacion,
         CancellationToken ct = default);
+
+    Task<Result<PagoResponseDto, DomainError>> ProcesarPagoAsync(
+        long reservaId,
+        ProcesarPagoRequestDto request,
+        CancellationToken ct = default);
+
+        
 }

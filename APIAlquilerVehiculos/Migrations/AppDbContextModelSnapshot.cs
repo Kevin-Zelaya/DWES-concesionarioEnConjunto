@@ -806,11 +806,12 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("numeric(10,2)");
 
                     b.Property<string>("MarcaTarjeta")
-                        .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<long?>("PagoOriginalId")
+                        .HasColumnType("bigint");
+
                     b.Property<string>("ReferenciaPasarela")
-                        .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
 
@@ -818,11 +819,14 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<string>("TarjetaCifrada")
-                        .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("UltimosCuatroDigitos")
+                    b.Property<string>("TipoOperacion")
                         .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("UltimosCuatroDigitos")
                         .HasMaxLength(4)
                         .HasColumnType("character varying(4)");
 

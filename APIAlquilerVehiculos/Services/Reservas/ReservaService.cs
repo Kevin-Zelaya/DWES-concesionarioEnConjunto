@@ -11,6 +11,7 @@ using APIAlquilerVehiculos.Repositories.Pagos;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using APIAlquilerVehiculos.Services.Cassandra;
 using APIAlquilerVehiculos.Services.Email;
+using APIAlquilerVehiculos.Services.Pagos;
 using APIAlquilerVehiculos.Services.Usuarios;
 using CSharpFunctionalExtensions;
 
@@ -34,7 +35,7 @@ public class ReservaService(
     IReservaEventoService _reservaEventoService,
     INotificationEmailService _notificationEmailService,
     IUsuarioService _usuarioService,
-    IPagoRepository _pagoRepository
+    IPagoService _pagoService
 ) : IReservaService
 {
     // =========================================================
@@ -130,6 +131,13 @@ public class ReservaService(
 
             // Calculamos el precio total de la reserva
             reservaTS.PrecioTotal = _lineaService.CalculateTotalByLineas(lineasCreadas.Value);
+            // Creamos un pago inicial
+            var pagoResponse = await _pagoService.CrearPagoAsync(reservaTS.Id, reservaTS.PrecioTotal, TipoOperacionPago.PagoAdicional);
+            if (pagoResponse.IsFailure)
+            {
+                await _unitOfWork.RollbackTransactionAsync(ct);
+                return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
+            }
 
             // Actualizamos el estado del vehículo
             vehiculo.Estado = EstadoEnum.Reservado;
@@ -212,7 +220,7 @@ public class ReservaService(
         Models.Vehiculo vehiculo,
         int dias,
         Cliente cliente,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var lineasFd = new List<LineaReserva>
         {
@@ -270,7 +278,7 @@ public class ReservaService(
     private async Task<LineaReserva> CrearLineaJoven(
         decimal precioVehículo,
         int dias,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var recargo = await _recargoRepository.GetByIdAsync(1, ct);
 
@@ -427,7 +435,7 @@ public class ReservaService(
     public async Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasAsync(
         int pageNumber,
         int pageSize,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         _logger.LogDebug(
             "[SERVICE-GETPAGINATED] Recuperando reservas. Página {PageNumber}, tamaño {PageSize}.",
@@ -667,17 +675,33 @@ public class ReservaService(
         ReservaUpdateStatusRequestDto request,
         CancellationToken ct = default)
     {
-        _logger.LogDebug("[SERVICE-UPDATE] Actualizando estado de la reserva {Codigo}.",
-            codigoReferencia);
-
-        var reserva = await _repository.GetReservaByCodigoReferenciaAsync(
-            codigoReferencia,
-            ct);
-        if (reserva is null)
-        {
+        _logger.LogDebug("[SERVICE-UPDATE] Actualizando estado de la reserva {Codigo}.", codigoReferencia);
+        var reserva = await _repository.GetReservaByCodigoReferenciaAsync(codigoReferencia, ct);
+        if(reserva is null)
             return Result.Failure<Reserva, DomainError>(
                 ReservaErrors.NotFound(codigoReferencia));
-        }
+
+        return await UpdateStatusAsync(reserva, request, ct);
+    }
+    /// <inheritdoc cref="IReservaService.UpdateStatusAsync(long, ReservaUpdateStatusRequestDto, CancellationToken)"/>
+    public async Task<Result<Reserva, DomainError>> UpdateStatusAsync(
+        long id,
+        ReservaUpdateStatusRequestDto request,
+        CancellationToken ct = default)
+    {
+        _logger.LogDebug("[SERVICE-UPDATE] Actualizando estado de la reserva {id}.", id);
+        var reserva = await _repository.GetByIdAsync(id, ct);
+        if(reserva is null)
+            return Result.Failure<Reserva, DomainError>(
+                ReservaErrors.NotFound(id));
+
+        return await UpdateStatusAsync(reserva, request, ct);
+    }
+    private async Task<Result<Reserva, DomainError>> UpdateStatusAsync(
+        Reserva reserva,
+        ReservaUpdateStatusRequestDto request,
+        CancellationToken ct = default)
+    {
         // Comprobar ssi se puede transicionar entre un estado y otro
         if (!reserva.Estado.PuedeTransicionarA(request.Estado))
         {
@@ -706,7 +730,7 @@ public class ReservaService(
                 ct);
 
             var response = await _repository.UpdateStatusAsync(
-                codigoReferencia,
+                reserva.CodigoRefencia!,
                 request,
                 ct);
 
@@ -715,7 +739,7 @@ public class ReservaService(
                 await _unitOfWork.RollbackTransactionAsync(ct);
 
                 return Result.Failure<Reserva, DomainError>(
-                    ReservaErrors.NotFound(codigoReferencia));
+                    ReservaErrors.NotFound(reserva.CodigoRefencia!));
             }
 
             if (nuevoEstadoVehiculo.HasValue)
@@ -754,10 +778,7 @@ public class ReservaService(
         }
         catch (Exception ex)
         {
-            _logger.LogError(
-                ex,
-                "[SERVICE-UPDATE] Error al actualizar el estado de la reserva {Codigo}.",
-                codigoReferencia);
+            _logger.LogError(ex, "[SERVICE-UPDATE] Error al actualizar el estado de la reserva {Codigo}.", reserva.CodigoRefencia);
 
             await _unitOfWork.RollbackTransactionAsync(ct);
             throw;
@@ -988,7 +1009,7 @@ public class ReservaService(
                 ct);
 
             // Devolver importe del pago sin penalización
-            await _pagoRepository.DevolverPagoAsync(0, reserva.Id, ct);
+            var pagoResponse = await _pagoService.CrearPagoAsync(reserva.Id, reserva.PrecioTotal, TipoOperacionPago.DevolucionTotal);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
@@ -1215,10 +1236,13 @@ public class ReservaService(
                     }
                 }
                 // Calculos de la penalización
-                var penalizaciion = reserva.PrecioTotal / reserva.CalcularDiasAlquiler();
-                // Devolver importe del pago sin penalización
-                await _pagoRepository.DevolverPagoAsync(penalizaciion, reserva.Id, ct);
-
+                var importeDevolver = reserva.PrecioTotal - (reserva.PrecioTotal / reserva.CalcularDiasAlquiler()); // se le resta un día 
+                // Creamos un pago inicial
+                var pagoResponse = await _pagoService.CrearPagoAsync(reservaActual.Id, importeDevolver, TipoOperacionPago.PagoAdicional);
+                if (pagoResponse.IsFailure)
+                {
+                    await _unitOfWork.RollbackTransactionAsync(ct);
+                }
                 // Notificar usuario.
                 await _notificationService.NotifyUserAsync(
                     reservaActual.Cliente!.IdUsuario.ToString(),

@@ -122,6 +122,7 @@ public interface IReservaService
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la actualización de la reserva o un error de dominio.</returns>
     Task<Result<Reserva, DomainError>> UpdateStatusAsync(string codigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct = default);
+    Task<Result<Reserva, DomainError>> UpdateStatusAsync(long id, ReservaUpdateStatusRequestDto request, CancellationToken ct = default);
 
     /// <summary>
     /// Confirma la recogida del vehículo asociado a una reserva.

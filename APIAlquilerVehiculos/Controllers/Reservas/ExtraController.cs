@@ -26,7 +26,7 @@ public class ExtraController(
     [SwaggerResponse(401, "No autenticado.")]
     [SwaggerResponse(403, "No tienes permisos para consultar los extras.")]
     public async Task<ActionResult<List<ExtraResponseDto>>> GetAll(
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.GetAllAsync(ct);
 
@@ -48,7 +48,7 @@ public class ExtraController(
     public async Task<ActionResult<ExtraResponseDto>> GetById(
         [SwaggerParameter("Identificador del extra.")]
         long id,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.GetByIdAsync(id, ct);
 
@@ -74,7 +74,7 @@ public class ExtraController(
     [SwaggerResponse(409, "Ya existe un extra con los datos proporcionados.")]
     public async Task<ActionResult<ExtraResponseDto>> Create(
         [FromBody] ExtraCreateRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.CreateAsync(request, ct);
 
@@ -103,7 +103,7 @@ public class ExtraController(
         [SwaggerParameter("Identificador del extra.")]
         long id,
         [FromBody] ExtraUpdateRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.UpdateAsync(id, request, ct);
 
@@ -129,7 +129,7 @@ public class ExtraController(
     public async Task<ActionResult<bool>> Delete(
         [SwaggerParameter("Identificador del extra.")]
         long id,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.DeleteAsync(id, ct);
 

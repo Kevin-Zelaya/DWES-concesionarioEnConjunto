@@ -26,7 +26,7 @@ public class PolizaController(
     [SwaggerResponse(401, "No autenticado.")]
     [SwaggerResponse(403, "No tienes permisos para consultar las pólizas.")]
     public async Task<ActionResult<List<PolizaResponseDto>>> GetAll(
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.GetAllAsync(ct);
 
@@ -48,7 +48,7 @@ public class PolizaController(
     public async Task<ActionResult<PolizaResponseDto>> GetById(
         [SwaggerParameter("Identificador de la póliza.")]
         long id,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.GetByIdAsync(id, ct);
 
@@ -74,7 +74,7 @@ public class PolizaController(
     [SwaggerResponse(409, "Ya existe una póliza con los datos proporcionados.")]
     public async Task<ActionResult<PolizaResponseDto>> Create(
         [FromBody] PolizaCreateRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.CreateAsync(request, ct);
 
@@ -103,7 +103,7 @@ public class PolizaController(
         [SwaggerParameter("Identificador de la póliza.")]
         long id,
         [FromBody] PolizaUpdateRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.UpdateAsync(id, request, ct);
 
@@ -129,7 +129,7 @@ public class PolizaController(
     public async Task<ActionResult<bool>> Delete(
         [SwaggerParameter("Identificador de la póliza.")]
         long id,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.DeleteAsync(id, ct);
 

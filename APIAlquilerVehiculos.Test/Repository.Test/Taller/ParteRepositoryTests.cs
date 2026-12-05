@@ -120,6 +120,7 @@ public abstract class ParteRepositoryTests
             NumeroPlazas = 5,
             Autonomia = 650,
             AlbumId = 1,
+            Album = new(),
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = true

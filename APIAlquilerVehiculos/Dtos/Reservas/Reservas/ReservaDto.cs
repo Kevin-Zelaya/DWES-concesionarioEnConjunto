@@ -15,7 +15,7 @@ public record ReservaDto(
     int DiasAlquiler,
     Estado Estado,
     List<LineaReservaDto> Lineas,
-    List<PagoResponse> Pagos,
+    List<PagoResponseDto> Pagos,
     decimal PrecioTotal,
     string? Notas
 );

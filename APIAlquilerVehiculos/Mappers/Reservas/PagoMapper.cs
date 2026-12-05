@@ -7,9 +7,9 @@ public static class PagoMapper
     /// </summary>
     /// <param name="pago">Pago que se desea convertir.</param>
     /// <returns>DTO con la información pública del pago.</returns>
-    public static PagoResponse ToResponse(this Pago pago)
+    public static PagoResponseDto ToResponse(this Pago pago)
     {
-        return new PagoResponse
+        return new PagoResponseDto
         {
             Id = pago.Id,
             ReservaId = pago.ReservaId,

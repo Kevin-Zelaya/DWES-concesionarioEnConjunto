@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using APIAlquilerVehiculos.Dtos.Vehiculo;
 using APIAlquilerVehiculos.Errors.Common;
+using APIAlquilerVehiculos.Errors.Vehiculo;
 using APIAlquilerVehiculos.Mappers.Vehiculos;
 using APIAlquilerVehiculos.Models.Enums;
 using APIAlquilerVehiculos.Repositories.ImagenRepository;
@@ -67,7 +68,7 @@ public class VehiculoService : IVehiculoService
                 v.Estado == EstadoEnum.Disponible && 
                 (!categoria.HasValue || v.categoria == categoria.Value)
                 //Comprobamos que no existan reservas solapadas con las fechas de busqueda
-                && !_reservaRepository.ExistsReservaSolapadaAsync(v.Id, inicio, final ?? inicio.AddDays(30), null, ct).Result)
+                && !_reservaRepository.ExistsReservaSolapadaAsync(v.Id!, inicio, final ?? inicio.AddDays(30), null, ct).Result)
             
             //filtra por estado para que solo devuelva los disponibles y por categoria en caso de que no sea nula
             .Select(v => 
@@ -142,8 +143,10 @@ public class VehiculoService : IVehiculoService
         if (album == null)
             return Result.Failure<VehiculoResponseDto, DomainError>(ConflictError.Business("No se pudo crear el album de imagenes para el vehiculo"));
 
-        dto.Imagenes = album.Id;
-        var vehiculo = await _vehiculosRepository.CreateAsync(VehiculoMapper.ToVehiculo(dto), ct);
+        var toCreate = dto.ToVehiculo();
+        toCreate.Album = album;
+        toCreate.AlbumId = album.Id;
+        var vehiculo = await _vehiculosRepository.CreateAsync(toCreate, ct);
         var response = VehiculoMapper.ToResponseDto(vehiculo);
         return Result.Success<VehiculoResponseDto, DomainError>(response);
     }
@@ -152,7 +155,7 @@ public class VehiculoService : IVehiculoService
     public async Task<Result<VehiculoResponseDto, DomainError>> UpdateAsync(string id, VehiculoUpdateDto dto, CancellationToken ct = default)
     {
         //conflicto por matriculate repetida
-        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula, ct); 
+        var existMatricula = await _vehiculosRepository.GetByMatriculaAsync(dto.Matricula!, ct); 
         if (existMatricula != null)
             return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.Messagee($"Ya existe un vehiculo con la matricula {dto.Matricula}"));
 
@@ -299,6 +302,7 @@ public class VehiculoService : IVehiculoService
     public async Task<Result<VehiculoResponseDto, DomainError>> AñadirImagen(string id, string imagen, CancellationToken ct = default)
     {
         var vehiculo = await _vehiculosRepository.GetByIdAsync(id, ct);
+        if(vehiculo is null) return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.FromResource("vehiculo", id));
         var result = await _imagenRepository.AddImagenAsync(imagen, vehiculo.AlbumId, ct);
         
         if(result == null)
@@ -312,7 +316,7 @@ public class VehiculoService : IVehiculoService
     public async Task<Result<VehiculoResponseDto, DomainError>> BorrarImagen(string id, Guid imagen, CancellationToken ct = default)
     {
         var vehiculo = await _vehiculosRepository.GetByIdAsync(id, ct);
-        if(vehiculo!.AlbumId == null)
+        if(vehiculo is null)
             return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.FromResource("vehiculo", $"{id}"));
             
         var result = await _imagenRepository.DeleteImagenAsync(imagen, vehiculo.AlbumId, ct);

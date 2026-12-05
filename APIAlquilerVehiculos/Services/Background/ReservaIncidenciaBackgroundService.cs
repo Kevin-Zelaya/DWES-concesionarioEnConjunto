@@ -7,7 +7,7 @@ public class ReservaIncidenciaBackgroundService(
     ILogger<ReservaIncidenciaBackgroundService> logger
 ) : BackgroundService
 {
-    protected override async Task ExecuteAsync(CancellationToken ct)
+    protected override async Task ExecuteAsync(CancellationToken ct = default)
     {
         while (!ct.IsCancellationRequested)
         {

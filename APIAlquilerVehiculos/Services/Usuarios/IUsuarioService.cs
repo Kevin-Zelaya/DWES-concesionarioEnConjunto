@@ -16,7 +16,7 @@ public interface IUsuarioService
     Task<Result<PaginatedResouce<UsuarioDto>, DomainError>> GetPaginatedUsuariosAsync(
         int pageNumber,
         int pageSize,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
     
     /// <summary>
     /// Busca un usuario específico
@@ -24,7 +24,7 @@ public interface IUsuarioService
     /// <param name="id">Identificadoir del cliente</param>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <returns>Devuleve un cliente específico</returns>
-    Task<Result<UsuarioDetalleDto, DomainError>> GetByIdAsync(long id, CancellationToken cancellationToken);
+    Task<Result<UsuarioDetalleDto, DomainError>> GetByIdAsync(long id, CancellationToken cancellationToken = default);
     
     /// <summary>
     /// Actualiza el estado del cliente, renovandolo
