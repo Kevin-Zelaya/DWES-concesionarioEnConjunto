@@ -5,6 +5,7 @@ using APIAlquilerVehiculos.Models.Pagos;
 using APIAlquilerVehiculos.Models.Reservas;
 using APIAlquilerVehiculos.Repositories.Pagos;
 using CSharpFunctionalExtensions;
+using Serilog;
 
 namespace APIAlquilerVehiculos.Services.Pagos;
 
@@ -21,6 +22,7 @@ public class PagoService(
         TipoOperacionPago tipoOperacion,
         CancellationToken ct = default)
     {
+
         if (importe <= 0)
             return Result.Failure<PagoResponseDto, DomainError>(
                 PagoErrors.ImporteInvalido());
@@ -70,7 +72,11 @@ public class PagoService(
             TarjetaCifrada = string.Empty,
             ReferenciaPasarela = string.Empty
         };
-
+        Log.Information(
+            "[PAGO-SERVICE] Estado: {Estado}, TipoOperacion: {TipoOperacion}, Importe: {Importe}",
+            pago.Estado,
+            pago.TipoOperacion,
+            pago.Importe);
         await _repository.AddPagoAsync(pago, ct);
         await _unitOfWork.SaveChangesAsync(ct);
 

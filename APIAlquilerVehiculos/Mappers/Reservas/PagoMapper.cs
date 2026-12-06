@@ -18,7 +18,8 @@ public static class PagoMapper
             Estado = pago.Estado,
             MarcaTarjeta = pago.MarcaTarjeta,
             Fecha = pago.Fecha,
-            UltimosCuatroDigitos = pago.UltimosCuatroDigitos
+            UltimosCuatroDigitos = pago.UltimosCuatroDigitos,
+            TipoOperacion = pago.TipoOperacion
         };
     }
 }

@@ -12,9 +12,9 @@ http:
       {
         "clienteId": 5,
         "categoria": "Descapotable",
-        "vehiculoId": "snt8GQtkRmg",
-        "fechaRecogida": "2026-12-14T12:00:00",
-        "fechaDevolucion": "2026-12-18T10:00:00",
+        "vehiculoId": "kIgomtgd7lT",
+        "fechaRecogida": "2026-12-21T13:00:00",
+        "fechaDevolucion": "2026-12-22T13:00:00",
         "lineas": [
           {
             "tipo": "Poliza",

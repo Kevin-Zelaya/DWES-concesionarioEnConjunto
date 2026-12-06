@@ -669,6 +669,13 @@ public class ReservaService(
                     ? TipoOperacionPago.PagoAdicional // se asigna como pago adicional que debera ingresar
                     : TipoOperacionPago.DevolucionParcial; // se creara una devolucion
 
+                    _logger.LogInformation(
+                    "[SERVICE-UPDATE] Estado: {Estado}, Precio anterior: {Anterior}, Precio nuevo: {Nuevo}, Diferencia: {Diferencia}",
+                    estadoAnterior,
+                    precioAnterior,
+                    response.PrecioTotal,
+                    diferencia);
+
                 var pagoResponse = await _pagoService.CrearPagoAsync(
                     response.Id,
                     Math.Abs(diferencia),
