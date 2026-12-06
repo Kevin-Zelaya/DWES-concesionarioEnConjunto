@@ -22,7 +22,7 @@ public interface IReservaService
     /// <param name="id">Identificador de la reserva.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
-    Task<Result<Reserva, DomainError>> GetReservaByIdAsync(long id, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> GetReservaByIdAsync(long id, CancellationToken ct = default);
 
     /// <summary>
     /// Obtiene una reserva por su identificador perteneciente al cliente autenticado.
@@ -31,7 +31,7 @@ public interface IReservaService
     /// <param name="id">Identificador de la reserva.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
-    Task<Result<Reserva, DomainError>> GetReservaByIdForMeAsync(long clienteId, long id, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> GetReservaByIdForMeAsync(long clienteId, long id, CancellationToken ct = default);
 
     /// <summary>
     /// Obtiene una reserva mediante su código de referencia.
@@ -39,7 +39,7 @@ public interface IReservaService
     /// <param name="codigo">Código de referencia de la reserva.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
-    Task<Result<Reserva, DomainError>> GetReservaByCodigoReferenciaAsync(string codigo, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> GetReservaByCodigoReferenciaAsync(string codigo, CancellationToken ct = default);
 
     /// <summary>
     /// Obtiene una reserva mediante su código de referencia perteneciente al cliente autenticado.
@@ -48,7 +48,7 @@ public interface IReservaService
     /// <param name="codigo">Código de referencia de la reserva.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la búsqueda de la reserva o un error de dominio.</returns>
-    Task<Result<Reserva, DomainError>> GetReservaByCodigoReferenciaForMeAsync(long clienteId, string codigo, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> GetReservaByCodigoReferenciaForMeAsync(long clienteId, string codigo, CancellationToken ct = default);
     
     /// <summary>
     /// Obtiene todas las reservas registradas.
@@ -64,7 +64,7 @@ public interface IReservaService
     /// <param name="pageSize">Cantidad de reservas por página.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la consulta paginada de reservas o un error de dominio.</returns>
-    Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasAsync(int pageNumber, int pageSize, CancellationToken ct = default);
+    Task<Result<PaginatedResouce<ReservaDto>, DomainError>> GetPaginatedReservasAsync(int pageNumber, int pageSize, CancellationToken ct = default);
 
     /// <summary>
     /// Obtiene las reservas de un cliente de forma paginada.
@@ -74,7 +74,7 @@ public interface IReservaService
     /// <param name="pageSize">Cantidad de reservas por página.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la consulta paginada de reservas del cliente o un error de dominio.</returns>
-    Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByCustomerIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
+    Task<Result<PaginatedResouce<ReservaDto>, DomainError>> GetPaginatedReservasByCustomerIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
 
     /// <summary>
     /// Obtiene las reservas de un cliente de forma paginada.
@@ -84,7 +84,7 @@ public interface IReservaService
     /// <param name="pageSize">Cantidad de reservas por página.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la consulta paginada de reservas del cliente o un error de dominio.</returns>
-    Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByUserIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
+    Task<Result<PaginatedResouce<ReservaDto>, DomainError>> GetPaginatedReservasByUserIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
 
     /// <summary>
     /// Obtiene las reservas de un trabajador de forma paginada.
@@ -94,7 +94,7 @@ public interface IReservaService
     /// <param name="pageSize">Cantidad de reservas por página.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la consulta paginada de reservas del trabajador o un error de dominio.</returns>
-    Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByEmployeeIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
+    Task<Result<PaginatedResouce<ReservaDto>, DomainError>> GetPaginatedReservasByEmployeeIdAsync(long id, int pageNumber, int pageSize, CancellationToken ct = default);
 
     /// <summary>
     /// Actualiza las notas de una reserva.
@@ -103,7 +103,7 @@ public interface IReservaService
     /// <param name="request">Datos de las notas que se desean actualizar.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la actualización de la reserva o un error de dominio.</returns>
-    Task<Result<Reserva, DomainError>> UpdateNotaAsync(string codigoReferencia, ReservaUpdateNotaRequestDto request, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> UpdateNotaAsync(string codigoReferencia, ReservaUpdateNotaRequestDto request, CancellationToken ct = default);
 
     /// <summary>
     /// Actualiza las fechas de recogida y devolución de una reserva.
@@ -112,7 +112,7 @@ public interface IReservaService
     /// <param name="request">Nuevas fechas de recogida y devolución.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la actualización de la reserva o un error de dominio.</returns>
-    Task<Result<Reserva, DomainError>> UpdateFechasAsync(string codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> UpdateFechasAsync(string codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct = default);
 
     /// <summary>
     /// Actualiza el estado de una reserva.
@@ -121,7 +121,8 @@ public interface IReservaService
     /// <param name="request">Nuevo estado de la reserva.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la actualización de la reserva o un error de dominio.</returns>
-    Task<Result<Reserva, DomainError>> UpdateStatusAsync(string codigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> UpdateStatusAsync(string codigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> UpdateStatusAsync(long id, ReservaUpdateStatusRequestDto request, CancellationToken ct = default, bool esInterno = false);
 
     /// <summary>
     /// Confirma la recogida del vehículo asociado a una reserva.
@@ -133,7 +134,7 @@ public interface IReservaService
     /// Un resultado con la reserva actualizada si la operación se realiza correctamente,
     /// o un error de dominio si la reserva no existe o no se puede confirmar la recogida.
     /// </returns>
-    Task<Result<Reserva, DomainError>> ConfirmarRecogidaAsync(string codigoReferencia, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> ConfirmarRecogidaAsync(string codigoReferencia, CancellationToken ct = default);
 
     /// <summary>
     /// Confirma la devolución del vehículo asociado a una reserva.
@@ -146,7 +147,7 @@ public interface IReservaService
     /// Un resultado con la reserva actualizada si la operación se realiza correctamente,
     /// o un error de dominio si la reserva no existe o no se puede confirmar la devolución.
     /// </returns>
-    Task<Result<Reserva, DomainError>> ConfirmarDevolucionAsync(string codigoReferencia, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> ConfirmarDevolucionAsync(string codigoReferencia, CancellationToken ct = default);
 
     /// <summary>
     /// Permite cancelar una reserva en estado confirmada y devolver el importe relacionado
@@ -154,7 +155,7 @@ public interface IReservaService
     /// <param name="codigoReferencia"></param>
     /// <param name="ct"></param>
     /// <returns></returns>
-    Task<Result<Reserva, DomainError>> CancelarReservaAsync(string codigoReferencia, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> CancelarReservaAsync(string codigoReferencia, CancellationToken ct = default);
 
     /// <summary>
     /// Actualiza el vehículo asignado a una reserva.
@@ -163,7 +164,7 @@ public interface IReservaService
     /// <param name="request">Datos del vehículo que se desea asignar.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la actualización de la reserva o un error de dominio.</returns>
-    Task<Result<Reserva, DomainError>> UpdateVehicleAsync(string codigoReferencia, ReservaUpdateVehicleRequestDto request, CancellationToken ct = default);
+    Task<Result<ReservaDto, DomainError>> UpdateVehicleAsync(string codigoReferencia, ReservaUpdateVehicleRequestDto request, CancellationToken ct = default);
 
     /// <summary>
     /// Comprueba si existe una reserva mediante su identificador.

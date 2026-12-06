@@ -77,8 +77,10 @@ public class ParteServiceTests
             .ReturnsAsync(false);
         _repositoryMock.Setup(r => r.GetReservasVivasByVehiculoIdAsync(_vehiculoDisponible.Id))
             .ReturnsAsync([]);
-        _repositoryMock.Setup(r => r.CreateAsync(It.IsAny<Parte>()))
-            .ReturnsAsync((Parte p) =>
+        _repositoryMock.Setup(r => r.CreateAsync(
+        It.IsAny<Parte>(),
+        It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Parte p, CancellationToken ct) =>
             {
                 p.Id = 99;
                 return p;

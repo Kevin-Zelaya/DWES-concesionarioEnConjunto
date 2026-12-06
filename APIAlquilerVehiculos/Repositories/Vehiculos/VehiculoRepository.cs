@@ -70,6 +70,8 @@ public class VehiculoRepository : IVehiculosRepository
         return await _context.Vehiculos
             .AsNoTracking()
             .Where(v => v.categoria == categoria && v.Activo)
+            .Include(v => v.Album)
+            .ThenInclude(a => a.Imagenes)
             .ToListAsync(ct);
 }
 
@@ -89,7 +91,9 @@ public class VehiculoRepository : IVehiculosRepository
 
         _context.Vehiculos.Add(obj);
         await _context.SaveChangesAsync(ct);
-        
+        await _context.Entry(obj)
+            .Reference(v => v.Album)
+            .LoadAsync(ct);
         return obj;
     }
     

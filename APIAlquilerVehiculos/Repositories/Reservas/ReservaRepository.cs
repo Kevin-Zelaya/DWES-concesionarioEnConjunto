@@ -291,15 +291,21 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
     }
     /// <inheritdoc cref="IReservaRepository.GetReservasNoPresentadasAsync(DateTime, CancellationToken)"/>
     public async Task<List<Reserva>> GetReservasNoPresentadasAsync(
-        DateTime fecha,
-        CancellationToken ct = default)
+    DateTime fecha,
+    CancellationToken ct = default)
     {
+        int horasMargen = 2; // Se dan dos horas de margen a para recoger
+        int horaCierre = 22; // teniendo en cuenta la hora de cierre
+        // TODO: centralizar la hora de cierre y aprtura en el appsettings
         return await _context.Reservas
             .AsNoTracking()
             .Where(r =>
                 r.Estado == Estado.Confirmada &&
-                r.FechaRecogida < fecha)
-            .Include(r => r.Cliente)
+                (r.FechaRecogida.AddHours(horasMargen) <=
+                r.FechaRecogida.Date.AddHours(horaCierre) 
+                    ? r.FechaRecogida.AddHours(horasMargen) // Siempre se les da dos horas de margen
+                    : r.FechaRecogida.Date.AddHours(horaCierre)) <= fecha) // pero teniendo en cuetna la hora de cierre
+            .Include(r => r.Cliente) // por eso solo dejo que se puedan hacer reservas hasta las 9
             .Include(r => r.Cliente!.Usuario)
             .ToListAsync(ct);
     }
@@ -313,7 +319,7 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .Where(r => r.Estado == Estado.EnCurso &&
                         r.FechaDevolucion < fecha)
             .Include(r => r.Cliente)
-            .Include(r => r.Cliente.Usuario)
+            .Include(r => r.Cliente!.Usuario)
             .ToListAsync(ct);
     }
     /// <inheritdoc cref="IReservaRepository.GetReservasConVehiculoNoDisponibleAsync(DateTime, DateTime, CancellationToken)"/>

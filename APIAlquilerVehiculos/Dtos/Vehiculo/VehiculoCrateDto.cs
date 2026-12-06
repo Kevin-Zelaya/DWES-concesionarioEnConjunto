@@ -41,8 +41,6 @@ public class VehiculoCreateDto
     [Range(0, double.MaxValue)]
     public double Autonomia { get; set; }
 
-    public long Imagenes { get; set; }
-
     [Required]
     public EstadoEnum Estado { get; set; }
 

@@ -6,7 +6,7 @@ public interface IEmailQueue
 {
     ValueTask EnqueueAsync(string toEmail, string subject, string bodyHtml, CancellationToken ct = default);
     ValueTask EnqueueRetryAsync(EmailQueueMessage message, CancellationToken ct = default);
-    IAsyncEnumerable<EmailQueueMessage> DequeueAllAsync(CancellationToken ct);
+    IAsyncEnumerable<EmailQueueMessage> DequeueAllAsync(CancellationToken ct = default);
 }
 
 public class EmailQueue : IEmailQueue
@@ -20,6 +20,6 @@ public class EmailQueue : IEmailQueue
     public ValueTask EnqueueRetryAsync(EmailQueueMessage message, CancellationToken ct = default)
         => _channel.Writer.WriteAsync(message, ct);
 
-    public IAsyncEnumerable<EmailQueueMessage> DequeueAllAsync(CancellationToken ct)
+    public IAsyncEnumerable<EmailQueueMessage> DequeueAllAsync(CancellationToken ct = default)
         => _channel.Reader.ReadAllAsync(ct);
 }

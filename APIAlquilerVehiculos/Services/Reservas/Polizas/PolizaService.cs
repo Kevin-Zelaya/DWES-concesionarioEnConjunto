@@ -55,7 +55,8 @@ public class PolizaService(IPolizaRepository polizaRepository) : IPolizaService
         {
             Nombre = request.Nombre,
             Descripcion = request.Descripcion,
-            IncrementoDiario = request.IncrementoDiario
+            IncrementoDiario = request.IncrementoDiario,
+            Activa = request.Activa
         };
 
         var actualizada = await polizaRepository.UpdateAsync(id, poliza, ct);

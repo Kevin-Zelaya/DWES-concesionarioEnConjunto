@@ -1,7 +1,11 @@
 info:
+<<<<<<<< HEAD:Bruno/TalleresApi/Auth/Login/Operario/Login Operario.yml
   name: Login Operario
+========
+  name: LoginOperario200Ok
+>>>>>>>> feature/retoquesReserva:Bruno/TalleresApi/Auth/Login/LoginOperario200Ok.yml
   type: http
-  seq: 1
+  seq: 2
 
 http:
   method: POST

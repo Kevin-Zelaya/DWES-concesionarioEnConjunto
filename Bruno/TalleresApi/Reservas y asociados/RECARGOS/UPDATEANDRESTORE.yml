@@ -1,0 +1,26 @@
+info:
+  name: UPDATEANDRESTORE
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://{{host}}:{{port}}/api/recargos/3
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Constarisence",
+        "descripcion": "por Hondureño",
+        "importe": 15,
+        "tipoprecio": "diario",
+        "Activa": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
