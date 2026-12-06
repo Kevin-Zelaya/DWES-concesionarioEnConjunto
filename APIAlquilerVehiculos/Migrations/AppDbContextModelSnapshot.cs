@@ -832,9 +832,6 @@ namespace APIAlquilerVehiculos.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ReferenciaPasarela")
-                        .IsUnique();
-
                     b.HasIndex("ReservaId");
 
                     b.ToTable("Pagos");

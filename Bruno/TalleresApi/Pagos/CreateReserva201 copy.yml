@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: http://{{host}}:{{port}}/api/pagos/reserva/5
+  url: http://{{host}}:{{port}}/api/pagos/reserva/1
   body:
     type: json
     data: |-

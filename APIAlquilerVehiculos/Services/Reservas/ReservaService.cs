@@ -1,4 +1,5 @@
 using APIAlquilerVehiculos.Dtos.Email;
+using APIAlquilerVehiculos.DTOs.Pagos;
 using APIAlquilerVehiculos.Entities.Cassandra;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Errors.Reservas;
@@ -626,7 +627,7 @@ public class ReservaService(
             }
 
             // Actualizamos las fechas de la reserva
-            // precios anteriores
+            // Guardamos el importe total anterior y el estado. por si llegara a cambiar de pendiente a confirmada
             var precioAnterior = reserva.PrecioTotal;
             var estadoAnterior = reserva.Estado;
             var response = await _repository.UpdateFechasAsync(codigoReferencia, request, ct);
@@ -645,49 +646,11 @@ public class ReservaService(
             });
             var total =  _lineaService.CalculateTotalByLineas(response.Lineas);
             response.PrecioTotal = total;
-            
+            // Calculamos la diferencia para saber si restamos o sumamos
             var diferencia = response.PrecioTotal - precioAnterior;
-
-            if (estadoAnterior == Estado.Pendiente) // si aún no se ha pagado y está pendiente
-            { // se lo pasamos como pago inicial para sobreesciba el anterior
-                var pagoResponse = await _pagoService.CrearPagoAsync(
-                    response.Id,
-                    response.PrecioTotal,
-                    TipoOperacionPago.PagoInicial,
-                    ct);
-
-                if (pagoResponse.IsFailure)
-                {
-                    await _unitOfWork.RollbackTransactionAsync(ct);
-                    return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
-                }
-            }
-            else if (estadoAnterior == Estado.Confirmada && diferencia != 0) // si está confirmada y hay una diferencia positiva o negativa
-            { // en el precio total
-            Console.WriteLine("diferencia ---------------" + diferencia);
-                var tipoOperacion = diferencia > 0
-                    ? TipoOperacionPago.PagoAdicional // se asigna como pago adicional que debera ingresar
-                    : TipoOperacionPago.DevolucionParcial; // se creara una devolucion
-
-                    _logger.LogInformation(
-                    "[SERVICE-UPDATE] Estado: {Estado}, Precio anterior: {Anterior}, Precio nuevo: {Nuevo}, Diferencia: {Diferencia}",
-                    estadoAnterior,
-                    precioAnterior,
-                    response.PrecioTotal,
-                    diferencia);
-
-                var pagoResponse = await _pagoService.CrearPagoAsync(
-                    response.Id,
-                    Math.Abs(diferencia),
-                    tipoOperacion,
-                    ct);
-
-                if (pagoResponse.IsFailure)
-                {
-                    await _unitOfWork.RollbackTransactionAsync(ct);
-                    return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
-                }
-            }
+            // Con los datos anteriores creamos un nuevo pago, dependiendo del estado de la reserva crea uno nuevo o modifica el actual.
+            var pagoResponse = await CrearPagoAsync(estadoAnterior, diferencia, reserva.Id, reserva.PrecioTotal, precioAnterior, ct);
+            if(pagoResponse.IsFailure) return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
             // Guardamos los cambios y confirmamos la transacción
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
@@ -722,6 +685,45 @@ public class ReservaService(
             throw;
         }
     }
+    
+    private async Task<Result<PagoResponseDto?, DomainError>> CrearPagoAsync(
+        Estado estadoAnterior,
+        decimal diferencia,
+        long reservaId,
+        decimal precioTotal,
+        decimal precioAnterior,
+        CancellationToken ct = default)
+    {
+        if (estadoAnterior == Estado.Pendiente)
+        {
+            var pagoResponse = await _pagoService.CrearPagoAsync(
+                reservaId,
+                precioTotal,
+                TipoOperacionPago.PagoInicial,
+                ct);
+
+            if (pagoResponse.IsFailure)
+                return Result.Failure<PagoResponseDto?, DomainError>(pagoResponse.Error);
+        }
+        else if (estadoAnterior == Estado.Confirmada && diferencia != 0)
+        {
+            var tipoOperacion = diferencia > 0
+                ? TipoOperacionPago.PagoAdicional
+                : TipoOperacionPago.DevolucionParcial;
+
+            var pagoResponse = await _pagoService.CrearPagoAsync(
+                reservaId,
+                Math.Abs(diferencia),
+                tipoOperacion,
+                ct);
+
+            if (pagoResponse.IsFailure)
+                return Result.Failure<PagoResponseDto?, DomainError>(pagoResponse.Error);
+        }
+
+        return Result.Success<PagoResponseDto?, DomainError>(null);
+    }
+
 
     /// <inheritdoc cref="IReservaService.UpdateStatusAsync(string, ReservaUpdateStatusRequestDto, CancellationToken)"/>
     public async Task<Result<ReservaDto, DomainError>> UpdateStatusAsync(
@@ -1131,12 +1133,11 @@ public class ReservaService(
                 return Result.Failure<ReservaDto, DomainError>(
                     disponibilidad.Error);
             }
-
+            // Guardamos el precio anteior y el estado anterior para crear un nuevo pago o devolución
+            var precioAnterior = reserva.PrecioTotal;
+            var estadoAnterior = reserva.Estado;
             // Actualizar el vehículo de la reserva.
-            var response = await _repository.UpdateVehicleAsync(
-                codigoReferencia,
-                request,
-                ct);
+            var response = await _repository.UpdateVehicleAsync(codigoReferencia, request, ct);
 
             if (response is null)
             {
@@ -1145,6 +1146,18 @@ public class ReservaService(
                 return Result.Failure<ReservaDto, DomainError>(
                     ReservaErrors.NotFound(codigoReferencia));
             }
+            // Recalculamos el precio de la linea del vehículo
+            foreach (var linea in reserva.Lineas.Where(l => l.Tipo == TipoLinea.Vehiculo))
+            {
+                linea.PrecioUnitario = disponibilidad.Value.precioPorDia;
+                linea.CalcularSubtotal();
+            }
+            // obtenemos el total con las lineas y la diferencia 
+            reserva.PrecioTotal = _lineaService.CalculateTotalByLineas(reserva.Lineas);
+            var diferencia = reserva.PrecioTotal - precioAnterior;
+            // Con los datos anteriores creamos un nuevo pago, dependiendo del estado de la reserva crea uno nuevo o modifica el actual.
+            var pagoResponse = await CrearPagoAsync(estadoAnterior, diferencia, response.Id, response.PrecioTotal, precioAnterior, ct);
+            if(pagoResponse.IsFailure) return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();

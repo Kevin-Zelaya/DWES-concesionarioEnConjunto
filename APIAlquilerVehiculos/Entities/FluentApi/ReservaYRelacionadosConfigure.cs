@@ -202,8 +202,6 @@ public class ReservaYRelacionadosConfigure
             // Índice para consultar los pagos de una reserva
             entity.HasIndex(p => p.ReservaId);
 
-            // Índice único para evitar referencias duplicadas de pasarela
-            entity.HasIndex(p => p.ReferenciaPasarela).IsUnique();
         });
     }
 }
