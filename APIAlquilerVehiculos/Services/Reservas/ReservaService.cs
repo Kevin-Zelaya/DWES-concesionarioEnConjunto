@@ -1364,6 +1364,19 @@ public class ReservaService(
 
         foreach (var reserva in reservas)
         {
+            // Calcular los días de retraso 
+            var diasRetraso = (int)Math.Ceiling((DateTime.UtcNow - reserva.FechaDevolucion).TotalDays);
+            // calcular el importe por días, apartir de las lineas con importe diario
+            var importeDiario = reserva.Lineas
+                .Where(l => l.TipoPrecio == TipoPrecio.Diario)
+                .Sum(l => l.PrecioUnitario);
+            var importeAdicional = diasRetraso * importeDiario;
+            // Crear o actualizar el pago tardío.
+            var pago = await _pagoService.CrearOActualizarPagoTardioAsync(
+                reserva.Id,
+                importeAdicional,
+                ct);
+            // Anotar incidencia
             var incidencia = new IncidenciaReserva(
                 reserva.Id,
                 reserva.CodigoRefencia ?? string.Empty,
@@ -1375,7 +1388,6 @@ public class ReservaService(
                 "El vehículo no ha sido devuelto en la fecha prevista.",
                 ahoraUtc
             );
-
             _incidenciaService.Add(incidencia);
         }
     }

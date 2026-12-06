@@ -84,6 +84,36 @@ public class PagoService(
             MapToResponse(pago));
     }
 
+    public async Task<Result<PagoResponseDto, DomainError>> CrearOActualizarPagoTardioAsync(
+        long reservaId,
+        decimal importeAdicional,
+        CancellationToken ct = default)
+    {
+        if (importeAdicional <= 0)
+            return Result.Failure<PagoResponseDto, DomainError>(
+                PagoErrors.ImporteInvalido());
+
+        var pagoPendiente = await _repository.GetPagoTardioPendienteAsync(
+            reservaId, ct);
+
+        if (pagoPendiente is not null)
+        {
+            pagoPendiente.Importe += importeAdicional;
+            pagoPendiente.Fecha = DateTime.UtcNow;
+
+            await _unitOfWork.SaveChangesAsync(ct);
+
+            return Result.Success<PagoResponseDto, DomainError>(
+                MapToResponse(pagoPendiente));
+        }
+
+        return await CrearPagoAsync(
+            reservaId,
+            importeAdicional,
+            TipoOperacionPago.PagoTardio,
+            ct);
+    }
+
     public async Task<Result<PagoResponseDto, DomainError>> ProcesarPagoAsync(
         long reservaId,
         ProcesarPagoRequestDto request,

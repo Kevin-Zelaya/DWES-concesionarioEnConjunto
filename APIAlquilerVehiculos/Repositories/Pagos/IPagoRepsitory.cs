@@ -66,4 +66,6 @@ public interface IPagoRepository
     /// <param name="ct">Token de cancelación.</param>
     /// <returns>El pago inicial pendiente o null si no existe.</returns>
     Task<Pago?> GetPagoInicialPendienteAsync(long reservaId, CancellationToken ct = default);
+
+    Task<Pago?> GetPagoTardioPendienteAsync(long reservaId, CancellationToken ct = default);
 }

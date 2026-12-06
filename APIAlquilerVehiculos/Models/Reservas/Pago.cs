@@ -103,5 +103,6 @@ public enum TipoOperacionPago
     PagoInicial,
     PagoAdicional,
     DevolucionParcial,
-    DevolucionTotal
+    DevolucionTotal,
+    PagoTardio,
 }

@@ -93,4 +93,16 @@ public class PagoRepository(AppDbContext context) : IPagoRepository
                 p.Estado == EstadoPago.Pendiente,
                 ct);
     }
+
+    public async Task<Pago?> GetPagoTardioPendienteAsync(
+        long reservaId,
+        CancellationToken ct = default)
+    {
+        return await context.Pagos
+            .FirstOrDefaultAsync(
+                p => p.ReservaId == reservaId &&
+                    p.TipoOperacion == TipoOperacionPago.PagoTardio &&
+                    p.Estado == EstadoPago.Pendiente,
+                ct);
+    }
 }
