@@ -17,7 +17,8 @@ public record ReservaDto(
     List<LineaReservaDto> Lineas,
     List<PagoResponseDto> Pagos,
     decimal PrecioTotal,
-    string? Notas
+    string? Notas,
+    uint RowVersion
 );
 
 public record LineaReservaDto(

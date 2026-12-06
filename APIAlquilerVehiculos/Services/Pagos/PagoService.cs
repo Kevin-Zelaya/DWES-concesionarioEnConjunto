@@ -91,7 +91,7 @@ public class PagoService(
         var pagos = await _repository.GetPagosByReservaAsync(reservaId, ct);
 
         var pagosPendientes = pagos
-            .Where(p => p.Estado == EstadoPago.Pendiente &&
+            .Where(p => p.Estado == EstadoPago.Pendiente || p.Estado == EstadoPago.Fallido &&
                         (p.TipoOperacion == TipoOperacionPago.PagoInicial ||
                          p.TipoOperacion == TipoOperacionPago.PagoAdicional))
             .ToList();
@@ -99,11 +99,6 @@ public class PagoService(
         if (pagosPendientes.Count == 0)
             return Result.Failure<PagoResponseDto, DomainError>(PagoErrors.NoHayPagosPendientes());
 
-        var numeroTarjeta = request.NumeroTarjeta.Replace(" ", "");
-
-        if (string.IsNullOrWhiteSpace(numeroTarjeta) || numeroTarjeta.Length < 4)
-            return Result.Failure<PagoResponseDto, DomainError>(
-                ValidationError.Create("El número de tarjeta no es válido."));
 
         var importeTotal = pagosPendientes.Sum(p => p.Importe);
 
@@ -112,7 +107,7 @@ public class PagoService(
         try
         {
             var resultado = await _pasarela.ProcesarPagoAsync(
-                numeroTarjeta,
+                request.NumeroTarjeta,
                 importeTotal,
                 ct);
 
@@ -128,9 +123,9 @@ public class PagoService(
                     continue;
 
                 pago.Estado = nuevoEstado;
-                pago.MarcaTarjeta = ObtenerMarca(numeroTarjeta);
-                pago.UltimosCuatroDigitos = numeroTarjeta[^4..];
-                pago.TarjetaCifrada = _cifrador.Cifrar(numeroTarjeta);
+                pago.MarcaTarjeta = ObtenerMarca(request.NumeroTarjeta);
+                pago.UltimosCuatroDigitos = request.NumeroTarjeta[^4..];
+                pago.TarjetaCifrada = _cifrador.Cifrar(request.NumeroTarjeta);
                 pago.ReferenciaPasarela = resultado.Referencia;
             }
 

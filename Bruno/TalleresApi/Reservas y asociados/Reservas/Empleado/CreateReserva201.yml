@@ -10,9 +10,9 @@ http:
     type: json
     data: |-
       {
-        "clienteId": 6,
+        "clienteId": 5,
         "categoria": "Descapotable",
-        "vehiculoId": "gPFPjqtZNVU",
+        "vehiculoId": "snt8GQtkRmg",
         "fechaRecogida": "2026-12-14T12:00:00",
         "fechaDevolucion": "2026-12-18T10:00:00",
         "lineas": [

@@ -30,7 +30,7 @@ public class PagoCoordinador(
                     Estado: Estado.Confirmada,
                     RowVersion: 0
                 ),
-                ct);
+                ct, true);
 
             if (actualizacion.IsFailure)
                 return Result.Failure<PagoResponseDto, DomainError>(actualizacion.Error);
