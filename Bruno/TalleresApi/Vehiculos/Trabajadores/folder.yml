@@ -7,3 +7,6 @@ request:
   auth:
     type: bearer
     token: "{{tokenOperario}}"
+  variables:
+    - name: tokenOperario
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJvcGVyYXJpb0BhbHF1aWxlci5jb20iLCJqdGkiOiI3OTVjNzUyNS0wYTgwLTQxMTItYWQxYy03OGI0NTQ1YjcxNjMiLCJpYXQiOjE3OTY0MTM0MDEsInJvbGUiOiJPcGVyYXJpbyIsInRpcG9fdHJhYmFqbyI6Ik9wZXJhcmlvIiwibmJmIjoxNzk2NDEzNDAxLCJleHAiOjE3OTY0MjA2MDEsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.Th3qUgIYlnXH6492aZ-ftIRJTFbatYL060aWRZrLFf0
