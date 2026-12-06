@@ -542,4 +542,119 @@ public class PagoRepositoryTests
         // Assert
         Assert.That(result, Is.Null);
     }
+
+    // =========================
+    // GetPagoTardioPendienteAsync
+    // =========================
+
+    [Test]
+    public async Task GetPagoTardioPendienteAsync_WhenLatePaymentIsPending_ReturnsPago()
+    {
+        // Arrange
+        var reserva = await CrearReservaConClienteValidoAsync();
+
+        var pago = await CrearPagoEnBaseDeDatosAsync(
+            reserva.Id,
+            referencia: "REF-LATE-001",
+            tipoOperacion: TipoOperacionPago.PagoTardio,
+            estado: EstadoPago.Pendiente);
+
+        // Act
+        var result = await _repository.GetPagoTardioPendienteAsync(reserva.Id);
+
+        // Assert
+        Assert.That(result, Is.Not.Null);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(result!.Id, Is.EqualTo(pago.Id));
+            Assert.That(result.ReservaId, Is.EqualTo(reserva.Id));
+            Assert.That(result.TipoOperacion, Is.EqualTo(TipoOperacionPago.PagoTardio));
+            Assert.That(result.Estado, Is.EqualTo(EstadoPago.Pendiente));
+            Assert.That(result.Importe, Is.EqualTo(105m));
+        });
+    }
+
+    [Test]
+    public async Task GetPagoTardioPendienteAsync_WhenLatePaymentIsCompleted_ReturnsNull()
+    {
+        // Arrange
+        var reserva = await CrearReservaConClienteValidoAsync();
+
+        await CrearPagoEnBaseDeDatosAsync(
+            reserva.Id,
+            referencia: "REF-LATE-002",
+            tipoOperacion: TipoOperacionPago.PagoTardio,
+            estado: EstadoPago.Completado);
+
+        // Act
+        var result = await _repository.GetPagoTardioPendienteAsync(reserva.Id);
+
+        // Assert
+        Assert.That(result, Is.Null);
+    }
+
+    [Test]
+    public async Task GetPagoTardioPendienteAsync_WhenOnlyAdditionalPaymentIsPending_ReturnsNull()
+    {
+        // Arrange
+        var reserva = await CrearReservaConClienteValidoAsync();
+
+        await CrearPagoEnBaseDeDatosAsync(
+            reserva.Id,
+            referencia: "REF-ADD-001",
+            tipoOperacion: TipoOperacionPago.PagoAdicional,
+            estado: EstadoPago.Pendiente);
+
+        // Act
+        var result = await _repository.GetPagoTardioPendienteAsync(reserva.Id);
+
+        // Assert
+        Assert.That(result, Is.Null);
+    }
+
+    [Test]
+    public async Task GetPagoTardioPendienteAsync_WhenNoPaymentsExist_ReturnsNull()
+    {
+        // Arrange
+        var reserva = await CrearReservaConClienteValidoAsync();
+
+        // Act
+        var result = await _repository.GetPagoTardioPendienteAsync(reserva.Id);
+
+        // Assert
+        Assert.That(result, Is.Null);
+    }
+
+    [Test]
+    public async Task GetPagoTardioPendienteAsync_WhenMultiplePendingPaymentsExist_ReturnsLatePayment()
+    {
+        // Arrange
+        var reserva = await CrearReservaConClienteValidoAsync();
+
+        await CrearPagoEnBaseDeDatosAsync(
+            reserva.Id,
+            referencia: "REF-ADD-002",
+            tipoOperacion: TipoOperacionPago.PagoAdicional,
+            estado: EstadoPago.Pendiente);
+
+        var pagoTardio = await CrearPagoEnBaseDeDatosAsync(
+            reserva.Id,
+            referencia: "REF-LATE-003",
+            tipoOperacion: TipoOperacionPago.PagoTardio,
+            estado: EstadoPago.Pendiente);
+
+        // Act
+        var result = await _repository.GetPagoTardioPendienteAsync(reserva.Id);
+
+        // Assert
+        Assert.That(result, Is.Not.Null);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(result!.Id, Is.EqualTo(pagoTardio.Id));
+            Assert.That(result.TipoOperacion, Is.EqualTo(TipoOperacionPago.PagoTardio));
+            Assert.That(result.Estado, Is.EqualTo(EstadoPago.Pendiente));
+        });
+    }
 }

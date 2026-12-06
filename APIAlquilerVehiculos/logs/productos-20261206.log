@@ -3099,3 +3099,45 @@ System.NullReferenceException: Object reference not set to an instance of an obj
 System.NullReferenceException: Object reference not set to an instance of an object.
    at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1315
 >>>>>>> feature/retoquesReserva
+2026-12-06 20:57:46.940 [INF] Iniciando aplicación...
+2026-12-06 20:57:47.856 [INF] Configurando servicios...
+2026-12-06 20:57:47.858 [INF] Configurando servicios...
+2026-12-06 20:57:47.933 [INF] Configurando servicios en segundo plano...
+2026-12-06 20:57:47.934 [INF] Configurando el almacenamiento de archivos...
+2026-12-06 20:57:47.935 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-06 20:57:48.078 [INF] Configurando la conexión a Redis...
+2026-12-06 20:57:48.190 [INF] Conexión a Redis configurada correctamente.
+2026-12-06 20:57:48.291 [INF] Configurando la conexión a Cassandra...
+2026-12-06 20:57:48.674 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-06 20:57:51.717 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 20:57:51.719 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 20:57:51.720 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 20:57:51.721 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 20:57:53.044 [INF] Todas las marcas seed ya existen.
+2026-12-06 20:57:53.050 [INF] Todas las pólizas seed ya existen.
+2026-12-06 20:57:53.084 [INF] Todos los vehículos seed ya existen.
+2026-12-06 20:57:53.304 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-06 20:57:53.310 [INF] Todos los extras seed ya existen.
+2026-12-06 20:57:53.319 [INF] Todos los recargos seed ya existen.
+2026-12-06 20:57:53.637 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 20:57:53.637 [INF] Worker de envío de correos iniciado.
+2026-12-06 20:57:53.641 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 20:57:53.688 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 20:57:53.821 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-12-06 20:57:53.846 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-06 20:57:53.956 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 20:57:54.016 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 20:57:54.017 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 20:57:54.163 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 20:57:54.456 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-06 20:58:53.646 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 20:58:54.022 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 20:58:54.176 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 20:58:54.176 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 20:58:54.259 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 20:58:54.284 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 20:58:54.291 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381

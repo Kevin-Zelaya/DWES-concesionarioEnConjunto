@@ -19,7 +19,7 @@ public class SignupDtoValidatorTest
     }
 
     private static SignupDto CrearDtoValido(
-        string contraseña = "Password123",
+        string Password = "Password123!",
         DateTime? fechaNacimiento = null,
         string? dni = "12345678Z",
         string? nie = null,
@@ -28,7 +28,7 @@ public class SignupDtoValidatorTest
         new(
             "t@test.com",
             "600123456",
-            contraseña,
+            Password,
             "Juan",
             "Pérez",
             fechaNacimiento ?? new DateTime(1990, 5, 10, 0, 0, 0, DateTimeKind.Utc),
@@ -67,21 +67,21 @@ public class SignupDtoValidatorTest
     [Test]
     public void Validate_Contrasena_Sin_Mayuscula_Tiene_Error()
     {
-        _validator.TestValidate(CrearDtoValido(contraseña: "password123"))
+        _validator.TestValidate(CrearDtoValido(Password: "password123"))
             .ShouldHaveValidationErrorFor(x => x.Contraseña);
     }
 
     [Test]
     public void Validate_Contrasena_Sin_Minucula_Tiene_Error()
     {
-        _validator.TestValidate(CrearDtoValido(contraseña: "PASSWORD123"))
+        _validator.TestValidate(CrearDtoValido(Password: "PASSWORD123"))
             .ShouldHaveValidationErrorFor(x => x.Contraseña);
     }
 
     [Test]
     public void Validate_Contrasena_Sin_Numero_Tiene_Error()
     {
-        _validator.TestValidate(CrearDtoValido(contraseña: "Password"))
+        _validator.TestValidate(CrearDtoValido(Password: "Password"))
             .ShouldHaveValidationErrorFor(x => x.Contraseña);
     }
 
