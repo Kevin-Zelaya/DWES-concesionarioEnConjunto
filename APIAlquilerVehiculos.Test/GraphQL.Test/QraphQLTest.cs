@@ -294,7 +294,7 @@ public class GraphQLTests
 
         // Assert
         var json = result.ToJson();
-        json.Should().Contain("Descapotable");
+        json.Should().Contain("Coupe");
         json.Should().Contain("210");
         json.Should().NotContain("999");
     }
