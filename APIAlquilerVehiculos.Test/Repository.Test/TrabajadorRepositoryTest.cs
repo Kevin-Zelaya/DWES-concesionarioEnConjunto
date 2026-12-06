@@ -425,6 +425,7 @@ public class TrabajadorRepositoryTest
             Autonomia = 800,
             AlbumId = 1,
             Album = new(),
+            AlbumId = 0,
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = true

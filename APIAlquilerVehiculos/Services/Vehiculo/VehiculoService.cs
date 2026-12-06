@@ -317,6 +317,7 @@ public class VehiculoService : IVehiculoService
     {
         var vehiculo = await _vehiculosRepository.GetByIdAsync(id, ct);
         if(vehiculo is null)
+        if(vehiculo!.AlbumId == null)
             return Result.Failure<VehiculoResponseDto, DomainError>(NotFoundError.FromResource("vehiculo", $"{id}"));
             
         var result = await _imagenRepository.DeleteImagenAsync(imagen, vehiculo.AlbumId, ct);

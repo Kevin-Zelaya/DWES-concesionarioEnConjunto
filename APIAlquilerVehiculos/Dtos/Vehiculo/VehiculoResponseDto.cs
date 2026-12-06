@@ -33,6 +33,7 @@ public class VehiculoResponseDto
     public double Autonomia { get; set; }
 
     public long Imagenes { get; set; }
+    
     public List<Imagen> Fotos {get; set;}
 
     public EstadoEnum Estado { get; set; }

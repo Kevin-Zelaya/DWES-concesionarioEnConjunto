@@ -103,6 +103,7 @@ public class VehiculoMapperTests
         vehiculo.Maletero.Should().Be(dto.Maletero);
         vehiculo.NumeroPlazas.Should().Be(dto.NumeroPlazas);
         vehiculo.Autonomia.Should().Be(dto.Autonomia);
+        vehiculo.AlbumId.Should().Be(dto.Imagenes);
         vehiculo.Estado.Should().Be(dto.Estado);
         vehiculo.precioPorDia.Should().Be((decimal)dto.PrecioPorDia);
         vehiculo.UltimaRevision.Should().Be(dto.UltimaRevision);

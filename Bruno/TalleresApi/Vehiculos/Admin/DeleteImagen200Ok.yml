@@ -5,8 +5,13 @@ info:
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}/imagenes/00000000-0000-0000-0000-000000000000"
+  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}/imagenes/01a2429e-6f9f-7435-972d-dbbacd1787a8"
   auth: inherit
+
+runtime:
+  variables:
+    - name: vehiculoId
+      value: 0uhL7S89s8p
 
 settings:
   encodeUrl: true

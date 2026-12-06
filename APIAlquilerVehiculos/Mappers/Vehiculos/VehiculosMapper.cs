@@ -36,6 +36,7 @@ public static class VehiculoMapper
             Autonomia = vehiculo.Autonomia,
             Imagenes = vehiculo.AlbumId,
             Estado = vehiculo.Estado,
+            Fotos = vehiculo.Album.Imagenes,
             PrecioDeAlquilerSegunfechas = precioSegunFechas
         };
     }
@@ -92,6 +93,7 @@ public static class VehiculoMapper
             Maletero = dto.Maletero,
             NumeroPlazas = dto.NumeroPlazas,
             Autonomia = dto.Autonomia,
+            AlbumId = dto.Imagenes,
             Estado = dto.Estado,
             precioPorDia = (decimal)dto.PrecioPorDia,
             UltimaRevision = dto.UltimaRevision,

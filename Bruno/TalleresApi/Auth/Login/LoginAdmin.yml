@@ -13,6 +13,7 @@ http:
         "email": "admin@alquiler.com",
         "contraseña": "Admin123@"
       }
+  url: ""
   auth: inherit
 
 settings:
