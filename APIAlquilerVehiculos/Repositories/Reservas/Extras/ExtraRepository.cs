@@ -39,8 +39,12 @@ public class ExtraRepository(AppDbContext context) : IExtraRepository
     /// <inheritdoc cref="IExtraRepository.UpdateAsync(long, Extra, CancellationToken)"/>
     public async Task<Extra?> UpdateAsync(long id, Extra extra, CancellationToken ct = default)
     {
-        var existente = await context.Extras
-            .FirstOrDefaultAsync(e => e.Id == id, ct);
+        var query = context.Extras.AsQueryable();
+
+        if (extra.Activa)
+            query = query.IgnoreQueryFilters();
+
+        var existente = await query.FirstOrDefaultAsync(e => e.Id == id, ct);
 
         if (existente is null)
             return null;

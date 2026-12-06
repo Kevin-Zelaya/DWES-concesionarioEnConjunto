@@ -37,7 +37,7 @@ public class ClienteController(IClienteService service) : ControllerBase
     [SwaggerResponse(401, "No autenticado")]
     [SwaggerResponse(403, "Permisos insuficientes")]
     [SwaggerResponse(500, "Error interno del servidor")]
-    public async Task<ActionResult<List<ClienteDto>>> GetAllAsync(CancellationToken cancellationToken, 
+    public async Task<ActionResult<List<ClienteDto>>> GetAllAsync(CancellationToken cancellationToken = default,
         [FromQuery, SwaggerParameter("Número de pagina", Required = true)] int page = 1,
         [FromQuery, SwaggerParameter("Número de elementos por pagina", Required = true)] int pageSize = 10,
         [FromQuery, SwaggerParameter("Filtro de buscar por clientes inactivos", Required = false)] bool incluirInactivos = false)
@@ -69,7 +69,7 @@ public class ClienteController(IClienteService service) : ControllerBase
     [SwaggerResponse(404, "Cliente no encontrado")]
     [SwaggerResponse(500, "Error interno del servidor")]
     public async Task<ActionResult<ClienteDto>> GetByIdAsync([FromRoute, SwaggerRequestBody("Identificador del cliente", Required = true)] long id,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         var resultado = await _service.GetByIdAsync(User, id, cancellationToken);
 
@@ -101,7 +101,7 @@ public class ClienteController(IClienteService service) : ControllerBase
     public async Task<ActionResult<ClienteDto>> UpdateAsync(
         [FromRoute, SwaggerParameter("Identificador del cliente", Required = true)] long id, 
         [FromBody, SwaggerRequestBody("Datos actualizados del cliente", Required = true)] UpdateClienteDto dto,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         var resultado = await _service.UpdateAsync(User, id, dto, cancellationToken);
 
@@ -109,6 +109,35 @@ public class ClienteController(IClienteService service) : ControllerBase
             return StatusCode((int)resultado.Error.StatusCode, resultado.Error);
 
         return Ok(resultado.Value);
+    }
+    
+    /// <summary>
+    /// Actualiza los datos de un cliente existente.
+    /// </summary>
+    [HttpPatch("{id:long}/reactivar")]
+    [Authorize(Policy = "RequireAdminRole")]
+    [SwaggerOperation(
+        Summary = "Actualización del estado de un cliente",
+        Description = "Devuelve el cliente renovado junto a su usuario",
+        OperationId = "UpdateAsync",
+        Tags = new[] { "Clientes" }
+    )]
+    //[SwaggerRequestExample(typeof(UpdateClienteDto), typeof(UpdateClienteExample))] 
+    [SwaggerResponse(200, "Cliente reactivado correctamente", typeof(ClienteDto))]
+    [SwaggerResponse(400, "Identificador o datos de la operación no válidos")]
+    [SwaggerResponse(401, "No autenticado")]
+    [SwaggerResponse(403, "Permisos insuficientes")]
+    [SwaggerResponse(404, "Cliente no encontrado")]
+    [SwaggerResponse(409, "El cliente ya se encuentra activo")]
+    [SwaggerResponse(500, "Error interno del servidor")]
+    public async Task<ActionResult<ClienteDto>> UpdateStateAsync(
+        [FromRoute, SwaggerParameter("Identificador del cliente", Required = true)] long id, 
+        CancellationToken cancellationToken = default)
+    {
+        var resultado = await _service.UpdatePartialAsync(id, cancellationToken); 
+
+        return resultado.IsSuccess ?
+            Ok(resultado.Value) : StatusCode((int)resultado.Error.StatusCode, resultado.Error);
     }
 
     /// <summary>
@@ -128,7 +157,7 @@ public class ClienteController(IClienteService service) : ControllerBase
     [SwaggerResponse(404, "Cliente no encontrado")]
     [SwaggerResponse(409, "El cliente ya está inactivo o tiene reservas pendientes")]
     [SwaggerResponse(500, "Error interno del servidor")]
-    public async Task<IActionResult> DeleteAsync([FromRoute, SwaggerParameter("Identificador del cliente", Required = true)] long id, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteAsync([FromRoute, SwaggerParameter("Identificador del cliente", Required = true)] long id, CancellationToken cancellationToken = default)
     {
         var resultado = await _service.DeleteAsync(User, id, cancellationToken);
 

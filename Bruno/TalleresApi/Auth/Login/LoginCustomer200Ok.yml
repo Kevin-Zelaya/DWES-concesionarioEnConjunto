@@ -1,11 +1,18 @@
 info:
-  name: Login Responsable
+  name: LoginCustomer200Ok
   type: http
-  seq: 1
+  seq: 5
 
 http:
   method: POST
   url: http://{{host}}:{{port}}/api/auth/login
+  body:
+    type: json
+    data: |-
+      {
+        "email": "cliente@alquiler.com",
+        "contraseña": "Clie1234@"
+      }
   auth: inherit
 
 settings:

@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://{{host}}:{{port}}/api/reservas/codigo/DW86DK
+  url: http://{{host}}:{{port}}/api/reservas/codigo/YMSOYN
   body:
     type: json
     data: |-

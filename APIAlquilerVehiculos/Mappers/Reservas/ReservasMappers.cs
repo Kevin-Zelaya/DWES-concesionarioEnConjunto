@@ -53,7 +53,8 @@ public static class ReservasMappers
             reserva.Lineas.Select(l => l.ToDto()).ToList(),
             reserva.Pagos.Select(l => l.ToResponse()).ToList(),
             reserva.PrecioTotal,
-            reserva.Notas
+            reserva.Notas,
+            RowVersion: reserva.RowVersion
         );
     }
 

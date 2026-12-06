@@ -74,7 +74,7 @@ public class AdminGraphQLService(AppDbContext context) : IAdminGraphQLService
         var pagos = await context.Pagos
             .AsNoTracking()
             .Include(p => p.Reserva)
-            .Where(p => p.Estado == EstadoPago.Aprobado && p.Fecha >= inicio && p.Fecha < fin)
+            .Where(p => p.Estado == EstadoPago.Completado && p.Fecha >= inicio && p.Fecha < fin)
             .ToListAsync(ct);
 
         return pagos

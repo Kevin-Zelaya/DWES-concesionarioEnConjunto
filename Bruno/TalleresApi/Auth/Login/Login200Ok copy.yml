@@ -1,7 +1,7 @@
 info:
-  name: Login Operario
+  name: Login200Ok copy
   type: http
-  seq: 1
+  seq: 4
 
 http:
   method: POST
@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "email": "operario@alquiler.com",
-        "contraseña": "Oper1234@"
+        "email": "cliente@alquiler.com",
+        "contraseña": "Clie1234@"
       }
   auth: inherit
 

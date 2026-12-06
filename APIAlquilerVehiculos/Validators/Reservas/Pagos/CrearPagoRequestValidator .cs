@@ -3,7 +3,7 @@ using FluentValidation;
 
 namespace APIAlquilerVehiculos.Validators.Pagos;
 
-public class CrearPagoRequestValidator : AbstractValidator<CrearPagoRequestDto>
+public class CrearPagoRequestValidator : AbstractValidator<ProcesarPagoRequestDto>
 {
     public CrearPagoRequestValidator()
     {

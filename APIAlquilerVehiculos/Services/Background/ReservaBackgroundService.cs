@@ -7,7 +7,7 @@ public class ReservaBackgroundService(
 ) : BackgroundService
 {
     protected override async Task ExecuteAsync(
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         while (!ct.IsCancellationRequested)
         {
@@ -33,14 +33,10 @@ public class ReservaBackgroundService(
             }
             catch (Exception ex)
             {
-                logger.LogError(
-                    ex,
-                    "Error al procesar las reservas automáticamente.");
+                logger.LogError(ex, "Error al procesar las reservas automáticamente.");
             }
 
-            await Task.Delay(
-                TimeSpan.FromMinutes(1),
-                ct);
+            await Task.Delay(TimeSpan.FromMinutes(1), ct);
         }
     }
 }

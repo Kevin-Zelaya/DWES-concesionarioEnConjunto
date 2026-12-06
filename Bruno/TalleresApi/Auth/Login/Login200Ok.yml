@@ -1,16 +1,17 @@
 info:
-  name: Recuperar Contraseña olvidada 200OK
+  name: Login200Ok
   type: http
   seq: 1
 
 http:
   method: POST
-  url: http://{{host}}:{{port}}/api/auth/login/contrasena
+  url: http://{{host}}:{{port}}/api/auth/login
   body:
     type: json
     data: |-
       {
-        "email": "marqueteles@gmail.com"
+        "email": "operario@alquiler.com",
+        "contraseña": "Oper1234@"
       }
   auth: inherit
 

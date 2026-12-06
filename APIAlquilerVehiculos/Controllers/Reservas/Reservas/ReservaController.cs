@@ -30,7 +30,7 @@ public class ReservaController(
     [SwaggerResponse(409, "Conflicto al crear la reserva.")]
     public async Task<ActionResult<Reserva>> CreateReserva(
         [FromBody] ReservaCreateRequestDto reserva,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         // Busca el id que se guarda como subject del usuario, si no lo tiene retorna un unauthorize
         if (!long.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Sub), out var userId))
@@ -63,7 +63,7 @@ public class ReservaController(
     public async Task<ActionResult<Reserva>> GetReservaById(
         [SwaggerParameter("Identificador de la reserva.")]
         long id,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.GetReservaByIdAsync(id, ct);
 
@@ -85,7 +85,7 @@ public class ReservaController(
     public async Task<ActionResult<Reserva>> GetReservaByCodigoReferencia(
         [SwaggerParameter("Código de referencia de la reserva.")]
         string codigo,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.GetReservaByCodigoReferenciaAsync(codigo, ct);
 
@@ -104,7 +104,7 @@ public class ReservaController(
     [SwaggerResponse(401, "No autenticado.")]
     [SwaggerResponse(403, "No tienes permisos para consultar todas las reservas.")]
     public async Task<ActionResult<List<Reserva>>> GetAllReservas(
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.GetAllReservasAsync(ct);
 
@@ -263,7 +263,7 @@ public class ReservaController(
     public async Task<ActionResult<Reserva>> GetReservaByIdForMe(
         [SwaggerParameter("Identificador de la reserva.")]
         long id,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         // Busca el id que se guarda como subject del usuario, si no lo tiene retorna un unauthorize
         if (!long.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Sub), out var userId))
@@ -288,7 +288,7 @@ public class ReservaController(
     public async Task<ActionResult<Reserva>> GetReservaByCodigoReferenciaForMe(
         [SwaggerParameter("Código de referencia de la reserva.")]
         string codigo,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         // Busca el id que se guarda como subject del usuario, si no lo tiene retorna un unauthorize
         if (!long.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Sub), out var userId))
@@ -318,7 +318,7 @@ public class ReservaController(
         [SwaggerParameter("Código de referencia de la reserva.")]
         string codigo,
         [FromBody] ReservaUpdateNotaRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.UpdateNotaAsync(codigo, request, ct);
 
@@ -342,7 +342,7 @@ public class ReservaController(
         [SwaggerParameter("Código de referencia de la reserva.")]
         string codigo,
         [FromBody] ReservaUpdateFechaRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.UpdateFechasAsync(codigo, request, ct);
 
@@ -366,7 +366,7 @@ public class ReservaController(
         [SwaggerParameter("Código de referencia de la reserva.")]
         string codigo,
         [FromBody] ReservaUpdateStatusRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.UpdateStatusAsync(codigo, request, ct);
 
@@ -391,7 +391,7 @@ public class ReservaController(
         [SwaggerParameter("Código de referencia de la reserva.")]
         string codigo,
         [FromBody] ReservaUpdateVehicleRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.UpdateVehicleAsync(codigo, request, ct);
 
@@ -412,7 +412,7 @@ public class ReservaController(
     [SwaggerResponse(403, "No tienes permisos para confirmar la recogida.")]
     [SwaggerResponse(404, "No se ha encontrado la reserva.")]
     [SwaggerResponse(409, "Conflicto al confirmar la recogida.")]
-    public async Task<ActionResult<Reserva>> ConfirmarRecogida(string codigo, CancellationToken ct)
+    public async Task<ActionResult<Reserva>> ConfirmarRecogida(string codigo, CancellationToken ct = default)
     {
         var response = await _service.ConfirmarRecogidaAsync(codigo, ct);
 
@@ -433,7 +433,7 @@ public class ReservaController(
     [SwaggerResponse(403, "No tienes permisos para confirmar la devolución.")]
     [SwaggerResponse(404, "No se ha encontrado la reserva.")]
     [SwaggerResponse(409, "Conflicto al confirmar la devolución.")]
-    public async Task<ActionResult<Reserva>> ConfirmarDevolucion(string codigo, CancellationToken ct)
+    public async Task<ActionResult<Reserva>> ConfirmarDevolucion(string codigo, CancellationToken ct = default)
     {
         var response = await _service.ConfirmarDevolucionAsync(codigo, ct);
 
@@ -457,7 +457,7 @@ public class ReservaController(
     public async Task<ActionResult<Reserva>> CancelarReservaConfirmada(
         [SwaggerParameter("Código de referencia de la reserva.")]
         string codigo,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.CancelarReservaAsync(codigo, ct);
 
@@ -484,7 +484,7 @@ public class ReservaController(
     public async Task<ActionResult<bool>> Exists(
         [SwaggerParameter("Identificador de la reserva.")]
         long id,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var response = await _service.ExistsAsync(id, ct);
 
