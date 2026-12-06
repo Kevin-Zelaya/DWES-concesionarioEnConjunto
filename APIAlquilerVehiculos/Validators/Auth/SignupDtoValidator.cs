@@ -15,7 +15,9 @@ public class SignupDtoValidator : AbstractValidator<SignupDto> {
             .Must(c => c.Any(char.IsLower))
             .WithMessage("La contraseña debe contener al menos una minúscula.") 
             .Must(c => c.Any(char.IsDigit))
-            .WithMessage("La contraseña debe contener al menos un número.");
+            .WithMessage("La contraseña debe contener al menos un número.")
+            .Must(c => c.Any(ch => !char.IsLetterOrDigit(ch)))
+            .WithMessage("La contraseña debe contener al menos un carácter especial.");
         
         // no valida mayoría de edad, se hace en reserva
         RuleFor(x => x.FechaNacimiento)
@@ -27,14 +29,19 @@ public class SignupDtoValidator : AbstractValidator<SignupDto> {
             .WithMessage("La fecha de nacimiento no es válida.");
         
         // validacion de documentos solo si tienen valor
-        RuleFor(x => x.Dni!) 
-            .SetValidator(new DniValidator()) 
+        RuleFor(x => x.Dni!)
+            .Must(ValidacionDocumentos.EsDniValido)
+            .WithMessage("El DNI no es válido. Debe tener 8 dígitos y la letra de control correcta.")
             .When(x => !string.IsNullOrWhiteSpace(x.Dni));
-        RuleFor(x => x.Nie!) 
-            .SetValidator(new NieValidator())
-            .When(x => !string.IsNullOrWhiteSpace(x.Nie)); 
+
+        RuleFor(x => x.Nie!)
+            .Must(ValidacionDocumentos.EsNieValido)
+            .WithMessage("El NIE no es válido. Debe empezar por X, Y o Z, seguido de 7 dígitos y su letra de control.")
+            .When(x => !string.IsNullOrWhiteSpace(x.Nie));
+
         RuleFor(x => x.Pasaporte!)
-            .SetValidator(new PasaporteValidator()) 
+            .Must(ValidacionDocumentos.EsPasaporteMrzValido)
+            .WithMessage("El pasaporte no es válido. Debe incluir los 9 caracteres del documento seguidos de su dígito de control MRZ.")
             .When(x => !string.IsNullOrWhiteSpace(x.Pasaporte));
         
         // exige al menos un documento

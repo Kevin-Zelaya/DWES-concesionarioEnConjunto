@@ -5,15 +5,15 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/auth/signup"
+  url: http://{{host}}:{{port}}/api/auth/signup
   body:
     type: json
     data: |-
       {
-        "email": "nicolasortegaf22@gmail.com",
+        "email": "kenrro2003@gmail.com",
         "telefono": "684014085",
         "contraseña": "Contra123@",
-        "nombre": "Nicolás",
+        "nombre": "Kevin",
         "apellidos": "Ortega Fernández",
         "fecha_nacimiento": "2005-10-22",
         "dni": "54836605M"

@@ -14,8 +14,8 @@ public static class ReservasMappers
             Categoria = dto.Categoria,
             VehiculoId = dto.VehiculoId,
             FechaCreacion = DateTime.UtcNow,
-            FechaRecogida = dto.FechaRecogida,
-            FechaDevolucion = dto.FechaDevolucion,
+            FechaRecogida = DateTime.SpecifyKind(dto.FechaRecogida, DateTimeKind.Local).ToUniversalTime(),
+            FechaDevolucion = DateTime.SpecifyKind(dto.FechaDevolucion, DateTimeKind.Local).ToUniversalTime(),
             Estado = Estado.Pendiente,
             Lineas = [],
             PrecioTotal = 0m
@@ -40,11 +40,11 @@ public static class ReservasMappers
     {
         return new(
             reserva.Id,
-            reserva.CodigoRefencia,
+            reserva.CodigoRefencia!,
             reserva.ClienteId,
             reserva.TrabajadorId,
             reserva.Categoria,
-            reserva.VehiculoId,
+            reserva.VehiculoId!,
             reserva.FechaCreacion,
             reserva.FechaRecogida,
             reserva.FechaDevolucion,
@@ -53,7 +53,8 @@ public static class ReservasMappers
             reserva.Lineas.Select(l => l.ToDto()).ToList(),
             reserva.Pagos.Select(l => l.ToResponse()).ToList(),
             reserva.PrecioTotal,
-            reserva.Notas
+            reserva.Notas,
+            RowVersion: reserva.RowVersion
         );
     }
 

@@ -1,7 +1,11 @@
 info:
   name: Login401Unathorized
   type: http
-  seq: 3
+<<<<<<< HEAD
+  seq: 2
+=======
+  seq: 4
+>>>>>>> feature/retoquesReserva
 
 http:
   method: POST

@@ -1,16 +1,27 @@
-
-using APIAlquilerVehiculos.Entities;
+using APIAlquilerVehiculos.Dtos.Email;
+using APIAlquilerVehiculos.DTOs.Pagos;
+using APIAlquilerVehiculos.Entities.Cassandra;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Errors.Reservas;
 using APIAlquilerVehiculos.Extensions;
-using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
 using APIAlquilerVehiculos.Models.Reservas;
 using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Repositories.Clientes;
+using APIAlquilerVehiculos.Repositories.Pagos;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
+using APIAlquilerVehiculos.Services.Cassandra;
+using APIAlquilerVehiculos.Services.Email;
+using APIAlquilerVehiculos.Services.Pagos;
+using APIAlquilerVehiculos.Services.Usuarios;
+using APIAlquilerVehiculos.Dtos.Email;
+using APIAlquilerVehiculos.Repositories.Pagos;
+using APIAlquilerVehiculos.Entities.Cassandra;
+using APIAlquilerVehiculos.Services.Cassandra;
+using APIAlquilerVehiculos.Models.Reservas;
 using CSharpFunctionalExtensions;
-using Microsoft.EntityFrameworkCore;
+
+namespace APIAlquilerVehiculos.Services.Reservas;
 
 /// <summary>
 /// Implementación de <see cref="IReservaService"/> para gestionar las reservas.
@@ -25,8 +36,12 @@ public class ReservaService(
     IVehiculosRepository _vehiculoRepository,
     IClienteRepository _clienteRepository,
     IncidenciaService _incidenciaService,
-    IRecargoRepository _recargoRepository
-
+    IRecargoRepository _recargoRepository,
+    INotificationService _notificationService,
+    IReservaEventoService _reservaEventoService,
+    INotificationEmailService _notificationEmailService,
+    IUsuarioService _usuarioService,
+    IPagoService _pagoService
 ) : IReservaService
 {
     // =========================================================
@@ -38,13 +53,17 @@ public class ReservaService(
     public async Task<Result<ReservaDto, DomainError>> CreateReservaAsync(ReservaCreateRequestDto reserva, long TrabajadorId, CancellationToken ct = default)
     {
         _logger.LogDebug("[SERVICE-CREATE] Intentando crear una reserva.");
-
+        // para compatiblidad con fechas especificas transformamos los datatime 
+        var fechaRecogida= DateTime.SpecifyKind(reserva.FechaRecogida, DateTimeKind.Local).ToUniversalTime();
+        var fechaDevolucion = DateTime.SpecifyKind(reserva.FechaDevolucion, DateTimeKind.Local).ToUniversalTime();
         // Comprobamos si existe el cliente
         var cliente = await _clienteRepository.FindByUserId(reserva.ClienteId, ct);
 
         if (cliente is null)
             return Result.Failure<ReservaDto, DomainError>(
                 NotFoundError.FromResource("Cliente", reserva.ClienteId.ToString()));
+        // Obtenemos el usuario para enviarle notificaciones
+        var usuario = await _usuarioService.GetByIdAsync(reserva.ClienteId, ct);
 
         // Comprobamos si existe la oficina
         var oficina = await _repository.GetOficinaById(1, ct); // temporal 
@@ -54,24 +73,26 @@ public class ReservaService(
                 NotFoundError.FromResource("Oficina", "1"));
 
         // Comprobamos que las fechas estén dentro del horario de atención
-        if (!oficina.EstaDentroDelHorario(reserva.FechaRecogida) ||
-            !oficina.EstaDentroDelHorario(reserva.FechaDevolucion))
+        if (!oficina.EstaDentroDelHorario(fechaRecogida) ||
+            !oficina.EstaDentroDelHorario(fechaDevolucion))
             return Result.Failure<ReservaDto, DomainError>(
                 ReservaErrors.HorarioNoValido());
 
         // Iniciamos la transacción
         await _unitOfWork.BeginTransactionAsync(ct);
-
+        // Mapear ek request a entidad
+        var reservaTS = reserva.ToEntity(TrabajadorId);
+        reservaTS.ClienteId = cliente.Id;
         try
         {
             // Bloqueamos el vehículo para evitar modificaciones simultáneas
-            await _vehiculoRepository.BloquearVehiculoAsync(reserva.VehiculoId, ct);
+            await _vehiculoRepository.BloquearVehiculoAsync(reserva.VehiculoId!, ct);
 
             // Comprobamos si el vehículo está disponible para las fechas indicadas
             var disponibilidad = await _disponibilidadService.EstaDisponibleAsync(
-                reserva.VehiculoId,
-                reserva.FechaRecogida,
-                reserva.FechaDevolucion,
+                reservaTS.VehiculoId!,
+                reservaTS.FechaRecogida,
+                reservaTS.FechaDevolucion,
                 ct: ct);
 
             if (disponibilidad.IsFailure)
@@ -79,7 +100,6 @@ public class ReservaService(
                 await _unitOfWork.RollbackTransactionAsync(ct);
                 return Result.Failure<ReservaDto, DomainError>(disponibilidad.Error);
             }
-
             var vehiculo = disponibilidad.Value;
 
             // Generamos las líneas de la reserva
@@ -95,10 +115,9 @@ public class ReservaService(
                 await _unitOfWork.RollbackTransactionAsync(ct);
                 return Result.Failure<ReservaDto, DomainError>(lineasFactorizadas.Error);
             }
-
-            // Creamos la reserva y asignamos el cliente
-            var reservaTS = reserva.ToEntity(TrabajadorId);
-            reservaTS.ClienteId = cliente.Id;
+            // fecha en la que caduca el pago: dentro de 30 minutos
+            reservaTS.FechaExpiracionPago = DateTime.UtcNow.AddMinutes(30);
+            // Creamos la reserva 
             reservaTS = await _repository.CreateAsync(reservaTS, ct);
 
             // Asociamos las líneas a la reserva creada
@@ -118,22 +137,70 @@ public class ReservaService(
 
             // Calculamos el precio total de la reserva
             reservaTS.PrecioTotal = _lineaService.CalculateTotalByLineas(lineasCreadas.Value);
+            // Creamos un pago inicial
+            var pagoResponse = await _pagoService.CrearPagoAsync(reservaTS.Id, reservaTS.PrecioTotal, TipoOperacionPago.PagoInicial);
+            if (pagoResponse.IsFailure)
+            {
+                await _unitOfWork.RollbackTransactionAsync(ct);
+                return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
+            }
 
             // Actualizamos el estado del vehículo
             vehiculo.Estado = EstadoEnum.Reservado;
-
+           
             // Guardamos los cambios y confirmamos la transacción
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
+             
+            // Registrar evento de reserva creada en Cassandra.
+            await _reservaEventoService.RegistrarEventoAsync(new ReservaEvento
+            {
+                EventoId = Guid.NewGuid(),
+                ReservaId = reservaTS.Id,
+                CodigoReferencia = reservaTS.CodigoRefencia ?? string.Empty,
+                TipoEvento = "ReservaCreada",
+                FechaEvento = DateTime.UtcNow,
+                VehiculoId = vehiculo.Id!,
+                Modelo = vehiculo.Modelo,
+                Categoria = vehiculo.categoria.ToString(),
+                Polizas = lineasCreadas.Value
+                    .Where(l => l.Tipo == TipoLinea.Poliza)
+                    .Select(l => l.Concepto)
+                    .ToList(),
+                FechaRecogida = reservaTS.FechaRecogida,
+                FechaDevolucion = reservaTS.FechaDevolucion
+            });
 
             // Asociamos las líneas y devolvemos el resultado
             reservaTS.Lineas = lineasCreadas.Value;
+
+            // Envio de email de notificación al cliente sobre la nueva reserva
+            await NotificarByEmailCambioEstadoAsync(reservaTS, reservaTS.Estado, ct);
 
             return Result.Success<ReservaDto, DomainError>(reservaTS.ToDto())
                 .Tap(r => _logger.LogInformation(
                     "[SERVICE-CREATE] Reserva creada correctamente con ID {Id} y código {Codigo}.",
                     r.Id,
-                    r.CodigoRefencia));
+                    r.CodigoRefencia))
+                // Notificaciones
+                .Tap(f => {
+                    _notificationService.NotifyUserAsync(
+                        cliente.IdUsuario.ToString(),
+                        new ResourceNotification<string>
+                        {
+                            Resource = "Reserva",
+                            Action = "Creada",
+                            ResourceId = reservaTS.CodigoRefencia!,
+                            Message = "Tienes una nueva reserva pendiente de pago",
+                            Data = new
+                            {
+                                reservaTS.FechaRecogida,
+                                reservaTS.FechaDevolucion,
+                                vehiculo.Matricula,
+                                reservaTS.Estado
+                            },
+                            CreatedAt = reservaTS.FechaCreacion
+                        });});
         }
         catch (Exception ex)
         {
@@ -156,10 +223,10 @@ public class ReservaService(
     /// <returns>Resultado con las líneas generadas o un error de dominio.</returns>
     private async Task<Result<List<LineaReserva>, DomainError>> FactorizarLineas(
         List<LineaReservaCreateRequestDto> lineas,
-        Vehiculo vehiculo,
+        Models.Vehiculo vehiculo,
         int dias,
         Cliente cliente,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var lineasFd = new List<LineaReserva>
         {
@@ -167,10 +234,9 @@ public class ReservaService(
         };
         if (cliente.CalcularEdad() < 25)
         {
-            var lj = await CrearLineaJoven(ct);
+            var lj = await CrearLineaJoven(vehiculo.precioPorDia, dias, ct);
             lineasFd.Add(lj);
         }
-
         foreach (var linea in lineas)
         {   
             // como las lineas de vehículo y recargo por jogen las hacemo nosotros las sltamos
@@ -178,7 +244,7 @@ public class ReservaService(
                 continue;
             if(linea.Tipo == TipoLinea.Recargo && linea.TipoId == 1)
                 continue;
-
+            
             var resultado = await _lineaReservaFactory.CreateAsync(
                 linea,
                 ct);
@@ -188,7 +254,9 @@ public class ReservaService(
                 return Result.Failure<List<LineaReserva>, DomainError>(
                     resultado.Error);
             }
-
+            // si el tipo de precio es diario la cantidad que se le pasó es indiferentes y se hace
+            // a partir de la cantidad de días
+            if(resultado.Value.TipoPrecio == TipoPrecio.Diario) resultado.Value.Cantidad = dias;
             lineasFd.Add(resultado.Value);
         }
 
@@ -201,7 +269,7 @@ public class ReservaService(
     /// <param name="dias">Número de días de alquiler.</param>
     /// <returns>Línea de reserva con el precio diario del vehículo.</returns>
     private static LineaReserva CrearLineaVehiculo(
-        Vehiculo vehiculo,
+        Models.Vehiculo vehiculo,
         int dias)
     {
         return new LineaReserva
@@ -213,7 +281,10 @@ public class ReservaService(
             TipoPrecio = TipoPrecio.Diario
         };
     }
-    private async Task<LineaReserva> CrearLineaJoven(CancellationToken ct)
+    private async Task<LineaReserva> CrearLineaJoven(
+        decimal precioVehículo,
+        int dias,
+        CancellationToken ct = default)
     {
         var recargo = await _recargoRepository.GetByIdAsync(1, ct);
 
@@ -221,9 +292,12 @@ public class ReservaService(
         {
             Tipo = TipoLinea.Recargo,
             Concepto = recargo?.Nombre ?? "Recargo conductor joven",
-            Cantidad = 1,
-            PrecioUnitario = recargo?.Importe ?? 100,
-            TipoPrecio = recargo?.TipoPrecio ?? TipoPrecio.Unico
+            Cantidad = dias,
+            PrecioUnitario = recargo is not null 
+                ?precioVehículo*(recargo!.Importe/100) // El importe es realmente el porcentaje que se le aplica al precio
+                :precioVehículo*0.25m, // por ejemplo si el precio es 80 sería. 80*0.25 = 20 €
+            TipoPrecio = recargo?.TipoPrecio ?? TipoPrecio.Diario // el precio se define como diario, ya que es un importe que aumente un 25% (por ejemplo) al precio del vehículo
+            // y el precio del vehículo se calcula por el número de días
         };
     }
 
@@ -233,7 +307,7 @@ public class ReservaService(
     // =========================================================
 
     /// <inheritdoc cref="IReservaService.GetReservaByIdAsync(long, CancellationToken)"/>
-    public async Task<Result<Reserva, DomainError>> GetReservaByIdAsync(
+    public async Task<Result<ReservaDto, DomainError>> GetReservaByIdAsync(
         long id,
         CancellationToken ct = default)
     {
@@ -245,21 +319,49 @@ public class ReservaService(
 
         if (response is null)
         {
-            return Result.Failure<Reserva, DomainError>(
-                ReservaErrors.NotFound(id))
+            return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.NotFound(id))
                 .Tap(_ => _logger.LogWarning(
                     "[SERVICE-GET] No se encontró la reserva con ID {Id}.",
                     id));
         }
 
-        return Result.Success<Reserva, DomainError>(response)
+        return Result.Success<ReservaDto, DomainError>(response.ToDto())
+            .Tap(r => _logger.LogInformation(
+                "[SERVICE-GET] Reserva {Codigo} recuperada correctamente.",
+                r.CodigoRefencia));
+    }
+    /// <inheritdoc cref="IReservaService.GetReservaByIdAsync(long, CancellationToken)"/>
+    public async Task<Result<ReservaDto, DomainError>> GetReservaByIdForMeAsync(
+        long clienteId,
+        long id,
+        CancellationToken ct = default)
+    {
+        _logger.LogDebug(
+            "[SERVICE-GET] Buscando reserva con ID {Id}.",
+            id);
+        var cliente = await _clienteRepository.FindByUserId(clienteId, ct);
+        if(cliente is null) 
+            return Result.Failure<ReservaDto, DomainError>(NotFoundError.FromResource("Cliente", clienteId.ToString()));
+        var response = await _repository.GetByIdForMeAsync(cliente.Id, id, ct);
+
+        if (response is null)
+        {
+            return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.NotFound(id))
+                .Tap(_ => _logger.LogWarning(
+                    "[SERVICE-GET] No se encontró la reserva con ID {Id}.",
+                    id));
+        }
+
+        return Result.Success<ReservaDto, DomainError>(response.ToDto())
             .Tap(r => _logger.LogInformation(
                 "[SERVICE-GET] Reserva {Codigo} recuperada correctamente.",
                 r.CodigoRefencia));
     }
 
     /// <inheritdoc cref="IReservaService.GetReservaByCodigoReferenciaAsync(string, CancellationToken)"/>
-    public async Task<Result<Reserva, DomainError>> GetReservaByCodigoReferenciaAsync(
+    public async Task<Result<ReservaDto, DomainError>> GetReservaByCodigoReferenciaAsync(
         string codigo,
         CancellationToken ct = default)
     {
@@ -273,14 +375,42 @@ public class ReservaService(
 
         if (response is null)
         {
-            return Result.Failure<Reserva, DomainError>(
-                ReservaErrors.NotFound(codigo))
+            return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.NotFound(codigo))
                 .Tap(_ => _logger.LogWarning(
                     "[SERVICE-GET] No se encontró la reserva con código {Codigo}.",
                     codigo));
         }
 
-        return Result.Success<Reserva, DomainError>(response)
+        return Result.Success<ReservaDto, DomainError>(response.ToDto())
+            .Tap(r => _logger.LogInformation(
+                "[SERVICE-GET] Reserva {Codigo} recuperada correctamente.",
+                r.CodigoRefencia));
+    }
+    /// <inheritdoc cref="IReservaService.GetReservaByCodigoReferenciaAsync(string, CancellationToken)"/>
+    public async Task<Result<ReservaDto, DomainError>> GetReservaByCodigoReferenciaForMeAsync(
+        long clienteId,
+        string codigo,
+        CancellationToken ct = default)
+    {
+        _logger.LogDebug(
+            "[SERVICE-GET] Buscando reserva con código {Codigo}.",
+            codigo);
+        var cliente = await _clienteRepository.FindByUserId(clienteId, ct);
+        if(cliente is null) 
+            return Result.Failure<ReservaDto, DomainError>(NotFoundError.FromResource("Cliente", clienteId.ToString()));
+        var response = await _repository.GetReservaByCodigoReferenciaForMeAsync(cliente.Id, codigo, ct);
+
+        if (response is null)
+        {
+            return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.NotFound(codigo))
+                .Tap(_ => _logger.LogWarning(
+                    "[SERVICE-GET] No se encontró la reserva con código {Codigo}.",
+                    codigo));
+        }
+
+        return Result.Success<ReservaDto, DomainError>(response.ToDto())
             .Tap(r => _logger.LogInformation(
                 "[SERVICE-GET] Reserva {Codigo} recuperada correctamente.",
                 r.CodigoRefencia));
@@ -308,10 +438,10 @@ public class ReservaService(
     // =========================================================
 
     /// <inheritdoc cref="IReservaService.GetPaginatedReservasAsync(int, int, CancellationToken)"/>
-    public async Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasAsync(
+    public async Task<Result<PaginatedResouce<ReservaDto>, DomainError>> GetPaginatedReservasAsync(
         int pageNumber,
         int pageSize,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         _logger.LogDebug(
             "[SERVICE-GETPAGINATED] Recuperando reservas. Página {PageNumber}, tamaño {PageSize}.",
@@ -323,23 +453,37 @@ public class ReservaService(
             pageSize,
             ct);
 
-        var toResponse = new PaginatedResouce<Reserva>(
-            response.items,
+        var toResponse = new PaginatedResouce<ReservaDto>(
+            response.items.Select(r => r.ToDto()).ToList(),
             response.count,
             response.totalPages,
             response.HasPreviousPage,
             response.HasNextPage);
 
-        return Result.Success<PaginatedResouce<Reserva>, DomainError>(
-            toResponse)
+        return Result.Success<PaginatedResouce<ReservaDto>, DomainError>(
+                toResponse)
             .Tap(r => _logger.LogInformation(
                 "[SERVICE-GETPAGINATED] Se recuperaron {Count} reservas de la página {PageNumber}.",
                 r.Count,
                 pageNumber));
     }
+    public async Task<Result<PaginatedResouce<ReservaDto>, DomainError>> GetPaginatedReservasByUserIdAsync(
+        long id,
+        int pageNumber,
+        int pageSize,
+        CancellationToken ct = default)
+    {
+        var cliente = await _clienteRepository.FindByUserId(id, ct);
 
+        if (cliente is null)
+            return Result.Failure<PaginatedResouce<ReservaDto>, DomainError>(
+                NotFoundError.FromResource("Cliente", id.ToString()));
+
+        return await GetPaginatedReservasByCustomerIdAsync(cliente.Id, pageNumber, pageSize, ct);
+    }
+    
     /// <inheritdoc cref="IReservaService.GetPaginatedReservasByCustomerIdAsync(long, int, int, CancellationToken)"/>
-    public async Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByCustomerIdAsync(
+    public async Task<Result<PaginatedResouce<ReservaDto>, DomainError>> GetPaginatedReservasByCustomerIdAsync(
         long id,
         int pageNumber,
         int pageSize,
@@ -355,15 +499,15 @@ public class ReservaService(
             pageSize,
             ct);
 
-        var toResponse = new PaginatedResouce<Reserva>(
-            response.items,
+        var toResponse = new PaginatedResouce<ReservaDto>(
+            response.items.Select(r => r.ToDto()).ToList(),
             response.count,
             response.totalPages,
             response.HasPreviousPage,
             response.HasNextPage);
 
-        return Result.Success<PaginatedResouce<Reserva>, DomainError>(
-            toResponse)
+        return Result.Success<PaginatedResouce<ReservaDto>, DomainError>(
+                toResponse)
             .Tap(r => _logger.LogInformation(
                 "[SERVICE-GETPAGINATED] Se recuperaron {Count} reservas del cliente {Id}.",
                 r.Count,
@@ -371,7 +515,7 @@ public class ReservaService(
     }
 
     /// <inheritdoc cref="IReservaService.GetPaginatedReservasByEmployeeIdAsync(long, int, int, CancellationToken)"/>
-    public async Task<Result<PaginatedResouce<Reserva>, DomainError>> GetPaginatedReservasByEmployeeIdAsync(
+    public async Task<Result<PaginatedResouce<ReservaDto>, DomainError>> GetPaginatedReservasByEmployeeIdAsync(
         long id,
         int pageNumber,
         int pageSize,
@@ -387,15 +531,15 @@ public class ReservaService(
             pageSize,
             ct);
 
-        var toResponse = new PaginatedResouce<Reserva>(
-            response.items,
+        var toResponse = new PaginatedResouce<ReservaDto>(
+            response.items.Select(r => r.ToDto()).ToList(),
             response.count,
             response.totalPages,
             response.HasPreviousPage,
             response.HasNextPage);
 
-        return Result.Success<PaginatedResouce<Reserva>, DomainError>(
-            toResponse)
+        return Result.Success<PaginatedResouce<ReservaDto>, DomainError>(
+                toResponse)
             .Tap(r => _logger.LogInformation(
                 "[SERVICE-GETPAGINATED] Se recuperaron {Count} reservas del trabajador {Id}.",
                 r.Count,
@@ -407,7 +551,7 @@ public class ReservaService(
     // =========================================================
 
     /// <inheritdoc cref="IReservaService.UpdateNotaAsync(string, ReservaUpdateNotaRequestDto, CancellationToken)"/>
-    public async Task<Result<Reserva, DomainError>> UpdateNotaAsync(
+    public async Task<Result<ReservaDto, DomainError>> UpdateNotaAsync(
         string codigoReferencia,
         ReservaUpdateNotaRequestDto request,
         CancellationToken ct = default)
@@ -423,21 +567,21 @@ public class ReservaService(
 
         if (response is null)
         {
-            return Result.Failure<Reserva, DomainError>(
-                ReservaErrors.NotFound(codigoReferencia))
+            return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.NotFound(codigoReferencia))
                 .Tap(_ => _logger.LogWarning(
                     "[SERVICE-UPDATE] No se encontró la reserva {Codigo}.",
                     codigoReferencia));
         }
 
-        return Result.Success<Reserva, DomainError>(response)
+        return Result.Success<ReservaDto, DomainError>(response.ToDto())
             .Tap(r => _logger.LogInformation(
                 "[SERVICE-UPDATE] Notas de la reserva {Codigo} actualizadas correctamente.",
                 r.CodigoRefencia));
     }
 
-   /// <inheritdoc cref="IReservaService.UpdateFechasAsync(string, ReservaUpdateFechaRequestDto, CancellationToken)"/>
-    public async Task<Result<Reserva, DomainError>> UpdateFechasAsync(string codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct = default)
+    /// <inheritdoc cref="IReservaService.UpdateFechasAsync(string, ReservaUpdateFechaRequestDto, CancellationToken)"/>
+    public async Task<Result<ReservaDto, DomainError>> UpdateFechasAsync(string codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct = default)
     {
         try
         {
@@ -447,28 +591,35 @@ public class ReservaService(
             var reserva = await _repository.GetReservaByCodigoReferenciaAsync(codigoReferencia, ct);
 
             if (reserva is null)
-                return Result.Failure<Reserva, DomainError>(ReservaErrors.NotFound(codigoReferencia));
+                return Result.Failure<ReservaDto, DomainError>(ReservaErrors.NotFound(codigoReferencia));
+            // Obtenemos el cliente para enviarle notificaciones
+            var cliente = await _clienteRepository.FindByIdAsync(reserva.ClienteId, ct);
+            if (cliente is null)
+                return Result.Failure<ReservaDto, DomainError>(NotFoundError.FromResource("Cliente", reserva.ClienteId.ToString()));
+            var user = await _usuarioService.GetByIdAsync(cliente.IdUsuario, ct);
+            if (user.IsFailure)
+                return Result.Failure<ReservaDto, DomainError>(user.Error);
 
             // Obtenemos la oficina
             var oficina = await _repository.GetOficinaById(1, ct);
 
             if (oficina is null)
-                return Result.Failure<Reserva, DomainError>(NotFoundError.FromResource("Oficina", "1"));
+                return Result.Failure<ReservaDto, DomainError>(NotFoundError.FromResource("Oficina", "1"));
 
             // Comprobamos que las fechas estén dentro del horario de la oficina
             if (!oficina.EstaDentroDelHorario(request.FechaRecogida) ||
                 !oficina.EstaDentroDelHorario(request.FechaDevolucion))
-                return Result.Failure<Reserva, DomainError>(ReservaErrors.HorarioNoValido());
+                return Result.Failure<ReservaDto, DomainError>(ReservaErrors.HorarioNoValido());
 
             // Iniciamos la transacción
             await _unitOfWork.BeginTransactionAsync(ct);
 
             // Bloqueamos el vehículo para evitar modificaciones simultáneas
-            await _vehiculoRepository.BloquearVehiculoAsync(reserva.VehiculoId, ct);
+            await _vehiculoRepository.BloquearVehiculoAsync(reserva.VehiculoId!, ct);
 
             // Comprobamos que el vehículo esté disponible para las nuevas fechas
             var disponibilidad = await _disponibilidadService.EstaDisponibleAsync(
-                reserva.VehiculoId,
+                reserva.VehiculoId!,
                 request.FechaRecogida,
                 request.FechaDevolucion,
                 reserva.Id,
@@ -477,23 +628,55 @@ public class ReservaService(
             if (disponibilidad.IsFailure)
             {
                 await _unitOfWork.RollbackTransactionAsync(ct);
-                return Result.Failure<Reserva, DomainError>(disponibilidad.Error);
+                return Result.Failure<ReservaDto, DomainError>(disponibilidad.Error);
             }
 
             // Actualizamos las fechas de la reserva
+            // Guardamos el importe total anterior y el estado. por si llegara a cambiar de pendiente a confirmada
+            var precioAnterior = reserva.PrecioTotal;
+            var estadoAnterior = reserva.Estado;
             var response = await _repository.UpdateFechasAsync(codigoReferencia, request, ct);
 
             if (response is null)
             {
                 await _unitOfWork.RollbackTransactionAsync(ct);
-                return Result.Failure<Reserva, DomainError>(ReservaErrors.NotFound(codigoReferencia));
+                return Result.Failure<ReservaDto, DomainError>(ReservaErrors.NotFound(codigoReferencia));
             }
-
+            // recalculamos las lineas que son diarias ya que tienen un precio diferente por el cambio de cantidad de días
+            var nuevosDias = response.CalcularDiasAlquiler();
+            response.Lineas.Where(l => l.TipoPrecio == TipoPrecio.Diario).ToList().ForEach(l =>
+            {
+                l.Cantidad = nuevosDias; // se le asignan los nuevos días solo a los que son diarios
+                l.CalcularSubtotal();   // ya que a los otros se l
+            });
+            var total =  _lineaService.CalculateTotalByLineas(response.Lineas);
+            response.PrecioTotal = total;
+            // Calculamos la diferencia para saber si restamos o sumamos
+            var diferencia = response.PrecioTotal - precioAnterior;
+            // Con los datos anteriores creamos un nuevo pago, dependiendo del estado de la reserva crea uno nuevo o modifica el actual.
+            var pagoResponse = await CrearPagoAsync(estadoAnterior, diferencia, reserva.Id, reserva.PrecioTotal, precioAnterior, ct);
+            if(pagoResponse.IsFailure) return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
             // Guardamos los cambios y confirmamos la transacción
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
+            await _notificationEmailService.EnviarAsync(new ReservaUpdatedNotificationDto(
+                user.Value.Email,
+                cliente.Nombre,
+                reserva.CodigoRefencia!,
+                "Actualización de fechas de reserva",
+                "Las fechas de su reserva han sido actualizadas correctamente.",
+                "Estimado/a cliente, le informamos que las fechas de su reserva han sido actualizadas correctamente. A continuación, encontrará los detalles de la actualización:",
+                TipoAvisoEmail.Exito,
+                new
+                {
+                    FechaRecogidaAnterior = reserva.FechaRecogida,
+                    FechaDevolucionAnterior = reserva.FechaDevolucion,
+                    FechaRecogidaNueva = request.FechaRecogida,
+                    FechaDevolucionNueva = request.FechaDevolucion
+                }
+            ), ct);
 
-            return Result.Success<Reserva, DomainError>(response)
+            return Result.Success<ReservaDto, DomainError>(response.ToDto())
                 .Tap(r => _logger.LogInformation(
                     "[SERVICE-UPDATE] Fechas de la reserva {Codigo} actualizadas correctamente.",
                     r.CodigoRefencia));
@@ -507,29 +690,84 @@ public class ReservaService(
             throw;
         }
     }
+    
+    private async Task<Result<PagoResponseDto?, DomainError>> CrearPagoAsync(
+        Estado estadoAnterior,
+        decimal diferencia,
+        long reservaId,
+        decimal precioTotal,
+        decimal precioAnterior,
+        CancellationToken ct = default)
+    {
+        if (estadoAnterior == Estado.Pendiente)
+        {
+            var pagoResponse = await _pagoService.CrearPagoAsync(
+                reservaId,
+                precioTotal,
+                TipoOperacionPago.PagoInicial,
+                ct);
+
+            if (pagoResponse.IsFailure)
+                return Result.Failure<PagoResponseDto?, DomainError>(pagoResponse.Error);
+        }
+        else if (estadoAnterior == Estado.Confirmada && diferencia != 0)
+        {
+            var tipoOperacion = diferencia > 0
+                ? TipoOperacionPago.PagoAdicional
+                : TipoOperacionPago.DevolucionParcial;
+
+            var pagoResponse = await _pagoService.CrearPagoAsync(
+                reservaId,
+                Math.Abs(diferencia),
+                tipoOperacion,
+                ct);
+
+            if (pagoResponse.IsFailure)
+                return Result.Failure<PagoResponseDto?, DomainError>(pagoResponse.Error);
+        }
+
+        return Result.Success<PagoResponseDto?, DomainError>(null);
+    }
+
 
     /// <inheritdoc cref="IReservaService.UpdateStatusAsync(string, ReservaUpdateStatusRequestDto, CancellationToken)"/>
-    public async Task<Result<Reserva, DomainError>> UpdateStatusAsync(
+    public async Task<Result<ReservaDto, DomainError>> UpdateStatusAsync(
         string codigoReferencia,
         ReservaUpdateStatusRequestDto request,
         CancellationToken ct = default)
     {
-        _logger.LogDebug(
-            "[SERVICE-UPDATE] Actualizando estado de la reserva {Codigo}.",
-            codigoReferencia);
-
-        var reserva = await _repository.GetReservaByCodigoReferenciaAsync(
-            codigoReferencia,
-            ct);
-        if (reserva is null)
-        {
-            return Result.Failure<Reserva, DomainError>(
+        _logger.LogDebug("[SERVICE-UPDATE] Actualizando estado de la reserva {Codigo}.", codigoReferencia);
+        var reserva = await _repository.GetReservaByCodigoReferenciaAsync(codigoReferencia, ct);
+        if(reserva is null)
+            return Result.Failure<ReservaDto, DomainError>(
                 ReservaErrors.NotFound(codigoReferencia));
-        }
+
+        return await UpdateStatusAsync(reserva, request, ct);
+    }
+    /// <inheritdoc cref="IReservaService.UpdateStatusAsync(long, ReservaUpdateStatusRequestDto, CancellationToken, bool)"/>
+    public async Task<Result<ReservaDto, DomainError>> UpdateStatusAsync(
+        long id,
+        ReservaUpdateStatusRequestDto request,
+        CancellationToken ct = default, bool esInterno = false) // el esInterno permite verificar si es una petición interna, por lo que
+        //asigno un rowversion a la request ya que es el mismo sistema el que está haciendo la modificación
+    {
+        _logger.LogDebug("[SERVICE-UPDATE] Actualizando estado de la reserva {id}.", id);
+        var reserva = await _repository.GetByIdAsync(id, ct); 
+        if(reserva is null)
+            return Result.Failure<ReservaDto, DomainError>(
+                ReservaErrors.NotFound(id));
+        if(esInterno) request = request with{ RowVersion = reserva.RowVersion  };
+        return await UpdateStatusAsync(reserva, request, ct);
+    }
+    private async Task<Result<ReservaDto, DomainError>> UpdateStatusAsync(
+        Reserva reserva,
+        ReservaUpdateStatusRequestDto request,
+        CancellationToken ct = default)
+    {
         // Comprobar ssi se puede transicionar entre un estado y otro
         if (!reserva.Estado.PuedeTransicionarA(request.Estado))
         {
-            return Result.Failure<Reserva, DomainError>(
+            return Result.Failure<ReservaDto, DomainError>(
                 ReservaErrors.TransicionEstadoNoValida(
                     reserva.Estado,
                     request.Estado));
@@ -550,11 +788,11 @@ public class ReservaService(
         {
             // Bloquear el vehículo mientras se actualiza el estado.
             await _vehiculoRepository.BloquearVehiculoAsync(
-                reserva.VehiculoId,
+                reserva.VehiculoId!,
                 ct);
 
             var response = await _repository.UpdateStatusAsync(
-                codigoReferencia,
+                reserva.CodigoRefencia!,
                 request,
                 ct);
 
@@ -562,8 +800,8 @@ public class ReservaService(
             {
                 await _unitOfWork.RollbackTransactionAsync(ct);
 
-                return Result.Failure<Reserva, DomainError>(
-                    ReservaErrors.NotFound(codigoReferencia));
+                return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.NotFound(reserva.CodigoRefencia!));
             }
 
             if (nuevoEstadoVehiculo.HasValue)
@@ -572,7 +810,7 @@ public class ReservaService(
                 {
                     var existenReservasActivas =
                         await _repository.ExistsReservasActivasAsync(
-                            reserva.VehiculoId,
+                            reserva.VehiculoId!,
                             reserva.Id,
                             ct);
 
@@ -582,25 +820,228 @@ public class ReservaService(
                     }
                 }
 
-                await _vehiculoRepository.UpdateEstadoAsync(
-                    reserva.VehiculoId,
+                await _vehiculoRepository.UpdateEstado(
+                    reserva.VehiculoId!,
                     nuevoEstadoVehiculo.Value,
                     ct);
             }
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
+            
+            // Notificar al cliente por correo electrónico sobre el cambio de estado
+            await NotificarByEmailCambioEstadoAsync(reserva, request.Estado, ct);
+            // TODO: 
 
-            return Result.Success<Reserva, DomainError>(response)
+            return Result.Success<ReservaDto, DomainError>(response.ToDto())
                 .Tap(r => _logger.LogInformation(
                     "[SERVICE-UPDATE] Estado de la reserva {Codigo} actualizado correctamente.",
                     r.CodigoRefencia));
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, "[SERVICE-UPDATE] Error al actualizar el estado de la reserva {Codigo}.", reserva.CodigoRefencia);
+
+            await _unitOfWork.RollbackTransactionAsync(ct);
+            throw;
+        }
+    }
+    
+    /// <inheritdoc cref="IReservaService.ConfirmarRecogidaAsync(string, CancellationToken)"/>
+    public async Task<Result<ReservaDto, DomainError>> ConfirmarRecogidaAsync(string codigoReferencia, CancellationToken ct = default)
+    {
+        _logger.LogDebug(
+            "[SERVICE-CONFIRMAR-RECOGIDA] Confirmando recogida de la reserva {Codigo}.",
+            codigoReferencia);
+
+        var reserva = await _repository.GetReservaByCodigoReferenciaAsync(
+            codigoReferencia,
+            ct);
+
+        if (reserva is null)
+            return Result.Failure<ReservaDto, DomainError>(
+                ReservaErrors.NotFound(codigoReferencia));
+
+        // Comprobar si se puede realizar la transición a EnCurso.
+        if (!reserva.Estado.PuedeTransicionarA(Estado.EnCurso))
+            return Result.Failure<ReservaDto, DomainError>(
+                ReservaErrors.TransicionEstadoNoValida(
+                    reserva.Estado,
+                    Estado.EnCurso));
+
+        await _unitOfWork.BeginTransactionAsync(ct);
+
+        try
+        {
+            // Bloquear el vehículo mientras se actualiza la reserva.
+            await _vehiculoRepository.BloquearVehiculoAsync(
+                reserva.VehiculoId!,
+                ct);
+
+            var response = await _repository.UpdateStatusAsync(
+                codigoReferencia,
+                new ReservaUpdateStatusRequestDto(
+                    Estado.EnCurso,
+                    reserva.RowVersion),
+                ct);
+
+            if (response is null)
+            {
+                await _unitOfWork.RollbackTransactionAsync(ct);
+
+                return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.NotFound(codigoReferencia));
+            }
+
+            // Actualizar el estado del vehículo a EnAlquiler.
+            await _vehiculoRepository.UpdateEstado(
+                reserva.VehiculoId!,
+                EstadoEnum.EnAlquiler,
+                ct);
+
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitTransactionAsync();
+
+            // Notificar al cliente por correo electrónico sobre el cambio de estado
+            await NotificarByEmailCambioEstadoAsync(reserva, Estado.EnCurso, ct);
+           // Registrar evento de recogida en Cassandra.
+            var evento = new ReservaEvento
+            {
+                EventoId = Guid.NewGuid(),
+                ReservaId = reserva.Id,
+                CodigoReferencia = reserva.CodigoRefencia ?? string.Empty,
+                TipoEvento = "VehiculoRecogido",
+                FechaEvento = DateTime.UtcNow,
+                VehiculoId = reserva.VehiculoId,
+                Modelo = reserva.Vehiculo?.Modelo ?? string.Empty,
+                Categoria = reserva.Vehiculo?.categoria.ToString() ?? string.Empty,
+                Polizas = reserva.Lineas
+                    .Where(l => l.Tipo == TipoLinea.Poliza)
+                    .Select(l => l.Concepto)
+                    .ToList(),
+                FechaRecogida = reserva.FechaRecogida,
+                FechaDevolucion = reserva.FechaDevolucion
+            };
+
+            await _reservaEventoService.RegistrarEventoAsync(evento);
+
+            return Result.Success<ReservaDto, DomainError>(response.ToDto())
+                .Tap(r => _logger.LogInformation(
+                    "[SERVICE-CONFIRMAR-RECOGIDA] Recogida confirmada correctamente para la reserva {Codigo}.",
+                    r.CodigoRefencia));
+        }
+        catch (Exception ex)
+        {
             _logger.LogError(
                 ex,
-                "[SERVICE-UPDATE] Error al actualizar el estado de la reserva {Codigo}.",
+                "[SERVICE-CONFIRMAR-RECOGIDA] Error al confirmar la recogida de la reserva {Codigo}.",
+                codigoReferencia);
+
+            await _unitOfWork.RollbackTransactionAsync(ct);
+            throw;
+        }
+    }   
+
+    
+    /// <inheritdoc cref="IReservaService.ConfirmarDevolucionAsync(string, CancellationToken)"/>
+    public async Task<Result<ReservaDto, DomainError>> ConfirmarDevolucionAsync(string codigoReferencia, CancellationToken ct = default)
+    {
+        _logger.LogDebug(
+            "[SERVICE-CONFIRMAR-DEVOLUCION] Confirmando devolución de la reserva {Codigo}.",
+            codigoReferencia);
+
+        var reserva = await _repository.GetReservaByCodigoReferenciaAsync(
+            codigoReferencia,
+            ct);
+
+        if (reserva is null)
+            return Result.Failure<ReservaDto, DomainError>(
+                ReservaErrors.NotFound(codigoReferencia));
+
+        // Comprobar si se puede realizar la transición a Finalizada.
+        if (!reserva.Estado.PuedeTransicionarA(Estado.Finalizada))
+            return Result.Failure<ReservaDto, DomainError>(
+                ReservaErrors.TransicionEstadoNoValida(
+                    reserva.Estado,
+                    Estado.Finalizada));
+
+        await _unitOfWork.BeginTransactionAsync(ct);
+
+        try
+        {
+            // Bloquear el vehículo mientras se actualiza la reserva.
+            await _vehiculoRepository.BloquearVehiculoAsync(
+                reserva.VehiculoId!,
+                ct);
+
+            var response = await _repository.UpdateStatusAsync(
+                codigoReferencia,
+                new ReservaUpdateStatusRequestDto(
+                    Estado.Finalizada,
+                    reserva.RowVersion),
+                ct);
+
+            if (response is null)
+            {
+                await _unitOfWork.RollbackTransactionAsync(ct);
+
+                return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.NotFound(codigoReferencia));
+            }
+
+            // Comprobar si existen otras reservas activas para el vehículo.
+            var existenReservasActivas = await _repository.ExistsReservasActivasAsync(
+                reserva.VehiculoId!,
+                reserva.Id,
+                ct);
+
+            // Actualizar el estado del vehículo según las reservas existentes.
+            var nuevoEstadoVehiculo = existenReservasActivas
+                ? EstadoEnum.Reservado
+                : EstadoEnum.Disponible;
+
+            await _vehiculoRepository.UpdateEstado(
+                reserva.VehiculoId!,
+                nuevoEstadoVehiculo,
+                ct);
+
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitTransactionAsync();
+            
+
+            // Notificar al cliente por correo electrónico sobre el cambio de estado
+            await NotificarByEmailCambioEstadoAsync(reserva, Estado.Finalizada, ct);
+            // Registrar evento de devolución en Cassandra.
+            var evento = new ReservaEvento
+            {
+                EventoId = Guid.NewGuid(),
+                ReservaId = reserva.Id,
+                CodigoReferencia = reserva.CodigoRefencia ?? string.Empty,
+                TipoEvento = "VehiculoDevuelto",
+                FechaEvento = DateTime.UtcNow,
+                VehiculoId = reserva.VehiculoId,
+                Modelo = reserva.Vehiculo?.Modelo ?? string.Empty,
+                Categoria = reserva.Vehiculo?.categoria.ToString() ?? string.Empty,
+                Polizas = reserva.Lineas
+                    .Where(l => l.Tipo == TipoLinea.Poliza)
+                    .Select(l => l.Concepto)
+                    .ToList(),
+                FechaRecogida = reserva.FechaRecogida,
+                FechaDevolucion = reserva.FechaDevolucion
+            };
+
+            await _reservaEventoService.RegistrarEventoAsync(evento);
+                        return Result.Success<ReservaDto, DomainError>(response.ToDto())
+                            .Tap(r => _logger.LogInformation(
+                                "[SERVICE-CONFIRMAR-DEVOLUCION] Devolución confirmada correctamente para la reserva {Codigo}.",
+                                r.CodigoRefencia));
+            
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(
+                ex,
+                "[SERVICE-CONFIRMAR-DEVOLUCION] Error al confirmar la devolución de la reserva {Codigo}.",
                 codigoReferencia);
 
             await _unitOfWork.RollbackTransactionAsync(ct);
@@ -608,9 +1049,114 @@ public class ReservaService(
         }
     }
 
+    /// <inheritdoc cref="IReservaService.CancelarReservaAsync(string, CancellationToken)"/>
+    public async Task<Result<ReservaDto, DomainError>> CancelarReservaAsync(string codigoReferencia, CancellationToken ct = default)
+    {
+        _logger.LogDebug(
+            "[SERVICE-CANCELAR-RESERVA] Cancelando reserva {Codigo}.",
+            codigoReferencia);
 
+        var reserva = await _repository.GetReservaByCodigoReferenciaAsync(
+            codigoReferencia,
+            ct);
+
+        if (reserva is null)
+            return Result.Failure<ReservaDto, DomainError>(
+                ReservaErrors.NotFound(codigoReferencia));
+
+        // Comprobar si se puede realizar la transición a Cancelada.
+        if (!reserva.Estado.PuedeTransicionarA(Estado.Cancelada))
+            return Result.Failure<ReservaDto, DomainError>(
+                ReservaErrors.TransicionEstadoNoValida(
+                    reserva.Estado,
+                    Estado.Cancelada));
+
+        await _unitOfWork.BeginTransactionAsync(ct);
+
+        try
+        {
+            // Bloquear el vehículo mientras se actualiza la reserva.
+            await _vehiculoRepository.BloquearVehiculoAsync(
+                reserva.VehiculoId!,
+                ct);
+
+            var response = await _repository.UpdateStatusAsync(
+                codigoReferencia,
+                new ReservaUpdateStatusRequestDto(
+                    Estado.Cancelada,
+                    reserva.RowVersion),
+                ct);
+
+            if (response is null)
+            {
+                await _unitOfWork.RollbackTransactionAsync(ct);
+
+                return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.NotFound(codigoReferencia));
+            }
+
+            // Comprobar si existen otras reservas activas para el vehículo.
+            var existenReservasActivas = await _repository.ExistsReservasActivasAsync(
+                reserva.VehiculoId!,
+                reserva.Id,
+                ct);
+
+            // Actualizar el estado del vehículo según las reservas existentes.
+            var nuevoEstadoVehiculo = existenReservasActivas
+                ? EstadoEnum.Reservado
+                : EstadoEnum.Disponible;
+
+            await _vehiculoRepository.UpdateEstado(
+                reserva.VehiculoId!,
+                nuevoEstadoVehiculo,
+                ct);
+
+            // Devolver importe del pago sin penalización
+            var pagoResponse = await _pagoService.CrearPagoAsync(reserva.Id, reserva.PrecioTotal, TipoOperacionPago.DevolucionTotal);
+
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitTransactionAsync();
+            // Registrar evento de cancelación en Cassandra.
+            var evento = new ReservaEvento
+            {
+                EventoId = Guid.NewGuid(),
+                ReservaId = reserva.Id,
+                CodigoReferencia = reserva.CodigoRefencia ?? string.Empty,
+                TipoEvento = "ReservaCancelada",
+                FechaEvento = DateTime.UtcNow,
+                VehiculoId = reserva.VehiculoId,
+                Modelo = reserva.Vehiculo?.Modelo ?? string.Empty,
+                Categoria = reserva.Vehiculo?.categoria.ToString() ?? string.Empty,
+                Polizas = reserva.Lineas
+                    .Where(l => l.Tipo == TipoLinea.Poliza)
+                    .Select(l => l.Concepto)
+                    .ToList(),
+                FechaRecogida = reserva.FechaRecogida,
+                FechaDevolucion = reserva.FechaDevolucion
+            };
+
+            await _reservaEventoService.RegistrarEventoAsync(evento);
+
+            // Notificar al cliente por correo electrónico sobre la cancelación
+            await NotificarByEmailCambioEstadoAsync(reserva, Estado.Cancelada, ct);
+            
+            return Result.Success<ReservaDto, DomainError>(response.ToDto())
+                .Tap(r => _logger.LogInformation(
+                    "[SERVICE-CANCELAR-RESERVA] Reserva {Codigo} cancelada correctamente.",
+                    r.CodigoRefencia));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "[SERVICE-CANCELAR-RESERVA] Error al cancelar la reserva {Codigo}.", codigoReferencia);
+
+            await _unitOfWork.RollbackTransactionAsync(ct);
+            throw;
+        }
+    }
+
+   
     /// <inheritdoc cref="IReservaService.UpdateVehicleAsync(string, ReservaUpdateVehicleRequestDto, CancellationToken)"/>
-    public async Task<Result<Reserva, DomainError>> UpdateVehicleAsync(
+    public async Task<Result<ReservaDto, DomainError>> UpdateVehicleAsync(
         string codigoReferencia,
         ReservaUpdateVehicleRequestDto request,
         CancellationToken ct = default)
@@ -625,7 +1171,7 @@ public class ReservaService(
 
         if (reserva is null)
         {
-            return Result.Failure<Reserva, DomainError>(
+            return Result.Failure<ReservaDto, DomainError>(
                 ReservaErrors.NotFound(codigoReferencia));
         }
 
@@ -635,12 +1181,12 @@ public class ReservaService(
         {
             // Bloquear el nuevo vehículo.
             await _vehiculoRepository.BloquearVehiculoAsync(
-                request.VehiculoId,
+                request.VehiculoId!,
                 ct);
 
             // Comprobar nuevamente su disponibilidad.
             var disponibilidad = await _disponibilidadService.EstaDisponibleAsync(
-                request.VehiculoId,
+                request.VehiculoId!,
                 reserva.FechaRecogida,
                 reserva.FechaDevolucion,
                 reserva.Id,
@@ -650,28 +1196,68 @@ public class ReservaService(
             {
                 await _unitOfWork.RollbackTransactionAsync(ct);
 
-                return Result.Failure<Reserva, DomainError>(
+                return Result.Failure<ReservaDto, DomainError>(
                     disponibilidad.Error);
             }
-
+            // Guardamos el precio anteior y el estado anterior para crear un nuevo pago o devolución
+            var precioAnterior = reserva.PrecioTotal;
+            var estadoAnterior = reserva.Estado;
             // Actualizar el vehículo de la reserva.
-            var response = await _repository.UpdateVehicleAsync(
-                codigoReferencia,
-                request,
-                ct);
+            var response = await _repository.UpdateVehicleAsync(codigoReferencia, request, ct);
 
             if (response is null)
             {
                 await _unitOfWork.RollbackTransactionAsync(ct);
 
-                return Result.Failure<Reserva, DomainError>(
+                return Result.Failure<ReservaDto, DomainError>(
                     ReservaErrors.NotFound(codigoReferencia));
             }
+            // Recalculamos el precio de la linea del vehículo
+            foreach (var linea in reserva.Lineas.Where(l => l.Tipo == TipoLinea.Vehiculo))
+            {
+                linea.PrecioUnitario = disponibilidad.Value.precioPorDia;
+                linea.CalcularSubtotal();
+            }
+            // obtenemos el total con las lineas y la diferencia 
+            reserva.PrecioTotal = _lineaService.CalculateTotalByLineas(reserva.Lineas);
+            var diferencia = reserva.PrecioTotal - precioAnterior;
+            // Con los datos anteriores creamos un nuevo pago, dependiendo del estado de la reserva crea uno nuevo o modifica el actual.
+            var pagoResponse = await CrearPagoAsync(estadoAnterior, diferencia, response.Id, response.PrecioTotal, precioAnterior, ct);
+            if(pagoResponse.IsFailure) return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
 
-            return Result.Success<Reserva, DomainError>(response)
+            // Notificar al cliente por correo electrónico sobre el cambio de vehículo
+            var cliente = await _clienteRepository.FindByIdAsync(reserva.ClienteId, ct);
+            if (cliente is null)
+                return Result.Failure<ReservaDto, DomainError>(NotFoundError.FromResource("Cliente", reserva.ClienteId.ToString()));
+            var user = await _usuarioService.GetByIdAsync(cliente.IdUsuario, ct);
+            if (user.IsFailure)
+                return Result.Failure<ReservaDto, DomainError>(user.Error);
+
+            await _notificationEmailService.EnviarAsync(new ReservaUpdatedNotificationDto(
+                user.Value.Email,
+                cliente.Nombre,
+                response.CodigoRefencia!,
+                "Actualización de vehículo de reserva",
+                "El vehículo de su reserva ha sido actualizado correctamente.",
+                "Estimado/a cliente, le informamos que el vehículo de su reserva ha sido actualizado correctamente. A continuación, encontrará los detalles de la actualización:",
+                TipoAvisoEmail.Exito,
+                new
+                {
+                    NuevoVehiculoId = request.VehiculoId,
+                    disponibilidad.Value.Marca,
+                    disponibilidad.Value.Modelo,
+                    disponibilidad.Value.categoria,
+                    maletero = disponibilidad.Value.Maletero,
+                    plazas = disponibilidad.Value.NumeroPlazas,
+                    reserva.FechaRecogida,
+                    reserva.FechaDevolucion,
+                }
+            ), ct);
+
+            return Result.Success<ReservaDto, DomainError>(response.ToDto())
                 .Tap(r => _logger.LogInformation(
                     "[SERVICE-UPDATE] Vehículo de la reserva {Codigo} actualizado correctamente.",
                     r.CodigoRefencia));
@@ -699,9 +1285,7 @@ public class ReservaService(
         long id,
         CancellationToken ct = default)
     {
-        _logger.LogDebug(
-            "[SERVICE-EXISTS] Comprobando existencia de la reserva {Id}.",
-            id);
+        _logger.LogDebug("[SERVICE-EXISTS] Comprobando existencia de la reserva {Id}.", id);
 
         var response = await _repository.ExistsAsync(id, ct);
 
@@ -723,29 +1307,9 @@ public class ReservaService(
         _logger.LogInformation(
             "[BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.");
 
-        // Obtener el comienzo del día actual en Madrid.
-        var zonaHoraria = TimeZoneInfo.FindSystemTimeZoneById(
-            "Europe/Madrid");
+        var ahoraUtc = DateTime.UtcNow;
 
-        var ahoraMadrid = TimeZoneInfo.ConvertTime(
-            DateTimeOffset.UtcNow,
-            zonaHoraria);
-
-        var inicioDiaMadrid = new DateTimeOffset(
-            ahoraMadrid.Year,
-            ahoraMadrid.Month,
-            ahoraMadrid.Day,
-            0, 0, 0,
-            ahoraMadrid.Offset);
-
-        // Convertir el comienzo del día a UTC.
-        var inicioDiaUtc = inicioDiaMadrid
-            .ToUniversalTime()
-            .UtcDateTime;
-
-        var reservas = await _repository.GetReservasNoPresentadasAsync(
-            inicioDiaUtc,
-            ct);
+        var reservas = await _repository.GetReservasNoPresentadasAsync(ahoraUtc, ct);
 
         if (reservas.Count == 0)
         {
@@ -763,18 +1327,16 @@ public class ReservaService(
 
             try
             {
-                // Bloquear el vehículo.
                 await _vehiculoRepository.BloquearVehiculoAsync(
-                    reserva.VehiculoId,
+                    reserva.VehiculoId!,
                     ct);
 
-                // Recuperar nuevamente la reserva.
                 var reservaActual = await _repository.GetByIdAsync(
                     reserva.Id,
                     ct);
 
                 if (reservaActual is null ||
-                    reservaActual.FechaRecogida >= inicioDiaUtc ||
+                    reservaActual.FechaRecogida.AddHours(1) > ahoraUtc ||
                     !reservaActual.Estado.PuedeTransicionarA(Estado.NoPresentado))
                 {
                     await _unitOfWork.RollbackTransactionAsync(ct);
@@ -784,13 +1346,13 @@ public class ReservaService(
                 // Marcar la reserva como no presentada.
                 reservaActual.Estado = Estado.NoPresentado;
 
-                // Comprobar si el vehículo está reservado.
+                // Comprobar si el vehículo tiene otras reservas activas.
                 if (reservaActual.Vehiculo is not null &&
                     reservaActual.Vehiculo.Estado == EstadoEnum.Reservado)
                 {
                     var existenReservasActivas =
                         await _repository.ExistsReservasActivasAsync(
-                            reservaActual.VehiculoId,
+                            reservaActual.VehiculoId!,
                             reservaActual.Id,
                             ct);
 
@@ -799,17 +1361,48 @@ public class ReservaService(
                         : EstadoEnum.Disponible;
 
                     if (reservaActual.Vehiculo.Estado.PuedeTransicionarA(
-                        nuevoEstadoVehiculo))
+                            nuevoEstadoVehiculo))
                     {
-                        await _vehiculoRepository.UpdateEstadoAsync(
-                            reservaActual.VehiculoId,
+                        await _vehiculoRepository.UpdateEstado(
+                            reservaActual.VehiculoId!,
                             nuevoEstadoVehiculo,
                             ct);
                     }
                 }
+                // Calculos de la penalización
+                var importeDevolver = reserva.PrecioTotal - (reserva.PrecioTotal / reserva.CalcularDiasAlquiler()); // se le resta un día 
+                // Creamos un pago inicial
+                var pagoResponse = await _pagoService.CrearPagoAsync(reservaActual.Id, importeDevolver, TipoOperacionPago.PagoAdicional);
+                if (pagoResponse.IsFailure)
+                {
+                    await _unitOfWork.RollbackTransactionAsync(ct);
+                }
+                // Notificar usuario.
+                await _notificationService.NotifyUserAsync(
+                    reservaActual.Cliente!.IdUsuario.ToString(),
+                    new ResourceNotification<string>
+                    {
+                        Resource = "Reserva",
+                        Action = "Actualizada",
+                        ResourceId = reservaActual.CodigoRefencia!,
+                        Message = "No te has presentado a recoger tu reserva.",
+                        Data = new
+                        {
+                            reservaActual.FechaRecogida,
+                            reservaActual.FechaDevolucion,
+                            Estado = reservaActual.Estado
+                        },
+                        CreatedAt = DateTime.UtcNow
+                    });
 
-                await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitTransactionAsync();
+                // Notificar por email.
+                await NotificarByEmailCambioEstadoAsync(
+                    reservaActual,
+                    Estado.NoPresentado,
+                    ct);
+
+                await _unitOfWork.SaveChangesAsync(ct);
+                await _unitOfWork.CommitTransactionAsync(ct);
 
                 _logger.LogInformation(
                     "[BACKGROUND-RESERVAS] Reserva {Codigo} marcada como NoPresentado.",
@@ -837,16 +1430,31 @@ public class ReservaService(
 
         foreach (var reserva in reservas)
         {
+            // Calcular los días de retraso 
+            var diasRetraso = (int)Math.Ceiling((DateTime.UtcNow - reserva.FechaDevolucion).TotalDays);
+            // calcular el importe por días, apartir de las lineas con importe diario
+            var importeDiario = reserva.Lineas
+                .Where(l => l.TipoPrecio == TipoPrecio.Diario)
+                .Sum(l => l.PrecioUnitario);
+            var importeAdicional = diasRetraso * importeDiario;
+            // Crear o actualizar el pago tardío.
+            var pago = await _pagoService.CrearOActualizarPagoTardioAsync(
+                reserva.Id,
+                importeAdicional,
+                ct);
+            // Anotar incidencia
             var incidencia = new IncidenciaReserva(
                 reserva.Id,
                 reserva.CodigoRefencia ?? string.Empty,
-                reserva.VehiculoId,
+                reserva.ClienteId,
+                reserva.Cliente!.Nombre,
+                reserva.Cliente.Usuario!.Email!,
+                reserva.VehiculoId!,
                 TipoIncidencia.DevolucionTardia,
                 "El vehículo no ha sido devuelto en la fecha prevista.",
                 ahoraUtc
             );
-
-            _incidenciaService.Registrar(incidencia);
+            _incidenciaService.Add(incidencia);
         }
     }
     /// <inheritdoc cref="IReservaService.ProcesarVehiculosNoDisponiblesAsync(CancellationToken)"/>
@@ -866,13 +1474,171 @@ public class ReservaService(
             var incidencia = new IncidenciaReserva(
                 reserva.Id,
                 reserva.CodigoRefencia ?? string.Empty,
-                reserva.VehiculoId,
+                reserva.ClienteId,
+                reserva.Cliente!.Nombre,
+                reserva.Cliente.Usuario!.Email!,
+                reserva.VehiculoId!,
                 TipoIncidencia.VehiculoNoDisponible,
-                "El vehículo reservado todavía se encuentra en alquiler.",
-                DateTime.UtcNow
+                "El vehículo reservado todavía se encuentra en alquiler."
             );
 
-            _incidenciaService.Registrar(incidencia);
+            _incidenciaService.Add(incidencia);
         }
+    }
+
+    /// <inheritdoc cref="IReservaService.ProcesarReservasPendientesAsync(CancellationToken)"/>
+    public async Task ProcesarReservasPendientesDePagoAsync(
+        CancellationToken ct = default)
+    {
+        var reservas = await _repository.GetReservasPendientesDePagoAsync(ct);
+
+        var ahora = DateTime.UtcNow;
+
+        // Primero se obtienen todas las wque esten caducadas
+        var reservasCaducadas = reservas
+            .Where(r => r.FechaExpiracionPago <= ahora)
+            .ToList();
+
+        if (reservasCaducadas.Count == 0)
+            return;
+
+        // actualizamos el estado de las reservas.
+        foreach (var reserva in reservasCaducadas)
+        {
+            reserva.Estado = Estado.Caducada;
+        }
+        // Con todas se guarda
+        await _unitOfWork.SaveChangesAsync(ct);
+        // notificamos a los clientes de las reservas caducadas.
+        foreach (var reserva in reservasCaducadas)
+        {
+            await _notificationService.NotifyUserAsync(
+                reserva.Cliente!.IdUsuario.ToString(),
+                new ResourceNotification<string>
+                {
+                    Resource = "Reserva",
+                    Action = "Caducada",
+                    ResourceId = reserva.CodigoRefencia!,
+                    Message = "Tu reserva ha caducado porque ha expirado el tiempo de pago.",
+                    Data = new
+                    {
+                        reserva.CodigoRefencia,
+                        reserva.FechaRecogida,
+                        reserva.Vehiculo!.Matricula,
+                        reserva.Estado
+                    },
+                    CreatedAt = ahora
+                });
+
+            // Notificar por email
+            await NotificarByEmailCambioEstadoAsync(reserva, Estado.Caducada, ct);
+
+        }
+    }
+
+
+    /// =========================================================
+    /// NOTIFICACIONES POR EMAIL
+    /// =========================================================
+    /// <summary>
+    /// Notifica al cliente por correo electrónico sobre el cambio de estado de la reserva 
+    /// gracias a la información del usuario y del cliente obtenida de los servicios correspondientes.
+    /// dependiendo del nuevo estado, se envía un mensaje diferente al cliente. 
+    /// </summary>
+    /// <param name="reserva"></param>
+    /// <param name="nuevoEstado"></param>
+    /// <param name="ct"></param>
+    /// <returns></returns>
+    private async Task NotificarByEmailCambioEstadoAsync(
+        Reserva reserva,
+        Estado nuevoEstado,
+        CancellationToken ct = default)
+    {
+        Console.WriteLine($"Notificando por correo electrónico el cambio de estado de la reserva {reserva.CodigoRefencia} a {nuevoEstado}.");
+        // obtenemos el cliente para obtener su nombre y el usuario para obtener su email
+        var cliente = await _clienteRepository.FindByIdAsync(reserva.ClienteId, ct);
+        if (cliente is null)
+        {
+            _logger.LogWarning(
+                "No se pudo encontrar el cliente con ID {ClientId} para enviar notificación de cambio de estado.",
+                reserva.ClienteId);
+            return;
+        }
+
+        var usuario = await _usuarioService.GetByIdAsync(cliente.IdUsuario, ct); // comprobamos si existe el cliente y el usuario para enviarle el email
+        
+        if (usuario.IsFailure)
+        {
+            _logger.LogWarning(
+                "No se pudo encontrar el usuario con ID {UserId} para enviar notificación de cambio de estado.",
+                reserva.ClienteId);
+            return;
+            
+        }
+        var campos = new Dictionary<string, string> // campos para el email
+        {
+            { "Titulo", "" },
+            { "MensajeEstado", "" },
+            { "Mensaje", "" },
+            { "tipoAviso", "" }
+
+        };
+        switch (nuevoEstado) // depende del estado se notifica diferente al cliente, con un mensaje distinto
+        {
+            case Estado.Caducada:
+                campos["Titulo"] = "Reserva Caducada";
+                campos["MensajeEstado"] = "Su reserva ha caducado.";
+                campos["Mensaje"] = "Lamentablemente, su reserva ha caducado debido a la falta de pago. Por favor, realice una nueva reserva si desea continuar con el alquiler.";
+                campos["tipoAviso"] = TipoAvisoEmail.Advertencia.ToString();
+                break;
+            case Estado.NoPresentado:
+                campos["Titulo"] = "Reserva No Presentada";
+                campos["MensajeEstado"] = "No se ha presentado para recoger su reserva.";
+                campos["Mensaje"] = "Lamentablemente, no se ha presentado para recoger su reserva. Se le devolvera el importe menos un día como penalización. Por favor, póngase en contacto con nosotros si tiene alguna pregunta o desea realizar una nueva reserva.";
+                campos["tipoAviso"] = TipoAvisoEmail.Advertencia.ToString();
+                break;
+            case Estado.Pendiente:
+                campos["Titulo"] = "Reserva Pendiente de Pago";
+                campos["MensajeEstado"] = "Su reserva está pendiente de pago.";
+                campos["Mensaje"] = "Por favor, complete el pago en los próximos 30 minutos para confirmar su reserva.";
+                campos["tipoAviso"] = TipoAvisoEmail.Advertencia.ToString();
+                break;
+            case Estado.Confirmada:
+                campos["Titulo"] = "Reserva Confirmada";
+                campos["MensajeEstado"] = "Su reserva ha sido confirmada.";
+                campos["Mensaje"] = "Gracias por elegirnos. Su reserva está confirmada y lista para ser recogida.";
+                campos["tipoAviso"] = TipoAvisoEmail.Exito.ToString();
+                break;
+            case Estado.EnCurso:
+                campos["Titulo"] = "Reserva en Curso";
+                campos["MensajeEstado"] = "Su reserva está en curso.";
+                campos["Mensaje"] = "Disfrute de su vehículo. Recuerde devolverlo a tiempo.";
+                campos["tipoAviso"] = TipoAvisoEmail.Info.ToString();
+                break;
+            case Estado.Finalizada:
+                campos["Titulo"] = "Reserva Finalizada";
+                campos["MensajeEstado"] = "Su reserva ha finalizado.";
+                campos["Mensaje"] = "Gracias por utilizar nuestro servicio. Esperamos verle pronto.";
+                campos["tipoAviso"] = TipoAvisoEmail.Info.ToString();
+                break;
+            case Estado.Cancelada:
+                campos["Titulo"] = "Reserva Cancelada";
+                campos["MensajeEstado"] = "Su reserva ha sido cancelada.";
+                campos["Mensaje"] = "Lamentamos que haya tenido que cancelar su reserva. El importe sera devuelto en próximas horas. Esperamos verle pronto.";
+                campos["tipoAviso"] = TipoAvisoEmail.Advertencia.ToString();
+                break; 
+            default:
+                break;
+        }
+        await _notificationEmailService.EnviarAsync(
+            new ReservaEstadoNotificationDto(
+                usuario.Value.Email,
+                cliente.Nombre,
+                reserva.CodigoRefencia!,
+                campos["Titulo"],
+                campos["MensajeEstado"],
+                campos["Mensaje"],
+                TipoAviso: Enum.Parse<TipoAvisoEmail>(campos["tipoAviso"])) // El estado permite darle un diseño diferente
+        );
     }
 }

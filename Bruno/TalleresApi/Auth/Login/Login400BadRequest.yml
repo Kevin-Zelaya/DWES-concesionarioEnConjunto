@@ -1,7 +1,11 @@
 info:
   name: Login400BadRequest
   type: http
-  seq: 2
+<<<<<<< HEAD
+  seq: 1
+=======
+  seq: 3
+>>>>>>> feature/retoquesReserva
 
 http:
   method: POST

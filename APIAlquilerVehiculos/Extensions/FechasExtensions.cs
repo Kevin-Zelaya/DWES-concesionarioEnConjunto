@@ -4,11 +4,26 @@
 /// </summary>
 public static class FechasExtensios
 {
-    private static bool FechasValidas(
+    public static bool FechasValidas(
         this DateTime fechaRecogida,
         DateTime fechaDevolucion,
         int diferenciaEnHoras)
     {
         return fechaDevolucion >= fechaRecogida.AddHours(diferenciaEnHoras);
+    }
+    
+    public static bool FechaMayorQueHoy(this DateTime fecha)
+    {
+        return fecha>= DateTime.Now;
+    }
+    
+    public static bool FechaMayorOIgualQueRecogida(this DateTime fechaRecogida, DateTime? fechaDevolucion)
+    {
+        return fechaDevolucion == null || fechaDevolucion >= fechaRecogida;
+    }
+
+    public static int DiferenciaEntreFechas(this DateTime fechaRecogida, DateTime? fechaDevolucion)
+    {
+        return fechaDevolucion == null ? 30 : (fechaDevolucion.Value - fechaRecogida).Days;
     }
 }

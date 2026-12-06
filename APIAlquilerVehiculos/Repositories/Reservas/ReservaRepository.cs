@@ -36,6 +36,18 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .Include(r => r.Vehiculo)
             .FirstOrDefaultAsync(r => r.CodigoRefencia == codigo);
     }
+    /// <inheritdoc cref="IReservaRepository.GetReservaByCodigoReferenciaForMeAsync(long, string, CancellationToken)"/>
+    public async Task<Reserva?> GetReservaByCodigoReferenciaForMeAsync(
+        long clienteId,
+        string codigo, 
+        CancellationToken ct = default)
+    {
+        return await _context.Reservas
+            .Include(r => r.Lineas)
+            .Include(r => r.Pagos)
+            .Include(r => r.Vehiculo)
+            .FirstOrDefaultAsync(r => r.CodigoRefencia == codigo && r.ClienteId == clienteId);
+    }
     /// <inheritdoc cref="IReservaRepository.GetByIdAsync(long, CancellationToken)"/>
     public async Task<Reserva?> GetByIdAsync(
         long id,
@@ -46,6 +58,19 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .Include(r => r.Pagos)
             .Include(r => r.Vehiculo)
             .FirstOrDefaultAsync(r => r.Id == id, ct);
+    }
+
+    /// <inheritdoc cref="IReservaRepository.GetByIdForMeAsync(long, long, CancellationToken)"/>
+    public async Task<Reserva?> GetByIdForMeAsync(
+        long clienteId,
+        long id,
+        CancellationToken ct = default)
+    {
+        return await _context.Reservas
+            .Include(r => r.Lineas)
+            .Include(r => r.Pagos)
+            .Include(r => r.Vehiculo)
+            .FirstOrDefaultAsync(r => r.Id == id && r.ClienteId == clienteId, ct);
     }
     /// <inheritdoc cref="IReservaRepository.GetPaginatedReservasAsync(int, int, CancellationToken)"/>
     public async Task<(List<Reserva> items, int count, int totalPages, bool HasPreviousPage, bool HasNextPage)> GetPaginatedReservasAsync
@@ -78,6 +103,7 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
         // Obtener todos los registros disponibles por el id del trabajador
         var query = _context.Reservas
             .Include(r => r.Lineas)
+            .Include(r => r.Pagos)
             .AsNoTracking();
 
         if (id > 0) // si se le asigna un id se aplica un filtrado por id
@@ -139,8 +165,8 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
     {
         var response = await _context.Reservas.FirstOrDefaultAsync(r => r.CodigoRefencia == CodigoReferencia);
         if (response is null) return null;
-        response.FechaRecogida = request.FechaRecogida;
-        response.FechaDevolucion = request.FechaDevolucion;
+        response.FechaRecogida = DateTimeHelper.ConvertirAUtc(request.FechaRecogida);
+        response.FechaDevolucion = DateTimeHelper.ConvertirAUtc(request.FechaDevolucion);
         return await UpdateAsync(response, request.RowVersion, ct);
     }
     /// <inheritdoc cref="IReservaRepository.UpdateStatusAsync(string, ReservaUpdateStatusRequestDto, CancellationToken)"/>
@@ -226,9 +252,10 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
                     r.Estado == Estado.EnCurso
                 ) &&
                 (reservaIdExcluir == null || r.Id != reservaIdExcluir) &&
-                r.FechaRecogida < fechaDevolucion &&
-                r.FechaDevolucion > fechaRecogida,
+                r.FechaRecogida < DateTimeHelper.ConvertirAUtc(fechaDevolucion) &&
+                r.FechaDevolucion > DateTimeHelper.ConvertirAUtc(fechaRecogida),
                 ct);
+                
     }
 
     /// =======================
@@ -241,7 +268,8 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
     {
         return await _context.Oficinas
             .AsNoTracking()
-            .FirstOrDefaultAsync(o => o.Id == id);
+            .Include(o => o.Responsable)
+            .FirstOrDefaultAsync(o => o.Id == id, ct);
     }
     /// <inheritdoc cref="IReservaRepository.ExistsReservasActivasAsync(string, long, CancellationToken)"/>
     public async Task<bool> ExistsReservasActivasAsync(
@@ -263,14 +291,22 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
     }
     /// <inheritdoc cref="IReservaRepository.GetReservasNoPresentadasAsync(DateTime, CancellationToken)"/>
     public async Task<List<Reserva>> GetReservasNoPresentadasAsync(
-        DateTime fecha,
-        CancellationToken ct = default)
+    DateTime fecha,
+    CancellationToken ct = default)
     {
+        int horasMargen = 2; // Se dan dos horas de margen a para recoger
+        int horaCierre = 22; // teniendo en cuenta la hora de cierre
+        // TODO: centralizar la hora de cierre y aprtura en el appsettings
         return await _context.Reservas
             .AsNoTracking()
             .Where(r =>
                 r.Estado == Estado.Confirmada &&
-                r.FechaRecogida < fecha)
+                (r.FechaRecogida.AddHours(horasMargen) <=
+                r.FechaRecogida.Date.AddHours(horaCierre) 
+                    ? r.FechaRecogida.AddHours(horasMargen) // Siempre se les da dos horas de margen
+                    : r.FechaRecogida.Date.AddHours(horaCierre)) <= fecha) // pero teniendo en cuetna la hora de cierre
+            .Include(r => r.Cliente) // por eso solo dejo que se puedan hacer reservas hasta las 9
+            .Include(r => r.Cliente!.Usuario)
             .ToListAsync(ct);
     }
     /// <inheritdoc cref="IReservaRepository.GetReservasConDevolucionTardiaAsync(DateTime, CancellationToken)"/>
@@ -282,6 +318,8 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .AsNoTracking()
             .Where(r => r.Estado == Estado.EnCurso &&
                         r.FechaDevolucion < fecha)
+            .Include(r => r.Cliente)
+            .Include(r => r.Cliente!.Usuario)
             .ToListAsync(ct);
     }
     /// <inheritdoc cref="IReservaRepository.GetReservasConVehiculoNoDisponibleAsync(DateTime, DateTime, CancellationToken)"/>
@@ -300,5 +338,46 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
                     r.FechaRecogida >= fechaInicio &&
                     r.FechaRecogida <= fechaFin)
         .ToListAsync(ct);
+    }
+    public async Task<List<Reserva>> GetReservasPendientesDePagoAsync(
+        CancellationToken ct = default
+    )
+    {
+        return await _context.Reservas
+            .Where(r => r.Estado == Estado.Pendiente)
+            .Include(r => r.Cliente)
+            .Include(r => r.Cliente!.Usuario)
+            .Include(r => r.Vehiculo)
+            .ToListAsync(ct);
+    }
+    public async Task<List<Reserva>> GetReservasParaEstadisticasAsync(
+    DateTime fechaInicio,
+    DateTime fechaFin,
+    CancellationToken ct = default)
+{
+    return await _context.Reservas
+        .AsNoTracking()
+        .Where(r =>
+            r.Estado != Estado.Cancelada &&
+            r.Estado != Estado.Caducada &&
+            r.Estado != Estado.NoPresentado &&
+            r.FechaRecogida < fechaFin &&
+            r.FechaDevolucion > fechaInicio)
+        .ToListAsync(ct);
+}
+    
+    /// <inheritdoc cref="IReservaRepository.ExistenReservasActivasAsync"/>
+    public async Task<bool> ExistenReservasActivasAsync(Vehiculo vehiculo, CancellationToken ct = default)
+    {
+        return await _context.Reservas
+            .AsNoTracking()
+            .AnyAsync(r =>
+                r.VehiculoId == vehiculo.Id &&
+                (
+                    r.Estado == Estado.Pendiente ||
+                    r.Estado == Estado.Confirmada ||
+                    r.Estado == Estado.EnCurso
+                ),
+                ct);
     }
 }

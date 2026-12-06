@@ -1,0 +1,9 @@
+info:
+  name: RECARGOS
+  type: folder
+  seq: 4
+
+request:
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBhbHF1aWxlci5jb20iLCJqdGkiOiIxMzJjMWZiOC1iZmQ1LTQ1NjYtOGExMy1jZTc4NjBlODJlZjYiLCJpYXQiOjE3OTY0NjkwMjAsInJvbGUiOiJBZG1pbmlzdHJhZG9yIiwibmJmIjoxNzk2NDY5MDIwLCJleHAiOjE3OTY0NzYyMjAsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.yXutUSEheM-nY8oytEbddFbqM3S2kNg5baVd9TXufdA

@@ -1,5 +1,6 @@
 ﻿using System;
 using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Imagenes;
 
 namespace APIAlquilerVehiculos.Models;
 
@@ -13,7 +14,7 @@ public class Vehiculo
     /// El cual es un sting de 11 caracteres codificado igual que el sistema de YouTuve.
     /// Este se genera en el servidor.
     /// </summary>
-    public string Id { get; set; }
+    public string? Id { get; set; }
 
     /// <summary>
     /// Matrícula del vehículo.
@@ -74,7 +75,8 @@ public class Vehiculo
     /// <summary>
     /// Lista de imágenes asociadas al vehículo.
     /// </summary>
-    public long Imagenes { get; set; }
+    public long AlbumId { get; set; }
+    public Album Album { get; set; } = null!;
     
     /// <summary>
     /// Estado actual del vehículo.

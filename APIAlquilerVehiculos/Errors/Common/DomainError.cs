@@ -54,6 +54,10 @@ public sealed record ValidationError(string Message, IDictionary<string, string[
     
     public static ValidationError Create(string message, IDictionary<string, string[]>? errors = null) =>
         new(message, errors ?? new Dictionary<string, string[]>());
+    
+    public static ValidationError Passwords(IDictionary<string, string[]> errors) =>
+        new("Errores de validación de contraseñas", errors);
+
 }
 
 /// <summary>
@@ -62,6 +66,8 @@ public sealed record ValidationError(string Message, IDictionary<string, string[
 public sealed record UnauthorizedError(string Message, HttpStatusCode StatusCode) : DomainError(Message, StatusCode)
 {
     public static UnauthorizedError InvalidCredentials() => new("Credenciales inválidas", HttpStatusCode.Unauthorized);
+    
+    public static UnauthorizedError InvalidPassword() => new("Credenciales inválidas. ¿Te has olvidado de la contraseña? visita api/auth/login/contrasena para recuperarla", HttpStatusCode.Unauthorized);
     
     public static UnauthorizedError InactiveAccount() => new("La cuenta de usuario se encuentra desactivada", HttpStatusCode.Unauthorized);
 }

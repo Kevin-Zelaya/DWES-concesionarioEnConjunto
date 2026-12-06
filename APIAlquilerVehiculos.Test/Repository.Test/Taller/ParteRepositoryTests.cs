@@ -108,7 +108,7 @@ public abstract class ParteRepositoryTests
         var vehiculo = new Vehiculo
         {
             Matricula = "1234BCD",
-            MarcaId = 1,
+            MarcaId = marca.Id,
             Modelo = "Corolla",
             Acriss = "CDMR",
             categoria = CategoriaEnum.Hatchback,
@@ -119,7 +119,8 @@ public abstract class ParteRepositoryTests
             Maletero = 380,
             NumeroPlazas = 5,
             Autonomia = 650,
-            Imagenes = 1,
+            AlbumId = 1,
+            Album = new(),
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = true

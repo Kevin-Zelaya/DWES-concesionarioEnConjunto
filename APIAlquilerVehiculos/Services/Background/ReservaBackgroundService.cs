@@ -7,7 +7,7 @@ public class ReservaBackgroundService(
 ) : BackgroundService
 {
     protected override async Task ExecuteAsync(
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         while (!ct.IsCancellationRequested)
         {
@@ -19,8 +19,12 @@ public class ReservaBackgroundService(
                     .GetRequiredService<IReservaService>();
                 // Procesa reservas pendientes
                 await reservaService.ProcesarReservasPendientesAsync(ct);
+                // Procesar devoluciones tardias
                 await reservaService.ProcesarDevolucionesTardiasAsync(ct);
+                // Procesar vehiculos no disponibles
                 await reservaService.ProcesarVehiculosNoDisponiblesAsync(ct);
+                // Procesar reservas no pagadas
+                await reservaService.ProcesarReservasPendientesDePagoAsync(ct);
             }
             catch (OperationCanceledException)
                 when (ct.IsCancellationRequested)
@@ -29,14 +33,10 @@ public class ReservaBackgroundService(
             }
             catch (Exception ex)
             {
-                logger.LogError(
-                    ex,
-                    "Error al procesar las reservas automáticamente.");
+                logger.LogError(ex, "Error al procesar las reservas automáticamente.");
             }
 
-            await Task.Delay(
-                TimeSpan.FromMinutes(1),
-                ct);
+            await Task.Delay(TimeSpan.FromMinutes(1), ct);
         }
     }
 }

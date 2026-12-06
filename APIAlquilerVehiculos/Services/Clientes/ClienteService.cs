@@ -25,28 +25,23 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
     /// <summary>
     /// Buscar TODOS los clientes con filtros y paginación
     /// </summary>
-    /// <param name="dto">Filtros y paginación añadidos</param>
+    /// <param name="page">Número de pagina</param>
+    /// <param name="pageSize">Número de elementos por pagina</param>
+    /// <param name="incluirInactivos">Incluir clientes inactivos</param>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <returns>Devuelve una lista de clientes con o sin filtros, con paginación incluida</returns>
-    public async Task<Result<PagedResult<ClienteDto>, DomainError>> FindAllPagedAsync(ClienteFilterDto dto, CancellationToken cancellationToken)
+    public async Task<Result<IReadOnlyList<ClienteDto>, DomainError>> FindAllPagedAsync(CancellationToken cancellationToken = default, int page = 1, int pageSize = 10, bool incluirInactivos = false)
     {
-        logger.LogInformation("Obteniendo clientes paginados - Página: {Page}, Tamaño: {Size}", dto.Page, dto.Size);
+        logger.LogInformation("Obteniendo clientes paginados - Página: {Page}, Tamaño: {Size}", page, pageSize);
 
-        // Obtenemos la tupla del repo (ClienteFilterDto)
-        var (clientes, totalCount) = await repository.FindAllPagedAsync(dto, cancellationToken);
+        // evita skip negativos o páginas gigantes
+        page = Math.Max(page, 1);
+        pageSize = Math.Clamp(pageSize, 1, 100);
         
-        // Mapeamos Cliente al ClienteDto
-        var dtos = clientes.ToDtoList();
+        var (items, _) = await repository.FindAllPagedAsync(page, pageSize, incluirInactivos, cancellationToken);
+        var dtos = items.Select(t => t.ToResponseDto()).ToList();
 
-        var pagedResult = new PagedResult<ClienteDto>
-        {
-            Items = dtos,
-            TotalCount = totalCount,
-            Page = dto.Page + 1,
-            PageSize = dto.Size
-        };
-
-        return Result.Success<PagedResult<ClienteDto>, DomainError>(pagedResult);
+        return Result.Success<IReadOnlyList<ClienteDto>, DomainError>(dtos);
     }
     
     /// <summary>
@@ -56,7 +51,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
     /// <param name="id">Identificadoir del cliente</param>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <returns>Devuleve un cliente específico</returns>
-    public async Task<Result<ClienteDto, DomainError>> GetByIdAsync(ClaimsPrincipal principal, long id, CancellationToken cancellationToken)
+    public async Task<Result<ClienteDto, DomainError>> GetByIdAsync(ClaimsPrincipal principal, long id, CancellationToken cancellationToken = default)
     {
         logger.LogInformation("Buscando cliente {Id}", id);
 
@@ -67,7 +62,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
         }
 
         //Compobamos que el usuario tiene los permisos adecuados si busca mas de un clinte
-        var error = await ClienteSinAutorizacionAsync(principal, id, cancellationToken, "buscar otros clientes.");
+        var error = await ClienteSinAutorizacionAsync(principal, id, "buscar otros clientes.", cancellationToken);
         if (error.IsFailure)
             return Result.Failure<ClienteDto, DomainError>(error.Error);
         
@@ -98,7 +93,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
     /// <param name="updatedCliente">Datos del cliente actualizados</param>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <returns>Devuelve los datos del cliente ta actualizados</returns>
-    public async Task<Result<ClienteDto, DomainError>> UpdateAsync(ClaimsPrincipal principal, long id, UpdateClienteDto updatedCliente, CancellationToken cancellationToken)
+    public async Task<Result<ClienteDto, DomainError>> UpdateAsync(ClaimsPrincipal principal, long id, UpdateClienteDto updatedCliente, CancellationToken cancellationToken = default)
     {
         var clienteActual = await repository.FindByIdAsync(id, cancellationToken);
         if (id <= 0 || clienteActual is null)
@@ -107,7 +102,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
             return Result.Failure<ClienteDto, DomainError>(ClienteErrors.NotFound(id));
         }
         
-        var error = await ClienteSinAutorizacionAsync(principal, id, cancellationToken, "actualizar otros clientes.");
+        var error = await ClienteSinAutorizacionAsync(principal, id, "actualizar otros clientes.", cancellationToken);
         if (error.IsFailure)
             return Result.Failure<ClienteDto, DomainError>(error.Error);
         
@@ -194,6 +189,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
         }
     }
     
+    
     /// <summary>
     /// Actualiza tanto los datos de cliente y por tanto de su usuario
     /// Solo admin
@@ -201,10 +197,16 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
     /// <param name="id">Identificador del cliente a actualizar</param>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <returns>Devuelve los datos del cliente ta actualizados</returns>
-    public async Task<Result<ClienteDto, DomainError>> UpdatePartialAsync(long id, CancellationToken cancellationToken)
+    public async Task<Result<ClienteDto, DomainError>> UpdatePartialAsync(long id, CancellationToken cancellationToken = default)
     {
+        if (id <= 0)
+        {
+            logger.LogWarning("No se encontro el Cliente {id}", id); 
+            return Result.Failure<ClienteDto, DomainError>(ClienteErrors.NotFound(id));
+        }
         var clienteActual = await repository.FindByIdAsync(id, cancellationToken);
-        if (id <= 0 || clienteActual is null)
+        
+        if (clienteActual is null)
         {
             logger.LogWarning("No se encontro el Cliente {id}", id); 
             return Result.Failure<ClienteDto, DomainError>(ClienteErrors.NotFound(id));
@@ -213,24 +215,24 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
         // se comprueba que está activo
         if (clienteActual.IsActivo)
         {
-            return Result.Failure<ClienteDto, DomainError>(ClienteErrors.YaActivo(id));
+            return Result.Failure<ClienteDto, DomainError>(ClienteErrors.YaInactivo(id));
         } 
 
         //Actualizamos Cliente y comprobamos que no sea null, si lo es salta error
-        var cliente = await repository.UpdatePartialAsync(clienteActual, cancellationToken);
+        var cliente = await repository.UpdatePartialAsync(id, cancellationToken);
       
         if (cliente is null)
         {
             logger.LogWarning("No se actualizo el cliente {id}", id); 
             return Result.Failure<ClienteDto, DomainError>(ClienteErrors.NotFound(id));
         }
-        
-        await cache.RemoveAsync(CacheKey(id));
 
         //Transformamos a ResponseDTO
         var clienteResponse = ClienteMapper.ToResponseDto(cliente);
+        //borrar de cache
+        await cache.RemoveAsync(CacheKey(id));
         logger.LogInformation("Cliente {id} con estado renovado correctamente", id);
-
+        
         //Devolvemos
         return Result.Success<ClienteDto, DomainError>(clienteResponse);
     }
@@ -243,7 +245,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
     /// <param name="id">Identificador del cliente a dar de baja</param>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <returns>No devuleve nada si ha salido todo correcto</returns>
-    public async Task<UnitResult<DomainError>> DeleteAsync(ClaimsPrincipal principal, long id, CancellationToken cancellationToken)
+    public async Task<UnitResult<DomainError>> DeleteAsync(ClaimsPrincipal principal, long id, CancellationToken cancellationToken = default)
     {
         //Comprobamos que el Id existe, si no salta error
         var cliente = await repository.FindByIdAsync(id, cancellationToken);
@@ -253,7 +255,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
             return UnitResult.Failure<DomainError>(ClienteErrors.NotFound(id));
         }
         
-        var error = await ClienteSinAutorizacionAsync(principal, id, cancellationToken, "dar de baja otros clientes.");
+        var error = await ClienteSinAutorizacionAsync(principal, id, "dar de baja otros clientes.", cancellationToken);
         if (error.IsFailure)
             return UnitResult.Failure<DomainError>(error.Error);
         
@@ -305,7 +307,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
         return await userManager.UpdateAsync(user);
     }
 
-    private async Task<UnitResult<DomainError>> ClienteSinAutorizacionAsync(ClaimsPrincipal principal, long id, CancellationToken cancellationToken, string message)
+    private async Task<UnitResult<DomainError>> ClienteSinAutorizacionAsync(ClaimsPrincipal principal, long id, string message, CancellationToken cancellationToken = default)
     {
         //COMPROBAMOS QUE USUARIO ES 
         var userIdStr = principal.FindFirstValue(ClaimTypes.NameIdentifier) 

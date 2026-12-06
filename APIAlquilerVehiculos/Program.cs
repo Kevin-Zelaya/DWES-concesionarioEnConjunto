@@ -1,4 +1,7 @@
 using System.Text.Json.Serialization;
+using APIAlquilerVehiculos.GraphQL;
+using APIAlquilerVehiculos.GraphQL.Types;
+using APIAlquilerVehiculos.Infrastructure;
 using APIAlquilerVehiculos.Infrastructure.AutenticationJWTAutorization;
 using APIAlquilerVehiculos.Seed;
 using APIAlquilerVehiculos.Services;
@@ -6,10 +9,17 @@ using APIAlquilerVehiculos.Services.Auth;
 using APIAlquilerVehiculos.Validators.Auth;
 using FluentValidation;
 using FluentValidation.AspNetCore;
+using HotChocolate;
+using HotChocolate.AspNetCore;
+using HotChocolate.Types;
 using Microsoft.Extensions.Options;
 using Serilog;
+using APIAlquilerVehiculos.Configuration;
 using APIAlquilerVehiculos.Repositories.Marcas;
 using APIAlquilerVehiculos.Services.Marcas;
+using APIAlquilerVehiculos.Configuration.Initializers;
+using APIAlquilerVehiculos.Extensions;
+using APIAlquilerVehiculos.Validators.Auth.Documentos;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -51,29 +61,71 @@ builder.Services.AddControllers(options =>
 // ======= Infraestructura ==========
 builder.Services
     .AddDatabases(builder.Configuration)
-    .AddServices()
+    .AddServices(builder.Configuration)
     .AddRepositories()
     .AddAuthenticationConfing(builder.Configuration)
     .AddBackground()
+    .AddStorage()
     .AddRedisConnection(builder.Configuration)
-    .AddMemoryCache();
+    .AddMemoryCache()
+    .AddCassandraConnection(builder.Configuration)
+    .AddMemoryCache()
+    .AddSignalR();
+
+builder.Services.AddSignalR();
+
+// ======= GraphQL (RF-41: API de administración, solo lectura) ==========
+var graphQLBuilder = builder.Services
+    .AddGraphQLServer()
+    .AddQueryType<Query>()
+    .AddType<VehiculoAdminType>()
+    .AddType<ClienteAdminType>()
+    .AddType<LineaReservaAdminType>()
+    .AddType<PagoAdminType>()
+    .AddType<ReservaAdminType>()
+    .AddType<VehiculoMantenimientoType>()
+    .AddType<FacturacionCategoriaMesType>()
+    .AddAuthorization()
+    .ModifyRequestOptions(options =>
+        options.IncludeExceptionDetails = builder.Environment.IsDevelopment());
+
+// La introspección expone el esquema completo: solo en desarrollo
+if (!builder.Environment.IsDevelopment())
+{
+    graphQLBuilder.DisableIntrospection();
+}
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddFluentValidationAutoValidation();
 
-// ======= FluentValidation =======
-builder.Services.AddValidatorsFromAssemblyContaining<SignupDtoValidator>();
+// Registrar el inicializador de Cassandra
+builder.Services.AddSingleton<CassandraInitializer>();
+
+// Registrar el filtro de acción ValidateOficeHoursExtension
+// Esto permite que el filtro se inyecte en los controladores y se aplique a las acciones que lo requieran
+// Se usa para validar si la oficina está abierta antes de ejecutar ciertas acciones del controlador
+// Vasta con agregar el atributo [ValidateOficeHoursExtension] en el controlador o acción deseada
+builder.Services.AddScoped<ValidateOficeHoursExtension>();
 
 // ======= MIDDLEWARES ==========
 
 var app = builder.Build();
+
+// Crear las tablas necesarias en Cassandra
+using (var scope = app.Services.CreateScope())
+{
+    var initializer = scope.ServiceProvider
+        .GetRequiredService<CassandraInitializer>();
+
+    initializer.Initialize();
+}
 app.UseGlobalExceptionHandler();
 var apiConfig = app.Services
     .GetRequiredService<IOptions<ApiConfig>>()
     .Value;
 
 // Inicializar bases de datos
-await app.InitializeDatabasesAsync();
+// await app.InitializeDatabasesAsync();
 
 if (apiConfig.shouldRecreateDb)
 {
@@ -108,6 +160,10 @@ using (var scope = app.Services.CreateScope())
         logger,
         1
     );
+    await CatalogoSeeder.SeedImagenesVehiculosAsync(
+        scope.ServiceProvider,
+        logger
+    );
     await CatalogoSeeder.SeedExtrasAsync(
         scope.ServiceProvider,
         logger
@@ -135,7 +191,9 @@ if (app.Environment.IsDevelopment())
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "API Alquiler Vehículos v1"));
 }
 // ======= Buscar todos los controladores ==========
+app.MapHub<CocheHubs>("/hubs/coche");
 app.MapControllers();
+app.MapGraphQL();
 
 
 // TODO: Falta vaciar la BD en el caso de Mongo

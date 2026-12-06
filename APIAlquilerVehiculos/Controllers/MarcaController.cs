@@ -1,6 +1,8 @@
-
 using APIAlquilerVehiculos.DTOs.Marcas;
+using APIAlquilerVehiculos.Extensions.Atributos;
+using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Services.Marcas;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace APIAlquilerVehiculos.Controllers;
@@ -21,11 +23,12 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene todas las marcas activas.
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
+    public async Task<IActionResult> GetAll(CancellationToken ct = default)
     {
-        var resultado = await _service.GetAllAsync();
+        var resultado = await _service.GetAllAsync(ct);
 
-        // Si se produce un error, devolvemos su mensaje y código HTTP.
         if (resultado.IsFailure)
             return StatusCode((int)resultado.Error.StatusCode, resultado.Error.Message);
 
@@ -36,13 +39,14 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene las marcas de forma paginada.
     /// </summary>
     [HttpGet("paginated")]
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     public async Task<IActionResult> GetPaginated(
         [FromQuery] int pageNumber = 1,
         [FromQuery] int pageSize = 10,
         CancellationToken ct = default)
     {
-        var resultado = await _service.GetPaginatedMarcasAsync(
-            pageNumber, pageSize, ct);
+        var resultado = await _service.GetPaginatedMarcasAsync(pageNumber, pageSize, ct);
 
         if (resultado.IsFailure)
             return StatusCode((int)resultado.Error.StatusCode, resultado.Error.Message);
@@ -54,9 +58,11 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene una marca por su identificador.
     /// </summary>
     [HttpGet("{id:long}")]
-    public async Task<IActionResult> GetById(long id)
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
+    public async Task<IActionResult> GetById(long id, CancellationToken ct = default)
     {
-        var resultado = await _service.GetByIdAsync(id);
+        var resultado = await _service.GetByIdAsync(id, ct);
 
         if (resultado.IsFailure)
             return StatusCode((int)resultado.Error.StatusCode, resultado.Error.Message);
@@ -68,9 +74,11 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene una marca por su nombre.
     /// </summary>
     [HttpGet("nombre/{nombre}")]
-    public async Task<IActionResult> GetByNombre(string nombre)
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
+    public async Task<IActionResult> GetByNombre(string nombre, CancellationToken ct = default)
     {
-        var resultado = await _service.GetByNombreAsync(nombre);
+        var resultado = await _service.GetByNombreAsync(nombre, ct);
 
         if (resultado.IsFailure)
             return StatusCode((int)resultado.Error.StatusCode, resultado.Error.Message);
@@ -82,9 +90,11 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Crea una nueva marca.
     /// </summary>
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateMarcaDto dto)
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador}")]
+    public async Task<IActionResult> Create([FromBody] CreateMarcaDto dto, CancellationToken ct = default)
     {
-        var resultado = await _service.CreateAsync(dto);
+        var resultado = await _service.CreateAsync(dto, ct);
 
         if (resultado.IsFailure)
             return StatusCode((int)resultado.Error.StatusCode, resultado.Error.Message);
@@ -99,11 +109,11 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Actualiza los datos de una marca existente.
     /// </summary>
     [HttpPut("{id:long}")]
-    public async Task<IActionResult> Update(
-        long id,
-        [FromBody] UpdateMarcaDto dto)
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador}")]
+    public async Task<IActionResult> Update(long id, [FromBody] UpdateMarcaDto dto, CancellationToken ct = default)
     {
-        var resultado = await _service.UpdateAsync(id, dto);
+        var resultado = await _service.UpdateAsync(id, dto, ct);
 
         if (resultado.IsFailure)
             return StatusCode((int)resultado.Error.StatusCode, resultado.Error.Message);
@@ -115,9 +125,11 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Elimina lógicamente una marca.
     /// </summary>
     [HttpDelete("{id:long}")]
-    public async Task<IActionResult> Delete(long id)
+    [ValidateOficeHourAtrivute]
+    [Authorize(Roles = $"{Roles.Administrador}")]
+    public async Task<IActionResult> Delete(long id, CancellationToken ct = default)
     {
-        var resultado = await _service.DeleteAsync(id);
+        var resultado = await _service.DeleteAsync(id, ct);
 
         if (resultado.IsFailure)
             return StatusCode((int)resultado.Error.StatusCode, resultado.Error.Message);

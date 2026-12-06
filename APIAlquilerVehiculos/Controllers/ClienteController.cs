@@ -37,10 +37,12 @@ public class ClienteController(IClienteService service) : ControllerBase
     [SwaggerResponse(401, "No autenticado")]
     [SwaggerResponse(403, "Permisos insuficientes")]
     [SwaggerResponse(500, "Error interno del servidor")]
-    public async Task<ActionResult<List<ClienteDto>>> GetAllAsync([FromQuery, SwaggerParameter("Filtros opcionales", Required = false)] ClienteFilterDto filter,
-        CancellationToken cancellationToken)
+    public async Task<ActionResult<List<ClienteDto>>> GetAllAsync(CancellationToken cancellationToken = default,
+        [FromQuery, SwaggerParameter("Número de pagina", Required = true)] int page = 1,
+        [FromQuery, SwaggerParameter("Número de elementos por pagina", Required = true)] int pageSize = 10,
+        [FromQuery, SwaggerParameter("Filtro de buscar por clientes inactivos", Required = false)] bool incluirInactivos = false)
     {
-        var resultado = await _service.FindAllPagedAsync(filter, cancellationToken);
+        var resultado = await _service.FindAllPagedAsync(cancellationToken, page, pageSize, incluirInactivos);
 
         // Si se produce un error, devolvemos su mensaje y código HTTP.
         if (resultado.IsFailure)
@@ -58,7 +60,7 @@ public class ClienteController(IClienteService service) : ControllerBase
         Summary = "Obtener todos los funkos",
         Description = "Devuelve una lista paginada de funkos con filtros opcionales",
         OperationId = "GetAllAsync",
-        Tags = new[] { "Funkos" }
+        Tags = new[] { "Clientes" }
     )]
     //[SwaggerRequestExample(typeof(FunkoFilterDto), typeof(FunkoFilterExample))] 
     [SwaggerResponse(200, "Lista de funkos obtenida", typeof(List<ClienteDto>))]
@@ -67,7 +69,7 @@ public class ClienteController(IClienteService service) : ControllerBase
     [SwaggerResponse(404, "Cliente no encontrado")]
     [SwaggerResponse(500, "Error interno del servidor")]
     public async Task<ActionResult<ClienteDto>> GetByIdAsync([FromRoute, SwaggerRequestBody("Identificador del cliente", Required = true)] long id,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         var resultado = await _service.GetByIdAsync(User, id, cancellationToken);
 
@@ -99,7 +101,7 @@ public class ClienteController(IClienteService service) : ControllerBase
     public async Task<ActionResult<ClienteDto>> UpdateAsync(
         [FromRoute, SwaggerParameter("Identificador del cliente", Required = true)] long id, 
         [FromBody, SwaggerRequestBody("Datos actualizados del cliente", Required = true)] UpdateClienteDto dto,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         var resultado = await _service.UpdateAsync(User, id, dto, cancellationToken);
 
@@ -130,7 +132,7 @@ public class ClienteController(IClienteService service) : ControllerBase
     [SwaggerResponse(500, "Error interno del servidor")]
     public async Task<ActionResult<ClienteDto>> UpdateStateAsync(
         [FromRoute, SwaggerParameter("Identificador del cliente", Required = true)] long id, 
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         var resultado = await _service.UpdatePartialAsync(id, cancellationToken); 
 
@@ -155,7 +157,7 @@ public class ClienteController(IClienteService service) : ControllerBase
     [SwaggerResponse(404, "Cliente no encontrado")]
     [SwaggerResponse(409, "El cliente ya está inactivo o tiene reservas pendientes")]
     [SwaggerResponse(500, "Error interno del servidor")]
-    public async Task<IActionResult> DeleteAsync([FromRoute, SwaggerParameter("Identificador del cliente", Required = true)] long id, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteAsync([FromRoute, SwaggerParameter("Identificador del cliente", Required = true)] long id, CancellationToken cancellationToken = default)
     {
         var resultado = await _service.DeleteAsync(User, id, cancellationToken);
 

@@ -1,9 +1,12 @@
 ﻿using System.Data;
 using APIAlquilerVehiculos.Dtos.Auth;
+using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Services.Auth;
+using APIAlquilerVehiculos.Services.Email;
+using APIAlquilerVehiculos.Tests.Infrastructure;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Http;
@@ -29,8 +32,11 @@ private PostgreSqlContainer _postgresContainer = null!;
     private UserManager<Usuario> _userManager = null!;
     private Mock<SignInManager<Usuario>> _signInManagerMock = null!;
     private Mock<IValidator<SignupDto>> _validatorMock = null!;
+    private Mock<IValidator<UsuarioContrasenaDto>> _validatorCambioPassMock = null!;
     private Mock<ILogger<AuthService>> _loggerMock = null!;
     private Mock<IConfiguration> _configurationMock = null!;
+    private Mock<ICache> _cacheMock = null!;
+    private Mock<INotificationEmailService> _notificationEmailMock = null!;
     private AuthService _service = null!;
 
     [OneTimeSetUp]
@@ -51,8 +57,10 @@ private PostgreSqlContainer _postgresContainer = null!;
             .Options;
 
         await using var initContext = new AppDbContext(options);
-        await initContext.Database.MigrateAsync();
 
+        await using var migrationContext = new AppDbContext(options);
+        await TestMigrationHelper.InitializeTestDatabaseAsync(migrationContext);
+        
         var roleStore = new RoleStore<IdentityRole<long>, AppDbContext, long>(initContext);
         using var roleManager = new RoleManager<IdentityRole<long>>(
             roleStore,
@@ -73,9 +81,8 @@ private PostgreSqlContainer _postgresContainer = null!;
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseNpgsql(_connectionString)
             .Options;
-
+        
         _dbContext = new AppDbContext(options);
-        await _dbContext.Database.MigrateAsync();
 
         // UserManager REAL usando el mismo _dbContext (misma conexión y misma transacción)
         var userStore = new UserStore<Usuario, IdentityRole<long>, AppDbContext, long>(_dbContext);
@@ -102,9 +109,28 @@ private PostgreSqlContainer _postgresContainer = null!;
             services: null!,
             new Mock<ILogger<UserManager<Usuario>>>().Object);
 
+        _cacheMock = new Mock<ICache>();
+        _cacheMock
+            .Setup(c => c.GetTAsync<UsuarioResponseDto>(It.IsAny<string>()))
+            .ReturnsAsync((UsuarioResponseDto?)null);
+
+        // Email notification mock (éxito por defecto)
+        _notificationEmailMock = new Mock<INotificationEmailService>();
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<NuevoClienteDto>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<RecuperaContrasenaEmailDto>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        
         _validatorMock = new Mock<IValidator<SignupDto>>();
         _validatorMock
             .Setup(v => v.ValidateAsync(It.IsAny<SignupDto>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ValidationResult());
+        
+        _validatorCambioPassMock = new Mock<IValidator<UsuarioContrasenaDto>>();
+        _validatorCambioPassMock
+            .Setup(v => v.ValidateAsync(It.IsAny<UsuarioContrasenaDto>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ValidationResult());
 
         var contextAccessor = new Mock<IHttpContextAccessor>();
@@ -123,25 +149,35 @@ private PostgreSqlContainer _postgresContainer = null!;
 
         _service = new AuthService(
             _validatorMock.Object,
+            _validatorCambioPassMock.Object,
             _userManager,
             _signInManagerMock.Object,
             _dbContext,
             _configurationMock.Object,
-            _loggerMock.Object);
+            _loggerMock.Object,
+            _cacheMock.Object,
+            _notificationEmailMock.Object);
     }
 
     [TearDown]
     public async Task TearDown()
     {
-        if (_dbContext.Database.GetDbConnection().State == ConnectionState.Open)
+        try
         {
-            await _dbContext.Clientes.ExecuteDeleteAsync();
-            await _dbContext.UserRoles.ExecuteDeleteAsync();
-            await _dbContext.Users.ExecuteDeleteAsync();
-        }
+            if (_dbContext.Database.GetDbConnection().State != ConnectionState.Open)
+            {
+                await _dbContext.Database.OpenConnectionAsync();
+            }
 
-        _userManager.Dispose();
-        await _dbContext.DisposeAsync();
+            await _dbContext.Clientes.IgnoreQueryFilters().ExecuteDeleteAsync();
+            await _dbContext.UserRoles.ExecuteDeleteAsync();
+            await _dbContext.Users.IgnoreQueryFilters().ExecuteDeleteAsync();
+        }
+        finally
+        {
+            _userManager.Dispose();
+            await _dbContext.DisposeAsync();
+        }
     }
 
     [OneTimeTearDown]
@@ -180,21 +216,23 @@ private PostgreSqlContainer _postgresContainer = null!;
     [Test]
     public async Task Signup_FallaSaveChangesAsync_DevuelveInternalError()
     {
-        // Arrange: forzamos fallo al guardar el Cliente cerrando la conexión justo antes de SaveChangesAsync
+        // Arrange
         var email = $"savechanges-{Guid.NewGuid()}@correo.com";
         var request = CrearDtoValido(email: email);
+        var llamadasSaveChanges = 0;
 
-        _dbContext.SavingChanges += async (_, _) =>
+        _dbContext.SavingChanges += (_, _) =>
         {
-            // Solo cerramos cuando ya se haya creado el usuario para simular fallo al guardar Cliente
-            if (await _dbContext.Users.AnyAsync(u => u.Email == email))
+            llamadasSaveChanges++;
+
+            if (llamadasSaveChanges >= 2 || _dbContext.ChangeTracker.Entries<Cliente>().Any())
             {
-                await _dbContext.Database.CloseConnectionAsync();
+                throw new InvalidOperationException("Fallo simulado en SaveChangesAsync al persistir Cliente");
             }
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -221,7 +259,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -247,7 +285,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -270,7 +308,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -296,7 +334,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.False);
@@ -311,7 +349,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         var request = CrearDtoValido(email: email) with { Contraseña = "PasswordSinNumero!" };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -334,7 +372,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         await _dbContext.SaveChangesAsync();
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Reponemos el rol para el resto de pruebas
         await using var restoreCtx = await CrearContextoIndependienteAsync();
@@ -373,7 +411,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);

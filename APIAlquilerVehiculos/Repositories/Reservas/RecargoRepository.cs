@@ -40,8 +40,12 @@ public class RecargoRepository(AppDbContext context) : IRecargoRepository
     /// <inheritdoc cref="IRecargoRepository.UpdateAsync(long, Recargo, CancellationToken)"/>
     public async Task<Recargo?> UpdateAsync(long id, Recargo recargo, CancellationToken ct = default)
     {
-        var existente = await context.Recargos
-            .FirstOrDefaultAsync(r => r.Id == id, ct);
+        var query = context.Recargos.AsQueryable();
+
+        if (recargo.Activa)
+            query = query.IgnoreQueryFilters();
+
+        var existente = await query.FirstOrDefaultAsync(e => e.Id == id, ct);
 
         if (existente is null)
             return null;
