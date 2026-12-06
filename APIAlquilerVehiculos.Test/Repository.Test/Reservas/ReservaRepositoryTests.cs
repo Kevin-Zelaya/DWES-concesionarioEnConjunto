@@ -747,7 +747,7 @@ public class ReservaRepositoryTests
             Maletero = 400,
             NumeroPlazas = 5,
             Autonomia = 600,
-            Imagenes = 1,
+            AlbumId = 1,
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = true,

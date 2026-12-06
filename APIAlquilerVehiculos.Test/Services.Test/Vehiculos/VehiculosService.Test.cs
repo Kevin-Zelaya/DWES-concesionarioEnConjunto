@@ -348,7 +348,7 @@ public class VehiculoServiceTests
         });
         _repositoryMock.Verify(
             x => x.CreateAsync(
-                It.Is<Vehiculo>(v => v.Matricula == dto.Matricula && v.Imagenes == 42),
+                It.Is<Vehiculo>(v => v.Matricula == dto.Matricula && v.AlbumId == 42),
                 It.IsAny<CancellationToken>()),
             Times.Once);
     }
@@ -551,7 +551,7 @@ public class VehiculoServiceTests
                 VehiculoId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(vehiculo);
         _imagenRepositoryMock.Setup(x => x.AddImagenAsync(
-                "foto.jpg", vehiculo.Imagenes, It.IsAny<CancellationToken>()))
+                "foto.jpg", vehiculo.AlbumId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new Imagen());
 
         var result = await _service.AñadirImagen(VehiculoId, "foto.jpg");
@@ -559,7 +559,7 @@ public class VehiculoServiceTests
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(result.Value.Id, Is.EqualTo(VehiculoId));
         _imagenRepositoryMock.Verify(x => x.AddImagenAsync(
-            "foto.jpg", vehiculo.Imagenes, It.IsAny<CancellationToken>()), Times.Once);
+            "foto.jpg", vehiculo.AlbumId, It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Test]
@@ -570,7 +570,7 @@ public class VehiculoServiceTests
                 VehiculoId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(vehiculo);
         _imagenRepositoryMock.Setup(x => x.AddImagenAsync(
-                It.IsAny<string>(), vehiculo.Imagenes, It.IsAny<CancellationToken>()))
+                It.IsAny<string>(), vehiculo.AlbumId, It.IsAny<CancellationToken>()))
             .ReturnsAsync((Imagen?)null);
 
         var result = await _service.AñadirImagen(VehiculoId, "foto.jpg");
@@ -587,7 +587,7 @@ public class VehiculoServiceTests
                 VehiculoId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(vehiculo);
         _imagenRepositoryMock.Setup(x => x.DeleteImagenAsync(
-                imageId, vehiculo.Imagenes, It.IsAny<CancellationToken>()))
+                imageId, vehiculo.AlbumId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(false);
 
         var result = await _service.BorrarImagen(VehiculoId, imageId);
@@ -605,7 +605,7 @@ public class VehiculoServiceTests
                 VehiculoId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(vehiculo);
         _imagenRepositoryMock.Setup(x => x.DeleteImagenAsync(
-                imageId, vehiculo.Imagenes, It.IsAny<CancellationToken>()))
+                imageId, vehiculo.AlbumId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
 
         var result = await _service.BorrarImagen(VehiculoId, imageId);
@@ -824,7 +824,7 @@ public class VehiculoServiceTests
         Maletero = 450,
         NumeroPlazas = 5,
         Autonomia = 700,
-        Imagenes = 1,
+        AlbumId = 1,
         Estado = EstadoEnum.Disponible,
         UltimaRevision = DateTime.UtcNow,
         Activo = true,

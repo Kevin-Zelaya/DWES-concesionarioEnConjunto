@@ -8,6 +8,11 @@ http:
   url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}/imagenes"
   auth: inherit
 
+runtime:
+  variables:
+    - name: vehiculoId
+      value: 0uhL7S89s8p
+
 settings:
   encodeUrl: true
   timeout: 0

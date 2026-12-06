@@ -6,4 +6,4 @@ info:
 request:
   auth:
     type: bearer
-    token: "{{tokenCliente}}"
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBhbHF1aWxlci5jb20iLCJqdGkiOiI2YjgxNDgwYi03Mjg2LTRhMTEtOTJlNy00OGFlMTMwOTM5ZWQiLCJpYXQiOjE3OTYzODk1NTUsInJvbGUiOiJBZG1pbmlzdHJhZG9yIiwibmJmIjoxNzk2Mzg5NTU1LCJleHAiOjE3OTYzOTY3NTUsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.x53m8BTOkw5jbTT8VnJl5BhiNA28UrR6Gik1NrNq4Mw

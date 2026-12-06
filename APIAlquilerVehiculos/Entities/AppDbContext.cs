@@ -50,21 +50,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 		// Taller
 		ParteConfig.EntityConfigure(modelBuilder);
 		
-		modelBuilder.Entity<Album>(entity =>
-		{
-			entity.HasKey(a => a.Id);
-			entity.Property(a => a.Id).ValueGeneratedOnAdd();
-			entity.Property(a => a.Active).HasDefaultValue(true);
-
-			entity.HasMany(a => a.Imagenes);
-		});
-		
-		modelBuilder.Entity<Imagen>(entity =>
-		{
-			entity.HasKey(a => a.Id);
-			entity.Property(a => a.Id).ValueGeneratedOnAdd();
-			entity.Property(a => a.Active).HasDefaultValue(true);
-		});
 
 		//TABLAS DE IDENTITY POR DEFECTO
 		modelBuilder.Entity<IdentityUserClaim<long>>().ToTable("user_claims");

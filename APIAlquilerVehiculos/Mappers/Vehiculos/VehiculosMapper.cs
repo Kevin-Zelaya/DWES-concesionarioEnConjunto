@@ -34,8 +34,9 @@ public static class VehiculoMapper
             Maletero = vehiculo.Maletero,
             NumeroPlazas = vehiculo.NumeroPlazas,
             Autonomia = vehiculo.Autonomia,
-            Imagenes = vehiculo.Imagenes,
+            Imagenes = vehiculo.AlbumId,
             Estado = vehiculo.Estado,
+            Fotos = vehiculo.Album.Imagenes,
             PrecioDeAlquilerSegunfechas = precioSegunFechas
         };
     }
@@ -61,13 +62,14 @@ public static class VehiculoMapper
             Maletero = vehiculo.Maletero,
             NumeroPlazas = vehiculo.NumeroPlazas,
             Autonomia = vehiculo.Autonomia,
-            Imagenes = vehiculo.Imagenes,
+            Imagenes = vehiculo.AlbumId,
             Estado = vehiculo.Estado,
             PrecioPorDia = vehiculo.precioPorDia,
             UltimaRevision = vehiculo.UltimaRevision,
             Activo = vehiculo.Activo,
             CreatedAt = vehiculo.CreatedAt,
-            UpdatedAt = vehiculo.UpdatedAt
+            UpdatedAt = vehiculo.UpdatedAt,
+            Fotos = vehiculo.Album.Imagenes
         };
     }
 
@@ -91,7 +93,7 @@ public static class VehiculoMapper
             Maletero = dto.Maletero,
             NumeroPlazas = dto.NumeroPlazas,
             Autonomia = dto.Autonomia,
-            Imagenes = dto.Imagenes,
+            AlbumId = dto.Imagenes,
             Estado = dto.Estado,
             precioPorDia = (decimal)dto.PrecioPorDia,
             UltimaRevision = dto.UltimaRevision,
@@ -120,7 +122,7 @@ public static class VehiculoMapper
             Maletero = (double)dto.Maletero!,
             NumeroPlazas = (int)dto.NumeroPlazas!,
             Autonomia = (double)dto.Autonomia!,
-            Imagenes = (long)dto.Imagenes!,
+            AlbumId = (long)dto.Imagenes!,
             Estado = (EstadoEnum)dto.Estado!,
             precioPorDia = (decimal)dto.PrecioPorDia!,
             UltimaRevision = (DateTime)dto.UltimaRevision!,

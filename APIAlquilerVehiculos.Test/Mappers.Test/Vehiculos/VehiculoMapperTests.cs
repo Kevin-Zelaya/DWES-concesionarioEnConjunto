@@ -23,7 +23,7 @@ public class VehiculoMapperTests
         Maletero = 420,
         NumeroPlazas = 5,
         Autonomia = 650,
-        Imagenes = 3,
+        AlbumId = 3,
         Estado = EstadoEnum.Disponible,
         precioPorDia = 75.50m,
         UltimaRevision = new DateTime(2026, 5, 10, 9, 30, 0, DateTimeKind.Utc),
@@ -51,7 +51,7 @@ public class VehiculoMapperTests
         dto.Maletero.Should().Be(vehiculo.Maletero);
         dto.NumeroPlazas.Should().Be(vehiculo.NumeroPlazas);
         dto.Autonomia.Should().Be(vehiculo.Autonomia);
-        dto.Imagenes.Should().Be(vehiculo.Imagenes);
+        dto.Imagenes.Should().Be(vehiculo.AlbumId);
         dto.Estado.Should().Be(vehiculo.Estado);
         dto.PrecioDeAlquilerSegunfechas.Should().Be(151m);
     }
@@ -75,7 +75,7 @@ public class VehiculoMapperTests
         dto.Maletero.Should().Be(vehiculo.Maletero);
         dto.NumeroPlazas.Should().Be(vehiculo.NumeroPlazas);
         dto.Autonomia.Should().Be(vehiculo.Autonomia);
-        dto.Imagenes.Should().Be(vehiculo.Imagenes);
+        dto.Imagenes.Should().Be(vehiculo.AlbumId);
         dto.Estado.Should().Be(vehiculo.Estado);
         dto.PrecioPorDia.Should().Be(vehiculo.precioPorDia);
         dto.UltimaRevision.Should().Be(vehiculo.UltimaRevision);
@@ -102,7 +102,7 @@ public class VehiculoMapperTests
         vehiculo.Maletero.Should().Be(dto.Maletero);
         vehiculo.NumeroPlazas.Should().Be(dto.NumeroPlazas);
         vehiculo.Autonomia.Should().Be(dto.Autonomia);
-        vehiculo.Imagenes.Should().Be(dto.Imagenes);
+        vehiculo.AlbumId.Should().Be(dto.Imagenes);
         vehiculo.Estado.Should().Be(dto.Estado);
         vehiculo.precioPorDia.Should().Be((decimal)dto.PrecioPorDia);
         vehiculo.UltimaRevision.Should().Be(dto.UltimaRevision);
@@ -127,7 +127,7 @@ public class VehiculoMapperTests
         vehiculo.Maletero.Should().Be(dto.Maletero);
         vehiculo.NumeroPlazas.Should().Be(dto.NumeroPlazas);
         vehiculo.Autonomia.Should().Be(dto.Autonomia);
-        vehiculo.Imagenes.Should().Be(dto.Imagenes);
+        vehiculo.AlbumId.Should().Be(dto.Imagenes);
         vehiculo.Estado.Should().Be(dto.Estado);
         vehiculo.precioPorDia.Should().Be(dto.PrecioPorDia);
         vehiculo.UltimaRevision.Should().Be(dto.UltimaRevision);
