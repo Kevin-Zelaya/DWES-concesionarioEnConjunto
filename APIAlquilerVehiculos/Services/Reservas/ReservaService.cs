@@ -655,7 +655,10 @@ public class ReservaService(
             var diferencia = response.PrecioTotal - precioAnterior;
             // Con los datos anteriores creamos un nuevo pago, dependiendo del estado de la reserva crea uno nuevo o modifica el actual.
             var pagoResponse = await CrearPagoAsync(estadoAnterior, diferencia, reserva.Id, reserva.PrecioTotal, precioAnterior, ct);
-            if(pagoResponse.IsFailure) return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
+            if(pagoResponse.IsFailure) {
+                await _unitOfWork.RollbackTransactionAsync(ct);
+                return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
+            }
             // Guardamos los cambios y confirmamos la transacción
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
@@ -1113,7 +1116,10 @@ public class ReservaService(
 
             // Devolver importe del pago sin penalización
             var pagoResponse = await _pagoService.CrearPagoAsync(reserva.Id, reserva.PrecioTotal, TipoOperacionPago.DevolucionTotal);
-
+            if(pagoResponse.IsFailure) {
+                await _unitOfWork.RollbackTransactionAsync(ct);
+                return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
+            }
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
             // Registrar evento de cancelación en Cassandra.
@@ -1223,7 +1229,10 @@ public class ReservaService(
             var diferencia = reserva.PrecioTotal - precioAnterior;
             // Con los datos anteriores creamos un nuevo pago, dependiendo del estado de la reserva crea uno nuevo o modifica el actual.
             var pagoResponse = await CrearPagoAsync(estadoAnterior, diferencia, response.Id, response.PrecioTotal, precioAnterior, ct);
-            if(pagoResponse.IsFailure) return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
+            if(pagoResponse.IsFailure) {
+                await _unitOfWork.RollbackTransactionAsync(ct);
+                return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
+            }
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
@@ -1376,6 +1385,7 @@ public class ReservaService(
                 if (pagoResponse.IsFailure)
                 {
                     await _unitOfWork.RollbackTransactionAsync(ct);
+                    continue;
                 }
                 // Notificar usuario.
                 await _notificationService.NotifyUserAsync(
