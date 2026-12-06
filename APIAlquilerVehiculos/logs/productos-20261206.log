@@ -1,0 +1,385 @@
+2026-12-06 00:26:34.982 [INF] Iniciando aplicación...
+2026-12-06 00:26:35.403 [INF] Configurando servicios...
+2026-12-06 00:26:35.414 [INF] Configurando servicios...
+2026-12-06 00:26:35.548 [INF] Configurando servicios en segundo plano...
+2026-12-06 00:26:35.635 [INF] Configurando el almacenamiento de archivos...
+2026-12-06 00:26:35.663 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-06 00:26:36.033 [INF] Configurando la conexión a Redis...
+2026-12-06 00:26:36.722 [INF] Conexión a Redis configurada correctamente.
+2026-12-06 00:26:37.073 [INF] Configurando la conexión a Cassandra...
+2026-12-06 00:26:37.892 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-06 00:26:40.226 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 00:26:40.233 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 00:26:40.237 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 00:26:40.241 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 00:26:42.316 [INF] Todas las marcas seed ya existen.
+2026-12-06 00:26:42.326 [INF] Todas las pólizas seed ya existen.
+2026-12-06 00:26:42.386 [INF] Todos los vehículos seed ya existen.
+2026-12-06 00:26:42.704 [INF] No existe la carpeta de imágenes seed C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-06 00:26:42.715 [INF] Todos los extras seed ya existen.
+2026-12-06 00:26:42.724 [INF] Todos los recargos seed ya existen.
+2026-12-06 00:26:43.201 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:26:43.203 [INF] Worker de envío de correos iniciado.
+2026-12-06 00:26:43.210 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:26:43.275 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:26:43.861 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:26:43.864 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:26:44.740 [WRN] The WebRootPath was not found: C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-06 00:26:51.071 [INF] Usuario 4 ha iniciado sesion
+2026-12-06 00:27:43.205 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:27:43.612 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:27:43.867 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:27:44.141 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:27:44.145 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:28:43.205 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:28:43.695 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:28:44.153 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:28:44.375 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:28:44.377 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:29:31.810 [INF] Usuario 1 ha iniciado sesion
+2026-12-06 00:29:43.210 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:29:43.709 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:29:44.378 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:29:44.579 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:29:44.581 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:29:51.293 [INF] Usuario 1 ha iniciado sesion
+2026-12-06 00:30:43.212 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:30:43.718 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:30:44.583 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:30:44.808 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:30:44.809 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:31:43.214 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:31:43.732 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:31:44.812 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:31:44.974 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:31:44.975 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:32:00.057 [INF] Usuario 3 ha iniciado sesion
+2026-12-06 00:32:19.513 [INF] Usuario 5 ha iniciado sesion
+2026-12-06 00:32:24.686 [INF] Usuario 5 ha iniciado sesion
+2026-12-06 00:32:43.217 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:32:43.847 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:32:44.978 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:32:45.292 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:32:45.295 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:32:49.441 [INF] Usuario 2 ha iniciado sesion
+2026-12-06 00:33:43.220 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:33:43.886 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:33:45.297 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:33:45.535 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:33:45.538 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:34:43.221 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:34:43.902 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:34:45.546 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:34:45.950 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:34:45.952 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:35:43.225 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:35:43.936 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:35:45.956 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:35:46.231 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:35:46.233 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:36:11.692 [INF] Cliente 3 y Usuario 7 registrados correctamente
+2026-12-06 00:36:11.700 [INF] Correo de bienvenida enviado a marcos.jodar1@educa.madrid.org
+2026-12-06 00:36:11.705 [INF] Enviando correo a marcos.jodar1@educa.madrid.org | Asunto: 'Bienvenido a Alquiler de Vehículos' | Intento: 1/3
+2026-12-06 00:36:16.815 [INF] Correo enviado correctamente a marcos.jodar1@educa.madrid.org | Asunto: 'Bienvenido a Alquiler de Vehículos' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-06 00:36:43.232 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:36:43.947 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:36:46.234 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:36:46.400 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:36:46.401 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:37:08.733 [INF] Email duplicado: mecanico@alquiler.com
+2026-12-06 00:37:43.244 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:37:44.039 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:37:46.403 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:37:46.653 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:37:46.656 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:38:43.245 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:38:44.049 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:38:46.660 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:38:46.916 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:38:46.918 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:39:05.912 [WRN] No existe este email marquetele@gmail.com
+2026-12-06 00:39:43.249 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:39:44.068 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:39:46.921 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:39:47.114 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:39:47.116 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:40:00.998 [WRN] No existe este email tete@gmail.com
+2026-12-06 00:40:43.250 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:40:44.082 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:40:47.116 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:40:47.300 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:40:47.302 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:41:43.252 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:41:44.098 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:41:47.303 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:41:47.513 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:41:47.515 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:42:43.257 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:42:44.217 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:42:47.518 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:42:47.756 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:42:47.758 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:43:43.264 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:43:44.232 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:43:47.763 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:43:48.026 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:43:48.027 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:43:52.987 [INF] Contraseña cambiada del usuario marqueteles@gmail.com
+2026-12-06 00:43:52.987 [INF] Enviando correo a marqueteles@gmail.com | Asunto: 'Mensaje de recuperación de contraseña de usuario marqueteles@gmail.com - Contraseña restablecida' | Intento: 1/3
+2026-12-06 00:43:56.046 [INF] Correo enviado correctamente a marqueteles@gmail.com | Asunto: 'Mensaje de recuperación de contraseña de usuario marqueteles@gmail.com - Contraseña restablecida' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-06 00:44:43.270 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:44:44.256 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:44:48.030 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:44:48.277 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:44:48.279 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:45:43.274 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:45:44.290 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:45:48.281 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:45:48.525 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:45:48.531 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:46:09.754 [INF] Usuario 7 ha iniciado sesion
+2026-12-06 00:46:43.278 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:46:44.330 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:46:48.537 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:46:48.805 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:46:48.806 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:47:43.282 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:47:44.448 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:47:48.810 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:47:49.240 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:47:49.242 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:48:43.284 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:48:44.470 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:48:49.244 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:48:49.433 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:48:49.434 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:49:43.290 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:49:44.501 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:49:49.436 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:49:49.664 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:49:49.669 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:50:43.294 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:50:44.513 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:50:49.673 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:50:49.869 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:50:49.872 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:51:43.300 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:51:44.553 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:51:49.875 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:51:50.112 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:51:50.114 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:52:43.319 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:52:44.678 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:52:50.117 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:52:50.300 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:52:50.301 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:53:43.321 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:53:44.713 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:53:50.303 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:53:50.439 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:53:50.441 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:53:52.050 [INF] Contraseña actualizada del usuario 7
+2026-12-06 00:54:43.325 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:54:44.743 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:54:50.442 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:54:50.639 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:54:50.640 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:55:43.329 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:55:44.756 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:55:50.641 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:55:50.799 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:55:50.800 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:56:43.333 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:56:44.779 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:56:50.803 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:56:51.050 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:56:51.053 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:57:43.336 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:57:44.903 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:57:51.061 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:57:51.296 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:57:51.298 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:58:43.340 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:58:44.937 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:58:51.301 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:58:51.516 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:58:51.517 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 00:59:43.342 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 00:59:44.970 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 00:59:51.519 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 00:59:51.663 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 00:59:51.664 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:00:43.344 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:00:44.996 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:00:45.855 [INF] Usuario 1 ha iniciado sesion
+2026-12-06 01:00:51.663 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:00:51.822 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:00:51.823 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:01:03.293 [INF] PageNumber: 1, PageSize: 5
+2026-12-06 01:01:03.412 [INF] [SERVICE-GETPAGINATED] Se recuperaron 5 usuarios de la página 1.
+2026-12-06 01:01:43.346 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:01:45.014 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:01:51.824 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:01:51.958 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:01:51.963 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:02:43.349 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:02:45.114 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:02:51.966 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:02:52.211 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:02:52.212 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:03:43.357 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:03:45.152 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:03:52.213 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:03:52.457 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:03:52.460 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:03:59.675 [INF] Buscando usuario 3
+2026-12-06 01:04:43.362 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:04:45.185 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:04:52.467 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:04:52.810 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:04:52.816 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:05:16.991 [INF] PageNumber: 1, PageSize: 5
+2026-12-06 01:05:17.001 [INF] [SERVICE-GETPAGINATED] Se recuperaron 5 usuarios de la página 1.
+2026-12-06 01:05:22.859 [INF] Buscando usuario 77
+2026-12-06 01:05:22.873 [WRN] Usuario 77 NO encontrado
+2026-12-06 01:05:32.619 [INF] Buscando usuario 3
+2026-12-06 01:05:43.368 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:05:45.213 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:05:52.823 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:05:53.088 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:05:53.090 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:06:26.557 [INF] Buscando usuario 77
+2026-12-06 01:06:26.561 [WRN] Usuario 77 NO encontrado
+2026-12-06 01:06:43.369 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:06:45.242 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:06:53.090 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:06:53.318 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:06:53.319 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:07:43.373 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:07:45.353 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:07:53.321 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:07:53.597 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:07:53.600 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:08:43.381 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:08:45.386 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:08:53.603 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:08:54.012 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:08:54.019 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:09:43.403 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:09:45.414 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:09:54.021 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:09:54.335 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:09:54.337 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:10:43.407 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:10:45.446 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:10:54.340 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:10:54.538 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:10:54.541 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:11:36.601 [INF] Usuario 1 ha iniciado sesion
+2026-12-06 01:11:43.410 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:11:45.499 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:11:52.712 [INF] Obteniendo clientes paginados - Página: 1, Tamaño: 1
+2026-12-06 01:11:54.545 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:11:54.777 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:11:54.779 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:12:04.382 [INF] Obteniendo clientes paginados - Página: 1, Tamaño: 1
+2026-12-06 01:12:05.316 [INF] Obteniendo clientes paginados - Página: 1, Tamaño: 1
+2026-12-06 01:12:10.444 [INF] Obteniendo clientes paginados - Página: 1, Tamaño: 9
+2026-12-06 01:12:43.438 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:12:45.653 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:12:54.782 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:12:54.981 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:12:54.982 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:13:43.441 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:13:45.624 [WRN] Cliente 3 dado de baja correctamente
+2026-12-06 01:13:45.686 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:13:54.984 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:13:55.278 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:13:55.280 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:14:43.443 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:14:45.700 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:14:55.282 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:14:55.524 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:14:55.528 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:15:18.002 [WRN] Usuario 997 o perfil asociado no encontrado
+2026-12-06 01:15:43.456 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:15:45.734 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:15:55.533 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:15:56.111 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:15:56.130 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:16:08.151 [WRN] Usuario 7 o perfil asociado no encontrado
+2026-12-06 01:16:21.621 [INF] Usuario 1 ha iniciado sesion
+2026-12-06 01:16:41.956 [WRN] Usuario 7 o perfil asociado no encontrado
+2026-12-06 01:16:42.038 [WRN] Usuario 7 o perfil asociado no encontrado
+2026-12-06 01:16:43.322 [WRN] Usuario 7 o perfil asociado no encontrado
+2026-12-06 01:16:43.480 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:16:43.528 [WRN] Usuario 7 o perfil asociado no encontrado
+2026-12-06 01:16:45.812 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:16:56.133 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:16:56.590 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:16:56.593 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:17:04.285 [INF] PageNumber: 1, PageSize: 5
+2026-12-06 01:17:04.301 [INF] [SERVICE-GETPAGINATED] Se recuperaron 5 usuarios de la página 1.
+2026-12-06 01:17:43.481 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:17:46.029 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:17:56.598 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:17:56.735 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:17:56.736 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:18:18.950 [INF] PageNumber: 1, PageSize: 9
+2026-12-06 01:18:18.973 [INF] [SERVICE-GETPAGINATED] Se recuperaron 7 usuarios de la página 1.
+2026-12-06 01:18:43.315 [WRN] Usuario 7 o perfil asociado no encontrado
+2026-12-06 01:18:43.485 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:18:46.115 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:18:56.738 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:18:56.841 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:18:56.842 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:19:43.487 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:19:46.195 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:19:56.844 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:19:56.991 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:19:56.992 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:20:43.490 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:20:46.531 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:20:56.992 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:20:57.193 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:20:57.194 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:21:43.492 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:21:46.545 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:21:57.195 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:21:57.470 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:21:57.472 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:23:02.299 [INF] Iniciando aplicación...
+2026-12-06 01:23:02.427 [INF] Configurando servicios...
+2026-12-06 01:23:02.434 [INF] Configurando servicios...
+2026-12-06 01:23:02.472 [INF] Configurando servicios en segundo plano...
+2026-12-06 01:23:02.478 [INF] Configurando el almacenamiento de archivos...
+2026-12-06 01:23:02.479 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-06 01:23:02.482 [INF] Configurando la conexión a Redis...
+2026-12-06 01:23:02.662 [INF] Conexión a Redis configurada correctamente.
+2026-12-06 01:23:02.667 [INF] Configurando la conexión a Cassandra...
+2026-12-06 01:23:03.169 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-06 01:23:04.855 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 01:23:04.869 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 01:23:04.877 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 01:23:04.883 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 01:23:08.185 [INF] Todas las marcas seed ya existen.
+2026-12-06 01:23:08.198 [INF] Todas las pólizas seed ya existen.
+2026-12-06 01:23:08.254 [INF] Todos los vehículos seed ya existen.
+2026-12-06 01:23:08.943 [INF] No existe la carpeta de imágenes seed C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-06 01:23:08.958 [INF] Todos los extras seed ya existen.
+2026-12-06 01:23:08.994 [INF] Todos los recargos seed ya existen.
+2026-12-06 01:23:09.426 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:23:09.426 [INF] Worker de envío de correos iniciado.
+2026-12-06 01:23:09.441 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:23:09.497 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:23:09.811 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:23:09.813 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:23:10.647 [WRN] The WebRootPath was not found: C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-06 01:23:36.538 [INF] Usuario 1 ha iniciado sesion
+2026-12-06 01:24:02.694 [WRN] Usuario 997 o perfil asociado no encontrado
+2026-12-06 01:24:09.431 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 01:24:09.820 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 01:24:09.863 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 01:24:10.100 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 01:24:10.101 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 01:24:12.022 [INF] Usuario 7 reactivado correctamente

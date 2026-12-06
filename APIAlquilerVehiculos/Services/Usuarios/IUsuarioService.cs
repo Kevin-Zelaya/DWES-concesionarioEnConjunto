@@ -26,6 +26,15 @@ public interface IUsuarioService
     /// <returns>Devuleve un cliente específico</returns>
     Task<Result<UsuarioDetalleDto, DomainError>> GetByIdAsync(long id, CancellationToken cancellationToken);
     
+    
+    /// <summary>
+    /// Actualiza el estado del cliente, renovandolo
+    /// </summary>
+    /// <param name="id">Identificador del cliente a renovar</param>
+    /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
+    /// <returns>Devuelve los datos del cliente ta actualizados</returns>
+    Task<Result<UsuarioDetalleDto, DomainError>> UpdatePartialAsync(long id, CancellationToken cancellationToken);
+
     /// <summary>
     /// Actuaización de contraseña de usuario
     /// </summary>

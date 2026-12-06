@@ -1,0 +1,16 @@
+info:
+  name: Reactivar  200OK
+  type: http
+  seq: 1
+
+http:
+  method: PATCH
+  url: http://{{host}}:{{port}}/api/usuario/6/reactivar
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

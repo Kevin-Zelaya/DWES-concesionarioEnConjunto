@@ -13,6 +13,9 @@ public static class AuthErrors
         {
             { "Identity", identityErrors.ToArray() }
         });
+    
+    public static ValidationError ValidationPassword(IDictionary<string, string[]> errors) =>
+        ValidationError.Passwords(errors);
 
     // 409 Conflict
     public static ConflictError DuplicateDocument(string documento) =>

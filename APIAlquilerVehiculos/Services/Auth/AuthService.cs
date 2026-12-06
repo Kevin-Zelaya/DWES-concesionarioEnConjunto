@@ -28,7 +28,7 @@ namespace APIAlquilerVehiculos.Services.Auth;
 /// <param name="dbContext"></param>
 /// <param name="configuration"></param>
 /// <param name="logger"></param>
-public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, AppDbContext dbContext, IConfiguration configuration, ILogger<AuthService> logger, ICache cache, INotificationEmailService notificationEmail) : IAuthService
+public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<UsuarioContrasenaDto> validatorCambioPassAsync,  UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, AppDbContext dbContext, IConfiguration configuration, ILogger<AuthService> logger, ICache cache, INotificationEmailService notificationEmail) : IAuthService
 {
     // UserManager<User> ==> gestiona CRUD de usuarios (crear, buscar, actualizar, eliminar, gestionar roles)
     // SignInManager<User> ==> gestiona las operaciones de login (verificar contraseña, bloqueo, login externo)
@@ -384,6 +384,81 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
     }
 
 
+    public async Task<UnitResult<DomainError>> UpdatePasswordAsync(ClaimsPrincipal principal, UsuarioContrasenaDto dto,
+        CancellationToken cancellationToken)
+    {
+        var userIdStr = principal.FindFirstValue(ClaimTypes.NameIdentifier) 
+                        ?? principal.FindFirstValue(JwtRegisteredClaimNames.Sub);
+
+        if (!long.TryParse(userIdStr, out var userId))
+        {
+            return UnitResult.Failure<DomainError>(AuthErrors.UserNotFound());
+        }
+        
+        var user = await userManager.Users
+            .Include(u => u.Cliente)
+            .Include(u => u.Trabajador)
+            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+
+        if (user is null)
+        {
+            logger.LogWarning("Usuario {UserId} no encontrado", userId);
+            return UnitResult.Failure<DomainError>(AuthErrors.UserNotFound(userId));
+        }
+        
+        //Cambiar contraseña siguiendo los principios requeridos de esta
+        // Al menos un número (0-9) - Al menos una minúscula (a-z) - Al menos una mayúscula (A-Z) - Al menos un carácter especial (!, ?, @, #...) - Mínimo de caracteres (8)
+        var validationResult = await validatorCambioPassAsync.ValidateAsync(dto, cancellationToken);
+        if (!validationResult.IsValid)
+        {
+            var errores = string.Join(" | ", validationResult.Errors.Select(e => e.ErrorMessage));
+            logger.LogWarning("Validación fallida en registro: {Errores}", errores);
+            return Result.Failure<UsuarioResponseDto, DomainError>(AuthErrors.Validation(validationResult.ToDictionary()));
+        }
+        
+        //Comprobamos si la contraseña antigua añadida coincide con la guardada 
+        var esValida = await userManager.CheckPasswordAsync(user, dto.ContraseñaAntigua);
+
+        if (!esValida)
+        {
+            var errores = new Dictionary<string, string[]>
+            {
+                [nameof(dto.ContraseñaAntigua)] = ["La contraseña antigua no coincide"]
+            };
+            return UnitResult.Failure<DomainError>(ValidationError.Passwords(errores));
+        }
+        
+        // Comprobamos si la contraseña nueva coincidecon su confirmacón
+        if (dto.ContrasenaNueva != dto.Confirmacion)
+        {
+            var errores = new Dictionary<string, string[]>
+            {
+                [nameof(dto.Confirmacion)] = ["La nueva contraseña y la confirmación no coinciden"]
+            };
+            return UnitResult.Failure<DomainError>(ValidationError.Passwords(errores));
+        }
+        
+        // Actualizamos la contaseña y comprobamos si hay fallos con los errores de identity
+        // Con esto el token se camnia solo
+        var passActalizada = await userManager.ChangePasswordAsync(user, dto.ContraseñaAntigua, dto.ContrasenaNueva);
+        if (!passActalizada.Succeeded)
+        {
+            var errores = new Dictionary<string, string[]>
+            {
+                [nameof(dto.ContrasenaNueva)] = passActalizada.Errors.Select(e => e.Description).ToArray()
+            };
+            return UnitResult.Failure<DomainError>(ValidationError.Passwords(errores));
+        }
+        
+        logger.LogInformation("Contraseña actualizada del usuario {Id}", user.Id);
+        //Devolvemos NoContent.
+        return UnitResult.Success<DomainError>();
+    }
+
+
+
+    #region Metodos privados
+
     /// <summary>
     /// Generamos una nueva contraseña con los requisitos necesarios
     /// </summary>
@@ -422,5 +497,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, UserManager
         var nuevaContra = new string(c);
         return nuevaContra;//Ejemplo: R5!pL3&n --> Contraseña segura
     }
+
+    #endregion
     
 }
