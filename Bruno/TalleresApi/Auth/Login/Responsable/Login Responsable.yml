@@ -1,18 +1,11 @@
 info:
-  name: LoginAdmin
+  name: Login Responsable
   type: http
-  seq: 6
+  seq: 1
 
 http:
   method: POST
   url: http://{{host}}:{{port}}/api/auth/login
-  body:
-    type: json
-    data: |-
-      {
-        "email": "admin@alquiler.com",
-        "contraseña": "Admin123@"
-      }
   auth: inherit
 
 settings:

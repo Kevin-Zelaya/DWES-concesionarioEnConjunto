@@ -168,6 +168,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
         }
 
         var user = await userManager.Users
+            .IgnoreQueryFilters()
             .Include(u => u.Cliente)
             .Include(u => u.Trabajador)
             .FirstOrDefaultAsync(u => u.Id == id, cancellationToken);

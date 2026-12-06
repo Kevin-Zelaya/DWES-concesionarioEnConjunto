@@ -1,18 +1,11 @@
 info:
-  name: LoginCustomer200Ok
+  name: Me Mecanico
   type: http
-  seq: 5
+  seq: 1
 
 http:
-  method: POST
+  method: GET
   url: http://{{host}}:{{port}}/api/auth/login
-  body:
-    type: json
-    data: |-
-      {
-        "email": "cliente@alquiler.com",
-        "contraseña": "Clie1234@"
-      }
   auth: inherit
 
 settings:
