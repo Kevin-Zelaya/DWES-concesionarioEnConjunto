@@ -1,9 +1,13 @@
-﻿using APIAlquilerVehiculos.Dtos.Auth;
+﻿using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using APIAlquilerVehiculos.Dtos.Auth;
+using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Errors.Email;
 using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Services.Auth;
+using APIAlquilerVehiculos.Services.Email;
 using APIAlquilerVehiculos.Tests.Infrastructure;
 using FluentValidation;
 using FluentValidation.Results;
@@ -38,10 +42,15 @@ public class AuthServiceTest
     private Mock<SignInManager<Usuario>> _signInManagerMock = null!;
     // Validaciones simuladas
     private Mock<IValidator<SignupDto>> _validatorMock = null!;
+    private Mock<IValidator<UsuarioContrasenaDto>> _validatorCambioPassMock = null!;
     // logs simulados
     private Mock<ILogger<AuthService>> _loggerMock = null!;
     // Simula el acceso a la configuración 
     private Mock<IConfiguration> _configurationMock = null!;
+    
+    private Mock<ICache> _cacheMock = null!;
+    private Mock<INotificationEmailService> _notificationEmailMock = null!;
+    
     private Usuario _usuarioPrueba = null!;
     private Cliente _clientePrueba = null!;
     
@@ -75,6 +84,11 @@ public class AuthServiceTest
         _validatorMock = new Mock<IValidator<SignupDto>>();
         _validatorMock
             .Setup(v => v.ValidateAsync(It.IsAny<SignupDto>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ValidationResult());
+        
+        _validatorCambioPassMock = new Mock<IValidator<UsuarioContrasenaDto>>();
+        _validatorCambioPassMock
+            .Setup(v => v.ValidateAsync(It.IsAny<UsuarioContrasenaDto>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ValidationResult());
 
         // UserManager --> almacenar y recuperar usuarios
@@ -115,6 +129,22 @@ public class AuthServiceTest
             .Setup(u => u.AddToRoleAsync(It.IsAny<Usuario>(), It.IsAny<string>()))
             .ReturnsAsync(IdentityResult.Success);
         
+        _userManagerMock
+            .Setup(u => u.GeneratePasswordResetTokenAsync(It.IsAny<Usuario>()))
+            .ReturnsAsync("reset-token-test");
+
+        _userManagerMock
+            .Setup(u => u.ResetPasswordAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<string>()))
+            .ReturnsAsync(IdentityResult.Success);
+
+        // Defaults para UpdatePasswordAsync
+        _userManagerMock
+            .Setup(u => u.CheckPasswordAsync(It.IsAny<Usuario>(), It.IsAny<string>()))
+            .ReturnsAsync(true);
+
+        _userManagerMock
+            .Setup(u => u.ChangePasswordAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<string>()))
+            .ReturnsAsync(IdentityResult.Success);
         
         // SignInManager
         // Acceder al contexto HTTP actual.
@@ -156,6 +186,21 @@ public class AuthServiceTest
             .UseNpgsql(_connectionString) // elegimos Postgre
             .Options;
 
+        // Cache mock (miss por defecto)
+        _cacheMock = new Mock<ICache>();
+        _cacheMock
+            .Setup(c => c.GetTAsync<UsuarioResponseDto>(It.IsAny<string>()))
+            .ReturnsAsync((UsuarioResponseDto?)null);
+
+        // Email notification mock (éxito por defecto)
+        _notificationEmailMock = new Mock<INotificationEmailService>();
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<NuevoClienteDto>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<RecuperaContrasenaEmailDto>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        
         _dbContext = new AppDbContext(options); // conectamos el appdbcontext al postgre
         
         // Mockeamos para que no queden logs reales
@@ -164,14 +209,19 @@ public class AuthServiceTest
         // Servicio construido con los mocks y clases simuladas
         _service = new AuthService(
             _validatorMock.Object,
+            _validatorCambioPassMock.Object,
             _userManagerMock.Object,
             _signInManagerMock.Object,
             _dbContext,
             _configurationMock.Object,
-            _loggerMock.Object
+            _loggerMock.Object,
+            _cacheMock.Object,
+            _notificationEmailMock.Object
         );
         
         ConfigurarJwtMock();
+
+        CancellationToken cancellationToken;
         
         // Usuario de prueba
         _usuarioPrueba = new Usuario
@@ -390,6 +440,22 @@ public class AuthServiceTest
             .Setup(u => u.GetRolesAsync(It.Is<Usuario>(u => u.Id == usuario.Id)))
             .ReturnsAsync(roles);
     }
+    
+    private static ClaimsPrincipal CrearPrincipal(long userId, bool usarSub = false)
+    {
+        var claimType = usarSub ? JwtRegisteredClaimNames.Sub : ClaimTypes.NameIdentifier;
+        var claims = new[] { new Claim(claimType, userId.ToString()) };
+        return new ClaimsPrincipal(new ClaimsIdentity(claims, "TestAuth"));
+    }
+
+    private static UsuarioContrasenaDto CrearUsuarioContrasenaDto(
+        string antigua = "Password123!",
+        string nueva = "NuevaPass123!",
+        string confirmacion = "NuevaPass123!") => new(
+        ContraseñaAntigua: antigua,
+        ContrasenaNueva: nueva,
+        Confirmacion: confirmacion
+    );
 
     #endregion
     
@@ -421,7 +487,7 @@ public class AuthServiceTest
         );
 
         // ACT: ejecutar el método
-        var resultado = await _service.SignupAsync(request);
+        var resultado = await _service.SignupAsync(request, CancellationToken.None);
         if (resultado.IsFailure)
         {
             Assert.Fail($"Signup ha fallado: {resultado.Error}");
@@ -470,7 +536,7 @@ public class AuthServiceTest
             .ThrowsAsync(new Exception("Fallo de conexión simulado"));
 
         // ACT: ejecutar el método
-        Assert.ThrowsAsync<Exception>(async () => await _service.SignupAsync(request));
+        Assert.ThrowsAsync<Exception>(async () => await _service.SignupAsync(request, CancellationToken.None));
     }
 
     [Test]
@@ -484,7 +550,7 @@ public class AuthServiceTest
             .ThrowsAsync(new Exception("Error 500 simulado al crear usuario"));
         
         // ACT
-        var resultado = await _service.SignupAsync(request);
+        var resultado = await _service.SignupAsync(request, CancellationToken.None);
         
         // ASSERT
         Assert.That(resultado.IsFailure, Is.True);
@@ -502,7 +568,7 @@ public class AuthServiceTest
             .ThrowsAsync(new Exception("Error 500 simulado al asignar rol"));
 
         // ACT: ejecutar el método
-        var resultado = await _service.SignupAsync(request);
+        var resultado = await _service.SignupAsync(request, CancellationToken.None);
         
         // ASSERT
         Assert.That(resultado.IsFailure, Is.True);
@@ -526,7 +592,7 @@ public class AuthServiceTest
             .ReturnsAsync(errores);
 
         // ACT
-        var resultado = await _service.SignupAsync(request);
+        var resultado = await _service.SignupAsync(request, CancellationToken.None);
 
         // ASSERT
         Assert.That(resultado.IsFailure, Is.True);
@@ -555,7 +621,7 @@ public class AuthServiceTest
             .ReturnsAsync(errores);
 
         // ACT
-        var resultado = await _service.SignupAsync(request);
+        var resultado = await _service.SignupAsync(request, CancellationToken.None);
 
         // ASSERT
         Assert.That(resultado.IsFailure, Is.True);
@@ -599,7 +665,7 @@ public class AuthServiceTest
             .ReturnsAsync(errores);
 
         // Act
-        var resultado = await _service.SignupAsync(request);
+        var resultado = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(resultado.IsFailure, Is.True);
@@ -622,7 +688,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "12345678Z");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -641,7 +707,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(nie: "X1234567L");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -660,7 +726,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(pasaporte: "PAA123456");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -678,7 +744,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -697,7 +763,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(nie: "Y7654321M");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -716,7 +782,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(pasaporte: "PBB987654");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -730,7 +796,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "12345678Z");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -748,7 +814,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "12345678Z", nie: "Y7654321M");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -767,7 +833,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X", nie: "X1234567L");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -786,7 +852,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X", nie: "Y7654321M", pasaporte: "PAA123456");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -804,7 +870,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "12345678z");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -823,7 +889,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(nie: "x1234567l");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -842,7 +908,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(pasaporte: "paa123456");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -860,7 +926,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "   12345678Z   ");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -879,7 +945,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: null, nie: "X1234567L");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -898,7 +964,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: null, pasaporte: "PAA123456");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -917,7 +983,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(nie: null, pasaporte: "PAA123456");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -937,7 +1003,7 @@ public class AuthServiceTest
             .ReturnsAsync(_usuarioPrueba);
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -955,7 +1021,7 @@ public class AuthServiceTest
             .ReturnsAsync((Usuario?)null);
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -976,7 +1042,7 @@ public class AuthServiceTest
             .ReturnsAsync(_usuarioPrueba);
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -997,7 +1063,7 @@ public class AuthServiceTest
             .ReturnsAsync(_usuarioPrueba);
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1015,7 +1081,7 @@ public class AuthServiceTest
             .ReturnsAsync(_usuarioPrueba);
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1035,7 +1101,7 @@ public class AuthServiceTest
             .ReturnsAsync(_usuarioPrueba);
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1055,7 +1121,7 @@ public class AuthServiceTest
             .ReturnsAsync(_usuarioPrueba);
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1071,7 +1137,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1095,7 +1161,7 @@ public class AuthServiceTest
             .ReturnsAsync(identityError);
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1118,7 +1184,7 @@ public class AuthServiceTest
             }));
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1144,7 +1210,7 @@ public class AuthServiceTest
             ));
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1165,7 +1231,7 @@ public class AuthServiceTest
             .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Error de creación" }));
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1185,7 +1251,7 @@ public class AuthServiceTest
             .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Error de creación" }));
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1205,7 +1271,7 @@ public class AuthServiceTest
             .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Error de creación" }));
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1230,7 +1296,7 @@ public class AuthServiceTest
             });
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1256,7 +1322,7 @@ public class AuthServiceTest
             });
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1282,7 +1348,7 @@ public class AuthServiceTest
             });
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1309,7 +1375,7 @@ public class AuthServiceTest
             });
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
         var despuesDeCrear = DateTime.UtcNow.AddSeconds(1);
 
         // Assert
@@ -1327,7 +1393,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { Contraseña = passwordEsperada };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1349,7 +1415,7 @@ public class AuthServiceTest
             .ReturnsAsync(IdentityResult.Success);
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1371,7 +1437,7 @@ public class AuthServiceTest
             }));
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1389,7 +1455,7 @@ public class AuthServiceTest
             .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Error asignando rol" }));
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1409,7 +1475,7 @@ public class AuthServiceTest
             .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Error asignando rol" }));
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1423,7 +1489,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1439,7 +1505,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1457,7 +1523,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1471,7 +1537,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1487,7 +1553,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { Nombre = "Elena" };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1503,7 +1569,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { Apellidos = "Martín Ruiz" };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1520,7 +1586,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { FechaNacimiento = fechaNacimiento };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1537,7 +1603,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { FechaNacimiento = fechaLocal };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1553,7 +1619,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1569,7 +1635,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(nie: "Y7654321M");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1585,7 +1651,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(pasaporte: "PBB987654");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1601,7 +1667,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { NumeroPermisoConducir = "PERMISO12345" };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1618,7 +1684,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
         var despues = DateTime.UtcNow.AddSeconds(1);
 
         // Assert
@@ -1636,7 +1702,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1652,7 +1718,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321x");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1668,7 +1734,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(nie: "y7654321m");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1684,7 +1750,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(pasaporte: "pbb987654");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1700,7 +1766,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1725,7 +1791,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1738,7 +1804,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1753,7 +1819,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { Email = email };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1768,7 +1834,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { Telefono = telefono };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1782,7 +1848,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1796,7 +1862,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1811,7 +1877,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1826,7 +1892,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
         var despues = DateTime.UtcNow.AddSeconds(2);
 
         // Assert
@@ -1842,7 +1908,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { Contraseña = "PasswordSecreta123!" };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1860,7 +1926,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X") with { Email = email };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1880,7 +1946,7 @@ public class AuthServiceTest
         var request = CrearSignupDto(dni: "87654321X");
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1938,7 +2004,7 @@ public class AuthServiceTest
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -1959,7 +2025,7 @@ public class AuthServiceTest
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -1990,7 +2056,7 @@ public class AuthServiceTest
         var request = new LoginDto(email, "Password123!");
 
         // Act & Assert: no debe lanzar NullReferenceException al resolver relaciones
-        Assert.DoesNotThrowAsync(async () => await _service.LoginAsync(request));
+        Assert.DoesNotThrowAsync(async () => await _service.LoginAsync(request, CancellationToken.None));
     }
 
     [Test]
@@ -2031,7 +2097,7 @@ public class AuthServiceTest
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         if (result.IsSuccess)
@@ -2085,7 +2151,7 @@ public class AuthServiceTest
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -2145,7 +2211,7 @@ public class AuthServiceTest
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -2182,7 +2248,7 @@ public async Task Login_EmailConMayusculas_CompruebaComportamientoComparacion()
     var request = new LoginDto(emailMayusculas, "Password123!");
 
     // Act
-    var result = await _service.LoginAsync(request);
+    var result = await _service.LoginAsync(request, CancellationToken.None);
 
     // Assert
     Assert.That(result.IsFailure, Is.True);
@@ -2218,7 +2284,7 @@ public async Task Login_EmailConEspaciosExteriores_CompruebaComportamientoCompar
     var request = new LoginDto(emailConEspacios, "Password123!");
 
     // Act
-    var result = await _service.LoginAsync(request);
+    var result = await _service.LoginAsync(request, CancellationToken.None);
 
     // Assert
     Assert.That(result.IsFailure, Is.True);
@@ -2270,7 +2336,7 @@ public async Task Login_ClienteActivo_ContinuaElLogin()
     var request = new LoginDto(email, "Password123!");
 
     // Act
-    var result = await _service.LoginAsync(request);
+    var result = await _service.LoginAsync(request, CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -2313,7 +2379,7 @@ public async Task Login_ClienteInactivo_DevuelveInactiveAccountYNoVerificaPasswo
     var request = new LoginDto(email, "Password123!");
 
     // Act
-    var result = await _service.LoginAsync(request);
+    var result = await _service.LoginAsync(request, CancellationToken.None);
 
     // Assert
     Assert.That(result.IsFailure, Is.True);
@@ -2364,7 +2430,7 @@ public async Task Login_TrabajadorActivo_ContinuaElLogin()
     var request = new LoginDto(email, "Password123!");
 
     // Act
-    var result = await _service.LoginAsync(request);
+    var result = await _service.LoginAsync(request, CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -2406,7 +2472,7 @@ public async Task Login_TrabajadorInactivo_DevuelveInactiveAccountYNoVerificaPas
     var request = new LoginDto(email, "Password123!");
 
     // Act
-    var result = await _service.LoginAsync(request);
+    var result = await _service.LoginAsync(request, CancellationToken.None);
 
     // Assert
     Assert.That(result.IsFailure, Is.True);
@@ -2444,7 +2510,7 @@ public async Task Login_UsuarioSinClienteNiTrabajador_ContinuaElLogin()
     var request = new LoginDto(email, "Password123!");
 
     // Act
-    var result = await _service.LoginAsync(request);
+    var result = await _service.LoginAsync(request, CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -2504,7 +2570,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
     var request = new LoginDto(email, "Password123!");
 
     // Act
-    var result = await _service.LoginAsync(request);
+    var result = await _service.LoginAsync(request, CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -2560,7 +2626,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2617,7 +2683,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2673,7 +2739,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2711,7 +2777,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2745,7 +2811,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Incorrecta123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2778,7 +2844,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, string.Empty);
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2812,7 +2878,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, null!);
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2848,7 +2914,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2881,7 +2947,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2915,7 +2981,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2948,7 +3014,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -2982,7 +3048,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -3015,7 +3081,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -3048,7 +3114,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         var request = new LoginDto(email, "Password123!");
 
         // Act
-        var result = await _service.LoginAsync(request);
+        var result = await _service.LoginAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -3076,7 +3142,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
         ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+        var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -3094,7 +3160,7 @@ public async Task Login_UsuarioConRolAdministrador_GeneraTokenConRolAdministrado
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Administrador });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3122,7 +3188,7 @@ public async Task Login_UsuarioConRolMecanico_GeneraTokenConRolMecanico()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Mecanico });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3150,7 +3216,7 @@ public async Task Login_UsuarioConRolOperario_GeneraTokenConRolOperario()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Operario });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3168,7 +3234,7 @@ public async Task Login_UsuarioSinRoles_UtilizaRolCliente()
     ConfigurarLoginExitoso(usuario, new List<string>());
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3196,7 +3262,7 @@ public async Task Login_UsuarioConVariosRoles_RolPrincipalEsElPrimeroDevuelto()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Operario, Roles.Administrador });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3224,7 +3290,7 @@ public async Task Login_UsuarioConRolMecanico_IncluyeClaimTipoTrabajoMecanico()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Mecanico });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3252,7 +3318,7 @@ public async Task Login_UsuarioConRolOperario_IncluyeClaimTipoTrabajoOperario()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Operario });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3279,7 +3345,7 @@ public async Task Login_UsuarioConRolCliente_NoIncluyeClaimTipoTrabajo()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3296,7 +3362,7 @@ public async Task Login_UsuarioConOtroRolSinMecanicoNiOperario_NoIncluyeClaimTip
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Administrador });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3325,7 +3391,7 @@ public async Task Login_LoginCorrecto_GeneraTokenNoVacio()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3351,7 +3417,7 @@ public async Task Login_LoginCorrecto_TokenSePuedeLeerComoJwt()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3380,7 +3446,7 @@ public async Task Login_TokenCorrecto_IncluyeIdentificadorUsuarioEnSub()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3411,7 +3477,7 @@ public async Task Login_TokenCorrecto_IncluyeEmail()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3442,7 +3508,7 @@ public async Task Login_TokenCorrecto_IncluyeJti()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3472,7 +3538,7 @@ public async Task Login_TokenCorrecto_IncluyeIat()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3493,7 +3559,7 @@ public async Task Login_TokenCorrecto_IncluyeRol()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Administrador });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3521,7 +3587,7 @@ public async Task Login_TokenCorrecto_IncluyeTipoTrabajoParaMecanico()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Mecanico });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3550,7 +3616,7 @@ public async Task Login_TokenCorrecto_IncluyeTipoTrabajoParaOperario()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Operario });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3578,7 +3644,7 @@ public async Task Login_TokenCorrecto_NoIncluyeTipoTrabajoParaClienteNormal()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3605,7 +3671,7 @@ public async Task Login_TokenCorrecto_TieneIssuerConfigurado()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3632,7 +3698,7 @@ public async Task Login_TokenCorrecto_TieneAudienceConfigurado()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3659,7 +3725,7 @@ public async Task Login_TokenCorrecto_TieneAlgoritmoFirmaHmacSha256()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3688,7 +3754,7 @@ public async Task Login_TokenCorrecto_SePuedeValidarConClaveConfigurada()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3715,7 +3781,7 @@ public async Task Login_TokenCorrecto_NoSePuedeValidarConClaveDistinta()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3743,7 +3809,7 @@ public async Task Login_TokenCorrecto_TieneFechaExpiracion()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3775,7 +3841,7 @@ public async Task Login_TokenCorrecto_ExpiraAproximadamente15MinutosDespues()
     var expiracionEsperadaMax = DateTime.UtcNow.AddMinutes(120).AddSeconds(15);
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3802,8 +3868,8 @@ public async Task Login_DosLoginsConsecutivos_GeneranValoresJtiDiferentes()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result1 = await _service.LoginAsync(new LoginDto(email, "Password123!"));
-    var result2 = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result1 = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
+    var result2 = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result1.IsSuccess, Is.True);
@@ -3838,7 +3904,7 @@ public async Task Login_LoginCorrecto_DevuelveMismaFechaExpiracionQueContieneElJ
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3875,7 +3941,7 @@ public void Login_JwtSecretNoConfigurado_LanzaInvalidOperationException()
     var request = new LoginDto(email, "Password123!");
 
     // Act & Assert
-    Assert.ThrowsAsync<InvalidOperationException>(async () => await _service.LoginAsync(request));
+    Assert.ThrowsAsync<InvalidOperationException>(async () => await _service.LoginAsync(request, CancellationToken.None));
 }
 
 [Test]
@@ -3899,7 +3965,7 @@ public async Task Login_JwtIssuerNoConfigurado_CompruebaComportamientoToken()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3928,7 +3994,7 @@ public async Task Login_JwtAudienceNoConfigurado_CompruebaComportamientoToken()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -3959,7 +4025,7 @@ public void Login_ClaveDemasiadoCorta_FallaCreacionToken()
     var request = new LoginDto(email, "Password123!");
 
     // Act & Assert
-    Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () => await _service.LoginAsync(request));
+    Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () => await _service.LoginAsync(request, CancellationToken.None));
 }
 
 [Test]
@@ -3982,7 +4048,7 @@ public async Task Login_ClaveValida_FirmaTokenCorrectamente()
     ConfigurarLoginExitoso(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4016,7 +4082,7 @@ public async Task Login_LoginCorrecto_DevuelveResultIsSuccessTrue()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4041,7 +4107,7 @@ public async Task Login_LoginCorrecto_DevuelveElIdDelUsuario()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4067,7 +4133,7 @@ public async Task Login_LoginCorrecto_DevuelveElEmail()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4093,7 +4159,7 @@ public async Task Login_LoginCorrecto_DevuelveElTelefono()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4120,7 +4186,7 @@ public async Task Login_LoginCorrecto_DevuelveElRolPrincipal()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Administrador, Roles.Operario });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4152,7 +4218,7 @@ public async Task Login_UsuarioCliente_DevuelveClienteId()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4183,7 +4249,7 @@ public async Task Login_UsuarioTrabajador_DevuelveTrabajadorId()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Mecanico });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4200,7 +4266,7 @@ public async Task Login_UsuarioSinClienteNiTrabajador_AmbosIdentificadoresSonNul
     ConfigurarMocksDto(usuario, new List<string> { Roles.Administrador });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4228,7 +4294,7 @@ public async Task Login_LoginCorrecto_DevuelveCreatedAt()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4254,7 +4320,7 @@ public async Task Login_LoginCorrecto_DevuelveElToken()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4280,7 +4346,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
     ConfigurarMocksDto(usuario, new List<string> { Roles.Cliente });
 
     // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"));
+    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
 
     // Assert
     Assert.That(result.IsSuccess, Is.True);
@@ -4325,7 +4391,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4357,7 +4423,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4373,7 +4439,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.Email, "sinid@correo.com"));
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -4388,7 +4454,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, string.Empty));
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -4403,7 +4469,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             new System.Security.Claims.Claim(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub, string.Empty));
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -4418,7 +4484,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, "no-es-numero"));
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -4433,7 +4499,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, "abc123xyz"));
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -4450,7 +4516,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.FindByIdAsync("-5")).ReturnsAsync((Usuario?)null);
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -4467,7 +4533,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.FindByIdAsync("0")).ReturnsAsync((Usuario?)null);
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -4499,7 +4565,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4535,7 +4601,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4564,7 +4630,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             new System.Security.Claims.Claim(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub, usuario.Id.ToString()));
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -4599,7 +4665,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4618,7 +4684,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.FindByIdAsync(idInexistente)).ReturnsAsync((Usuario?)null);
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -4663,7 +4729,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4707,7 +4773,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Operario });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4740,7 +4806,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         // Act & Assert
         Assert.DoesNotThrowAsync(async () =>
         {
-            var res = await _service.GetCurrentUserAsync(principal);
+            var res = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
             Assert.That(res.IsSuccess, Is.True);
             Assert.That(res.Value.ClienteId, Is.Null);
             Assert.That(res.Value.TrabajadorId, Is.Null);
@@ -4796,7 +4862,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Administrador });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4830,7 +4896,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4861,7 +4927,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Administrador });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4892,7 +4958,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Mecanico });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4923,7 +4989,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Operario });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4954,7 +5020,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string>());
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -4987,7 +5053,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             .ReturnsAsync(new List<string> { Roles.Mecanico, Roles.Administrador });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -5032,7 +5098,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -5076,7 +5142,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Operario });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -5107,7 +5173,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Administrador });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -5139,7 +5205,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -5170,7 +5236,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -5203,7 +5269,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -5235,7 +5301,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
@@ -5271,7 +5337,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Cliente });
 
         // Act
-        var result = await _service.GetCurrentUserAsync(principal);
+        var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.True);
