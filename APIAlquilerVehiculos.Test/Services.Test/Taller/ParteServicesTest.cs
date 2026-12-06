@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Dtos.Taller;
 using APIAlquilerVehiculos.Models;
@@ -77,8 +77,8 @@ public class ParteServiceTests
             .ReturnsAsync(false);
         _repositoryMock.Setup(r => r.GetReservasVivasByVehiculoIdAsync(_vehiculoDisponible.Id))
             .ReturnsAsync([]);
-        _repositoryMock.Setup(r => r.CreateAsync(It.IsAny<Parte>()))
-            .ReturnsAsync((Parte p) =>
+        _repositoryMock.Setup(r => r.CreateAsync(It.IsAny<Parte>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Parte p, CancellationToken _) =>
             {
                 p.Id = 99;
                 return p;

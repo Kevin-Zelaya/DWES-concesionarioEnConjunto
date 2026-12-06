@@ -144,17 +144,100 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
             select r.Name
         ).FirstOrDefaultAsync(cancellationToken) ?? string.Empty;
 
+        
+        var response = Formalzar(user, rol);
+        
+        await cache.SetAsync(CacheKey(id), response);
+
+        return Result.Success<UsuarioDetalleDto, DomainError>(response);
+    }
+    
+    /// <summary>
+    /// Actualización del estado del usuario, ya sea cliente o trabajador
+    /// Solo admin
+    /// </summary>
+    /// <param name="id">Identificador del usuario a actualizar</param>
+    /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
+    /// <returns>Devuelve los datos del usuario ya reactivado</returns>
+    public async Task<Result<UsuarioDetalleDto, DomainError>> UpdatePartialAsync(long id, CancellationToken cancellationToken)
+    {
+        if (id <= 0)
+        {
+            logger.LogWarning("No se encontro el usuario {id}", id); 
+            return Result.Failure<UsuarioDetalleDto, DomainError>(UsuarioErrors.NotFound(id));
+        }
+
+        var user = await userManager.Users
+            .IgnoreQueryFilters()
+            .Include(u => u.Cliente)
+            .Include(u => u.Trabajador)
+            .FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
+
+        if (user is null || (user.Cliente is null && user.Trabajador is null))
+        {
+            logger.LogWarning("Usuario {Id} o perfil asociado no encontrado", id);
+            return Result.Failure<UsuarioDetalleDto, DomainError>(UsuarioErrors.UserNotFound());
+        }
+
+        if (user.Cliente is not null)
+        {
+            if (user.Cliente.IsActivo)
+            {
+                return Result.Failure<UsuarioDetalleDto, DomainError>(UsuarioErrors.YaActivo(id));
+            }
+
+            user.Cliente.IsActivo = true;
+            user.Cliente.DeletedAt = null;
+            user.Cliente.UpdatedAt = DateTime.UtcNow;
+        }
+        else if (user.Trabajador is not null)
+        {
+            if (user.Trabajador.IsActivo)
+            {
+                return Result.Failure<UsuarioDetalleDto, DomainError>(UsuarioErrors.YaActivo(id));
+            }
+
+            user.Trabajador.IsActivo = true;
+            user.Trabajador.DeletedAt = null;
+            user.Trabajador.UpdatedAt = DateTime.UtcNow;
+        }
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        await cache.RemoveAsync(CacheKey(id));
+        
+        var rol = await (
+            from ur in dbContext.UserRoles
+            join r in dbContext.Roles on ur.RoleId equals r.Id
+            where ur.UserId == user.Id
+            select r.Name
+        ).FirstOrDefaultAsync(cancellationToken) ?? string.Empty;
+
+        var response = Formalzar(user, rol);
+        
+        logger.LogInformation("Usuario {Id} reactivado correctamente", id);
+
+        return Result.Success<UsuarioDetalleDto, DomainError>(response);
+    }
+
+
+    #region Private
+
+    private static UsuarioDetalleDto Formalzar(Usuario user, string rol)
+    {
         string nombreYApellidos;
         string tipoUsuario;
         bool isActivo;
         DateTime? updatedAt;
-
+        DateTime? deletedAt;
+        
         if (user.Cliente is not null)
         {
             nombreYApellidos = $"{user.Cliente.Nombre} {user.Cliente.Apellidos}".Trim();
             tipoUsuario = "Cliente";
             isActivo = user.Cliente.IsActivo;
             updatedAt = user.Cliente.UpdatedAt;
+            deletedAt = user.Cliente.DeletedAt;
         }
         else if (user.Trabajador is not null)
         {
@@ -162,6 +245,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
             tipoUsuario = "Trabajador";
             isActivo = user.Trabajador.IsActivo;
             updatedAt = user.Trabajador.UpdatedAt;
+            deletedAt = user.Trabajador.DeletedAt;
         }
         else
         {
@@ -169,8 +253,9 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
             tipoUsuario = "Admin";
             isActivo = true;
             updatedAt = null;
+            deletedAt = null;
         }
-
+        
         var response = new UsuarioDetalleDto(
             Id: user.Id,
             Email: user.Email ?? string.Empty,
@@ -180,12 +265,12 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
             TipoUsuario: tipoUsuario,
             IsActivo: isActivo,
             CreatedAt: user.CreatedAt,
-            UpdatedAt: updatedAt
+            UpdatedAt: updatedAt,
+            DeletedAt: deletedAt
         );
-
-        await cache.SetAsync(CacheKey(id), response);
-
-        return Result.Success<UsuarioDetalleDto, DomainError>(response);
+        return response;
     }
+
+    #endregion
     
 }

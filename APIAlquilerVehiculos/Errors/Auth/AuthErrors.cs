@@ -13,6 +13,9 @@ public static class AuthErrors
         {
             { "Identity", identityErrors.ToArray() }
         });
+    
+    public static ValidationError ValidationPassword(IDictionary<string, string[]> errors) =>
+        ValidationError.Passwords(errors);
 
     // 409 Conflict
     public static ConflictError DuplicateDocument(string documento) =>
@@ -24,6 +27,9 @@ public static class AuthErrors
     // 401 Unauthorized
     public static UnauthorizedError InvalidCredentials() =>
         UnauthorizedError.InvalidCredentials();
+    
+    public static UnauthorizedError InvalidPassword() =>
+        UnauthorizedError.InvalidPassword();
 
     public static UnauthorizedError InactiveAccount() =>
         UnauthorizedError.InactiveAccount();
@@ -35,7 +41,12 @@ public static class AuthErrors
     public static NotFoundError UserNotFound() =>
         NotFoundError.Messagee("Usuario autenticado no encontrado");
     
+    public static NotFoundError EmailNotFound() =>
+        NotFoundError.Messagee("Este correo no se encuentra registrado");
+    
     //500 Internal Error 
     public static InternalError ErrorServer(string message) =>
         InternalError.ErrorServer(message);
+    
+    
 }

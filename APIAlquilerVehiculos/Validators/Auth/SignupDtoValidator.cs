@@ -15,7 +15,9 @@ public class SignupDtoValidator : AbstractValidator<SignupDto> {
             .Must(c => c.Any(char.IsLower))
             .WithMessage("La contraseña debe contener al menos una minúscula.") 
             .Must(c => c.Any(char.IsDigit))
-            .WithMessage("La contraseña debe contener al menos un número.");
+            .WithMessage("La contraseña debe contener al menos un número.")
+            .Must(c => c.Any(ch => !char.IsLetterOrDigit(ch)))
+            .WithMessage("La contraseña debe contener al menos un carácter especial.");
         
         // no valida mayoría de edad, se hace en reserva
         RuleFor(x => x.FechaNacimiento)

@@ -278,7 +278,8 @@ public class UsuarioServiceTests
             TipoUsuario: "Cliente",
             IsActivo: true,
             CreatedAt: DateTime.UtcNow.AddDays(-5),
-            UpdatedAt: null);
+            UpdatedAt: null, 
+            DeletedAt: null);
 
         _cacheMock.Setup(c => c.GetTAsync<UsuarioDetalleDto>("usuario:50"))
             .ReturnsAsync(cachedDto);
@@ -416,4 +417,312 @@ public class UsuarioServiceTests
         await _dbContext.SaveChangesAsync();
         return usuario;
     }
+    
+    #region UpdatePartialAsync
+
+[Test]
+public async Task UpdatePartialAsync_Devuelve_NotFound_Cuando_Id_Es_Cero_O_Negativo()
+{
+    // Act
+    var resultCero = await _service.UpdatePartialAsync(0, CancellationToken.None);
+    var resultNegativo = await _service.UpdatePartialAsync(-10, CancellationToken.None);
+
+    // Assert
+    resultCero.IsFailure.Should().BeTrue();
+    resultCero.Error.Should().BeOfType<NotFoundError>();
+    resultNegativo.IsFailure.Should().BeTrue();
+    resultNegativo.Error.Should().BeOfType<NotFoundError>();
+
+    _cacheMock.Verify(c => c.RemoveAsync(It.IsAny<string>()), Times.Never);
+}
+
+[Test]
+public async Task UpdatePartialAsync_Devuelve_NotFound_Cuando_Usuario_No_Existe()
+{
+    // Act
+    var result = await _service.UpdatePartialAsync(9999, CancellationToken.None);
+
+    // Assert
+    result.IsFailure.Should().BeTrue();
+    result.Error.Should().BeOfType<NotFoundError>();
+    _cacheMock.Verify(c => c.RemoveAsync(It.IsAny<string>()), Times.Never);
+}
+
+[Test]
+public async Task UpdatePartialAsync_Devuelve_NotFound_Cuando_Usuario_No_Tiene_Cliente_Ni_Trabajador()
+{
+    // Arrange: usuario sin perfil de Cliente ni Trabajador (ej. Admin puro)
+    var usuario = await CrearUsuarioAsync("solo.admin@test.com", null);
+
+    // Act
+    var result = await _service.UpdatePartialAsync(usuario.Id, CancellationToken.None);
+
+    // Assert
+    result.IsFailure.Should().BeTrue();
+    result.Error.Should().BeOfType<NotFoundError>();
+    _cacheMock.Verify(c => c.RemoveAsync(It.IsAny<string>()), Times.Never);
+}
+
+[Test]
+public async Task UpdatePartialAsync_Devuelve_Error_Cuando_Cliente_Ya_Esta_Activo()
+{
+    // Arrange
+    var usuario = await CrearUsuarioAsync("cliente.activo@test.com", "610101010");
+    var fechaEliminacionPrevia = DateTime.UtcNow.AddDays(-2);
+    var fechaActualizacionPrevia = DateTime.UtcNow.AddDays(-1);
+
+    _dbContext.Clientes.Add(new Cliente
+    {
+        IdUsuario = usuario.Id,
+        Nombre = "Laura",
+        Apellidos = "Gómez",
+        IsActivo = true,
+        DeletedAt = fechaEliminacionPrevia,
+        UpdatedAt = fechaActualizacionPrevia
+    });
+    await _dbContext.SaveChangesAsync();
+
+    // Act
+    var result = await _service.UpdatePartialAsync(usuario.Id, CancellationToken.None);
+
+    // Assert
+    result.IsFailure.Should().BeTrue();
+    result.Error.Should().NotBeNull();
+
+    // Verifica que no se modificó ni se invalidó la caché
+    var clienteEnBd = await _dbContext.Clientes
+        .IgnoreQueryFilters()
+        .SingleAsync(c => c.IdUsuario == usuario.Id);
+    clienteEnBd.IsActivo.Should().BeTrue();
+    clienteEnBd.DeletedAt.Should().BeCloseTo(fechaEliminacionPrevia, TimeSpan.FromSeconds(1));
+    clienteEnBd.UpdatedAt.Should().BeCloseTo(fechaActualizacionPrevia, TimeSpan.FromSeconds(1));
+
+    _cacheMock.Verify(c => c.RemoveAsync(It.IsAny<string>()), Times.Never);
+}
+
+[Test]
+public async Task UpdatePartialAsync_Devuelve_Error_Cuando_Trabajador_Ya_Esta_Activo()
+{
+    // Arrange
+    var usuario = await CrearUsuarioAsync("trabajador.activo@test.com", "620202020");
+
+    _dbContext.Trabajadores.Add(new Trabajador
+    {
+        IdUsuario = usuario.Id,
+        Nombre = "Javier",
+        Apellidos = "Sánchez",
+        Dni = "87654321X",
+        TipoTrabajador = TipoTrabajador.Mecanico,
+        IsActivo = true,
+        DeletedAt = null,
+        UpdatedAt = null
+    });
+    await _dbContext.SaveChangesAsync();
+
+    // Act
+    var result = await _service.UpdatePartialAsync(usuario.Id, CancellationToken.None);
+
+    // Assert
+    result.IsFailure.Should().BeTrue();
+    result.Error.Should().NotBeNull();
+    _cacheMock.Verify(c => c.RemoveAsync(It.IsAny<string>()), Times.Never);
+}
+
+[Test]
+public async Task UpdatePartialAsync_Reactiva_Cliente_Inactivo_Limpia_DeletedAt_Actualiza_UpdatedAt_Y_Borra_Cache()
+{
+    // Arrange
+    var usuario = await CrearUsuarioAsync("cliente.baja@test.com", "630303030");
+    var rol = new IdentityRole<long> { Name = "Cliente", NormalizedName = "CLIENTE" };
+    _dbContext.Roles.Add(rol);
+    await _dbContext.SaveChangesAsync();
+
+    _dbContext.UserRoles.Add(new IdentityUserRole<long> { UserId = usuario.Id, RoleId = rol.Id });
+    _dbContext.Clientes.Add(new Cliente
+    {
+        IdUsuario = usuario.Id,
+        Nombre = "Sofía",
+        Apellidos = "Navarro",
+        IsActivo = false,
+        DeletedAt = DateTime.UtcNow.AddDays(-10),
+        UpdatedAt = DateTime.UtcNow.AddDays(-10)
+    });
+    await _dbContext.SaveChangesAsync();
+
+    var antesDeActivar = DateTime.UtcNow;
+
+    // Act
+    var result = await _service.UpdatePartialAsync(usuario.Id, CancellationToken.None);
+
+    // Assert
+    result.IsSuccess.Should().BeTrue();
+    result.Value.Id.Should().Be(usuario.Id);
+    result.Value.Email.Should().Be("cliente.baja@test.com");
+    result.Value.NombreYApellidos.Should().Be("Sofía Navarro");
+    result.Value.Telefono.Should().Be("630303030");
+    result.Value.TipoUsuario.Should().Be("Cliente");
+    result.Value.Rol.Should().Be("Cliente");
+    result.Value.IsActivo.Should().BeTrue();
+    result.Value.DeletedAt.Should().BeNull();
+    result.Value.UpdatedAt.Should().NotBeNull();
+    result.Value.UpdatedAt!.Value.Should().BeOnOrAfter(antesDeActivar.AddSeconds(-1));
+
+    var clienteEnBd = await _dbContext.Clientes
+        .IgnoreQueryFilters()
+        .SingleAsync(c => c.IdUsuario == usuario.Id);
+    clienteEnBd.IsActivo.Should().BeTrue();
+    clienteEnBd.DeletedAt.Should().BeNull();
+    clienteEnBd.UpdatedAt.Should().NotBeNull();
+
+    _cacheMock.Verify(c => c.RemoveAsync($"usuario:{usuario.Id}"), Times.Once);
+}
+
+[Test]
+public async Task UpdatePartialAsync_Reactiva_Trabajador_Inactivo_Limpia_DeletedAt_Actualiza_UpdatedAt_Y_Borra_Cache()
+{
+    // Arrange
+    var usuario = await CrearUsuarioAsync("trabajador.baja@test.com", "640404040");
+    var rol = new IdentityRole<long> { Name = "Trabajador", NormalizedName = "TRABAJADOR" };
+    _dbContext.Roles.Add(rol);
+    await _dbContext.SaveChangesAsync();
+
+    _dbContext.UserRoles.Add(new IdentityUserRole<long> { UserId = usuario.Id, RoleId = rol.Id });
+    _dbContext.Trabajadores.Add(new Trabajador
+    {
+        IdUsuario = usuario.Id,
+        Nombre = "Pedro",
+        Apellidos = "Díaz",
+        Dni = "11223344M",
+        TipoTrabajador = TipoTrabajador.Mecanico,
+        IsActivo = false,
+        DeletedAt = DateTime.UtcNow.AddDays(-7),
+        UpdatedAt = DateTime.UtcNow.AddDays(-7)
+    });
+    await _dbContext.SaveChangesAsync();
+
+    var antesDeActivar = DateTime.UtcNow;
+
+    // Act
+    var result = await _service.UpdatePartialAsync(usuario.Id, CancellationToken.None);
+
+    // Assert
+    result.IsSuccess.Should().BeTrue();
+    result.Value.Id.Should().Be(usuario.Id);
+    result.Value.Email.Should().Be("trabajador.baja@test.com");
+    result.Value.NombreYApellidos.Should().Be("Pedro Díaz");
+    result.Value.Telefono.Should().Be("640404040");
+    result.Value.TipoUsuario.Should().Be("Trabajador");
+    result.Value.Rol.Should().Be("Trabajador");
+    result.Value.IsActivo.Should().BeTrue();
+    result.Value.DeletedAt.Should().BeNull();
+    result.Value.UpdatedAt.Should().NotBeNull();
+    result.Value.UpdatedAt!.Value.Should().BeOnOrAfter(antesDeActivar.AddSeconds(-1));
+
+    var trabajadorEnBd = await _dbContext.Trabajadores
+        .IgnoreQueryFilters()
+        .SingleAsync(t => t.IdUsuario == usuario.Id);
+    trabajadorEnBd.IsActivo.Should().BeTrue();
+    trabajadorEnBd.DeletedAt.Should().BeNull();
+    trabajadorEnBd.UpdatedAt.Should().NotBeNull();
+
+    _cacheMock.Verify(c => c.RemoveAsync($"usuario:{usuario.Id}"), Times.Once);
+}
+
+[Test]
+public async Task UpdatePartialAsync_Devuelve_Rol_Vacio_Cuando_Usuario_No_Tiene_Rol_Asignado()
+{
+    // Arrange
+    var usuario = await CrearUsuarioAsync("sin.rol@test.com", null);
+    _dbContext.Clientes.Add(new Cliente
+    {
+        IdUsuario = usuario.Id,
+        Nombre = "Lucía",
+        Apellidos = "Ortega",
+        IsActivo = false,
+        DeletedAt = DateTime.UtcNow.AddDays(-3)
+    });
+    await _dbContext.SaveChangesAsync();
+
+    // Act
+    var result = await _service.UpdatePartialAsync(usuario.Id, CancellationToken.None);
+
+    // Assert
+    result.IsSuccess.Should().BeTrue();
+    result.Value.Rol.Should().BeEmpty();
+    result.Value.IsActivo.Should().BeTrue();
+    result.Value.DeletedAt.Should().BeNull();
+}
+
+[Test]
+public async Task UpdatePartialAsync_No_Modifica_Otros_Usuarios_Existentes()
+{
+    // Arrange
+    var uObjetivo = await CrearUsuarioAsync("objetivo@test.com", "650505050");
+    var uOtro = await CrearUsuarioAsync("otro@test.com", "660606060");
+
+    _dbContext.Clientes.AddRange(
+        new Cliente
+        {
+            IdUsuario = uObjetivo.Id,
+            Nombre = "Objetivo",
+            Apellidos = "Uno",
+            IsActivo = false,
+            DeletedAt = DateTime.UtcNow.AddDays(-1)
+        },
+        new Cliente
+        {
+            IdUsuario = uOtro.Id,
+            Nombre = "Otro",
+            Apellidos = "Dos",
+            IsActivo = false,
+            DeletedAt = DateTime.UtcNow.AddDays(-1)
+        }
+    );
+    await _dbContext.SaveChangesAsync();
+
+    // Act
+    var result = await _service.UpdatePartialAsync(uObjetivo.Id, CancellationToken.None);
+
+    // Assert
+    result.IsSuccess.Should().BeTrue();
+
+    var otroCliente = await _dbContext.Clientes
+        .IgnoreQueryFilters()
+        .SingleAsync(c => c.IdUsuario == uOtro.Id);
+    otroCliente.IsActivo.Should().BeFalse();
+    otroCliente.DeletedAt.Should().NotBeNull();
+}
+
+[Test]
+public async Task UpdatePartialAsync_Permite_Consultar_De_Nuevo_Tras_Reactivar_Y_Refresca_Cache()
+{
+    // Arrange
+    var usuario = await CrearUsuarioAsync("flujo@test.com", "670707070");
+    _dbContext.Clientes.Add(new Cliente
+    {
+        IdUsuario = usuario.Id,
+        Nombre = "Marcos",
+        Apellidos = "Vega",
+        IsActivo = false,
+        DeletedAt = DateTime.UtcNow.AddDays(-4)
+    });
+    await _dbContext.SaveChangesAsync();
+
+    _cacheMock.Setup(c => c.GetTAsync<UsuarioDetalleDto>($"usuario:{usuario.Id}"))
+        .ReturnsAsync((UsuarioDetalleDto?)null);
+
+    // Act
+    var updateResult = await _service.UpdatePartialAsync(usuario.Id, CancellationToken.None);
+    var getResult = await _service.GetByIdAsync(usuario.Id, CancellationToken.None);
+
+    // Assert
+    updateResult.IsSuccess.Should().BeTrue();
+    getResult.IsSuccess.Should().BeTrue();
+    getResult.Value.IsActivo.Should().BeTrue();
+    getResult.Value.DeletedAt.Should().BeNull();
+    _cacheMock.Verify(c => c.RemoveAsync($"usuario:{usuario.Id}"), Times.Once);
+    _cacheMock.Verify(c => c.SetAsync($"usuario:{usuario.Id}", It.IsAny<UsuarioDetalleDto>()), Times.Once);
+}
+
+#endregion
 }

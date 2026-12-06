@@ -40,6 +40,8 @@ public class EmailTemplates
         ReservaNotificationDto reserva => this.NotificacionReserva(reserva),
         ReservaEstadoNotificationDto estado => this.NotificacionReservaEstado(estado),
         ReservaUpdatedNotificationDto updated => this.NotificacionReservaUpdated(updated),
+        RecuperaContrasenaEmailDto contra     => GenerarNuevaContrasena(contra),
+        NuevoClienteDto cliente     => NuevoCliente(cliente),
         // Cada compañero añade aquí su línea: AltaReservaEmailDto alta => GenerarAltaReserva(alta),
         _ => throw new NotSupportedException($"No hay plantilla definida para el DTO {dto.GetType().Name}")
     };
@@ -109,6 +111,48 @@ public class EmailTemplates
         }
 
         return sb.ToString();
+    }
+    
+    /// <summary>
+    /// Envio de correo eectronico al restablecer la contraseña de usuario
+    /// </summary>
+    /// <param name="dto"></param>
+    /// <returns></returns>
+    private string GenerarNuevaContrasena(RecuperaContrasenaEmailDto dto)
+    {
+        var html = $"""
+                        <p>Estimado/a {dto.NombreCliente},</p>
+                        <p>Su contraseña ha sido restablecida</p>
+                        <p>Si usted no ha originado el restablecimiento, por favor contactenos.</p>
+                        <p>Nueva contraseña: {dto.ContraNueva}</p>
+                        <strong>No la comparta con nadie</strong>
+                        <p>Atentamente,<br>
+                        El equipo de Alquiler de Vehículos</p>
+                    """;
+
+        return CreateBase("Contraseña restablecida", html);
+    }
+    
+    /// <summary>
+    /// Envio de correo eectronico al restablecer la contraseña de usuario
+    /// </summary>
+    /// <param name="dto"></param>
+    /// <returns></returns>
+    private string NuevoCliente(NuevoClienteDto dto)
+    {
+        var html = $"""
+                     <strong>Bienvenido a Alquiler de Vehículos</strong>
+                     <p>Estimado/a {Encode(dto.NombreCliente)},</p>
+                     <p>Le damos la bienvenida a nuestro servicio de alquiler de vehículos.</p>
+                     <p>Nos complace contar con usted como cliente. A partir de ahora podrá disfrutar de nuestros servicios y gestionar sus alquileres de forma sencilla.</p>
+                     <p>Si tiene alguna duda o necesita ayuda, estaremos encantados de atenderle.</p>
+                     <p>Gracias por confiar en nosotros.</p>
+                     <p>Atentamente,<br>
+                     El equipo de Alquiler de Vehículos</p>
+                         
+                     """;
+
+        return CreateBase($"¡Hola {dto.NombreCliente}!", html);
     }
 
     private static string Encode(string? text) => WebUtility.HtmlEncode(text ?? string.Empty);
