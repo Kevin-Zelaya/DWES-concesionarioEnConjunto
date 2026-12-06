@@ -15,6 +15,9 @@ config:
       bypassProxy: ""
 
 request:
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJvcGVyYXJpb0BhbHF1aWxlci5jb20iLCJqdGkiOiIwNjgxYzdlYy0xMTg1LTQ3NWMtODJiZi00NjcwOTBjMzZkZWYiLCJpYXQiOjE3OTY1ODg5MjAsInJvbGUiOiJPcGVyYXJpbyIsInRpcG9fdHJhYmFqbyI6Ik9wZXJhcmlvIiwibmJmIjoxNzk2NTg4OTIwLCJleHAiOjE3OTY1OTYxMjAsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.Xx4ecxGdP_znjPQePi0U5bN7yYCE8_CEz_aV86kIK-E
   variables:
     - name: host
       value: localhost
