@@ -1,4 +1,6 @@
-﻿using APIAlquilerVehiculos.Models.Enums;
+﻿using System;
+using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Imagenes;
 
 namespace APIAlquilerVehiculos.Models;
 
@@ -12,7 +14,7 @@ public class Vehiculo
     /// El cual es un sting de 11 caracteres codificado igual que el sistema de YouTuve.
     /// Este se genera en el servidor.
     /// </summary>
-    public string Id { get; set; } = string.Empty;
+    public string? Id { get; set; }
 
     /// <summary>
     /// Matrícula del vehículo.
@@ -22,12 +24,12 @@ public class Vehiculo
     /// <summary>
     /// Identificador de la marca del vehículo.
     /// </summary>
-    public long Marca_id { get; set; }
-
+    public long MarcaId { get; set; }
+    public Marca Marca { get; set; } = null!;
     /// <summary>
     /// Establece el identificador del modelo del vehículo.
     /// </summary>
-    public long Modelo_id { get; set; }
+    public string Modelo { get; set; }
 
     /// <summary>
     /// Establece el código Acriss del vehículo.
@@ -44,6 +46,7 @@ public class Vehiculo
     /// </summary>
     public long Concesionario_id { get; set; }
     
+    public decimal precioPorDia {get; set;}
     /// <summary>
     /// Color del vehículo.
     /// </summary>
@@ -52,7 +55,7 @@ public class Vehiculo
     /// <summary>
     /// Tipo de combustible del vehículo.
     /// </summary>
-    public string Combustible { get; set; } = string.Empty;
+    public CombustibleEnum Combustible { get; set; }
     
     /// <summary>
     /// Capacidad del maletero del vehículo en litros.
@@ -72,7 +75,8 @@ public class Vehiculo
     /// <summary>
     /// Lista de imágenes asociadas al vehículo.
     /// </summary>
-    public long Imagenes { get; set; }
+    public long AlbumId { get; set; }
+    public Album Album { get; set; } = null!;
     
     /// <summary>
     /// Estado actual del vehículo.

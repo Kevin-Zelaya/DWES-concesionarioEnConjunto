@@ -1,0 +1,21 @@
+info:
+  name: DeleteImagen200Ok
+  type: http
+  seq: 10
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}/imagenes/01a2429e-6f9f-7435-972d-dbbacd1787a8"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: vehiculoId
+      value: 0uhL7S89s8p
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

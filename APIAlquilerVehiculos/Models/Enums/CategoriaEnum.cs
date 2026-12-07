@@ -7,12 +7,15 @@
 public enum CategoriaEnum
 {
     Sedan,
-    Sub,
+    Suv,
     Hatchback,
     Coupe,
     Descapotable,
     Monovolumen,
     Furgoneta,
     Todoterreno,
-    Familiar
+    Familiar,
+    Deportivo,
+    PickUpp,
+    Especial
 }

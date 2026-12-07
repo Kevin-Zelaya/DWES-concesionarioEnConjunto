@@ -23,7 +23,268 @@ namespace APIAlquilerVehiculos.Migrations
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "btree_gist");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Cliente", b =>
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Album", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Albums");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Imagen", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<long>("AlbumId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlbumId");
+
+                    b.ToTable("Imagenes");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Marca", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Pais")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Wb")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre");
+
+                    b.ToTable("Marcas");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Oficina", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Horario")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<long>("IdResponsable")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("Telefono")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdResponsable");
+
+                    b.ToTable("Oficinas");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Parte", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("FechaApertura")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaCierre")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("QuienLoTramitaId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("VehiculoId")
+                        .IsRequired()
+                        .HasColumnType("character varying(11)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuienLoTramitaId");
+
+                    b.HasIndex("VehiculoId");
+
+                    b.ToTable("partes", (string)null);
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Reservas.Reserva", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Categoria")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<long>("ClienteId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("CodigoRefencia")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(6)
+                        .HasColumnType("character varying(6)");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Pendiente");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<DateTime>("FechaDevolucion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaExpiracionPago")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaRecogida")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Notas")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<decimal>("PrecioTotal")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<uint>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<long?>("TrabajadorId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("VehiculoId")
+                        .HasColumnType("character varying(11)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("CodigoRefencia")
+                        .IsUnique();
+
+                    b.HasIndex("TrabajadorId");
+
+                    b.HasIndex("VehiculoId");
+
+                    b.ToTable("Reservas");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Usuarios.Cliente", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -71,170 +332,22 @@ namespace APIAlquilerVehiculos.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Dni")
+                        .IsUnique();
+
                     b.HasIndex("IdUsuario")
                         .IsUnique();
 
-                    b.ToTable("Cliente");
-                });
-
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Marca", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<bool>("Activo")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(true);
-
-                    b.Property<DateTime?>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Wb")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Nombre");
-
-                    b.ToTable("Marca");
-                });
-
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Modelo", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Acriss")
-                        .IsRequired()
-                        .HasMaxLength(4)
-                        .HasColumnType("character varying(4)");
-
-                    b.Property<bool>("Activo")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(true);
-
-                    b.Property<DateTime?>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Descricion")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Nombre");
-
-                    b.ToTable("Modelos");
-                });
-
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Reservas.Reserva", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Categoria")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<long>("ClienteId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("CodigoRefencia")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<string>("Estado")
-                        .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("text")
-                        .HasDefaultValue("Pendiente");
-
-                    b.Property<DateTime>("FechaCreacion")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("timestamp with time zone")
-                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
-
-                    b.Property<DateTime>("FechaDevolucion")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime>("FechaRecogida")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Notas")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<long?>("PagoId")
-                        .HasColumnType("bigint");
-
-                    b.Property<decimal>("PrecioTotal")
-                        .HasPrecision(10, 2)
-                        .HasColumnType("numeric(10,2)");
-
-                    b.Property<uint>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<long>("TrabajadorId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("VehiculoId")
-                        .IsRequired()
-                        .HasColumnType("character varying(11)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ClienteId");
-
-                    b.HasIndex("CodigoRefencia")
+                    b.HasIndex("Nie")
                         .IsUnique();
 
-                    b.HasIndex("PagoId")
+                    b.HasIndex("Pasaporte")
                         .IsUnique();
 
-                    b.HasIndex("TrabajadorId");
-
-                    b.HasIndex("VehiculoId");
-
-                    b.ToTable("Reservas");
+                    b.ToTable("Clientes");
                 });
 
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Trabajador", b =>
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Usuarios.Trabajador", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -277,13 +390,16 @@ namespace APIAlquilerVehiculos.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Dni")
+                        .IsUnique();
+
                     b.HasIndex("IdUsuario")
                         .IsUnique();
 
-                    b.ToTable("Trabajador");
+                    b.ToTable("Trabajadores");
                 });
 
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Usuario", b =>
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Usuarios.Usuario", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -295,13 +411,16 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("integer");
 
                     b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Email")
-                        .HasColumnType("text");
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
 
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("boolean");
@@ -313,10 +432,12 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("NormalizedEmail")
-                        .HasColumnType("text");
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
 
                     b.Property<string>("NormalizedUserName")
-                        .HasColumnType("text");
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
 
                     b.Property<string>("PasswordHash")
                         .HasColumnType("text");
@@ -337,11 +458,22 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("UserName")
-                        .HasColumnType("text");
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Usuario");
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex");
+
+                    b.ToTable("usuarios", (string)null);
                 });
 
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Vehiculo", b =>
@@ -361,6 +493,9 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(true);
 
+                    b.Property<long>("AlbumId")
+                        .HasColumnType("bigint");
+
                     b.Property<double>("Autonomia")
                         .HasColumnType("double precision");
 
@@ -370,10 +505,11 @@ namespace APIAlquilerVehiculos.Migrations
 
                     b.Property<string>("Combustible")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
-                    b.Property<int>("Concesionario_id")
-                        .HasColumnType("integer");
+                    b.Property<long>("Concesionario_id")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -387,22 +523,19 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("text")
                         .HasDefaultValue("Disponible");
 
-                    b.Property<int>("Imagenes")
-                        .HasColumnType("integer");
-
                     b.Property<double>("Maletero")
                         .HasColumnType("double precision");
 
-                    b.Property<long>("Marca_id")
+                    b.Property<long>("MarcaId")
                         .HasColumnType("bigint");
 
                     b.Property<string>("Matricula")
                         .IsRequired()
-                        .HasMaxLength(7)
-                        .HasColumnType("character varying(7)");
+                        .HasColumnType("text");
 
-                    b.Property<long>("Modelo_id")
-                        .HasColumnType("bigint");
+                    b.Property<string>("Modelo")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<int>("NumeroPlazas")
                         .HasColumnType("integer");
@@ -417,14 +550,18 @@ namespace APIAlquilerVehiculos.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<decimal>("precioPorDia")
+                        .HasColumnType("numeric");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("Marca_id");
+                    b.HasIndex("AlbumId")
+                        .IsUnique();
+
+                    b.HasIndex("MarcaId");
 
                     b.HasIndex("Matricula")
                         .IsUnique();
-
-                    b.HasIndex("Modelo_id");
 
                     b.ToTable("Vehiculos");
                 });
@@ -452,9 +589,13 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<double>("PrecioDiario")
+                    b.Property<decimal>("Precio")
                         .HasPrecision(10, 2)
-                        .HasColumnType("double precision");
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<string>("TipoPrecio")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -479,27 +620,163 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("character varying(250)");
 
-                    b.Property<double>("PrecioUnitario")
+                    b.Property<decimal>("PrecioUnitario")
                         .HasPrecision(10, 2)
-                        .HasColumnType("double precision");
+                        .HasColumnType("numeric(10,2)");
 
                     b.Property<long>("ReservaId")
                         .HasColumnType("bigint");
 
-                    b.Property<double>("Subtotal")
+                    b.Property<decimal>("Subtotal")
                         .HasPrecision(10, 2)
-                        .HasColumnType("double precision");
+                        .HasColumnType("numeric(10,2)");
 
                     b.Property<string>("Tipo")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<string>("TipoPrecio")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ReservaId");
 
                     b.ToTable("Lineas");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<long>", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex");
+
+                    b.ToTable("roles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("text");
+
+                    b.Property<long>("RoleId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("role_claims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<long>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("text");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("user_claims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<long>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("text");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("user_logins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<long>", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("RoleId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("user_roles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<long>", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("text");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("user_tokens", (string)null);
                 });
 
             modelBuilder.Entity("Pago", b =>
@@ -521,23 +798,43 @@ namespace APIAlquilerVehiculos.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<double>("Importe")
-                        .HasColumnType("double precision");
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("Importe")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
 
                     b.Property<string>("MarcaTarjeta")
-                        .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<long?>("PagoOriginalId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("ReferenciaPasarela")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<long>("ReservaId")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("TarjetaCifrada")
                         .HasColumnType("text");
 
-                    b.Property<string>("UltimosDigito")
+                    b.Property<string>("TipoOperacion")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("UltimosCuatroDigitos")
                         .HasMaxLength(4)
                         .HasColumnType("character varying(4)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Pago");
+                    b.HasIndex("ReservaId");
+
+                    b.ToTable("Pagos");
                 });
 
             modelBuilder.Entity("Poliza", b =>
@@ -558,9 +855,9 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("character varying(250)");
 
-                    b.Property<double>("IncrementoDiario")
+                    b.Property<decimal>("IncrementoDiario")
                         .HasPrecision(10, 2)
-                        .HasColumnType("double precision");
+                        .HasColumnType("numeric(10,2)");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -574,33 +871,132 @@ namespace APIAlquilerVehiculos.Migrations
                     b.ToTable("Polizas");
                 });
 
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Cliente", b =>
+            modelBuilder.Entity("Recargo", b =>
                 {
-                    b.HasOne("APIAlquilerVehiculos.Models.Usuario", "Usuario")
-                        .WithOne("Cliente")
-                        .HasForeignKey("APIAlquilerVehiculos.Models.Cliente", "IdUsuario")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
 
-                    b.Navigation("Usuario");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Activa")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<decimal>("Importe")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("TipoPrecio")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre");
+
+                    b.ToTable("Recargos");
                 });
 
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Reservas.Reserva", b =>
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Imagen", b =>
                 {
-                    b.HasOne("APIAlquilerVehiculos.Models.Cliente", null)
+                    b.HasOne("APIAlquilerVehiculos.Models.Imagenes.Album", "Album")
+                        .WithMany("Imagenes")
+                        .HasForeignKey("AlbumId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Album");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Oficina", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Trabajador", "Responsable")
                         .WithMany()
-                        .HasForeignKey("ClienteId")
+                        .HasForeignKey("IdResponsable")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Pago", "Pago")
-                        .WithOne()
-                        .HasForeignKey("APIAlquilerVehiculos.Models.Reservas.Reserva", "PagoId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                    b.OwnsOne("APIAlquilerVehiculos.Models.Direccion", "Direccion", b1 =>
+                        {
+                            b1.Property<long>("OficinaId")
+                                .HasColumnType("bigint");
 
-                    b.HasOne("APIAlquilerVehiculos.Models.Trabajador", null)
+                            b1.Property<string>("Calle")
+                                .IsRequired()
+                                .HasMaxLength(200)
+                                .HasColumnType("character varying(200)")
+                                .HasColumnName("calle");
+
+                            b1.Property<string>("Ciudad")
+                                .IsRequired()
+                                .HasMaxLength(100)
+                                .HasColumnType("character varying(100)")
+                                .HasColumnName("ciudad");
+
+                            b1.Property<string>("CodigoPostal")
+                                .IsRequired()
+                                .HasMaxLength(10)
+                                .HasColumnType("character varying(10)")
+                                .HasColumnName("codigo_postal");
+
+                            b1.HasKey("OficinaId");
+
+                            b1.ToTable("Oficinas");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OficinaId");
+                        });
+
+                    b.OwnsOne("APIAlquilerVehiculos.Models.Localizacion", "Localizacion", b1 =>
+                        {
+                            b1.Property<long>("OficinaId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<decimal>("Latitud")
+                                .HasPrecision(9, 6)
+                                .HasColumnType("numeric(9,6)")
+                                .HasColumnName("latitud");
+
+                            b1.Property<decimal>("Longitud")
+                                .HasPrecision(9, 6)
+                                .HasColumnType("numeric(9,6)")
+                                .HasColumnName("longitud");
+
+                            b1.HasKey("OficinaId");
+
+                            b1.ToTable("Oficinas");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OficinaId");
+                        });
+
+                    b.Navigation("Direccion")
+                        .IsRequired();
+
+                    b.Navigation("Localizacion")
+                        .IsRequired();
+
+                    b.Navigation("Responsable");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Parte", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Trabajador", "QuienLoTramita")
                         .WithMany()
-                        .HasForeignKey("TrabajadorId")
+                        .HasForeignKey("QuienLoTramitaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -610,16 +1006,50 @@ namespace APIAlquilerVehiculos.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Pago");
+                    b.Navigation("QuienLoTramita");
 
                     b.Navigation("Vehiculo");
                 });
 
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Trabajador", b =>
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Reservas.Reserva", b =>
                 {
-                    b.HasOne("APIAlquilerVehiculos.Models.Usuario", "Usuario")
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Cliente", "Cliente")
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Trabajador", null)
+                        .WithMany()
+                        .HasForeignKey("TrabajadorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("APIAlquilerVehiculos.Models.Vehiculo", "Vehiculo")
+                        .WithMany()
+                        .HasForeignKey("VehiculoId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Vehiculo");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Usuarios.Cliente", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Usuario", "Usuario")
+                        .WithOne("Cliente")
+                        .HasForeignKey("APIAlquilerVehiculos.Models.Usuarios.Cliente", "IdUsuario")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Usuarios.Trabajador", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Usuario", "Usuario")
                         .WithOne("Trabajador")
-                        .HasForeignKey("APIAlquilerVehiculos.Models.Trabajador", "IdUsuario")
+                        .HasForeignKey("APIAlquilerVehiculos.Models.Usuarios.Trabajador", "IdUsuario")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -628,34 +1058,109 @@ namespace APIAlquilerVehiculos.Migrations
 
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Vehiculo", b =>
                 {
-                    b.HasOne("APIAlquilerVehiculos.Models.Marca", null)
+                    b.HasOne("APIAlquilerVehiculos.Models.Imagenes.Album", "Album")
+                        .WithOne()
+                        .HasForeignKey("APIAlquilerVehiculos.Models.Vehiculo", "AlbumId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("APIAlquilerVehiculos.Models.Marca", "Marca")
                         .WithMany()
-                        .HasForeignKey("Marca_id")
+                        .HasForeignKey("MarcaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("APIAlquilerVehiculos.Models.Modelo", null)
-                        .WithMany()
-                        .HasForeignKey("Modelo_id")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("Album");
+
+                    b.Navigation("Marca");
                 });
 
             modelBuilder.Entity("LineaReserva", b =>
                 {
-                    b.HasOne("APIAlquilerVehiculos.Models.Reservas.Reserva", null)
+                    b.HasOne("APIAlquilerVehiculos.Models.Reservas.Reserva", "Reserva")
                         .WithMany("Lineas")
                         .HasForeignKey("ReservaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Reserva");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<long>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<long>", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<long>", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<long>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<long>", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Pago", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Reservas.Reserva", "Reserva")
+                        .WithMany("Pagos")
+                        .HasForeignKey("ReservaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Reserva");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Album", b =>
+                {
+                    b.Navigation("Imagenes");
                 });
 
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Reservas.Reserva", b =>
                 {
                     b.Navigation("Lineas");
+
+                    b.Navigation("Pagos");
                 });
 
-            modelBuilder.Entity("APIAlquilerVehiculos.Models.Usuario", b =>
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Usuarios.Usuario", b =>
                 {
                     b.Navigation("Cliente");
 

@@ -1,5 +1,6 @@
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Models;
+using APIAlquilerVehiculos.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace APIAlquilerVehiculos.Repositories.Vehiculos;
@@ -20,17 +21,21 @@ public class VehiculoRepository : IVehiculosRepository
     }
     
     /// <inheritdoc cref="GetAllAsync"/>
-    public async Task<List<Vehiculo>> GetAllAsync()
+    public async Task<List<Vehiculo>> GetAllAsync(CancellationToken ct = default)
     {
-        return await _context.Vehiculos.Where(v=> v.Activo == true ).ToListAsync();
+        return await _context.Vehiculos.AsNoTracking().Where(v=> v.Activo == true )
+        .Include(v => v.Album)
+        .ThenInclude(a => a.Imagenes)
+        .ToListAsync(ct);
     }
     
     /// <inheritdoc cref="GetPaginatedVehiculosAsync"/>
-    public async Task<(List<Vehiculo> items, int count, int totalPages, bool HasPreviousPage, bool HasNextPage)> GetPaginatedVehiculosAsync
-    (int pageNumber, int pageSize, CancellationToken ct = default)
+    public async Task<(List<Vehiculo> items, int count, int totalPages, bool HasPreviousPage, bool HasNextPage)>
+        GetPaginatedVehiculosAsync
+        (int pageNumber, int pageSize, CancellationToken ct = default)
     {
         // Obtener todos los registros disponibles
-        var query = _context.Vehiculos.AsNoTracking().Where(v => v.Activo);
+        var query = _context.Vehiculos.AsNoTracking().Where(v => v.Activo).Include(v => v.Album).ThenInclude(a => a.Imagenes);
 
         // Calcular el total de registros
         int count = await query.CountAsync(ct);
@@ -52,57 +57,114 @@ public class VehiculoRepository : IVehiculosRepository
     }
 
     /// <inheritdoc cref="GetByIdAsync"/>
-    public async Task<Vehiculo?> GetByIdAsync(string id)
+    public async Task<Vehiculo?> GetByIdAsync(string id,  CancellationToken ct = default)
     {
-        return await _context.Vehiculos.AsNoTracking().FirstOrDefaultAsync(v => v.Id == id && v.Activo == true);
+        return await _context.Vehiculos.AsNoTracking()
+            .Include(v => v.Album)
+            .ThenInclude(a => a.Imagenes)
+            .FirstOrDefaultAsync(v => v.Id == id && v.Activo == true,ct);
     }
 
-    /// <inheritdoc cref="GetByMatriculaAsync"/>
-    public async Task<Vehiculo?> GetByMatriculaAsync(string matricula)
+    public async Task<List<Vehiculo>> GetByCategoriaAsync(CategoriaEnum categoria, CancellationToken ct = default)
     {
-        return await _context.Vehiculos.AsNoTracking().FirstOrDefaultAsync(v => v.Matricula == matricula && v.Activo == true);
+        return await _context.Vehiculos
+            .AsNoTracking()
+            .Where(v => v.categoria == categoria && v.Activo)
+            .Include(v => v.Album)
+            .ThenInclude(a => a.Imagenes)
+            .ToListAsync(ct);
+}
+
+    /// <inheritdoc cref="GetByMatriculaAsync"/>
+    public async Task<Vehiculo?> GetByMatriculaAsync(string matricula,  CancellationToken ct = default)
+    {
+        return await _context.Vehiculos.AsNoTracking().FirstOrDefaultAsync(v => v.Matricula == matricula && v.Activo == true,ct);
     }
 
     /// <inheritdoc cref="CreateAsync"/>
-    public async Task<Vehiculo> CreateAsync(Vehiculo obj)
+    public async Task<Vehiculo> CreateAsync(Vehiculo obj,  CancellationToken ct = default)
     {
         obj.CreatedAt = DateTime.UtcNow;
         obj.UpdatedAt = DateTime.UtcNow;
         obj.Activo = true;
+        obj.Id = null!;
 
         _context.Vehiculos.Add(obj);
-        await _context.SaveChangesAsync();
-        
+        await _context.SaveChangesAsync(ct);
+        await _context.Entry(obj)
+            .Reference(v => v.Album)
+            .LoadAsync(ct);
         return obj;
     }
-
+    
     /// <inheritdoc cref="UpdateAsync"/>
-    public async Task<Vehiculo?> UpdateAsync(Vehiculo objt)
+    public async Task<Vehiculo?> UpdateAsync(Vehiculo obj,  CancellationToken ct = default)
     {
-        var response = await _context.Vehiculos.FirstOrDefaultAsync(v=> v.Id == objt.Id && v.Activo == true); 
-        if (response == null) return null;
+        var response = await _context.Vehiculos
+            .FirstOrDefaultAsync(v => v.Id == obj.Id && v.Activo,ct);
+
+        if (response == null)
+            return null;
 
         var createdAt = response.CreatedAt;
-        _context.Entry(response).CurrentValues.SetValues(objt);
-        response.CreatedAt = createdAt;
+        
+        obj.CreatedAt = createdAt;
+        obj.UpdatedAt = DateTime.UtcNow;
+        
+        _context.Entry(response).CurrentValues.SetValues(obj);
+        
+        await _context.SaveChangesAsync(ct);
+
+        return response;
+    }
+
+    /// <inheritdoc cref="UpdateEstado"/>
+    public async Task<Vehiculo?> UpdateEstado(string id, EstadoEnum estadoEnum,  CancellationToken ct = default)
+    {
+        var response = await _context.Vehiculos.FirstOrDefaultAsync(v=> v.Id == id && v.Activo == true,ct); 
+        if (response == null) return null;
+
         response.UpdatedAt = DateTime.UtcNow;
-        await _context.SaveChangesAsync();
+        response.Estado = estadoEnum;
+
+        if (estadoEnum == EstadoEnum.Retirado)
+        {
+            response.DeletedAt = DateTime.UtcNow;
+            response.Activo = false;
+        }
+
+        _context.Entry(response).CurrentValues.SetValues(response);
+        await _context.SaveChangesAsync(ct);
 
         return response;
     }
 
     /// <inheritdoc cref="DeleteAsync"/>
-    public async Task<bool> DeleteAsync(string id)
+    public async Task<bool> DeleteAsync(string id ,  CancellationToken ct = default)
     {
-        var objt = await _context.Vehiculos.FirstOrDefaultAsync(v=> v.Id == id && v.Activo == true); 
+        var objt = await _context.Vehiculos.FirstOrDefaultAsync(v=> v.Id == id && v.Activo == true,ct); 
         if (objt == null) return false;
 
+        objt.Matricula = $"{objt.Matricula}(ELIMINADO)";
         objt.UpdatedAt = DateTime.UtcNow;
         objt.DeletedAt = DateTime.UtcNow;
         objt.Activo = false;
+        objt.Estado = EstadoEnum.Retirado;
         
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync(ct);
 
         return true;
+    }
+
+    /// <inheritdoc cref="BloquearVehiculoAsync"/>
+    public async Task BloquearVehiculoAsync(string vehiculoId, CancellationToken ct = default)
+    {
+        await _context.Vehiculos
+            .FromSqlInterpolated(
+                $"SELECT * FROM \"Vehiculos\" WHERE \"Id\" = {vehiculoId} FOR UPDATE")
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .Select(v => v.Id)
+            .FirstOrDefaultAsync(ct);
     }
 }

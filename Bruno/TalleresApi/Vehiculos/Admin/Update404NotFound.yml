@@ -1,0 +1,34 @@
+info:
+  name: Update404NotFound
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/vehiculos/noexiste123"
+  body:
+    type: json
+    data: |-
+      {
+        "matricula": "5687DWD",
+        "marcaId": 4,
+        "modelo": "Passat Variant",
+        "acriss": "FKMD",
+        "categoria": "Furgoneta",
+        "concesionarioId": 1,
+        "color": "Rojo",
+        "combustible": "Electrico",
+        "maletero": 650,
+        "numeroPlazas": 5,
+        "autonomia": 1000,
+        "precioPorDia": 60,
+        "activo": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

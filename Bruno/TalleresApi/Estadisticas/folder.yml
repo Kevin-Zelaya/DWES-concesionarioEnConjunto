@@ -1,0 +1,9 @@
+info:
+  name: Estadisticas
+  type: folder
+  seq: 10
+
+request:
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBhbHF1aWxlci5jb20iLCJqdGkiOiIzMDE4MWFiZi1lNzZiLTQ3MmQtYWQ4OS0zY2YzNWEzN2IxYzIiLCJpYXQiOjE3OTY1NTUyMjUsInJvbGUiOiJBZG1pbmlzdHJhZG9yIiwibmJmIjoxNzk2NTU1MjI1LCJleHAiOjE3OTY1NjI0MjUsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.fWydmP3c851co1A-s_x6v0i9hQN0w6SzIaBsuMfr77k

@@ -1,0 +1,12 @@
+info:
+  name: Trabajadores
+  type: folder
+  seq: 2
+
+request:
+  auth:
+    type: bearer
+    token: "{{tokenOperario}}"
+  variables:
+    - name: tokenOperario
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJvcGVyYXJpb0BhbHF1aWxlci5jb20iLCJqdGkiOiI4OTRkNjVmNy1kZDAxLTQ1MTMtODA2Yy0yNzJhM2I5MDdjMjQiLCJpYXQiOjE3OTY1OTE2NzcsInJvbGUiOiJPcGVyYXJpbyIsInRpcG9fdHJhYmFqbyI6Ik9wZXJhcmlvIiwibmJmIjoxNzk2NTkxNjc3LCJleHAiOjE3OTY1OTg4NzcsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.PMTLPM2VZXaj-dC8aCAfglAOPHvY1cpfj-mb6w6SW8c

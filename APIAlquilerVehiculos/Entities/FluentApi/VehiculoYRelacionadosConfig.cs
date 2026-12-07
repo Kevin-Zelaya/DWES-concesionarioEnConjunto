@@ -1,5 +1,6 @@
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Imagenes;
 using APIAlquilerVehiculos.Validators.ValueGenerators;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,85 +17,52 @@ public static class VehiculoYRelacionadosConfig
         {
             entity.HasKey(v => v.Id);
 
-            // Identificador generado por el servidor
-            entity.Property(v => v.Id).HasValueGenerator<YoutubeIdValueGenerator>().ValueGeneratedOnAdd().HasMaxLength(11);
+            entity.Property(v => v.Id)
+                .HasValueGenerator<YoutubeIdValueGenerator>()
+                .ValueGeneratedOnAdd()
+                .HasMaxLength(11);
 
-            // Matrícula única
+            entity.HasOne(v => v.Marca)
+                .WithMany()
+                .HasForeignKey(v => v.MarcaId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             entity.HasIndex(v => v.Matricula).IsUnique();
 
-            entity.Property(v => v.Matricula).IsRequired().HasMaxLength(7);
-
-            // Código ACRISS
+            entity.Property(v => v.Matricula).IsRequired();
             entity.Property(v => v.Acriss).IsRequired().HasMaxLength(4);
-
-            // Categoría de negocio
             entity.Property(v => v.categoria).IsRequired().HasConversion<string>();
-
-            // Características
             entity.Property(v => v.Color).IsRequired();
 
-            entity.Property(v => v.Combustible).IsRequired();
+            entity.Property(v => v.Combustible)
+                .HasConversion<string>()
+                .HasMaxLength(50)
+                .IsRequired();
+
+            // Relación 1:1 Vehiculo - Album
+            entity.HasOne(v => v.Album)
+                .WithOne()
+                .HasForeignKey<Vehiculo>(v => v.AlbumId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.Property(v => v.AlbumId).IsRequired();
 
             entity.Property(v => v.Maletero).IsRequired();
-
             entity.Property(v => v.NumeroPlazas).IsRequired();
-
             entity.Property(v => v.Autonomia).IsRequired();
 
-            entity.Property(v => v.Imagenes).IsRequired();
-
-            // Propiedades de control
             entity.Property(v => v.CreatedAt).HasDefaultValue(null);
-            
             entity.Property(v => v.UpdatedAt).HasDefaultValue(null);
-
             entity.Property(v => v.DeletedAt).HasDefaultValue(null);
-            
             entity.Property(v => v.Activo).HasDefaultValue(true);
 
-            // Estado del vehículo
-            entity.Property(v => v.Estado).IsRequired().HasConversion<string>().HasDefaultValue(EstadoEnum.Disponible);
+            entity.Property(v => v.Estado)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasDefaultValue(EstadoEnum.Disponible);
 
-            // Fecha de revisión
             entity.Property(v => v.UltimaRevision).IsRequired();
-
-            // Relaciones
-            entity.HasOne<Marca>()
-                .WithMany()
-                .HasForeignKey(v => v.Marca_id).OnDelete(DeleteBehavior.Restrict); // no se elimina en cascada
-
-            entity.HasOne<Modelo>()
-                .WithMany()
-                .HasForeignKey(v => v.Modelo_id)
-                .OnDelete(DeleteBehavior.Restrict);
-        });
-
-        // ==========================================
-        // MODELOS
-        // ==========================================
-        modelBuilder.Entity<Modelo>(entity =>
-        {
-            entity.HasKey(m => m.Id);
-
-            entity.Property(m => m.Id).ValueGeneratedOnAdd();
-
-            entity.Property(m => m.Nombre).IsRequired();
-
-            entity.Property(m => m.Descricion).IsRequired();
-
-            entity.Property(m => m.Acriss).IsRequired().HasMaxLength(4);
-
-            // Índice para búsquedas por nombre
-            entity.HasIndex(m => m.Nombre);
-            
-            // Propiedades de control
-            entity.Property(m => m.CreatedAt).HasDefaultValue(null);
-            
-            entity.Property(m => m.UpdatedAt).HasDefaultValue(null);
-
-            entity.Property(m => m.DeletedAt).HasDefaultValue(null);
-            
-            entity.Property(m => m.Activo).HasDefaultValue(true);
         });
 
         // ==========================================
@@ -125,5 +93,43 @@ public static class VehiculoYRelacionadosConfig
             // Filtro de baja lógica
             entity.HasQueryFilter(m => m.Activo);
         });
+
+            // ==========================================
+            // ALBUM
+            // ==========================================
+            modelBuilder.Entity<Album>(entity =>
+            {
+                entity.HasKey(a => a.Id);
+
+                entity.Property(a => a.Id)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(a => a.Active)
+                    .HasDefaultValue(true);
+
+                // Relación 1:N Album - Imagenes
+                entity.HasMany(a => a.Imagenes)
+                    .WithOne(i => i.Album)
+                    .HasForeignKey(i => i.AlbumId)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // ==========================================
+            // IMAGEN
+            // ==========================================
+            modelBuilder.Entity<Imagen>(entity =>
+            {
+                entity.HasKey(i => i.Id);
+
+                entity.Property(i => i.Id)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(i => i.FileName)
+                    .IsRequired();
+
+                entity.Property(i => i.Active)
+                    .HasDefaultValue(true);
+            });
     }
 }

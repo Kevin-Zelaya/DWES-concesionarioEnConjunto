@@ -1,11 +1,18 @@
 ﻿using System.Reflection;
 using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.Filters;
+using Path = System.IO.Path;
 
 namespace APIAlquilerVehiculos.Infrastructure.Swagger;
 
+/// <summary>
+/// Configuración de Swagger/OpenAPI.
+/// </summary>
 public static class SwaggerConfig
 {
+    /// <summary>
+    ///  Configuracón Swagger/OpenAPI con documentación completa y seguridad JWT.
+    /// </summary>
     public static IServiceCollection AddSwagger(this IServiceCollection services)
     {
         services.AddSwaggerGen(options =>

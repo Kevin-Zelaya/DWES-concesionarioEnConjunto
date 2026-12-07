@@ -1,7 +1,6 @@
 using APIAlquilerVehiculos.Entities.FluenApi;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.ratings.models;
 using Microsoft.EntityFrameworkCore;
 
 namespace APIAlquilerVehiculos.Entities;
@@ -11,8 +10,6 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
     
 	public DbSet<Vehiculo> Vehiculos {get; set;}
 	public DbSet<Modelo> Modelos {get; set;}
-
-	public DbSet<Valoracion> Valoracion {get; set; }
 
 	// Reservas
 	public DbSet<Reserva> Reservas {get; set;}
