@@ -2,4 +2,4 @@
 
 namespace APIAlquilerVehiculos.Extensions.Atributos;
 
-public class ValidateOficeHourAtrivute() : TypeFilterAttribute(typeof(ValidateOficeHoursExtension));
+public class ValidateOfficeHourAttribute() : TypeFilterAttribute(typeof(ValidateOficeHoursExtension));

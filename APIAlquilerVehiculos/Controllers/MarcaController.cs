@@ -23,7 +23,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene todas las marcas activas.
     /// </summary>
     [HttpGet]
-    [ValidateOficeHourAtrivute]
+    [ValidateOfficeHour]
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     public async Task<IActionResult> GetAll(CancellationToken ct = default)
     {
@@ -39,7 +39,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene las marcas de forma paginada.
     /// </summary>
     [HttpGet("paginated")]
-    [ValidateOficeHourAtrivute]
+    [ValidateOfficeHour]
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     public async Task<IActionResult> GetPaginated(
         [FromQuery] int pageNumber = 1,
@@ -58,7 +58,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene una marca por su identificador.
     /// </summary>
     [HttpGet("{id:long}")]
-    [ValidateOficeHourAtrivute]
+    [ValidateOfficeHour]
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     public async Task<IActionResult> GetById(long id, CancellationToken ct = default)
     {
@@ -74,7 +74,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Obtiene una marca por su nombre.
     /// </summary>
     [HttpGet("nombre/{nombre}")]
-    [ValidateOficeHourAtrivute]
+    [ValidateOfficeHour]
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     public async Task<IActionResult> GetByNombre(string nombre, CancellationToken ct = default)
     {
@@ -90,7 +90,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Crea una nueva marca.
     /// </summary>
     [HttpPost]
-    [ValidateOficeHourAtrivute]
+    [ValidateOfficeHour]
     [Authorize(Roles = $"{Roles.Administrador}")]
     public async Task<IActionResult> Create([FromBody] CreateMarcaDto dto, CancellationToken ct = default)
     {
@@ -109,7 +109,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Actualiza los datos de una marca existente.
     /// </summary>
     [HttpPut("{id:long}")]
-    [ValidateOficeHourAtrivute]
+    [ValidateOfficeHour]
     [Authorize(Roles = $"{Roles.Administrador}")]
     public async Task<IActionResult> Update(long id, [FromBody] UpdateMarcaDto dto, CancellationToken ct = default)
     {
@@ -125,7 +125,7 @@ public class MarcaController(IMarcaService service) : ControllerBase
     /// Elimina lógicamente una marca.
     /// </summary>
     [HttpDelete("{id:long}")]
-    [ValidateOficeHourAtrivute]
+    [ValidateOfficeHour]
     [Authorize(Roles = $"{Roles.Administrador}")]
     public async Task<IActionResult> Delete(long id, CancellationToken ct = default)
     {

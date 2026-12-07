@@ -16,7 +16,7 @@ public class ValidateOficeHoursTests
     [Test]
     public void ValidateOficeHourAtrivute_SeConfiguraParaUsarElFiltroCorrespondiente()
     {
-        var attribute = new ValidateOficeHourAtrivute();
+        var attribute = new ValidateOfficeHourAttribute();
 
         Assert.That(attribute.ImplementationType, Is.EqualTo(typeof(ValidateOficeHoursExtension)));
     }
