@@ -6,4 +6,4 @@ info:
 request:
   auth:
     type: bearer
-    token: "{{tokenOperario}}"
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJvcGVyYXJpb0BhbHF1aWxlci5jb20iLCJqdGkiOiJkZDZlZjFiNy03ZDY2LTQ4ODUtOGRhOS1jMTE1MjhmNzJkNmMiLCJpYXQiOjE3OTY2NTQ4MDAsInJvbGUiOiJPcGVyYXJpbyIsInRpcG9fdHJhYmFqbyI6Ik9wZXJhcmlvIiwibmJmIjoxNzk2NjU0ODAwLCJleHAiOjE3OTY2NjIwMDAsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.0yWKM1LNgk9d9MwjyX-DR_J1CPX0S6rV7z9mBjFXJ8M

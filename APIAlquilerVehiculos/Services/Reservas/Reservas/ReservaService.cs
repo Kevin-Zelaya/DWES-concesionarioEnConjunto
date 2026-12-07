@@ -20,6 +20,7 @@ using APIAlquilerVehiculos.Entities.Cassandra;
 using APIAlquilerVehiculos.Services.Cassandra;
 using APIAlquilerVehiculos.Models.Reservas;
 using CSharpFunctionalExtensions;
+using System.Net;
 
 namespace APIAlquilerVehiculos.Services.Reservas;
 
@@ -116,7 +117,7 @@ public class ReservaService(
                 return Result.Failure<ReservaDto, DomainError>(lineasFactorizadas.Error);
             }
             // fecha en la que caduca el pago: dentro de 30 minutos
-            reservaTS.FechaExpiracionPago = DateTime.UtcNow.AddMinutes(30);
+            reservaTS.FechaExpiracionPago = DateTime.UtcNow.AddMinutes(30); // RF - 38 - CADUCIDAD
             // Creamos la reserva 
             reservaTS = await _repository.CreateAsync(reservaTS, ct);
 
@@ -1180,6 +1181,8 @@ public class ReservaService(
             return Result.Failure<ReservaDto, DomainError>(
                 ReservaErrors.NotFound(codigoReferencia));
         }
+        if(reserva.Estado == Estado.EnCurso)
+            return Result.Failure<ReservaDto, DomainError>(new DomainError("La reserva está en curso", HttpStatusCode.Conflict)); // RF - 41
 
         await _unitOfWork.BeginTransactionAsync(ct);
 
@@ -1610,7 +1613,7 @@ public class ReservaService(
             case Estado.Pendiente:
                 campos["Titulo"] = "Reserva Pendiente de Pago";
                 campos["MensajeEstado"] = "Su reserva está pendiente de pago.";
-                campos["Mensaje"] = "Por favor, complete el pago en los próximos 30 minutos para confirmar su reserva.";
+                campos["Mensaje"] = "Por favor, complete el pago en los próximos 30 minutos para confirmar su reserva."; 
                 campos["tipoAviso"] = TipoAvisoEmail.Advertencia.ToString();
                 break;
             case Estado.Confirmada:

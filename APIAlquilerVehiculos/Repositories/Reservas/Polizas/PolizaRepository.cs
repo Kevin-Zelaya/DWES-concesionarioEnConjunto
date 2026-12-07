@@ -65,6 +65,7 @@ public class PolizaRepository(AppDbContext context) : IPolizaRepository
     public async Task<bool> DeleteAsync(long id, CancellationToken ct = default)
     {
         var poliza = await context.Polizas
+            .IgnoreQueryFilters()
             .FirstOrDefaultAsync(p => p.Id == id, ct);
 
         if (poliza is null)
