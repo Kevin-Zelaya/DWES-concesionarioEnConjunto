@@ -34,7 +34,7 @@ public class LineaReservaFactory(
     // POLIZA
     private async Task<Result<LineaReserva, DomainError>> CrearPolizaAsync(
         LineaReservaCreateRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var poliza = await polizaRepository.GetByIdAsync(request.TipoId, ct);
 
@@ -55,7 +55,7 @@ public class LineaReservaFactory(
     // EXTRA
     private async Task<Result<LineaReserva, DomainError>> CrearExtraAsync(
         LineaReservaCreateRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var extra = await extraRepository.GetByIdAsync(request.TipoId, ct);
 
@@ -76,7 +76,7 @@ public class LineaReservaFactory(
     // RECARGO
     private async Task<Result<LineaReserva, DomainError>> CrearRecargoAsync(
         LineaReservaCreateRequestDto request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var recargo = await recargoRepository.GetByIdAsync(request.TipoId, ct);
 

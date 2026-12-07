@@ -44,7 +44,7 @@ public class LineaReservaService(
     /// <param name="dias">Número de días de alquiler para calcular los importes.</param>
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>Lista de líneas que deben añadirse a la reserva.</returns>
-    private async Task<List<LineaReserva>> ProcesarNuevas(List<LineaReserva> lineasNuevas, int dias, CancellationToken ct)
+    private async Task<List<LineaReserva>> ProcesarNuevas(List<LineaReserva> lineasNuevas, int dias, CancellationToken ct = default)
     {
         var existentes = await _repository.GetByReservaIdAsync(lineasNuevas.First().ReservaId, ct);
 

@@ -52,7 +52,8 @@ public class RecargoService(IRecargoRepository recargoRepository) : IRecargoServ
             Nombre = request.Nombre,
             Descripcion = request.Descripcion,
             TipoPrecio = request.TipoPrecio,
-            Importe = request.Importe
+            Importe = request.Importe,
+            Activa = request.Activa
         };
         var actualizado = await recargoRepository.UpdateAsync(id, recargo, ct);
         if (actualizado is null)

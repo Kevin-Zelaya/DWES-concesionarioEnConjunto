@@ -91,7 +91,9 @@ public class VehiculoRepository : IVehiculosRepository
 
         _context.Vehiculos.Add(obj);
         await _context.SaveChangesAsync(ct);
-        
+        await _context.Entry(obj)
+            .Reference(v => v.Album)
+            .LoadAsync(ct);
         return obj;
     }
     

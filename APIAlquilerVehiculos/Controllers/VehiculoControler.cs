@@ -22,7 +22,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     [ProducesResponseType(typeof(List<VehiculoResponseDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(
-        CancellationToken ct,
+        CancellationToken ct = default,
         [FromQuery] int currentPage = 1,
         [FromQuery] int pageSize = 10)
     {
@@ -50,7 +50,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     //[ValidateOfficeHourAttribute]
     [ProducesResponseType(typeof(List<VehiculoCatalogoResponseDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> GetCatalogo(CancellationToken ct, [FromQuery] DateTime recogida, [FromQuery] CategoriaEnum? categoria = null , [FromQuery] DateTime? devolucion = null, [FromQuery] int pageSize = 10, [FromQuery] int currentPage = 1)
+    public async Task<IActionResult> GetCatalogo([FromQuery] DateTime recogida, [FromQuery] CategoriaEnum? categoria = null , [FromQuery] DateTime? devolucion = null, [FromQuery] int pageSize = 10, [FromQuery] int currentPage = 1, CancellationToken ct = default)
     {
         var result = await service.GetCatalogosAsync(recogida, devolucion, categoria, ct, pageSize, currentPage);
         
@@ -74,7 +74,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario},{Roles.Cliente}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetByMatricula(string matricula,[FromQuery] DateTime recogida, CancellationToken ct,[FromQuery] DateTime? devolucion = null)
+    public async Task<IActionResult> GetByMatricula(string matricula,[FromQuery] DateTime recogida, CancellationToken ct = default,[FromQuery] DateTime? devolucion = null)
     {
         var result = await service.GetByMatriculaAsync(matricula, recogida,ct,devolucion);
         
@@ -91,7 +91,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetById(string id, CancellationToken ct)
+    public async Task<IActionResult> GetById(string id, CancellationToken ct = default)
     {
         var result = await service.GetByIdAsync(id, ct);
 
@@ -112,7 +112,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Create(
         [FromBody] VehiculoCreateDto dto,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var result = await service.CreateAsync(dto, ct);
 
@@ -134,7 +134,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> Update(string id, [FromBody] VehiculoUpdateDto dto, CancellationToken ct)
+    public async Task<IActionResult> Update(string id, [FromBody] VehiculoUpdateDto dto, CancellationToken ct = default)
     {
         var result = await service.UpdateAsync(id, dto, ct);
 
@@ -156,7 +156,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
         string id,
         EstadoEnum estado,
         [FromBody] VehiculoUpdateDto dto,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var result = await service.UpdateEstado(id, estado, ct);
 
@@ -174,7 +174,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> Delete(string id, CancellationToken ct)
+    public async Task<IActionResult> Delete(string id, CancellationToken ct = default)
     {
         var result = await service.DeleteAsync(id, ct);
 
@@ -192,7 +192,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> AddImagen([FromRoute]string id, [FromForm] IFormFile imagen, CancellationToken ct)
+    public async Task<IActionResult> AddImagen([FromRoute]string id, [FromForm] IFormFile imagen, CancellationToken ct = default)
     {
         var imagenResult = await storage.SaveFileAsync(imagen, "imagenes");
         
@@ -215,7 +215,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> DeleteImagen([FromRoute]string id, [FromRoute] Guid imagen, CancellationToken ct)
+    public async Task<IActionResult> DeleteImagen([FromRoute]string id, [FromRoute] Guid imagen, CancellationToken ct = default)
     {
         var result = await service.BorrarImagen(id, imagen, ct);
 

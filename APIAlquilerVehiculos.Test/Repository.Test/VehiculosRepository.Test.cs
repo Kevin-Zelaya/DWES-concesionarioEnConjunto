@@ -460,6 +460,7 @@ public class VehiculosRepository_Test
             NumeroPlazas = 5,
             Autonomia = 600,
             AlbumId = 1,
+            Album = new(),
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = activo

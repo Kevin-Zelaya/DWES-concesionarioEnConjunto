@@ -7,4 +7,5 @@ public class RecargoUpdateRequestDto
     public required string Descripcion { get; set; }
     public TipoPrecio TipoPrecio { get; set; }
     public decimal Importe { get; set; }
+    public bool Activa {get; set;}
 }

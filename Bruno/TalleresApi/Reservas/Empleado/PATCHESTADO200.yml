@@ -5,13 +5,13 @@ info:
 
 http:
   method: PATCH
-  url: http://{{host}}:{{port}}/api/reservas/DW86DK/estado
+  url: http://{{host}}:{{port}}/api/reservas/YMSOYN/estado
   body:
     type: json
     data: |-
       {
-        "estado": "EnCurso",
-        "rowVersion": 812
+        "estado": "Confirmada",
+        "rowVersion": 821
       }
   auth: inherit
 

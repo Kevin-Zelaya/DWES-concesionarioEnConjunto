@@ -1,6 +1,7 @@
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Imagenes;
 using APIAlquilerVehiculos.Models.Reservas;
 using APIAlquilerVehiculos.Models.Usuarios;
 using Microsoft.EntityFrameworkCore;
@@ -731,6 +732,20 @@ public class ReservaRepositoryTests
             CreatedAt = DateTime.UtcNow
         };
     }
+    private static Album CrearAlbumValido()
+    {
+        var ahora = DateTime.UtcNow;
+
+        return new Album
+        {
+            Imagenes = new List<Imagen>(),
+            Active = true,
+            CreatedAt = ahora,
+            UpdatedAt = ahora,
+            DeletedAt = null
+        };
+    }
+
     private static Vehiculo CrearVehiculoValido(long marcaId)
     {
         return new Vehiculo
@@ -747,6 +762,7 @@ public class ReservaRepositoryTests
             Maletero = 400,
             NumeroPlazas = 5,
             Autonomia = 600,
+            Album = CrearAlbumValido(),
             AlbumId = 1,
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,

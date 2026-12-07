@@ -1,7 +1,0 @@
-info:
-  name: Recuperar Contraseña
-  type: folder
-  seq: 4
-
-request:
-  auth: inherit

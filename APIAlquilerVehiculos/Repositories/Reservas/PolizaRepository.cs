@@ -39,8 +39,12 @@ public class PolizaRepository(AppDbContext context) : IPolizaRepository
     /// <inheritdoc cref="IPolizaRepository.UpdateAsync(long, Poliza, CancellationToken)"/>
     public async Task<Poliza?> UpdateAsync(long id, Poliza poliza, CancellationToken ct = default)
     {
-        var existente = await context.Polizas
-            .FirstOrDefaultAsync(p => p.Id == id, ct);
+        var query = context.Polizas.AsQueryable();
+
+        if (poliza.Activa)
+            query = query.IgnoreQueryFilters();
+
+        var existente = await query.FirstOrDefaultAsync(e => e.Id == id, ct);
 
         if (existente is null)
             return null;

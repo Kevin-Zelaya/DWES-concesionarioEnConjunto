@@ -256,7 +256,7 @@ public class GraphQLTests
         {
             ReservaId = reserva.Id,
             Importe = 210m,
-            Estado = EstadoPago.Aprobado,
+            Estado = EstadoPago.Completado,
             MarcaTarjeta = MarcaTarjeta.Visa,
             Fecha = new DateTime(2026, 6, 11, 12, 0, 0, DateTimeKind.Utc),
             UltimosCuatroDigitos = "1234",
@@ -269,7 +269,7 @@ public class GraphQLTests
         {
             ReservaId = reserva.Id,
             Importe = 999m,
-            Estado = EstadoPago.Rechazado,
+            Estado = EstadoPago.Fallido,
             MarcaTarjeta = MarcaTarjeta.Mastercard,
             Fecha = new DateTime(2026, 6, 11, 13, 0, 0, DateTimeKind.Utc),
             UltimosCuatroDigitos = "9999",
@@ -322,7 +322,7 @@ public class GraphQLTests
         {
             ReservaId = reserva.Id,
             Importe = 140m,
-            Estado = EstadoPago.Aprobado,
+            Estado = EstadoPago.Completado,
             MarcaTarjeta = MarcaTarjeta.Visa,
             Fecha = new DateTime(2026, 6, 10, 11, 0, 0, DateTimeKind.Utc),
             UltimosCuatroDigitos = "1234",
@@ -347,7 +347,7 @@ public class GraphQLTests
         var json = result.ToJson();
         json.Should().Contain("HIST01");
         json.Should().Contain("Alquiler Coupe 2 días");
-        json.Should().Contain("Aprobado");
+        json.Should().Contain("Completado");
         json.Should().Contain("Visa");
         // Nunca se exponen datos sensibles de tarjeta
         json.Should().NotContain("TarjetaCifrada");
@@ -447,6 +447,7 @@ public class GraphQLTests
             NumeroPlazas = 5,
             Autonomia = 600,
             AlbumId = 1,
+            Album = new(),
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = true,
