@@ -4,6 +4,7 @@ using APIAlquilerVehiculos.Services.Pagos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
+using APIAlquilerVehiculos.Extensions.Atributos;
 
 namespace APIAlquilerVehiculos.Controllers.Pagos;
 
@@ -18,6 +19,7 @@ public class PagoController(
     // =========================================================
 
     [HttpPost("reserva/{id:long}")]
+    [ValidateOficeHourAtrivute]
     [Authorize(Roles = Roles.Cliente)]
     [SwaggerOperation(
         Summary = "Realizar un pago de una reserva",

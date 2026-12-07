@@ -2,6 +2,7 @@ using APIAlquilerVehiculos.Models.Usuarios;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
+using APIAlquilerVehiculos.Extensions.Atributos;
 
 /// <summary>
 /// Controlador encargado de gestionar los extras.
@@ -63,6 +64,7 @@ public class ExtraController(
 
     [HttpPost]
     [Authorize(Roles = Roles.Administrador)]
+    [ValidateOficeHourAtrivute]
     [SwaggerOperation(
         Summary = "Crear un extra",
         Description = "Registra un nuevo extra en el sistema."

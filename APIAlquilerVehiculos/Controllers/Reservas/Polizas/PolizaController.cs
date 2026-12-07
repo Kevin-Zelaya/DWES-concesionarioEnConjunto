@@ -2,6 +2,7 @@ using APIAlquilerVehiculos.Models.Usuarios;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
+using APIAlquilerVehiculos.Extensions.Atributos;
 
 /// <summary>
 /// Controlador encargado de gestionar las pólizas.
@@ -63,6 +64,7 @@ public class PolizaController(
 
     [HttpPost]
     [Authorize(Roles = Roles.Administrador)]
+    [ValidateOficeHourAtrivute]
     [SwaggerOperation(
         Summary = "Crear una póliza",
         Description = "Registra una nueva póliza en el sistema."
@@ -89,6 +91,7 @@ public class PolizaController(
 
     [HttpPut("{id:long}")]
     [Authorize(Roles = Roles.Administrador)]
+    [ValidateOficeHourAtrivute]
     [SwaggerOperation(
         Summary = "Actualizar una póliza",
         Description = "Actualiza los datos de una póliza existente."
@@ -118,6 +121,7 @@ public class PolizaController(
 
     [HttpDelete("{id:long}")]
     [Authorize(Roles = Roles.Administrador)]
+    [ValidateOficeHourAtrivute]
     [SwaggerOperation(
         Summary = "Desactivar una póliza",
         Description = "Realiza una baja lógica de una póliza mediante su identificador."

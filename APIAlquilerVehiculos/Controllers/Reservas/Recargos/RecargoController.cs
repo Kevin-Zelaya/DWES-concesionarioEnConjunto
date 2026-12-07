@@ -2,6 +2,7 @@ using APIAlquilerVehiculos.Models.Usuarios;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
+using APIAlquilerVehiculos.Extensions.Atributos;
 
 /// <summary>
 /// Controlador encargado de gestionar los recargos.
@@ -63,6 +64,7 @@ public class RecargoController(
 
     [HttpPost]
     [Authorize(Roles = Roles.Administrador)]
+    [ValidateOficeHourAtrivute]
     [SwaggerOperation(
         Summary = "Crear un recargo",
         Description = "Registra un nuevo recargo en el sistema."
@@ -89,6 +91,7 @@ public class RecargoController(
 
     [HttpPut("{id:long}")]
     [Authorize(Roles = Roles.Administrador)]
+    [ValidateOficeHourAtrivute]
     [SwaggerOperation(
         Summary = "Actualizar un recargo",
         Description = "Actualiza los datos de un recargo existente."
@@ -118,6 +121,7 @@ public class RecargoController(
 
     [HttpDelete("{id:long}")]
     [Authorize(Roles = Roles.Administrador)]
+    [ValidateOficeHourAtrivute]
     [SwaggerOperation(
         Summary = "Desactivar un recargo",
         Description = "Realiza una baja lógica de un recargo mediante su identificador."
