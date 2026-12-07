@@ -1,5 +1,6 @@
 ﻿using APIAlquilerVehiculos.Models.Enums;
 using System.ComponentModel.DataAnnotations;
+using APIAlquilerVehiculos.Models.Imagenes;
 
 namespace APIAlquilerVehiculos.Dtos.Vehiculo;
 
@@ -40,6 +41,10 @@ public class VehiculoCreateDto
 
     [Range(0, double.MaxValue)]
     public double Autonomia { get; set; }
+    
+    public long AlbumId { get; set; }
+    
+    public Album Album { get; set; } = null!;
 
     [Required]
     public EstadoEnum Estado { get; set; }
