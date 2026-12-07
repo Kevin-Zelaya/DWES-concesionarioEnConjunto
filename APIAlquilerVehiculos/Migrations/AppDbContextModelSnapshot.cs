@@ -566,6 +566,52 @@ namespace APIAlquilerVehiculos.Migrations
                     b.ToTable("Vehiculos");
                 });
 
+            modelBuilder.Entity("APIAlquilerVehiculos.ratings.models.Valoracion", b =>
+                {
+                    b.Property<string>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean");
+
+                    b.Property<long>("ClienteId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("Createdfecha")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Puntuacion")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("ReservaId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdateFecha")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("VehiculoId")
+                        .HasColumnType("character varying(11)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("ReservaId")
+                        .IsUnique();
+
+                    b.HasIndex("VehiculoId");
+
+                    b.ToTable("Valoraciones");
+                });
+
             modelBuilder.Entity("Extra", b =>
                 {
                     b.Property<long>("Id")
@@ -1073,6 +1119,29 @@ namespace APIAlquilerVehiculos.Migrations
                     b.Navigation("Album");
 
                     b.Navigation("Marca");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.ratings.models.Valoracion", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Cliente", "Cliente")
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("APIAlquilerVehiculos.Models.Reservas.Reserva", null)
+                        .WithOne()
+                        .HasForeignKey("APIAlquilerVehiculos.ratings.models.Valoracion", "ReservaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("APIAlquilerVehiculos.Models.Vehiculo", "Vehiculo")
+                        .WithMany()
+                        .HasForeignKey("VehiculoId");
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Vehiculo");
                 });
 
             modelBuilder.Entity("LineaReserva", b =>

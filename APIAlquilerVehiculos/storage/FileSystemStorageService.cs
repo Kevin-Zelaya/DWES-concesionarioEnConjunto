@@ -118,11 +118,22 @@ public class FileSystemStorageService : IStorageService
 
         try
         {
-            var fullPath = GetFullPath(filename);
+            var cleanPath = filename.TrimStart('/', '\\');
+
+            if(cleanPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase) ||
+                cleanPath.StartsWith("uploads\\", StringComparison.OrdinalIgnoreCase))
+            {
+                cleanPath = cleanPath.Substring("uploads/".Length);
+            }
+            var fullPath = GetFullPath(cleanPath);
             if (File.Exists(fullPath))
             {
                 File.Delete(fullPath);
                 _logger.LogInformation("Archivo eliminado: {Filename}", filename);
+            }
+            else
+            {
+                _logger.LogInformation("Archivo no se pudo eliminar: {Filename}", filename);
             }
             return Task.FromResult(Result.Success<bool, DomainError>(true));
         }

@@ -796,3 +796,64 @@ Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operati
 2026-12-07 17:04:24.308 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
 2026-12-07 17:04:24.381 [INF] Estadísticas de reservas calculadas para 01/12/2026.
 2026-12-07 17:04:24.382 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-07 18:29:04.641 [INF] Iniciando aplicación...
+2026-12-07 18:29:04.699 [INF] Configurando servicios...
+2026-12-07 18:29:04.700 [INF] Configurando servicios...
+2026-12-07 18:29:04.723 [INF] Configurando servicios en segundo plano...
+2026-12-07 18:29:04.724 [INF] Configurando el almacenamiento de archivos...
+2026-12-07 18:29:04.725 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-07 18:29:04.728 [INF] Configurando la conexión a Redis...
+2026-12-07 18:29:04.854 [INF] Conexión a Redis configurada correctamente.
+2026-12-07 18:29:04.856 [INF] Configurando la conexión a Cassandra...
+2026-12-07 18:29:05.221 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-07 18:29:05.942 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:29:05.946 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:29:05.946 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:29:05.947 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:29:05.948 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:43:08.506 [INF] Iniciando aplicación...
+2026-12-07 18:43:08.609 [INF] Configurando servicios...
+2026-12-07 18:43:08.611 [INF] Configurando servicios...
+2026-12-07 18:43:08.639 [INF] Configurando servicios en segundo plano...
+2026-12-07 18:43:08.640 [INF] Configurando el almacenamiento de archivos...
+2026-12-07 18:43:08.640 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-07 18:43:08.650 [INF] Configurando la conexión a Redis...
+2026-12-07 18:43:08.773 [INF] Conexión a Redis configurada correctamente.
+2026-12-07 18:43:08.782 [INF] Configurando la conexión a Cassandra...
+2026-12-07 18:43:09.220 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-07 18:43:13.417 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:43:13.420 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:43:13.421 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:43:13.422 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:43:13.422 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-07 18:43:14.273 [ERR] Failed executing DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-07 18:43:15.399 [INF] Rol creado en Identity: Cliente
+2026-12-07 18:43:15.409 [INF] Rol creado en Identity: Operario
+2026-12-07 18:43:15.414 [INF] Rol creado en Identity: Mecanico
+2026-12-07 18:43:15.422 [INF] Rol creado en Identity: Responsable
+2026-12-07 18:43:15.428 [INF] Rol creado en Identity: Administrador
+2026-12-07 18:43:15.638 [INF] Usuario seed creado: admin@alquiler.com con roles [Administrador]
+2026-12-07 18:43:15.705 [INF] Usuario seed creado: responsable@alquiler.com con roles [Operario, Responsable]
+2026-12-07 18:43:15.839 [INF] Usuario seed creado: operario@alquiler.com con roles [Operario]
+2026-12-07 18:43:15.920 [INF] Usuario seed creado: mecanico@alquiler.com con roles [Mecanico]
+2026-12-07 18:43:16.012 [INF] Usuario seed creado: cliente@alquiler.com con roles [Cliente]
+2026-12-07 18:43:16.137 [INF] Se han creado 17 marcas seed.
+2026-12-07 18:43:16.157 [INF] Se han creado 4 pólizas seed.
+2026-12-07 18:43:16.261 [INF] Se han creado 9 vehículos seed.
+2026-12-07 18:43:16.386 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-07 18:43:16.418 [INF] Se han creado 4 extras seed.
+2026-12-07 18:43:16.440 [INF] Se han creado 2 recargos seed.
+2026-12-07 18:43:16.607 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-07 18:43:16.608 [INF] Worker de envío de correos iniciado.
+2026-12-07 18:43:16.612 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-07 18:43:16.655 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-07 18:43:16.983 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-07 18:43:16.984 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-07 18:44:16.610 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-07 18:44:16.850 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-07 18:44:16.988 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-07 18:44:17.137 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-07 18:44:17.138 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
