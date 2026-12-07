@@ -1,0 +1,27 @@
+erDiagram
+    VEHICULOS {
+        varchar Id PK "11 chars YoutubeId"
+        text Matricula UK
+        bigint AlbumId FK "UK"
+        boolean Activo
+    }
+
+    ALBUMS {
+        bigint Id PK
+        boolean Active
+        timestamptz CreatedAt
+        timestamptz UpdatedAt
+    }
+
+    IMAGENES {
+        uuid Id PK
+        text FileName "Ruta relativa en uploads/imagenes"
+        bigint AlbumId FK
+        boolean Active
+        timestamptz CreatedAt
+        timestamptz UpdatedAt
+        timestamptz DeletedAt
+    }
+
+    VEHICULOS ||--|| ALBUMS : "tiene asociado (AlbumId)"
+    ALBUMS ||--o{ IMAGENES : "almacena nueva imagen (AlbumId)"

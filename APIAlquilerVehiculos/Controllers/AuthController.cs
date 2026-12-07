@@ -13,7 +13,7 @@ namespace APIAlquilerVehiculos.Controlleres;
 [ApiController]
 [Route("api/auth")]
 [SwaggerTag("Gestion de usuarios y Tokens")]
-public class AuthController (IAuthService authService, ILogger<AuthController> logger) : ControllerBase
+public class AuthController (IAuthService authService) : ControllerBase
 {
     // UserManager<User> ==> gestiona CRUD de usuarios (crear, buscar, actualizar, eliminar, gestionar roles)
     // SignInManager<User> ==> gestiona las operaciones de login (verificar contraseña, bloqueo, login externo)
@@ -32,9 +32,10 @@ public class AuthController (IAuthService authService, ILogger<AuthController> l
     //[SwaggerRequestExample(typeof(SignupDto), typeof(SignupRequestExample))]
     [SwaggerResponse(201, "Datos del usuario", typeof(UsuarioResponseDto))]
     [SwaggerResponse(400, "Parametros invalidos", typeof(ProblemDetails))]
-    public async Task<IActionResult> Signup([FromBody, SwaggerRequestBody("Datos de registro del cliente", Required = true)] SignupDto request)
+    public async Task<IActionResult> Signup([FromBody, SwaggerRequestBody("Datos de registro del cliente", Required = true)] SignupDto request
+        , CancellationToken cancellationToken)
     {
-        var result = await authService.SignupAsync(request);
+        var result = await authService.SignupAsync(request, cancellationToken);
 
         return result.IsSuccess
             ? CreatedAtAction(nameof(GetCurrentUser), new { }, result.Value)
@@ -54,14 +55,37 @@ public class AuthController (IAuthService authService, ILogger<AuthController> l
     //[SwaggerRequestExample(typeof(LoginDto), typeof(LoginRequestExample))]
     [SwaggerResponse(200, "Token y su fecha de expiración y datos del usuario", typeof(AuthResponseDto))]
     [SwaggerResponse(401, "Credenciales invalidas", typeof(ProblemDetails))]
-    public async Task<ActionResult<AuthResponseDto>> Login([FromBody, SwaggerRequestBody("Email y contraseña de usuario", Required = true)] LoginDto request)
+    public async Task<ActionResult<AuthResponseDto>> Login([FromBody, SwaggerRequestBody("Email y contraseña de usuario", Required = true)] LoginDto request, CancellationToken cancellationToken)
     
     {
-        var result = await authService.LoginAsync(request);
+        var result = await authService.LoginAsync(request, cancellationToken);
 
         return result.IsSuccess
             ? Ok(result.Value)
             : Unauthorized(result.Error);
+    }
+    
+    /// <summary>
+    /// Inicia sesion verificando las credenciales y genera un Token JWT para autenticar futuras peticiones.
+    /// </summary>
+    [HttpPost("login/contrasena")]
+    [SwaggerOperation(
+        Summary = "Recupera la contraseña perdida sustituyendola por otra nueva",
+        Description = "Devuelve un mensaje y se envia un email con la nueva contraseña",
+        OperationId = "Contraseña",
+        Tags = new[] { "Usuarios" }
+    )]
+    //[SwaggerRequestExample(typeof(LoginDto), typeof(LoginRequestExample))]
+    [SwaggerResponse(200, "Mensaje de envio de correo con la contraseña", typeof(string))]
+    [SwaggerResponse(400, "Email invalido")]
+    [SwaggerResponse(404, "Email no registrado")]
+    public async Task<ActionResult<string>> Contrasena([FromBody, SwaggerRequestBody("Email del usuario", Required = true)] RecuperarContrasenaDto request, CancellationToken cancellationToken)
+    {
+        var result = await authService.RecuperarContrasena(request, cancellationToken);
+        
+        return result.IsSuccess
+                ? Ok(result.Value)
+                : StatusCode((int)result.Error.StatusCode, result.Error);
     }
 
     /// <summary>
@@ -73,17 +97,41 @@ public class AuthController (IAuthService authService, ILogger<AuthController> l
         Summary = "Perfil de datos del usuario",
         Description = "Devuelve el usuario autenticado actual",
         OperationId = "GetCurrent",
-        Tags = new[] { "User" }
+        Tags = new[] { "Usuarios" }
     )]
     [SwaggerResponse(200, "Datos del usuario y fecha de creación y de inicio de sesión", typeof(UsuarioResponseDto))]
     [SwaggerResponse(404, "Usuario no encontrado")]
     [SwaggerResponse(401, "Usuario no autorizado")]
-    public async Task<ActionResult<UsuarioResponseDto>> GetCurrentUser()
+    public async Task<ActionResult<UsuarioResponseDto>> GetCurrentUser(CancellationToken cancellationToken)
     {
-        var result = await authService.GetCurrentUserAsync(User);
+        var result = await authService.GetCurrentUserAsync(User, cancellationToken);
 
         return result.IsSuccess
             ? Ok(result.Value)
             : NotFound(result.Error);
+    } 
+    
+    /// <summary>
+    /// Devuelve el usuario autenticado actual.
+    /// </summary>
+    [Authorize] 
+    [HttpPost("me/cambio-contrasena")]
+    [SwaggerOperation(
+        Summary = "Cambio de contraseña",
+        Description = "Devuelve un NoContent indicando que si se cambio la contraseña",
+        OperationId = "UpdatePasswordAsync",
+        Tags = new[] { "Usuarios" }
+    )]
+    [SwaggerResponse(204, "Contraseña actualizada correctamente")]
+    [SwaggerResponse(404, "Usuario no encontrado")]
+    [SwaggerResponse(401, "Usuario no autorizado")]
+    public async Task<IActionResult> UpdatePassword([FromBody, SwaggerRequestBody("Contraseña actualizada del usuario", Required = true)] UsuarioContrasenaDto request, CancellationToken cancellationToken)
+    {
+        var result = await authService.UpdatePasswordAsync(User, request, cancellationToken);
+
+        if (result.IsFailure)
+            return StatusCode((int)result.Error.StatusCode, result.Error);
+
+        return NoContent();
     } 
 }

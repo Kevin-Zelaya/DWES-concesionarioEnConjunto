@@ -1,0 +1,41 @@
+erDiagram
+    VEHICULOS {
+        varchar Id PK "11 chars YoutubeId"
+        text Matricula UK "Única"
+        bigint MarcaId FK
+        text Modelo
+        varchar Acriss "4 chars"
+        text categoria
+        bigint Concesionario_id
+        numeric precioPorDia
+        text Color
+        varchar Combustible
+        double Maletero
+        integer NumeroPlazas
+        double Autonomia
+        bigint AlbumId FK "UK"
+        text Estado
+        timestamptz UltimaRevision
+        boolean Activo
+        timestamptz CreatedAt
+        timestamptz UpdatedAt
+    }
+
+    MARCAS {
+        bigint Id PK
+        text Nombre
+        text Pais
+        text Wb
+        boolean Activo
+    }
+
+    ALBUMS {
+        bigint Id PK
+        boolean Active
+        timestamptz CreatedAt
+        timestamptz UpdatedAt
+        timestamptz DeletedAt
+    }
+
+    MARCAS ||--o{ VEHICULOS : "clasifica (MarcaId)"
+    VEHICULOS ||--|| ALBUMS : "crea y asocia (AlbumId)"

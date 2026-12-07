@@ -1,0 +1,61 @@
+sequenceDiagram
+    autonumber
+    actor Cliente as Cliente / Usuario (Anónimo)
+    participant MW as GlobalExceptionHandler
+    participant Ctrl as VehiculosController
+    participant Svc as VehiculoService
+    participant Ext as FechasExtensions
+    participant VRepo as VehiculoRepository
+    participant RRepo as ReservaRepository
+    participant DB as PostgreSQL (AppDbContext)
+    participant Mapper as VehiculoMapper
+
+    Cliente->>MW: GET /api/vehiculos/catalogo?recogida&categoria&devolucion&pageSize&currentPage
+    MW->>Ctrl: GetCatalogo(ct, recogida, categoria, devolucion, pageSize=10, currentPage=1)
+    Note over Ctrl: Sin atributo Authorize (acceso público)
+    Ctrl->>Svc: GetCatalogosAsync(recogida, devolucion, categoria, ct, pageSize, currentPage)
+    alt pageSize <= 0 o currentPage <= 0
+        Svc-->>Ctrl: Result.Failure(ConflictError 409)
+        Ctrl-->>Cliente: 409 Conflict
+    else Parámetros de paginación válidos
+        Svc->>Ext: FechaMayorQueHoy(recogida)
+        alt Fecha recogida < DateTime.Now
+            Svc-->>Ctrl: Result.Failure(ConflictError 409)
+            Ctrl-->>Cliente: 409 Conflict
+        else Fecha recogida >= hoy
+            Svc->>Ext: FechaMayorOIgualQueRecogida(recogida, devolucion)
+            alt devolucion < recogida
+                Svc-->>Ctrl: Result.Failure(ConflictError 409)
+                Ctrl-->>Cliente: 409 Conflict
+            else Orden de fechas válido
+                Svc->>Ext: DiferenciaEntreFechas(recogida, devolucion)
+                alt Días de alquiler > 30
+                    Svc-->>Ctrl: Result.Failure(ConflictError 409)
+                    Ctrl-->>Cliente: 409 Conflict
+                else Duración válida (<= 30 días)
+                    Svc->>VRepo: GetAllAsync(ct)
+                    VRepo->>DB: SELECT Vehiculos JOIN Albums JOIN Imagenes WHERE Activo = true
+                    DB-->>VRepo: List<Vehiculo>
+                    VRepo-->>Svc: Lista de vehículos activos
+                    loop Por cada Vehiculo con Estado == Disponible y categoría coincidente
+                        Svc->>RRepo: ExistsReservaSolapadaAsync(v.Id, inicio, final ?? inicio+30d, null, ct)
+                        RRepo->>DB: SELECT EXISTS Reservas solapadas (Pendiente/Confirmada/EnCurso)
+                        DB-->>RRepo: bool solapada
+                        RRepo-->>Svc: bool
+                        opt No tiene reserva solapada
+                            Svc->>Mapper: ToCatalogoResponseDto(precioPorDia * diasDeAlquiler, 0)
+                            Mapper-->>Svc: VehiculoCatalogoResponseDto
+                        end
+                    end
+                    Svc->>Svc: Paginar con Skip((currentPage-1)*pageSize).Take(pageSize)
+                    Svc-->>Ctrl: Result.Success(List<VehiculoCatalogoResponseDto>)
+                    alt Lista resultante vacía
+                        Ctrl->>Ctrl: result.Value.Min() lanza InvalidOperationException
+                        MW-->>Cliente: 500 Internal Server Error
+                    else Lista con vehículos disponibles
+                        Ctrl-->>Cliente: 200 OK {CurrentPage, PageSize, TotalVehiculosDisponibles, TarifaMasBaja, TarifaEstimada, Value}
+                    end
+                end
+            end
+        end
+    end

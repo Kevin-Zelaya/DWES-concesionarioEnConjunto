@@ -3,3 +3,15 @@ variables:
   - name: baseUrl
     value: http://localhost:5017
     description: ""
+  - name: tokenAdmin
+    value: ""
+    description: "Token de admin@alquiler.com (copiar de la respuesta de Auth/Login)"
+  - name: tokenOperario
+    value: ""
+    description: "Token de operario@alquiler.com"
+  - name: tokenCliente
+    value: ""
+    description: "Token de cliente@alquiler.com"
+  - name: vehiculoId
+    value: ""
+    description: "Id de un vehiculo existente (sacarlo del Create o del GetAll)"

@@ -1,6 +1,7 @@
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Imagenes;
 using APIAlquilerVehiculos.Validators.ValueGenerators;
 using Microsoft.EntityFrameworkCore;
 
@@ -191,6 +192,142 @@ public static class CatalogoSeeder
     }
 
     /// <summary>
+    /// Crea álbumes para los vehículos de ejemplo y registra sus imágenes, si están disponibles.
+    /// Los archivos se leen desde Seed/ImagenesVehiculos/{matricula}.
+    /// </summary>
+    public static async Task SeedImagenesVehiculosAsync(
+        IServiceProvider services,
+        ILogger logger)
+    {
+        var db = services.GetRequiredService<AppDbContext>();
+        var environment = services.GetRequiredService<IWebHostEnvironment>();
+        var configuration = services.GetRequiredService<IConfiguration>();
+        var matriculasSeed = new[]
+        {
+            "1234BCD", "2345BCD", "3456BCD", "4567BCD", "5678BCD",
+            "6789BCD", "7890BCD", "8901BCD", "9012BCD"
+        };
+
+        var vehiculos = await db.Vehiculos
+            .Where(v => matriculasSeed.Contains(v.Matricula))
+            .ToListAsync();
+
+        if (vehiculos.Count == 0)
+        {
+            logger.LogInformation("No se encontraron vehículos seed para asociar imágenes.");
+            return;
+        }
+
+        var albumIds = vehiculos
+            .Where(v => v.AlbumId != 0)
+            .Select(v => v.AlbumId)
+            .Distinct()
+            .ToArray();
+        var albums = await db.Albums
+            .Include(a => a.Imagenes)
+            .Where(a => albumIds.Contains(a.Id))
+            .ToDictionaryAsync(a => a.Id);
+        var nuevosAlbums = new List<(Vehiculo Vehiculo, Album Album)>();
+
+        foreach (var vehiculo in vehiculos)
+        {
+            if (vehiculo.AlbumId != 0 && albums.ContainsKey(vehiculo.AlbumId))
+                continue;
+
+            var nuevoAlbum = new Album
+            {
+                Active = true,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+            db.Albums.Add(nuevoAlbum);
+            nuevosAlbums.Add((vehiculo, nuevoAlbum));
+        }
+
+        if (nuevosAlbums.Count > 0)
+        {
+            await db.SaveChangesAsync();
+
+            foreach (var (vehiculo, album) in nuevosAlbums)
+            {
+                vehiculo.AlbumId = album.Id;
+                albums.Add(album.Id, album);
+            }
+
+            await db.SaveChangesAsync();
+        }
+
+        var sourceRoot = System.IO.Path.Combine(
+            environment.ContentRootPath,
+            "Seed",
+            "ImagenesVehiculos");
+        if (!Directory.Exists(sourceRoot))
+        {
+            logger.LogInformation(
+                "No existe la carpeta de imágenes seed {Carpeta}; se han preparado los álbumes de vehículos.",
+                sourceRoot);
+            return;
+        }
+
+        var webRoot = environment.WebRootPath ?? environment.ContentRootPath;
+        var uploadPath = configuration["Storage:UploadPath"] ?? "uploads";
+        var destinationRoot = System.IO.Path.Combine(webRoot, uploadPath, "imagenes");
+        var uploadPathUrl = uploadPath.Replace('\\', '/').Trim('/');
+        var extensionesPermitidas = new HashSet<string>(
+            [".jpg", ".jpeg", ".png", ".gif"],
+            StringComparer.OrdinalIgnoreCase);
+        var imagenesNuevas = 0;
+
+        foreach (var vehiculo in vehiculos)
+        {
+            var carpetaVehiculo = System.IO.Path.Combine(sourceRoot, vehiculo.Matricula);
+            if (!Directory.Exists(carpetaVehiculo))
+                continue;
+
+            var album = albums[vehiculo.AlbumId];
+            foreach (var archivoOrigen in Directory.GetFiles(carpetaVehiculo).Order())
+            {
+                var extension = System.IO.Path.GetExtension(archivoOrigen);
+                if (!extensionesPermitidas.Contains(extension))
+                {
+                    logger.LogWarning(
+                        "Se omite el archivo seed {Archivo}: extensión no permitida.",
+                        archivoOrigen);
+                    continue;
+                }
+
+                var nombreArchivo = $"{vehiculo.Matricula}_{System.IO.Path.GetFileName(archivoOrigen)}";
+                var rutaRelativa = $"/{uploadPathUrl}/imagenes/{nombreArchivo}";
+                var rutaDestino = System.IO.Path.Combine(destinationRoot, nombreArchivo);
+
+                Directory.CreateDirectory(destinationRoot);
+                File.Copy(archivoOrigen, rutaDestino, overwrite: true);
+
+                if (album.Imagenes.Any(i =>
+                        string.Equals(i.FileName, rutaRelativa, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+
+                var ahora = DateTime.UtcNow;
+                album.Imagenes.Add(new Imagen
+                {
+                    FileName = rutaRelativa,
+                    Active = true,
+                    CreatedAt = ahora,
+                    UpdatedAt = ahora
+                });
+                imagenesNuevas++;
+            }
+        }
+
+        if (imagenesNuevas > 0)
+            await db.SaveChangesAsync();
+
+        logger.LogInformation(
+            "Seed de imágenes de vehículos completado: {Cantidad} imágenes nuevas registradas.",
+            imagenesNuevas);
+    }
+
+    /// <summary>
     /// Comprueba qué vehículos existen e inserta los que faltan.
     /// </summary>
     private static async Task EnsureVehiculosExistAsync(
@@ -198,9 +335,11 @@ public static class CatalogoSeeder
         ILogger logger,
         long concesionarioId)
     {
+        // Obtener las marcas existentes
         var marcas = await db.Marcas
             .ToDictionaryAsync(m => m.Nombre, m => m.Id);
 
+        // Obtener las matrículas existentes
         var matriculasExistentes = await db.Vehiculos
             .Select(v => v.Matricula)
             .ToListAsync();
@@ -210,6 +349,7 @@ public static class CatalogoSeeder
 
         var ahora = DateTime.UtcNow;
 
+        // Crear los vehículos de ejemplo junto con sus álbumes
         var vehiculosSeed = new List<(string Marca, Vehiculo Vehiculo)>
         {
             (
@@ -226,7 +366,7 @@ public static class CatalogoSeeder
                     Maletero = 470,
                     NumeroPlazas = 5,
                     Autonomia = 800,
-                    Imagenes = 0,
+                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-2),
                     Activo = true
@@ -246,7 +386,7 @@ public static class CatalogoSeeder
                     Maletero = 384,
                     NumeroPlazas = 5,
                     Autonomia = 900,
-                    Imagenes = 0,
+                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-3),
                     Activo = true
@@ -266,7 +406,7 @@ public static class CatalogoSeeder
                     Maletero = 466,
                     NumeroPlazas = 5,
                     Autonomia = 500,
-                    Imagenes = 0,
+                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-1),
                     Activo = true
@@ -286,7 +426,7 @@ public static class CatalogoSeeder
                     Maletero = 533,
                     NumeroPlazas = 5,
                     Autonomia = 750,
-                    Imagenes = 0,
+                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-2),
                     Activo = true
@@ -306,7 +446,7 @@ public static class CatalogoSeeder
                     Maletero = 650,
                     NumeroPlazas = 5,
                     Autonomia = 1000,
-                    Imagenes = 0,
+                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-4),
                     Activo = true
@@ -326,7 +466,7 @@ public static class CatalogoSeeder
                     Maletero = 440,
                     NumeroPlazas = 4,
                     Autonomia = 700,
-                    Imagenes = 0,
+                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-2),
                     Activo = true
@@ -346,7 +486,7 @@ public static class CatalogoSeeder
                     Maletero = 215,
                     NumeroPlazas = 4,
                     Autonomia = 650,
-                    Imagenes = 0,
+                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-3),
                     Activo = true
@@ -366,7 +506,7 @@ public static class CatalogoSeeder
                     Maletero = 718,
                     NumeroPlazas = 7,
                     Autonomia = 950,
-                    Imagenes = 0,
+                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-1),
                     Activo = true
@@ -386,7 +526,7 @@ public static class CatalogoSeeder
                     Maletero = 3000,
                     NumeroPlazas = 3,
                     Autonomia = 850,
-                    Imagenes = 0,
+                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-2),
                     Activo = true
@@ -396,6 +536,7 @@ public static class CatalogoSeeder
 
         var vehiculosNuevos = new List<Vehiculo>();
 
+        // Comprobar qué vehículos faltan
         foreach (var (nombreMarca, vehiculo) in vehiculosSeed)
         {
             if (matriculas.Contains(vehiculo.Matricula))
@@ -411,8 +552,7 @@ public static class CatalogoSeeder
                 continue;
             }
 
-            vehiculo.MarcaId = marcaId; // ESTA ES LA LÍNEA QUE FALTABA
-
+            vehiculo.MarcaId = marcaId;
             vehiculo.Concesionario_id = concesionarioId;
             vehiculo.CreatedAt = ahora;
 
@@ -424,16 +564,8 @@ public static class CatalogoSeeder
             logger.LogInformation("Todos los vehículos seed ya existen.");
             return;
         }
-        // foreach (var vehiculo in vehiculosNuevos)
-        // {   
-        //     vehiculo.Id = YoutubeIdValueGenerator.GenerateId();
 
-        //     logger.LogInformation(
-        //         "Vehículo {Modelo}: ID generado {Id}",
-        //         vehiculo.Modelo,
-        //         vehiculo.Id);
-        // }
-
+        // Guardar vehículos y álbumes relacionados
         await db.Vehiculos.AddRangeAsync(vehiculosNuevos);
         await db.SaveChangesAsync();
 
@@ -441,6 +573,7 @@ public static class CatalogoSeeder
             "Se han creado {Cantidad} vehículos seed.",
             vehiculosNuevos.Count);
     }
+
 
     /// <summary>
     /// Inserta las pólizas por defecto si todavía no existen.
@@ -518,6 +651,17 @@ public static class CatalogoSeeder
         logger.LogInformation(
             "Se han creado {Cantidad} pólizas seed.",
             polizasNuevas.Count);
+    }
+
+    private static Album CrearAlbumSeed(DateTime ahora)
+    {
+        return new Album
+        {
+            Active = true,
+            CreatedAt = ahora,
+            UpdatedAt = ahora,
+            Imagenes = new List<Imagen>()
+        };
     }
 
     /// <summary>

@@ -1,0 +1,55 @@
+erDiagram
+    VEHICULOS {
+        varchar Id PK "11 chars YoutubeId"
+        text Matricula UK
+        bigint MarcaId FK
+        text Modelo
+        varchar Acriss
+        text categoria "CategoriaEnum"
+        bigint Concesionario_id
+        numeric precioPorDia
+        text Color
+        varchar Combustible
+        double Maletero
+        integer NumeroPlazas
+        double Autonomia
+        bigint AlbumId FK
+        text Estado "Disponible requerido"
+        timestamptz UltimaRevision
+        boolean Activo
+    }
+
+    ALBUMS {
+        bigint Id PK
+        boolean Active
+        timestamptz CreatedAt
+        timestamptz UpdatedAt
+        timestamptz DeletedAt
+    }
+
+    IMAGENES {
+        uuid Id PK
+        text FileName
+        bigint AlbumId FK
+        boolean Active
+        timestamptz CreatedAt
+        timestamptz UpdatedAt
+        timestamptz DeletedAt
+    }
+
+    RESERVAS {
+        bigint Id PK
+        varchar CodigoRefencia UK
+        bigint ClienteId FK
+        bigint TrabajadorId FK
+        text Categoria
+        varchar VehiculoId FK
+        timestamptz FechaRecogida
+        timestamptz FechaDevolucion
+        text Estado "Pendiente/Confirmada/EnCurso"
+        numeric PrecioTotal
+    }
+
+    VEHICULOS ||--|| ALBUMS : "tiene asociado (AlbumId)"
+    ALBUMS ||--o{ IMAGENES : "contiene (AlbumId)"
+    VEHICULOS ||--o{ RESERVAS : "comprueba solapamiento (VehiculoId)"

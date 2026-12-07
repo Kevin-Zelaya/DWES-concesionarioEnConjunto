@@ -1,6 +1,7 @@
 using APIAlquilerVehiculos.Entities.FluenApi;
 using APIAlquilerVehiculos.Entities.FluentApi;
 using APIAlquilerVehiculos.Models;
+using APIAlquilerVehiculos.Models.Imagenes;
 using APIAlquilerVehiculos.Models.Reservas;
 using APIAlquilerVehiculos.Models.Usuarios;
 using Microsoft.AspNetCore.Identity;
@@ -12,9 +13,12 @@ namespace APIAlquilerVehiculos.Entities;
 public class AppDbContext(DbContextOptions<AppDbContext> options)
 	: IdentityDbContext<Usuario, IdentityRole<long>, long>(options)
 {
-    
+    // Vehículos
 	public DbSet<Vehiculo> Vehiculos {get; set;}
 	public DbSet<Marca> Marcas { get; set; }
+	public DbSet<Album> Albums { get; set; }
+	
+	public DbSet<Imagen> Imagenes { get; set; }
 
 	// Reservas
 	public DbSet<Reserva> Reservas {get; set;}
@@ -45,6 +49,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 		
 		// Taller
 		ParteConfig.EntityConfigure(modelBuilder);
+		
 
 		//TABLAS DE IDENTITY POR DEFECTO
 		modelBuilder.Entity<IdentityUserClaim<long>>().ToTable("user_claims");

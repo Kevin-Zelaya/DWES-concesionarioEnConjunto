@@ -37,9 +37,6 @@ public class ClienteErrors
     public static ConflictError YaInactivo(long id) =>
         ConflictError.Business($"El cliente con id {id} ya está dado de baja");
     
-    public static ConflictError YaActivo(long id) =>
-        ConflictError.Business($"El cliente con id {id} está activo");
-    
     public static ConflictError TieneReservasVivas(long id) =>
         ConflictError.Business($"No se puede dar de baja al cliente {id}: tiene reservas vivas (Pendiente, Confirmada o EnCurso). Resuélvalas o reasígnelas primero");
 

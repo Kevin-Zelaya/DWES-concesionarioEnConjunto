@@ -40,11 +40,11 @@ public static class ReservasMappers
     {
         return new(
             reserva.Id,
-            reserva.CodigoRefencia,
+            reserva.CodigoRefencia!,
             reserva.ClienteId,
             reserva.TrabajadorId,
             reserva.Categoria,
-            reserva.VehiculoId,
+            reserva.VehiculoId!,
             reserva.FechaCreacion,
             reserva.FechaRecogida,
             reserva.FechaDevolucion,

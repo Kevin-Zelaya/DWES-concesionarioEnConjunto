@@ -182,12 +182,12 @@ public class TrabajadorService(
             var recargado = await trabajadorRepository.GetByIdAsync(id);
             return Result.Success<ResponseTrabajadorDto, DomainError>(recargado!.ToResponseDto());
         }
-        catch (DbUpdateException ex)
+        catch (DbUpdateException)
         {
             await transaction.RollbackAsync();
             return Result.Failure<ResponseTrabajadorDto, DomainError>(TrabajadorErrors.DuplicateDniOrEmail());
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             await transaction.RollbackAsync();
             return Result.Failure<ResponseTrabajadorDto, DomainError>(

@@ -1,9 +1,11 @@
 ﻿using System.Data;
 using APIAlquilerVehiculos.Dtos.Auth;
+using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Services.Auth;
+using APIAlquilerVehiculos.Services.Email;
 using APIAlquilerVehiculos.Tests.Infrastructure;
 using FluentValidation;
 using FluentValidation.Results;
@@ -30,8 +32,11 @@ private PostgreSqlContainer _postgresContainer = null!;
     private UserManager<Usuario> _userManager = null!;
     private Mock<SignInManager<Usuario>> _signInManagerMock = null!;
     private Mock<IValidator<SignupDto>> _validatorMock = null!;
+    private Mock<IValidator<UsuarioContrasenaDto>> _validatorCambioPassMock = null!;
     private Mock<ILogger<AuthService>> _loggerMock = null!;
     private Mock<IConfiguration> _configurationMock = null!;
+    private Mock<ICache> _cacheMock = null!;
+    private Mock<INotificationEmailService> _notificationEmailMock = null!;
     private AuthService _service = null!;
 
     [OneTimeSetUp]
@@ -104,9 +109,28 @@ private PostgreSqlContainer _postgresContainer = null!;
             services: null!,
             new Mock<ILogger<UserManager<Usuario>>>().Object);
 
+        _cacheMock = new Mock<ICache>();
+        _cacheMock
+            .Setup(c => c.GetTAsync<UsuarioResponseDto>(It.IsAny<string>()))
+            .ReturnsAsync((UsuarioResponseDto?)null);
+
+        // Email notification mock (éxito por defecto)
+        _notificationEmailMock = new Mock<INotificationEmailService>();
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<NuevoClienteDto>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<RecuperaContrasenaEmailDto>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        
         _validatorMock = new Mock<IValidator<SignupDto>>();
         _validatorMock
             .Setup(v => v.ValidateAsync(It.IsAny<SignupDto>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ValidationResult());
+        
+        _validatorCambioPassMock = new Mock<IValidator<UsuarioContrasenaDto>>();
+        _validatorCambioPassMock
+            .Setup(v => v.ValidateAsync(It.IsAny<UsuarioContrasenaDto>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ValidationResult());
 
         var contextAccessor = new Mock<IHttpContextAccessor>();
@@ -125,11 +149,14 @@ private PostgreSqlContainer _postgresContainer = null!;
 
         _service = new AuthService(
             _validatorMock.Object,
+            _validatorCambioPassMock.Object,
             _userManager,
             _signInManagerMock.Object,
             _dbContext,
             _configurationMock.Object,
-            _loggerMock.Object);
+            _loggerMock.Object,
+            _cacheMock.Object,
+            _notificationEmailMock.Object);
     }
 
     [TearDown]
@@ -205,7 +232,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -232,7 +259,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -258,7 +285,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -281,7 +308,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -307,7 +334,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsSuccess, Is.False);
@@ -322,7 +349,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         var request = CrearDtoValido(email: email) with { Contraseña = "PasswordSinNumero!" };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
@@ -345,7 +372,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         await _dbContext.SaveChangesAsync();
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Reponemos el rol para el resto de pruebas
         await using var restoreCtx = await CrearContextoIndependienteAsync();
@@ -384,7 +411,7 @@ private PostgreSqlContainer _postgresContainer = null!;
         };
 
         // Act
-        var result = await _service.SignupAsync(request);
+        var result = await _service.SignupAsync(request, CancellationToken.None);
 
         // Assert
         Assert.That(result.IsFailure, Is.True);

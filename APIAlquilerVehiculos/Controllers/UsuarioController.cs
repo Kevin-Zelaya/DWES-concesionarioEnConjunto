@@ -78,5 +78,34 @@ public class UsuarioController(IUsuarioService service) : ControllerBase
 
         return Ok(resultado.Value);
     }
+    
+    /// <summary>
+    /// Actualiza los datos de un cliente existente.
+    /// </summary>
+    [HttpPatch("{id:long}/reactivar")]
+    [Authorize(Policy = "RequireAdminRole")]
+    [SwaggerOperation(
+        Summary = "Actualización del estado de un usurio",
+        Description = "Devuelve el usuario renovado",
+        OperationId = "UpdatePartialAsync",
+        Tags = new[] { "Usuarios" }
+    )]
+    //[SwaggerRequestExample(typeof(UpdateClienteDto), typeof(UpdateClienteExample))] 
+    [SwaggerResponse(200, "Usuario reactivado correctamente", typeof(UsuarioDetalleDto))]
+    [SwaggerResponse(400, "Identificador o datos de la operación no válidos")]
+    [SwaggerResponse(401, "No autenticado")]
+    [SwaggerResponse(403, "Permisos insuficientes")]
+    [SwaggerResponse(404, "Usuario no encontrado")]
+    [SwaggerResponse(409, "El usuario ya se encuentra activo")]
+    [SwaggerResponse(500, "Error interno del servidor")]
+    public async Task<ActionResult<UsuarioDetalleDto>> UpdateStateAsync(
+        [FromRoute, SwaggerParameter("Identificador del usuario", Required = true)] long id, 
+        CancellationToken cancellationToken)
+    {
+        var resultado = await _service.UpdatePartialAsync(id, cancellationToken); 
+
+        return resultado.IsSuccess ?
+            Ok(resultado.Value) : StatusCode((int)resultado.Error.StatusCode, resultado.Error);
+    }
 
 }

@@ -1,4 +1,5 @@
 using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Usuarios;
 
 namespace APIAlquilerVehiculos.Models.Reservas;
 
@@ -13,10 +14,11 @@ public class Reserva
     public long Id {get; set;}
     public string? CodigoRefencia {get; set;}
     public long ClienteId {get; set;}
+    public Cliente? Cliente {get; set;} 
     // Trabajador que lo crea
     public long? TrabajadorId {get; set;}
     public CategoriaEnum Categoria {get; set;}
-    public string VehiculoId {get; set;}
+    public string? VehiculoId {get; set;}
     public Vehiculo? Vehiculo {get; set;}
     public DateTime FechaCreacion {get; set;}
     public DateTime FechaRecogida {get; set;}
@@ -24,6 +26,7 @@ public class Reserva
     public Estado Estado {get; set;}
     public List<LineaReserva> Lineas {get; set;} = [];
     public decimal PrecioTotal { get; set; }
+    public DateTime? FechaExpiracionPago { get; set; }
     public List<Pago> Pagos { get; set; } = [];
     public string? Notas {get; set;}
     // control de concurrencia

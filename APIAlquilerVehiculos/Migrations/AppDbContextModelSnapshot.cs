@@ -23,6 +23,67 @@ namespace APIAlquilerVehiculos.Migrations
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "btree_gist");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Album", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Albums");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Imagen", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<long>("AlbumId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlbumId");
+
+                    b.ToTable("Imagenes");
+                });
+
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Marca", b =>
                 {
                     b.Property<long>("Id")
@@ -183,6 +244,9 @@ namespace APIAlquilerVehiculos.Migrations
                     b.Property<DateTime>("FechaDevolucion")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("FechaExpiracionPago")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime>("FechaRecogida")
                         .HasColumnType("timestamp with time zone");
 
@@ -204,7 +268,6 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<string>("VehiculoId")
-                        .IsRequired()
                         .HasColumnType("character varying(11)");
 
                     b.HasKey("Id");
@@ -430,6 +493,9 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(true);
 
+                    b.Property<long>("AlbumId")
+                        .HasColumnType("bigint");
+
                     b.Property<double>("Autonomia")
                         .HasColumnType("double precision");
 
@@ -457,9 +523,6 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("text")
                         .HasDefaultValue("Disponible");
 
-                    b.Property<long>("Imagenes")
-                        .HasColumnType("bigint");
-
                     b.Property<double>("Maletero")
                         .HasColumnType("double precision");
 
@@ -468,8 +531,7 @@ namespace APIAlquilerVehiculos.Migrations
 
                     b.Property<string>("Matricula")
                         .IsRequired()
-                        .HasMaxLength(7)
-                        .HasColumnType("character varying(7)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Modelo")
                         .IsRequired()
@@ -492,6 +554,9 @@ namespace APIAlquilerVehiculos.Migrations
                         .HasColumnType("numeric");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AlbumId")
+                        .IsUnique();
 
                     b.HasIndex("MarcaId");
 
@@ -844,6 +909,17 @@ namespace APIAlquilerVehiculos.Migrations
                     b.ToTable("Recargos");
                 });
 
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Imagen", b =>
+                {
+                    b.HasOne("APIAlquilerVehiculos.Models.Imagenes.Album", "Album")
+                        .WithMany("Imagenes")
+                        .HasForeignKey("AlbumId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Album");
+                });
+
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Oficina", b =>
                 {
                     b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Trabajador", "Responsable")
@@ -936,7 +1012,7 @@ namespace APIAlquilerVehiculos.Migrations
 
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Reservas.Reserva", b =>
                 {
-                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Cliente", null)
+                    b.HasOne("APIAlquilerVehiculos.Models.Usuarios.Cliente", "Cliente")
                         .WithMany()
                         .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -950,8 +1026,9 @@ namespace APIAlquilerVehiculos.Migrations
                     b.HasOne("APIAlquilerVehiculos.Models.Vehiculo", "Vehiculo")
                         .WithMany()
                         .HasForeignKey("VehiculoId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Cliente");
 
                     b.Navigation("Vehiculo");
                 });
@@ -980,11 +1057,19 @@ namespace APIAlquilerVehiculos.Migrations
 
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Vehiculo", b =>
                 {
+                    b.HasOne("APIAlquilerVehiculos.Models.Imagenes.Album", "Album")
+                        .WithOne()
+                        .HasForeignKey("APIAlquilerVehiculos.Models.Vehiculo", "AlbumId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("APIAlquilerVehiculos.Models.Marca", "Marca")
                         .WithMany()
                         .HasForeignKey("MarcaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Album");
 
                     b.Navigation("Marca");
                 });
@@ -1060,6 +1145,11 @@ namespace APIAlquilerVehiculos.Migrations
                         .IsRequired();
 
                     b.Navigation("Reserva");
+                });
+
+            modelBuilder.Entity("APIAlquilerVehiculos.Models.Imagenes.Album", b =>
+                {
+                    b.Navigation("Imagenes");
                 });
 
             modelBuilder.Entity("APIAlquilerVehiculos.Models.Reservas.Reserva", b =>

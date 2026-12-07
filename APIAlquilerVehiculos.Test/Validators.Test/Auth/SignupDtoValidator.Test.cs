@@ -19,7 +19,7 @@ public class SignupDtoValidatorTest
     }
 
     private static SignupDto CrearDtoValido(
-        string contraseña = "Password123",
+        string contraseña = "Password123!",
         DateTime? fechaNacimiento = null,
         string? dni = "12345678Z",
         string? nie = null,

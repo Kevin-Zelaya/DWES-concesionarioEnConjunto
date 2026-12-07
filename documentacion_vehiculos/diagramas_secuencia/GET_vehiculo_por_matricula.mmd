@@ -1,0 +1,66 @@
+sequenceDiagram
+    autonumber
+    actor Cliente as Cliente / Usuario
+    participant MW as GlobalExceptionHandler
+    participant Auth as Auth JWT y Roles
+    participant Ctrl as VehiculosController
+    participant Svc as VehiculoService
+    participant Ext as FechasExtensions
+    participant Cache as RedisCache
+    participant Repo as VehiculoRepository
+    participant DB as PostgreSQL (AppDbContext)
+    participant Mapper as VehiculoMapper
+
+    Cliente->>MW: GET /api/vehiculos/matricula/{matricula}?recogida&devolucion
+    MW->>Auth: Validar JWT Bearer y rol (Administrador, Mecanico, Responsable, Operario, Cliente)
+    alt Token ausente o inválido
+        Auth-->>Cliente: 401 Unauthorized
+    else Rol no autorizado
+        Auth-->>Cliente: 403 Forbidden
+    else Autenticado y autorizado
+        Auth->>Ctrl: GetByMatricula(matricula, recogida, ct, devolucion)
+        Ctrl->>Svc: GetByMatriculaAsync(matricula, recogida, ct, devolucion)
+        Svc->>Ext: FechaMayorQueHoy(recogida)
+        alt Fecha recogida < DateTime.Now
+            Svc-->>Ctrl: Result.Failure(ConflictError 409)
+            Ctrl-->>Cliente: 409 Conflict
+        else Fecha recogida >= hoy
+            Svc->>Ext: FechaMayorOIgualQueRecogida(recogida, devolucion)
+            alt devolucion < recogida
+                Svc-->>Ctrl: Result.Failure(ConflictError 409)
+                Ctrl-->>Cliente: 409 Conflict
+            else Orden de fechas válido
+                Svc->>Ext: DiferenciaEntreFechas(recogida, devolucion)
+                alt Días de alquiler > 30
+                    Svc-->>Ctrl: Result.Failure(ConflictError 409)
+                    Ctrl-->>Cliente: 409 Conflict
+                else Duración válida
+                    Svc->>Cache: GetTAsync<Vehiculo>(matricula)
+                    alt Cache Hit
+                        Cache-->>Svc: Vehiculo
+                    else Cache Miss
+                        Cache-->>Svc: null
+                        Svc->>Repo: GetByMatriculaAsync(matricula, ct)
+                        Repo->>DB: SELECT Vehiculos WHERE Matricula = matricula AND Activo = true
+                        DB-->>Repo: Vehiculo?
+                        Repo-->>Svc: Vehiculo?
+                    end
+                    alt Vehiculo no encontrado
+                        Svc-->>Ctrl: Result.Failure(NotFoundError 404)
+                        Ctrl-->>Cliente: 404 Not Found
+                    else Vehiculo encontrado
+                        Svc->>Cache: SetAsync(vehiculo.Matricula, vehiculo)
+                        Svc->>Svc: precioPorDia = DiferenciaEntreFechas(devolucion) * precioPorDia
+                        Svc->>Mapper: ToResponseDto(vehiculo)
+                        Note over Mapper: Accede a vehiculo.Album.Imagenes (si viene de BD sin Include puede lanzar NullReferenceException)
+                        Mapper-->>Svc: VehiculoResponseDto
+                        Svc-->>Ctrl: Result.Success(VehiculoResponseDto)
+                        Ctrl-->>Cliente: 200 OK (VehiculoResponseDto)
+                    end
+                end
+            end
+        end
+    end
+    opt Excepción no controlada
+        MW-->>Cliente: 500 Internal Server Error JSON
+    end

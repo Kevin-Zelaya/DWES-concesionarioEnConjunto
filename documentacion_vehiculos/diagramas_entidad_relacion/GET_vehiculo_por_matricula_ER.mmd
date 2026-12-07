@@ -1,0 +1,37 @@
+erDiagram
+    VEHICULOS {
+        varchar Id PK "11 chars YoutubeId"
+        text Matricula UK
+        bigint MarcaId FK
+        text Modelo
+        varchar Acriss
+        text categoria
+        bigint Concesionario_id
+        numeric precioPorDia
+        text Color
+        varchar Combustible
+        double Maletero
+        integer NumeroPlazas
+        double Autonomia
+        bigint AlbumId FK
+        text Estado
+        timestamptz UltimaRevision
+        boolean Activo
+        timestamptz CreatedAt
+        timestamptz UpdatedAt
+    }
+
+    ALBUMS {
+        bigint Id PK "Referenciado por AlbumId en mapeo DTO"
+        boolean Active
+    }
+
+    IMAGENES {
+        uuid Id PK
+        text FileName
+        bigint AlbumId FK
+        boolean Active
+    }
+
+    VEHICULOS ||--|| ALBUMS : "referencia Album (AlbumId)"
+    ALBUMS ||--o{ IMAGENES : "contiene (AlbumId)"

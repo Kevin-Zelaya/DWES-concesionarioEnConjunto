@@ -423,7 +423,7 @@ public class TrabajadorRepositoryTest
             Maletero = 500,
             NumeroPlazas = 5,
             Autonomia = 800,
-            Imagenes = 0,
+            AlbumId = 0,
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = true

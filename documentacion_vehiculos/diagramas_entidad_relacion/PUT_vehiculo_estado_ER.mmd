@@ -1,0 +1,45 @@
+erDiagram
+    VEHICULOS {
+        varchar Id PK "11 chars YoutubeId"
+        text Matricula UK
+        bigint AlbumId FK
+        text Estado "Actualizado; si Retirado Activo=false"
+        boolean Activo
+        timestamptz UpdatedAt
+        timestamptz DeletedAt
+    }
+
+    PARTES {
+        bigint Id PK
+        varchar VehiculoId FK
+        varchar Estado "Abierto / Cerrado"
+        timestamptz FechaApertura
+        timestamptz FechaCierre
+        bigint QuienLoTramitaId FK
+    }
+
+    RESERVAS {
+        bigint Id PK
+        varchar CodigoRefencia UK
+        varchar VehiculoId FK
+        text Estado "Pendiente/Confirmada/EnCurso"
+        timestamptz FechaRecogida
+        timestamptz FechaDevolucion
+    }
+
+    ALBUMS {
+        bigint Id PK
+        boolean Active
+    }
+
+    IMAGENES {
+        uuid Id PK
+        text FileName
+        bigint AlbumId FK
+        boolean Active
+    }
+
+    VEHICULOS ||--o{ PARTES : "verifica partes abiertos (VehiculoId)"
+    VEHICULOS ||--o{ RESERVAS : "verifica reservas activas (VehiculoId)"
+    VEHICULOS ||--|| ALBUMS : "incluye en respuesta (AlbumId)"
+    ALBUMS ||--o{ IMAGENES : "contiene (AlbumId)"

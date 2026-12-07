@@ -14,14 +14,32 @@ public interface IReservaRepository
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>La reserva encontrada o null si no existe.</returns>
     Task<Reserva?> GetByIdAsync(long id, CancellationToken ct = default);
+
     /// <summary>
-    /// Obtiene una reservfa mediante su codigo de referencia
+    /// Obtiene una reserva por su identificador perteneciente al cliente autenticado.
     /// </summary>
-    /// <param name="codigo"></param>
-    /// <param name="ct"></param>
-    /// <returns></returns>
+    /// <param name="clienteId">Identificador del cliente.</param>
+    /// <param name="id">Identificador de la reserva.</param>
+    /// <param name="ct">Token de cancelación de la operación.</param>
+    /// <returns>La reserva encontrada o null si no existe o no pertenece al cliente.</returns>
+    Task<Reserva?> GetByIdForMeAsync(long clienteId, long id, CancellationToken ct = default);
+
+    /// <summary>
+    /// Obtiene una reserva mediante su código de referencia.
+    /// </summary>
+    /// <param name="codigo">Código de referencia de la reserva.</param>
+    /// <param name="ct">Token de cancelación de la operación.</param>
+    /// <returns>La reserva encontrada o null si no existe.</returns>
     Task<Reserva?> GetReservaByCodigoReferenciaAsync(string codigo, CancellationToken ct = default);
 
+    /// <summary>
+    /// Obtiene una reserva mediante su código de referencia perteneciente al cliente autenticado.
+    /// </summary>
+    /// <param name="clienteId">Identificador del cliente.</param>
+    /// <param name="codigo">Código de referencia de la reserva.</param>
+    /// <param name="ct">Token de cancelación de la operación.</param>
+    /// <returns>La reserva encontrada o null si no existe o no pertenece al cliente.</returns>
+    Task<Reserva?> GetReservaByCodigoReferenciaForMeAsync(long clienteId, string codigo, CancellationToken ct = default);
     /// <summary>
     /// Obtiene todas las reservas registradas.
     /// </summary>
@@ -171,4 +189,30 @@ public interface IReservaRepository
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>Lista de reservas cuyo vehículo todavía no está disponible.</returns>
     Task<List<Reserva>> GetReservasConVehiculoNoDisponibleAsync(DateTime fechaInicio, DateTime fechaFin, CancellationToken ct = default);
+    
+    /// <summary>
+    /// Obtiene todas las reservas que se encuentran pendientes de pago.
+    /// </summary>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>Lista de reservas pendientes de pago.</returns>
+    Task<List<Reserva>> GetReservasPendientesDePagoAsync(CancellationToken ct = default);
+
+    /// <summary>
+/// Obtiene las reservas que se solapan con el intervalo de fechas indicado
+/// para utilizarlas en el cálculo de las estadísticas de ocupación.
+/// </summary>
+/// <param name="fechaInicio">Fecha de inicio del intervalo de búsqueda.</param>
+/// <param name="fechaFin">Fecha de finalización del intervalo de búsqueda.</param>
+/// <param name="ct">Token para cancelar la operación.</param>
+/// <returns>Lista de reservas que se solapan con el intervalo indicado.</returns>
+Task<List<Reserva>> GetReservasParaEstadisticasAsync(
+    DateTime fechaInicio,
+    DateTime fechaFin,
+    CancellationToken ct = default);
+    /// Comprueba si un vehículo tiene reservas activas.
+    /// </summary>
+    /// <param name="vehiculo">El vehículo a comprobar.</param>
+    /// <param name="ct">Token para cancelar la operación.</param>
+    /// <returns>True si existen reservas activas; en caso contrario, false.</returns>
+    Task<bool> ExistenReservasActivasAsync(Vehiculo vehiculo, CancellationToken ct = default);
 }

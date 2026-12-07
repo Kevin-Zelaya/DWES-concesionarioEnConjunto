@@ -1,0 +1,61 @@
+sequenceDiagram
+    autonumber
+    actor Admin as Administrador
+    participant MW as GlobalExceptionHandler
+    participant Auth as Auth JWT y Roles
+    participant Val as FluentValidation (VehiculoValidatorUpdate)
+    participant Ctrl as VehiculosController
+    participant Svc as VehiculoService
+    participant Repo as VehiculoRepository
+    participant DB as PostgreSQL (AppDbContext)
+    participant Cache as RedisCache
+    participant Mapper as VehiculoMapper
+
+    Admin->>MW: PUT /api/vehiculos/{id} (Body: VehiculoUpdateDto)
+    MW->>Auth: Validar JWT Bearer y rol Administrador
+    alt Token ausente o inválido
+        Auth-->>Admin: 401 Unauthorized
+    else Rol distinto de Administrador
+        Auth-->>Admin: 403 Forbidden
+    else Autorizado como Administrador
+        Auth->>Val: Validar VehiculoUpdateDto
+        alt DTO inválido
+            Val-->>Admin: 400 Bad Request
+        else DTO válido
+            Val->>Ctrl: Update(id, dto, ct)
+            Ctrl->>Svc: UpdateAsync(id, dto, ct)
+            Svc->>Repo: GetByMatriculaAsync(dto.Matricula, ct)
+            Repo->>DB: SELECT Vehiculos WHERE Matricula = dto.Matricula AND Activo = true
+            DB-->>Repo: Vehiculo?
+            Repo-->>Svc: existMatricula
+            alt existMatricula != null
+                Svc-->>Ctrl: Result.Failure(NotFoundError 404 - matrícula duplicada)
+                Ctrl-->>Admin: 404 Not Found
+            else Matrícula disponible
+                Svc->>Repo: GetByIdAsync(id)
+                Repo->>DB: SELECT Vehiculos JOIN Albums JOIN Imagenes WHERE Id = id AND Activo = true
+                DB-->>Repo: Vehiculo?
+                Repo-->>Svc: exist
+                alt exist == null
+                    Svc-->>Ctrl: Result.Failure(NotFoundError 404)
+                    Ctrl-->>Admin: 404 Not Found
+                else Vehículo existente
+                    Svc->>Svc: Preservar Estado y AlbumId existentes y completar nulos desde exist
+                    Svc->>Mapper: ToVehiculo(dto)
+                    Mapper-->>Svc: Vehiculo (Id = id)
+                    Svc->>Repo: UpdateAsync(vehiculo)
+                    Repo->>DB: UPDATE Vehiculos SET ... WHERE Id = id AND Activo = true
+                    DB-->>Repo: Vehiculo actualizado
+                    Repo-->>Svc: Vehiculo?
+                    Svc->>Cache: SetAsync(id, vehiculo)
+                    Svc->>Mapper: ToResponseDto(vehiculo)
+                    Mapper-->>Svc: VehiculoResponseDto
+                    Svc-->>Ctrl: Result.Success(VehiculoResponseDto)
+                    Ctrl-->>Admin: 200 OK (VehiculoResponseDto)
+                end
+            end
+        end
+    end
+    opt Excepción no controlada
+        MW-->>Admin: 500 Internal Server Error / 409 Conflict JSON
+    end

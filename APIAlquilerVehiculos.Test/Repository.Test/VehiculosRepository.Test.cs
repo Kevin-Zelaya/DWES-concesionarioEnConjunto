@@ -227,6 +227,22 @@ public class VehiculosRepository_Test
         Assert.That(result, Is.Null);
     }
 
+    // GET BY CATEGORY
+
+    [Test]
+    public async Task GetByCategoriaAsync_DevuelveSoloVehiculosActivosDeLaCategoria()
+    {
+        var sedan = CrearVehiculo("vehiculo001", "AAA0001");
+        var otroSedanInactivo = CrearVehiculo("vehiculo002", "AAA0002", activo: false);
+        var suv = CrearVehiculo("vehiculo003", "AAA0003");
+        suv.categoria = CategoriaEnum.Suv;
+        await AddVehiculosAsync(sedan, otroSedanInactivo, suv);
+
+        var result = await _repository.GetByCategoriaAsync(CategoriaEnum.Sedan);
+
+        Assert.That(result.Select(v => v.Id), Is.EqualTo(new[] { "vehiculo001" }));
+    }
+
     // CREATE
 
     [Test]
@@ -258,7 +274,10 @@ public class VehiculosRepository_Test
     [Test]
     public async Task UpdateAsync_ConVehiculoExistente_PersisteCambios()
     {
-        var createdAt = DateTime.UtcNow;
+        var currentUtc = DateTime.UtcNow;
+        var createdAt = new DateTime(
+            currentUtc.Ticks - currentUtc.Ticks % 10,
+            DateTimeKind.Utc);
 
         var existing = CrearVehiculo("vehiculo001", "AAA0001");
         existing.CreatedAt = createdAt;
@@ -303,6 +322,69 @@ public class VehiculosRepository_Test
             CrearVehiculo("vehiculo001", "AAA0001"));
 
         Assert.That(result, Is.Null);
+    }
+
+    // UPDATE STATUS
+
+    [Test]
+    public async Task UpdateEstado_ConVehiculoExistente_ActualizaEstado()
+    {
+        await AddVehiculosAsync(CrearVehiculo("vehiculo001", "AAA0001"));
+
+        var result = await _repository.UpdateEstado(
+            "vehiculo001", EstadoEnum.EnAlquiler);
+        var stored = await _context.Vehiculos
+            .AsNoTracking()
+            .SingleAsync();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(result?.Estado, Is.EqualTo(EstadoEnum.EnAlquiler));
+            Assert.That(result?.UpdatedAt, Is.Not.Null);
+            Assert.That(stored.Estado, Is.EqualTo(EstadoEnum.EnAlquiler));
+        });
+    }
+
+    [Test]
+    public async Task UpdateEstado_ConVehiculoInexistente_DevuelveNull()
+    {
+        var result = await _repository.UpdateEstado(
+            "no-existe", EstadoEnum.EnAlquiler);
+
+        Assert.That(result, Is.Null);
+    }
+
+    [Test]
+    public async Task UpdateEstado_ConEstadoRetirado_RealizaBajaLogica()
+    {
+        await AddVehiculosAsync(CrearVehiculo("vehiculo001", "AAA0001"));
+
+        var result = await _repository.UpdateEstado(
+            "vehiculo001", EstadoEnum.Retirado);
+        var stored = await _context.Vehiculos
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .SingleAsync();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(result?.Estado, Is.EqualTo(EstadoEnum.Retirado));
+            Assert.That(result?.Activo, Is.False);
+            Assert.That(result?.DeletedAt, Is.Not.Null);
+            Assert.That(stored.Activo, Is.False);
+            Assert.That(stored.DeletedAt, Is.Not.Null);
+        });
+    }
+
+    // LOCK
+
+    [Test]
+    public async Task BloquearVehiculoAsync_ConVehiculoExistente_SeCompleta()
+    {
+        await AddVehiculosAsync(CrearVehiculo("vehiculo001", "AAA0001"));
+
+        Assert.DoesNotThrowAsync(async () =>
+            await _repository.BloquearVehiculoAsync("vehiculo001"));
     }
 
     // DELETE
@@ -377,7 +459,7 @@ public class VehiculosRepository_Test
             Maletero = 400,
             NumeroPlazas = 5,
             Autonomia = 600,
-            Imagenes = 1,
+            AlbumId = 1,
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = activo
