@@ -8,19 +8,15 @@ using APIAlquilerVehiculos.Models.Enums;
 using APIAlquilerVehiculos.Models.Reservas;
 using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Repositories.Clientes;
-using APIAlquilerVehiculos.Repositories.Pagos;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using APIAlquilerVehiculos.Services.Cassandra;
 using APIAlquilerVehiculos.Services.Email;
 using APIAlquilerVehiculos.Services.Pagos;
 using APIAlquilerVehiculos.Services.Usuarios;
-using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Repositories.Pagos;
-using APIAlquilerVehiculos.Entities.Cassandra;
-using APIAlquilerVehiculos.Services.Cassandra;
-using APIAlquilerVehiculos.Models.Reservas;
 using CSharpFunctionalExtensions;
 using System.Net;
+using APIAlquilerVehiculos.storage;
+using APIAlquilerVehiculos.Errors;
 
 namespace APIAlquilerVehiculos.Services.Reservas;
 
@@ -43,7 +39,8 @@ public class ReservaService(
     INotificationEmailService _notificationEmailService,
     IUsuarioService _usuarioService,
     IPagoService _pagoService,
-    IFacturaService _facturaService
+    IFacturaService _facturaService,
+    IStorageService _storageService
 ) : IReservaService
 {
     // =========================================================
@@ -177,9 +174,11 @@ public class ReservaService(
             reservaTS.Lineas = lineasCreadas.Value;
             // Generamos la factura a partir de la reserva
             var factura = _facturaService.GenerarFacturaPdf(reservaTS);
+            // Guardamos la factura en el servicio de ficheros
+            await _storageService.SaveBytesAsync(factura, $"{reservaTS.CodigoRefencia!}.pdf", "facturas");
             // Envio de email de notificación al cliente sobre la nueva reserva, con  el archivo pdf de la factura 
-            await NotificarByEmailCambioEstadoAsync(reservaTS, reservaTS.Estado, ct, factura);
-
+            await NotificarByEmailCambioEstadoAsync(reservaTS, reservaTS.Estado, ct, factura, reservaTS.CodigoRefencia);
+            
             return Result.Success<ReservaDto, DomainError>(reservaTS.ToDto())
                 .Tap(r => _logger.LogInformation(
                     "[SERVICE-CREATE] Reserva creada correctamente con ID {Id} y código {Codigo}.",
@@ -435,6 +434,30 @@ public class ReservaService(
                 "[SERVICE-GETALL] Se recuperaron {Count} reservas.",
                 reservas.Count));
     }
+    
+    public async Task<Result<byte[], DomainError>> GetFacturaByCodigo(
+        long userId,
+        string codigo,
+        CancellationToken ct = default)
+    {
+        _logger.LogDebug("[SERVICE-GETALL] Recuperando factura de la reserva.");
+        var cliente = await _clienteRepository.FindByUserId(userId, ct);
+        if(cliente is null)
+            return Result.Failure<byte[], DomainError>(ClienteErrors.NotFound(userId));
+        var reserva = await _repository.GetReservaByCodigoReferenciaAsync(codigo, ct);
+        if(reserva is null)
+            return Result.Failure<byte[], DomainError>(ReservaErrors.NotFound(codigo));
+        if(reserva.ClienteId != cliente.Id)
+            return Result.Failure<byte[], DomainError>(ForbiddenError.ResourceAccessDenied("La reserva solicitada no le pertenece"));
+
+        var archivo = await _storageService.ReadBytesAsync($"{reserva.CodigoRefencia}.pdf", "facturas");
+        if(archivo.IsFailure)
+            return Result.Failure<byte[], DomainError>(archivo.Error);
+        return Result.Success<byte[], DomainError>(archivo.Value)
+            .Tap(_ => _logger.LogInformation(
+                "[SERVICE-GETALL] Se recuperaron factura de la reserva."));
+    }
+    
 
     // =========================================================
     // PAGINATION
@@ -595,6 +618,11 @@ public class ReservaService(
 
             if (reserva is null)
                 return Result.Failure<ReservaDto, DomainError>(ReservaErrors.NotFound(codigoReferencia));
+
+            if (reserva.Estado != Estado.Confirmada && reserva.Estado != Estado.Pendiente)
+                return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.TransicionEstadoNoValida(reserva.Estado, reserva.Estado));
+
             // Obtenemos el cliente para enviarle notificaciones
             var cliente = await _clienteRepository.FindByIdAsync(reserva.ClienteId, ct);
             if (cliente is null)
@@ -662,6 +690,12 @@ public class ReservaService(
                 await _unitOfWork.RollbackTransactionAsync(ct);
                 return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
             }
+             // Generamos la factura a partir de la reserva
+            var factura = _facturaService.GenerarFacturaPdf(reserva);
+            // Se sobreescriben la factura anterior
+            await _storageService.SaveBytesAsync(factura, $"{reserva.CodigoRefencia!}.pdf", "facturas");
+            // Envio de email de notificación al cliente sobre la nueva reserva, con  el archivo pdf de la factura 
+            await NotificarByEmailCambioEstadoAsync(reserva, Estado.Modificada, ct, factura, reserva.CodigoRefencia);
             // Guardamos los cambios y confirmamos la transacción
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
@@ -918,7 +952,7 @@ public class ReservaService(
                 CodigoReferencia = reserva.CodigoRefencia ?? string.Empty,
                 TipoEvento = "VehiculoRecogido",
                 FechaEvento = DateTime.UtcNow,
-                VehiculoId = reserva.VehiculoId,
+                VehiculoId = reserva.VehiculoId!,
                 Modelo = reserva.Vehiculo?.Modelo ?? string.Empty,
                 Categoria = reserva.Vehiculo?.categoria.ToString() ?? string.Empty,
                 Polizas = reserva.Lineas
@@ -1025,7 +1059,7 @@ public class ReservaService(
                 CodigoReferencia = reserva.CodigoRefencia ?? string.Empty,
                 TipoEvento = "VehiculoDevuelto",
                 FechaEvento = DateTime.UtcNow,
-                VehiculoId = reserva.VehiculoId,
+                VehiculoId = reserva.VehiculoId!,
                 Modelo = reserva.Vehiculo?.Modelo ?? string.Empty,
                 Categoria = reserva.Vehiculo?.categoria.ToString() ?? string.Empty,
                 Polizas = reserva.Lineas
@@ -1133,7 +1167,7 @@ public class ReservaService(
                 CodigoReferencia = reserva.CodigoRefencia ?? string.Empty,
                 TipoEvento = "ReservaCancelada",
                 FechaEvento = DateTime.UtcNow,
-                VehiculoId = reserva.VehiculoId,
+                VehiculoId = reserva.VehiculoId!,
                 Modelo = reserva.Vehiculo?.Modelo ?? string.Empty,
                 Categoria = reserva.Vehiculo?.categoria.ToString() ?? string.Empty,
                 Polizas = reserva.Lineas
@@ -1183,8 +1217,9 @@ public class ReservaService(
             return Result.Failure<ReservaDto, DomainError>(
                 ReservaErrors.NotFound(codigoReferencia));
         }
-        if(reserva.Estado == Estado.EnCurso)
-            return Result.Failure<ReservaDto, DomainError>(new DomainError("La reserva está en curso", HttpStatusCode.Conflict)); // RF - 41
+        if (reserva.Estado != Estado.Confirmada && reserva.Estado != Estado.Pendiente) // RF - 41
+                return Result.Failure<ReservaDto, DomainError>(
+                    ReservaErrors.TransicionEstadoNoValida(reserva.Estado, reserva.Estado));
 
         await _unitOfWork.BeginTransactionAsync(ct);
 
@@ -1238,7 +1273,12 @@ public class ReservaService(
                 await _unitOfWork.RollbackTransactionAsync(ct);
                 return Result.Failure<ReservaDto, DomainError>(pagoResponse.Error);
             }
-
+             // Generamos la factura a partir de la reserva
+            var factura = _facturaService.GenerarFacturaPdf(reserva);
+             // Se sobreescriben la factura anterior
+            await _storageService.SaveBytesAsync(factura, $"{reserva.CodigoRefencia!}.pdf", "facturas");
+            // Envio de email de notificación al cliente sobre la nueva reserva, con  el archivo pdf de la factura 
+            await NotificarByEmailCambioEstadoAsync(reserva, Estado.Modificada, ct, factura, reserva.CodigoRefencia);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitTransactionAsync();
 
@@ -1644,6 +1684,12 @@ public class ReservaService(
                 campos["Mensaje"] = "Lamentamos que haya tenido que cancelar su reserva. El importe sera devuelto en próximas horas. Esperamos verle pronto.";
                 campos["tipoAviso"] = TipoAvisoEmail.Advertencia.ToString();
                 break; 
+            case Estado.Modificada:
+                campos["Titulo"] = "Reserva Modificada";
+                campos["MensajeEstado"] = "Su reserva ha sido modificada.";
+                campos["Mensaje"] = "Su reserva ha sido modificada, se adunta a continuación un archivo con el monto total.";
+                campos["tipoAviso"] = TipoAvisoEmail.Advertencia.ToString();
+                break;
             default:
                 break;
         }

@@ -19,6 +19,7 @@ using APIAlquilerVehiculos.Models.Imagenes;
 using APIAlquilerVehiculos.Models.Enums;
 using APIAlquilerVehiculos.DTOs.Pagos;
 using APIAlquilerVehiculos.Entities.Cassandra;
+using APIAlquilerVehiculos.storage;
 
 [TestFixture]
 public class ReservaServiceTests
@@ -39,6 +40,7 @@ public class ReservaServiceTests
     private Mock<IPagoService> _pagoService = null!;
     private IncidenciaService _incidenciaService = null!;
     private Mock<IFacturaService> _facturaService = null!;
+    private Mock<IStorageService> _storageService = null!;
 
 
     private ReservaService _service = null!;
@@ -62,7 +64,7 @@ public class ReservaServiceTests
         _pagoService = new Mock<IPagoService>();
         _incidenciaService = new IncidenciaService();
         _facturaService = new Mock<IFacturaService>();
-        
+        _storageService = new Mock<IStorageService>();
 
         _service = new ReservaService(
             _repository.Object,
@@ -80,7 +82,8 @@ public class ReservaServiceTests
             _notificationEmailService.Object,
             _usuarioService.Object,
             _pagoService.Object,
-            _facturaService.Object
+            _facturaService.Object,
+            _storageService.Object
         );
 
     }
