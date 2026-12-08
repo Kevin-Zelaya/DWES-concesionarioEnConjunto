@@ -1,0 +1,156 @@
+﻿classDiagram
+    class VehiculoCreateDto {
+        +string Matricula
+        +long MarcaId
+        +string Modelo
+        +string Acriss
+        +CategoriaEnum Categoria
+        +long ConcesionarioId
+        +string Color
+        +CombustibleEnum Combustible
+        +double Maletero
+        +int NumeroPlazas
+        +double Autonomia
+        +long AlbumId
+        +Album Album
+        +EstadoEnum Estado
+        +double PrecioPorDia
+        +DateTime UltimaRevision
+        +bool Activo
+    }
+
+    class VehiculoUpdateDto {
+        +string? Matricula
+        +long? MarcaId
+        +string? Modelo
+        +string? Acriss
+        +CategoriaEnum? Categoria
+        +long? ConcesionarioId
+        +string? Color
+        +CombustibleEnum? Combustible
+        +double? Maletero
+        +int? NumeroPlazas
+        +double? Autonomia
+        +long? Imagenes
+        +EstadoEnum? Estado
+        +decimal? PrecioPorDia
+        +DateTime? UltimaRevision
+        +bool? Activo
+    }
+
+    class VehiculoResponseDto {
+        +string Id
+        +string Matricula
+        +long MarcaId
+        +string Modelo
+        +string Acriss
+        +CategoriaEnum Categoria
+        +long ConcesionarioId
+        +string Color
+        +CombustibleEnum Combustible
+        +double Maletero
+        +int NumeroPlazas
+        +double Autonomia
+        +long Imagenes
+        +List~Imagen~ Fotos
+        +EstadoEnum Estado
+        +decimal PrecioPorDia
+        +DateTime UltimaRevision
+        +bool Activo
+        +DateTime? CreatedAt
+        +DateTime? UpdatedAt
+    }
+
+    class VehiculoCatalogoResponseDto {
+        +string Matricula
+        +decimal valoracion
+        +long MarcaId
+        +string Modelo
+        +string Acriss
+        +CategoriaEnum Categoria
+        +long ConcesionarioId
+        +string Color
+        +CombustibleEnum Combustible
+        +double Maletero
+        +int NumeroPlazas
+        +double Autonomia
+        +long Imagenes
+        +List~Imagen~ Fotos
+        +EstadoEnum Estado
+        +decimal PrecioDeAlquilerSegunfechas
+    }
+
+    class Album {
+        +long Id
+        +List~Imagen~ Imagenes
+        +bool Active
+        +DateTime CreatedAt
+        +DateTime UpdatedAt
+        +DateTime? DeletedAt
+    }
+
+    class Imagen {
+        +Guid Id
+        +string FileName
+        +long AlbumId
+        +Album Album
+        +bool Active
+        +DateTime CreatedAt
+        +DateTime UpdatedAt
+        +DateTime? DeletedAt
+    }
+
+    class CategoriaEnum {
+        <<enum>>
+        Sedan
+        Suv
+        Hatchback
+        Coupe
+        Descapotable
+        Monovolumen
+        Furgoneta
+        Todoterreno
+        Familiar
+        Deportivo
+        PickUpp
+        Especial
+    }
+
+    class EstadoEnum {
+        <<enum>>
+        Disponible
+        Reservado
+        EnMantenimiento
+        EnAlquiler
+        Retirado
+    }
+
+    class CombustibleEnum {
+        <<enum>>
+        Gasolina
+        Diesel
+        Hibrido
+        Electrico
+    }
+
+    VehiculoCreateDto --> CategoriaEnum
+    VehiculoCreateDto --> CombustibleEnum
+    VehiculoCreateDto --> EstadoEnum
+    VehiculoCreateDto --> Album
+
+    VehiculoUpdateDto --> CategoriaEnum
+    VehiculoUpdateDto --> CombustibleEnum
+    VehiculoUpdateDto --> EstadoEnum
+
+    VehiculoResponseDto --> CategoriaEnum
+    VehiculoResponseDto --> CombustibleEnum
+    VehiculoResponseDto --> EstadoEnum
+    VehiculoResponseDto --> Imagen
+
+    VehiculoCatalogoResponseDto --> CategoriaEnum
+    VehiculoCatalogoResponseDto --> CombustibleEnum
+    VehiculoCatalogoResponseDto --> EstadoEnum
+    VehiculoCatalogoResponseDto --> Imagen
+
+    Album "1" --> "*" Imagen : Imagenes
+    Imagen --> "1" Album : Album

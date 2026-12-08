@@ -1,0 +1,17 @@
+﻿stateDiagram-v2
+    [*] --> Disponible : alta de vehículo
+
+    Disponible --> Reservado : alta de reserva
+    Disponible --> Mantenimiento : entra en taller (sin reservas vivas)
+    Disponible --> Retirado : baja lógica (Activo = false)
+
+    Reservado --> Disponible : reserva cancelada, caducada o NoPresentado
+    Reservado --> EnAlquiler : recogida del vehículo
+
+    EnAlquiler --> Disponible : devolución correcta (sin reservas vivas)
+    EnAlquiler --> Reservado : devolución con otra reserva viva
+    EnAlquiler --> Mantenimiento : avería o incidencia en devolución / taller
+
+    Mantenimiento --> Disponible : reparación terminada (cierre de parte)
+
+    Retirado --> [*]
