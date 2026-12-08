@@ -32,8 +32,8 @@ public class AuthController (IAuthService authService) : ControllerBase
     //[SwaggerRequestExample(typeof(SignupDto), typeof(SignupRequestExample))]
     [SwaggerResponse(201, "Datos del usuario", typeof(UsuarioResponseDto))]
     [SwaggerResponse(400, "Parametros invalidos", typeof(ProblemDetails))]
-    public async Task<IActionResult> Signup([FromBody, SwaggerRequestBody("Datos de registro del cliente", Required = true)] SignupDto request
-        , CancellationToken cancellationToken)
+    public async Task<IActionResult> Signup([FromBody, SwaggerRequestBody("Datos de registro del cliente", Required = true)] SignupDto request,
+        CancellationToken cancellationToken)
     {
         var result = await authService.SignupAsync(request, cancellationToken);
 
