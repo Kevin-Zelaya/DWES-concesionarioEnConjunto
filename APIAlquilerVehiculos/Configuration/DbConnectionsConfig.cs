@@ -1,3 +1,5 @@
+namespace APIAlquilerVehiculos.Configuration;
+
 public class DbConnectionsConfig
 {
     public DatabaseProviderConfig Postgre { get; set; } = new();
