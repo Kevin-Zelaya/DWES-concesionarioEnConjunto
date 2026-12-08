@@ -9,7 +9,7 @@ public class EmailBackgroundWorker(
 {
     private const int MaxReintentos = 3;
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken = default)
     {
         logger.LogInformation("Worker de envío de correos iniciado.");
 
@@ -24,7 +24,9 @@ public class EmailBackgroundWorker(
                 var resultado = await emailService.SendEmailAsync(
                     mensaje.ToEmail,
                     mensaje.Subject,
-                    mensaje.BodyHtml);
+                    mensaje.BodyHtml,
+                    mensaje.Pdf,
+                    mensaje.AttachmentFileName);
 
                 if (resultado.IsFailure)
                 {
@@ -42,7 +44,7 @@ public class EmailBackgroundWorker(
         }
     }
 
-    private async Task GestionarReintentoAsync(EmailQueueMessage mensaje, string motivoError, CancellationToken ct)
+    private async Task GestionarReintentoAsync(EmailQueueMessage mensaje, string motivoError, CancellationToken ct = default)
     {
         var siguienteIntento = mensaje.Intentos + 1;
 

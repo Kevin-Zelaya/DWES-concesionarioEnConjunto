@@ -459,7 +459,8 @@ public class VehiculosRepository_Test
             Maletero = 400,
             NumeroPlazas = 5,
             Autonomia = 600,
-            Imagenes = 1,
+            AlbumId = 1,
+            Album = new(),
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = activo

@@ -36,7 +36,7 @@ public class UsuarioController(IUsuarioService service) : ControllerBase
     [SwaggerResponse(401, "No autenticado")]
     [SwaggerResponse(403, "Permisos insuficientes")]
     [SwaggerResponse(500, "Error interno del servidor")]
-    public async Task<ActionResult<PaginatedResouce<UsuarioDto>>> GetAllAsync(CancellationToken cancellationToken, 
+    public async Task<ActionResult<PaginatedResouce<UsuarioDto>>> GetAllAsync(CancellationToken cancellationToken = default,
         [FromQuery, SwaggerParameter("Número de pagina", Required = true)] int pageNumber = 1,
         [FromQuery, SwaggerParameter("Número de elementos por pagina", Required = true)] int pageSize = 5)
     {
@@ -69,7 +69,7 @@ public class UsuarioController(IUsuarioService service) : ControllerBase
     [SwaggerResponse(404, "Usuario no encontrado")]
     [SwaggerResponse(500, "Error interno del servidor")]
     public async Task<ActionResult<UsuarioDetalleDto>> GetByIdAsync([FromRoute, SwaggerRequestBody("Identificador del usuario", Required = true)] long id,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         var resultado = await _service.GetByIdAsync(id, cancellationToken);
 

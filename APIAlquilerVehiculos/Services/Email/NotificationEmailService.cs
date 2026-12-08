@@ -8,13 +8,12 @@ public class NotificationEmailService(
     EmailTemplates _emailTemplates
     ) : INotificationEmailService
 {
-    public async Task EnviarAsync(IEmailNotificacionDto dto, CancellationToken ct = default)
+    public async Task EnviarAsync(IEmailNotificacionDto dto, CancellationToken ct = default, byte[]? pdf = null, string? pdfFileName = null)
     {
         try
         {
             var html = _emailTemplates.GenerarHtml(dto);
-            Console.WriteLine(html+"------------"+dto.EmailDestino);
-            await emailQueue.EnqueueAsync(dto.EmailDestino, dto.Asunto, html, ct);
+            await emailQueue.EnqueueAsync(dto.EmailDestino, dto.Asunto, html, ct, pdf, pdfFileName);
         }
         catch (Exception ex)
         {

@@ -1,6 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
+[ExcludeFromCodeCoverage]
 public class GlobalExceptionHandler(
     RequestDelegate next,
     ILogger<GlobalExceptionHandler> _logger

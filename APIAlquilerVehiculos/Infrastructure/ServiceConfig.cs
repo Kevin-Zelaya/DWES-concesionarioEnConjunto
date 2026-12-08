@@ -38,10 +38,12 @@ public static class ServiceConfig
         services.AddScoped<IParteService, ParteService>();
         services.AddScoped<IPasarelaPago, PasarelaPagoSimulada>();
         services.AddScoped<IPagoService, PagoService>();
+        services.AddScoped<IPagoCoordinador, PagoCoordinador>();
         services.AddScoped<ICifradorTarjeta, CifradorTarjeta>();
         services.AddSingleton<IncidenciaService>();
         services.AddScoped<IExtraService, ExtraService>();
         services.AddScoped<IPolizaService, PolizaService>();
+        services.AddScoped<IRecargoService, RecargoService>();
         services.AddScoped<IUsuarioService, UsuarioService>();
         services.AddScoped<INotificationService, NotificationService>();    
         
@@ -54,6 +56,7 @@ public static class ServiceConfig
         services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<INotificationEmailService, NotificationEmailService>();
         services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<IFacturaService, FacturaService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddSingleton<IReservaEventoService, ReservaEventoService>();
         services.AddScoped<IEstadisticasService, EstadisticasService>();

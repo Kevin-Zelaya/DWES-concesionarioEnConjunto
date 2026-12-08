@@ -137,7 +137,6 @@ public class VehiculoValidatorTests
         Maletero = 420,
         NumeroPlazas = 5,
         Autonomia = 650,
-        Imagenes = 3,
         Estado = EstadoEnum.Disponible,
         PrecioPorDia = 75.50,
         UltimaRevision = DateTime.UtcNow,

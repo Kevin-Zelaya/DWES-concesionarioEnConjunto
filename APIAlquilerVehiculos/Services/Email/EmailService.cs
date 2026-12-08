@@ -22,7 +22,7 @@ public class EmailService : IEmailService
         _logger = logger;
     }
 
-    public async Task<Result<bool, DomainError>> SendEmailAsync(string toEmail, string subject, string bodyHtml)
+    public async Task<Result<bool, DomainError>> SendEmailAsync(string toEmail, string subject, string bodyHtml, byte[]? pdf = null, string pdfFileName = "documento.pdf")
     {
         _logger.LogDebug("Preparando envío de correo a {ToEmail} | Asunto: '{Subject}'", toEmail, subject);
 
@@ -39,7 +39,19 @@ public class EmailService : IEmailService
             message.From.Add(new MailboxAddress(_emailSettings.SenderName, _emailSettings.SenderEmail));
             message.To.Add(recipientAddress);
             message.Subject = subject;
-            message.Body = new TextPart(TextFormat.Html) { Text = bodyHtml };
+            var bodyBuilder = new BodyBuilder
+            {
+                HtmlBody = bodyHtml
+            };
+
+            if (pdf is { Length: > 0 })
+            {
+                bodyBuilder.Attachments.Add(
+                    pdfFileName,
+                    pdf,
+                    ContentType.Parse("application/pdf"));
+            }
+            message.Body = bodyBuilder.ToMessageBody();
 
             using var client = new SmtpClient();
 

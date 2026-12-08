@@ -119,7 +119,8 @@ public abstract class ParteRepositoryTests
             Maletero = 380,
             NumeroPlazas = 5,
             Autonomia = 650,
-            Imagenes = 1,
+            AlbumId = 1,
+            Album = new(),
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = true

@@ -4,6 +4,7 @@ using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Imagenes;
 using APIAlquilerVehiculos.Models.Reservas;
 using APIAlquilerVehiculos.Models.Usuarios;
+using APIAlquilerVehiculos.ratings.models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +18,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 	public DbSet<Vehiculo> Vehiculos {get; set;}
 	public DbSet<Marca> Marcas { get; set; }
 	public DbSet<Album> Albums { get; set; }
+	public DbSet<Valoracion> Valoraciones {get; set;}
 	
 	public DbSet<Imagen> Imagenes { get; set; }
 
@@ -50,21 +52,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 		// Taller
 		ParteConfig.EntityConfigure(modelBuilder);
 		
-		modelBuilder.Entity<Album>(entity =>
-		{
-			entity.HasKey(a => a.Id);
-			entity.Property(a => a.Id).ValueGeneratedOnAdd();
-			entity.Property(a => a.Active).HasDefaultValue(true);
-
-			entity.HasMany(a => a.Imagenes);
-		});
-		
-		modelBuilder.Entity<Imagen>(entity =>
-		{
-			entity.HasKey(a => a.Id);
-			entity.Property(a => a.Id).ValueGeneratedOnAdd();
-			entity.Property(a => a.Active).HasDefaultValue(true);
-		});
 
 		//TABLAS DE IDENTITY POR DEFECTO
 		modelBuilder.Entity<IdentityUserClaim<long>>().ToTable("user_claims");

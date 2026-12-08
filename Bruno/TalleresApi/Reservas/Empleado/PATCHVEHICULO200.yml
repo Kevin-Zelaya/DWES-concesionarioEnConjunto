@@ -5,13 +5,13 @@ info:
 
 http:
   method: PATCH
-  url: http://{{host}}:{{port}}/api/reservas/ZQNM05/vehiculo
+  url: http://{{host}}:{{port}}/api/reservas/D0YKQT/vehiculo
   body:
     type: json
     data: |-
       {
-        "VehiculoId": "5luLsZyg1kv",
-        "rowVersion": 879
+        "VehiculoId": "6ZxA0pdR1v7",
+        "rowVersion": 816
       }
   auth: inherit
 

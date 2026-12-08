@@ -57,7 +57,8 @@ builder.Services.AddControllers(options =>
             new JsonStringEnumConverter()
         );
     });;
-
+// Configuración de QuestPDF
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
 // ======= Infraestructura ==========
 builder.Services
     .AddDatabases(builder.Configuration)

@@ -6,7 +6,9 @@ info:
 http:
   method: GET
   url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}"
-  auth: inherit
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJvcGVyYXJpb0BhbHF1aWxlci5jb20iLCJqdGkiOiIyY2EyNTkyNC0wY2NlLTQ0MDQtODA4YS1lYmJhODg3ZTk2MjkiLCJpYXQiOjE3OTY1NTY1NDUsInJvbGUiOiJPcGVyYXJpbyIsInRpcG9fdHJhYmFqbyI6Ik9wZXJhcmlvIiwibmJmIjoxNzk2NTU2NTQ1LCJleHAiOjE3OTY1NjM3NDUsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.Eknc340T7SjxLs80t8DizryrV4-ZZm8aXsDbuTTzCpQ
 
 settings:
   encodeUrl: true

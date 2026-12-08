@@ -33,6 +33,7 @@ public static class OficinaExtensions
         var hora = TimeOnly.FromDateTime(fecha);
 
         // Comprobamos si está dentro del horario
-        return hora >= apertura && hora <= cierre;
+        return hora >= apertura && hora <= cierre.AddHours(-1); // Solo puede recoger hasta una hora antes de que cierre la oficina 
+        // para darle el tiempo de ir a recogerlo
     }
 }

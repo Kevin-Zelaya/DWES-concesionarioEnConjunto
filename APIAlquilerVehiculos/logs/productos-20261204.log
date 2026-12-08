@@ -808,6 +808,694 @@ System.InvalidOperationException: An exception has been raised that is likely du
    at ReservaRepository.GetReservasNoPresentadasAsync(DateTime fecha, CancellationToken ct) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 269
    at ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 793
    at ReservaBackgroundService.ExecuteAsync(CancellationToken ct) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Services\Background\ReservaBackgroundService.cs:line 21
+<<<<<<< HEAD
+2026-12-04 13:25:09.640 [INF] Iniciando aplicación...
+2026-12-04 13:25:10.428 [INF] Configurando servicios...
+2026-12-04 13:25:10.430 [INF] Configurando servicios...
+2026-12-04 13:25:10.529 [INF] Configurando servicios en segundo plano...
+2026-12-04 13:25:10.530 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 13:25:10.531 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 13:25:10.660 [INF] Configurando la conexión a Redis...
+2026-12-04 13:25:10.782 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 13:25:10.898 [INF] Configurando la conexión a Cassandra...
+2026-12-04 13:25:11.296 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 13:25:13.082 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 13:25:13.086 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 13:25:13.088 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 13:25:13.089 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 13:25:13.501 [ERR] Failed executing DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-04 13:25:14.610 [INF] Rol creado en Identity: Cliente
+2026-12-04 13:25:14.619 [INF] Rol creado en Identity: Operario
+2026-12-04 13:25:14.625 [INF] Rol creado en Identity: Mecanico
+2026-12-04 13:25:14.632 [INF] Rol creado en Identity: Responsable
+2026-12-04 13:25:14.637 [INF] Rol creado en Identity: Administrador
+2026-12-04 13:25:14.844 [INF] Usuario seed creado: admin@alquiler.com con roles [Administrador]
+2026-12-04 13:25:14.925 [INF] Usuario seed creado: responsable@alquiler.com con roles [Operario, Responsable]
+2026-12-04 13:25:15.045 [INF] Usuario seed creado: operario@alquiler.com con roles [Operario]
+2026-12-04 13:25:15.119 [INF] Usuario seed creado: mecanico@alquiler.com con roles [Mecanico]
+2026-12-04 13:25:15.187 [INF] Usuario seed creado: cliente@alquiler.com con roles [Cliente]
+2026-12-04 13:25:15.317 [INF] Se han creado 17 marcas seed.
+2026-12-04 13:25:15.338 [INF] Se han creado 4 pólizas seed.
+2026-12-04 13:25:15.427 [INF] Se han creado 9 vehículos seed.
+2026-12-04 13:25:15.592 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 13:25:15.618 [INF] Se han creado 4 extras seed.
+2026-12-04 13:25:15.643 [INF] Se han creado 2 recargos seed.
+2026-12-04 13:25:15.926 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:25:15.926 [INF] Worker de envío de correos iniciado.
+2026-12-04 13:25:15.964 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:25:16.639 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 13:26:15.941 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:26:16.117 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:27:10.530 [INF] Storage service inicializado en: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\uploads
+2026-12-04 13:27:15.941 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:27:16.158 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:28:15.949 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:28:16.172 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:29:15.965 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:29:16.185 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:29:29.136 [INF] Usuario 3 ha iniciado sesion
+2026-12-04 13:30:15.981 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:30:16.200 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:31:15.982 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:31:16.310 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:31:41.127 [INF] Usuario 1 ha iniciado sesion
+2026-12-04 13:32:15.993 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:32:16.321 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:33:14.489 [INF] Usuario 5 ha iniciado sesion
+2026-12-04 13:33:15.994 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:33:16.337 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:34:15.999 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:34:16.357 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:35:16.008 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:35:16.366 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:36:16.009 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:36:16.385 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:37:16.012 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:37:16.466 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 13:38:16.021 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 13:38:16.478 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:03:35.237 [INF] Iniciando aplicación...
+2026-12-04 14:03:35.304 [INF] Configurando servicios...
+2026-12-04 14:03:35.306 [INF] Configurando servicios...
+2026-12-04 14:03:35.321 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:03:35.322 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:03:35.322 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:03:35.326 [INF] Configurando la conexión a Redis...
+2026-12-04 14:03:35.430 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:03:35.434 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:03:35.677 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:03:36.399 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:03:36.402 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:03:36.403 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:03:36.404 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:03:36.890 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:03:36.891 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:03:36.892 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:03:36.893 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:04:07.440 [INF] Iniciando aplicación...
+2026-12-04 14:04:07.483 [INF] Configurando servicios...
+2026-12-04 14:04:07.484 [INF] Configurando servicios...
+2026-12-04 14:04:07.496 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:04:07.497 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:04:07.497 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:04:07.499 [INF] Configurando la conexión a Redis...
+2026-12-04 14:04:07.605 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:04:07.607 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:04:07.779 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:04:08.381 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:04:08.384 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:04:08.385 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:04:08.386 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:04:20.704 [INF] Iniciando aplicación...
+2026-12-04 14:04:20.759 [INF] Configurando servicios...
+2026-12-04 14:04:20.761 [INF] Configurando servicios...
+2026-12-04 14:04:20.775 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:04:20.776 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:04:20.776 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:04:20.778 [INF] Configurando la conexión a Redis...
+2026-12-04 14:04:20.890 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:04:20.893 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:04:21.125 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:04:22.076 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:04:22.080 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:04:22.081 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:04:22.083 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:04:23.252 [INF] Todas las marcas seed ya existen.
+2026-12-04 14:04:23.258 [INF] Todas las pólizas seed ya existen.
+2026-12-04 14:04:23.284 [INF] Todos los vehículos seed ya existen.
+2026-12-04 14:04:23.527 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 14:04:23.539 [INF] Todos los extras seed ya existen.
+2026-12-04 14:04:23.552 [INF] Todos los recargos seed ya existen.
+2026-12-04 14:04:23.739 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:04:23.740 [INF] Worker de envío de correos iniciado.
+2026-12-04 14:04:23.776 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:04:24.274 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 14:05:12.667 [INF] Usuario 5 ha iniciado sesion
+2026-12-04 14:05:23.741 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:05:23.931 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:05:55.894 [INF] Usuario 1 ha iniciado sesion
+2026-12-04 14:06:17.509 [INF] Storage service inicializado en: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\uploads
+2026-12-04 14:06:17.596 [ERR] Excepción no manejada. ErrorId: c827292c
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Mappers.Vehiculos.VehiculoMapper.ToResponseDto(Vehiculo vehiculo) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Mappers\Vehiculos\VehiculosMapper.cs:line 50
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.<>c.<GetPaginatedVehiculosAsync>b__13_0(Vehiculo m) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 243
+   at System.Linq.Enumerable.ListSelectIterator`2.Fill(ReadOnlySpan`1 source, Span`1 destination, Func`2 func)
+   at System.Linq.Enumerable.ListSelectIterator`2.ToList()
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.GetPaginatedVehiculosAsync(Int32 pageNumber, Int32 pageSize, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 243
+   at APIAlquilerVehiculos.Controllers.VehiculosController.GetAll(CancellationToken ct, Int32 currentPage, Int32 pageSize) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\VehiculoControler.cs:line 29
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-04 14:06:23.743 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:06:23.959 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:07:23.762 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:07:23.980 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:07:30.448 [INF] Iniciando aplicación...
+2026-12-04 14:07:30.505 [INF] Configurando servicios...
+2026-12-04 14:07:30.507 [INF] Configurando servicios...
+2026-12-04 14:07:30.519 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:07:30.520 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:07:30.521 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:07:30.523 [INF] Configurando la conexión a Redis...
+2026-12-04 14:07:30.628 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:07:30.630 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:07:30.836 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:07:31.596 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:07:31.599 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:07:31.600 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:07:31.601 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:07:32.658 [INF] Todas las marcas seed ya existen.
+2026-12-04 14:07:32.664 [INF] Todas las pólizas seed ya existen.
+2026-12-04 14:07:32.689 [INF] Todos los vehículos seed ya existen.
+2026-12-04 14:07:32.906 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 14:07:32.912 [INF] Todos los extras seed ya existen.
+2026-12-04 14:07:32.919 [INF] Todos los recargos seed ya existen.
+2026-12-04 14:07:33.055 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:07:33.056 [INF] Worker de envío de correos iniciado.
+2026-12-04 14:07:33.086 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:07:33.532 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 14:07:35.912 [INF] Storage service inicializado en: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\uploads
+2026-12-04 14:08:33.070 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:08:33.230 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:09:33.072 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:09:33.258 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:10:33.083 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:10:33.273 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:11:10.487 [INF] Iniciando aplicación...
+2026-12-04 14:11:10.535 [INF] Configurando servicios...
+2026-12-04 14:11:10.537 [INF] Configurando servicios...
+2026-12-04 14:11:10.549 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:11:10.550 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:11:10.550 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:11:10.553 [INF] Configurando la conexión a Redis...
+2026-12-04 14:11:10.653 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:11:10.656 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:11:10.831 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:11:11.486 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:11:11.489 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:11:11.490 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:11:11.491 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:11:12.494 [INF] Todas las marcas seed ya existen.
+2026-12-04 14:11:12.500 [INF] Todas las pólizas seed ya existen.
+2026-12-04 14:11:12.546 [INF] Todos los vehículos seed ya existen.
+2026-12-04 14:11:12.777 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 14:11:12.784 [INF] Todos los extras seed ya existen.
+2026-12-04 14:11:12.791 [INF] Todos los recargos seed ya existen.
+2026-12-04 14:11:12.938 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:11:12.939 [INF] Worker de envío de correos iniciado.
+2026-12-04 14:11:12.966 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:11:13.424 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 14:12:02.967 [INF] Storage service inicializado en: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\uploads
+2026-12-04 14:12:12.945 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:12:13.103 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:15:09.204 [INF] Iniciando aplicación...
+2026-12-04 14:15:09.250 [INF] Configurando servicios...
+2026-12-04 14:15:09.252 [INF] Configurando servicios...
+2026-12-04 14:15:09.263 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:15:09.264 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:15:09.264 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:15:09.267 [INF] Configurando la conexión a Redis...
+2026-12-04 14:15:09.368 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:15:09.371 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:15:33.767 [INF] Iniciando aplicación...
+2026-12-04 14:15:33.816 [INF] Configurando servicios...
+2026-12-04 14:15:33.817 [INF] Configurando servicios...
+2026-12-04 14:15:33.828 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:15:33.829 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:15:33.830 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:15:33.833 [INF] Configurando la conexión a Redis...
+2026-12-04 14:15:33.937 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:15:33.939 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:15:34.281 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:15:35.171 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:15:35.174 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:15:35.175 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:15:35.176 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:15:35.508 [ERR] Failed executing DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-04 14:15:36.327 [INF] Rol creado en Identity: Cliente
+2026-12-04 14:15:36.334 [INF] Rol creado en Identity: Operario
+2026-12-04 14:15:36.341 [INF] Rol creado en Identity: Mecanico
+2026-12-04 14:15:36.348 [INF] Rol creado en Identity: Responsable
+2026-12-04 14:15:36.355 [INF] Rol creado en Identity: Administrador
+2026-12-04 14:15:36.547 [INF] Usuario seed creado: admin@alquiler.com con roles [Administrador]
+2026-12-04 14:15:36.612 [INF] Usuario seed creado: responsable@alquiler.com con roles [Operario, Responsable]
+2026-12-04 14:15:36.724 [INF] Usuario seed creado: operario@alquiler.com con roles [Operario]
+2026-12-04 14:15:36.800 [INF] Usuario seed creado: mecanico@alquiler.com con roles [Mecanico]
+2026-12-04 14:15:36.868 [INF] Usuario seed creado: cliente@alquiler.com con roles [Cliente]
+2026-12-04 14:15:36.993 [INF] Se han creado 17 marcas seed.
+2026-12-04 14:15:37.012 [INF] Se han creado 4 pólizas seed.
+2026-12-04 14:15:37.120 [INF] Se han creado 9 vehículos seed.
+2026-12-04 14:15:37.261 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 14:15:37.286 [INF] Se han creado 4 extras seed.
+2026-12-04 14:15:37.307 [INF] Se han creado 2 recargos seed.
+2026-12-04 14:15:37.469 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:15:37.470 [INF] Worker de envío de correos iniciado.
+2026-12-04 14:15:37.506 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:15:37.906 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 14:15:44.812 [INF] Storage service inicializado en: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\uploads
+2026-12-04 14:15:59.365 [ERR] Excepción no manejada. ErrorId: 551a6724
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.AñadirImagen(String id, String imagen, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 302
+   at APIAlquilerVehiculos.Controllers.VehiculosController.AddImagen(String id, IFormFile imagen, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\VehiculoControler.cs:line 202
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-04 14:16:37.470 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:16:37.645 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:17:37.475 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:17:37.679 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:18:37.503 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:18:37.691 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:19:37.525 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:19:37.726 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:20:37.532 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:20:37.753 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:21:37.545 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:21:37.842 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:22:37.556 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:22:37.853 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:26:11.400 [INF] Iniciando aplicación...
+2026-12-04 14:26:11.453 [INF] Configurando servicios...
+2026-12-04 14:26:11.454 [INF] Configurando servicios...
+2026-12-04 14:26:11.466 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:26:11.467 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:26:11.467 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:26:11.470 [INF] Configurando la conexión a Redis...
+2026-12-04 14:26:11.578 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:26:11.580 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:26:52.926 [INF] Iniciando aplicación...
+2026-12-04 14:26:52.969 [INF] Configurando servicios...
+2026-12-04 14:26:52.971 [INF] Configurando servicios...
+2026-12-04 14:26:52.982 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:26:52.983 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:26:52.984 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:26:52.985 [INF] Configurando la conexión a Redis...
+2026-12-04 14:26:53.079 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:26:53.081 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:26:53.404 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:26:54.104 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:26:54.108 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:26:54.108 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:26:54.109 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:27:29.148 [INF] Iniciando aplicación...
+2026-12-04 14:27:29.196 [INF] Configurando servicios...
+2026-12-04 14:27:29.198 [INF] Configurando servicios...
+2026-12-04 14:27:29.233 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:27:29.266 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:27:29.267 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:27:29.271 [INF] Configurando la conexión a Redis...
+2026-12-04 14:27:29.417 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:27:29.421 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:27:29.624 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:27:30.722 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:27:30.727 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:27:30.728 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:27:30.729 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:27:31.099 [ERR] Failed executing DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-04 14:27:32.011 [INF] Rol creado en Identity: Cliente
+2026-12-04 14:27:32.017 [INF] Rol creado en Identity: Operario
+2026-12-04 14:27:32.022 [INF] Rol creado en Identity: Mecanico
+2026-12-04 14:27:32.028 [INF] Rol creado en Identity: Responsable
+2026-12-04 14:27:32.032 [INF] Rol creado en Identity: Administrador
+2026-12-04 14:27:32.221 [INF] Usuario seed creado: admin@alquiler.com con roles [Administrador]
+2026-12-04 14:27:32.291 [INF] Usuario seed creado: responsable@alquiler.com con roles [Operario, Responsable]
+2026-12-04 14:27:32.399 [INF] Usuario seed creado: operario@alquiler.com con roles [Operario]
+2026-12-04 14:27:32.472 [INF] Usuario seed creado: mecanico@alquiler.com con roles [Mecanico]
+2026-12-04 14:27:32.538 [INF] Usuario seed creado: cliente@alquiler.com con roles [Cliente]
+2026-12-04 14:27:32.662 [INF] Se han creado 17 marcas seed.
+2026-12-04 14:27:32.687 [INF] Se han creado 4 pólizas seed.
+2026-12-04 14:27:32.780 [ERR] Failed executing DbCommand (3ms) [Parameters=[@p0='?', @p1='?', @p2='?' (DbType = Int64), @p3='?' (DbType = Double), @p4='?', @p5='?', @p6='?' (DbType = Int64), @p7='?' (DbType = DateTime), @p8='?' (DbType = DateTime), @p9='?' (DbType = Double), @p10='?' (DbType = Int64), @p11='?', @p12='?', @p13='?' (DbType = Int32), @p14='?' (DbType = DateTime), @p15='?' (DbType = DateTime), @p16='?', @p17='?' (DbType = Decimal), @p18='?', @p19='?', @p20='?' (DbType = Int64), @p21='?' (DbType = Double), @p22='?', @p23='?', @p24='?' (DbType = Int64), @p25='?' (DbType = DateTime), @p26='?' (DbType = DateTime), @p27='?' (DbType = Double), @p28='?' (DbType = Int64), @p29='?', @p30='?', @p31='?' (DbType = Int32), @p32='?' (DbType = DateTime), @p33='?' (DbType = DateTime), @p34='?', @p35='?' (DbType = Decimal), @p36='?', @p37='?', @p38='?' (DbType = Int64), @p39='?' (DbType = Double), @p40='?', @p41='?', @p42='?' (DbType = Int64), @p43='?' (DbType = DateTime), @p44='?' (DbType = DateTime), @p45='?' (DbType = Double), @p46='?' (DbType = Int64), @p47='?', @p48='?', @p49='?' (DbType = Int32), @p50='?' (DbType = DateTime), @p51='?' (DbType = DateTime), @p52='?', @p53='?' (DbType = Decimal), @p54='?', @p55='?', @p56='?' (DbType = Int64), @p57='?' (DbType = Double), @p58='?', @p59='?', @p60='?' (DbType = Int64), @p61='?' (DbType = DateTime), @p62='?' (DbType = DateTime), @p63='?' (DbType = Double), @p64='?' (DbType = Int64), @p65='?', @p66='?', @p67='?' (DbType = Int32), @p68='?' (DbType = DateTime), @p69='?' (DbType = DateTime), @p70='?', @p71='?' (DbType = Decimal), @p72='?', @p73='?', @p74='?' (DbType = Int64), @p75='?' (DbType = Double), @p76='?', @p77='?', @p78='?' (DbType = Int64), @p79='?' (DbType = DateTime), @p80='?' (DbType = DateTime), @p81='?' (DbType = Double), @p82='?' (DbType = Int64), @p83='?', @p84='?', @p85='?' (DbType = Int32), @p86='?' (DbType = DateTime), @p87='?' (DbType = DateTime), @p88='?', @p89='?' (DbType = Decimal), @p90='?', @p91='?', @p92='?' (DbType = Int64), @p93='?' (DbType = Double), @p94='?', @p95='?', @p96='?' (DbType = Int64), @p97='?' (DbType = DateTime), @p98='?' (DbType = DateTime), @p99='?' (DbType = Double), @p100='?' (DbType = Int64), @p101='?', @p102='?', @p103='?' (DbType = Int32), @p104='?' (DbType = DateTime), @p105='?' (DbType = DateTime), @p106='?', @p107='?' (DbType = Decimal), @p108='?', @p109='?', @p110='?' (DbType = Int64), @p111='?' (DbType = Double), @p112='?', @p113='?', @p114='?' (DbType = Int64), @p115='?' (DbType = DateTime), @p116='?' (DbType = DateTime), @p117='?' (DbType = Double), @p118='?' (DbType = Int64), @p119='?', @p120='?', @p121='?' (DbType = Int32), @p122='?' (DbType = DateTime), @p123='?' (DbType = DateTime), @p124='?', @p125='?' (DbType = Decimal), @p126='?', @p127='?', @p128='?' (DbType = Int64), @p129='?' (DbType = Double), @p130='?', @p131='?', @p132='?' (DbType = Int64), @p133='?' (DbType = DateTime), @p134='?' (DbType = DateTime), @p135='?' (DbType = Double), @p136='?' (DbType = Int64), @p137='?', @p138='?', @p139='?' (DbType = Int32), @p140='?' (DbType = DateTime), @p141='?' (DbType = DateTime), @p142='?', @p143='?' (DbType = Decimal), @p144='?', @p145='?', @p146='?' (DbType = Int64), @p147='?' (DbType = Double), @p148='?', @p149='?', @p150='?' (DbType = Int64), @p151='?' (DbType = DateTime), @p152='?' (DbType = DateTime), @p153='?' (DbType = Double), @p154='?' (DbType = Int64), @p155='?', @p156='?', @p157='?' (DbType = Int32), @p158='?' (DbType = DateTime), @p159='?' (DbType = DateTime), @p160='?', @p161='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Vehiculos" ("Id", "Acriss", "AlbumId", "Autonomia", "Color", "Combustible", "Concesionario_id", "CreatedAt", "DeletedAt", "Maletero", "MarcaId", "Matricula", "Modelo", "NumeroPlazas", "UltimaRevision", "UpdatedAt", categoria, "precioPorDia")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17)
+RETURNING "Activo", "Estado";
+INSERT INTO "Vehiculos" ("Id", "Acriss", "AlbumId", "Autonomia", "Color", "Combustible", "Concesionario_id", "CreatedAt", "DeletedAt", "Maletero", "MarcaId", "Matricula", "Modelo", "NumeroPlazas", "UltimaRevision", "UpdatedAt", categoria, "precioPorDia")
+VALUES (@p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35)
+RETURNING "Activo", "Estado";
+INSERT INTO "Vehiculos" ("Id", "Acriss", "AlbumId", "Autonomia", "Color", "Combustible", "Concesionario_id", "CreatedAt", "DeletedAt", "Maletero", "MarcaId", "Matricula", "Modelo", "NumeroPlazas", "UltimaRevision", "UpdatedAt", categoria, "precioPorDia")
+VALUES (@p36, @p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47, @p48, @p49, @p50, @p51, @p52, @p53)
+RETURNING "Activo", "Estado";
+INSERT INTO "Vehiculos" ("Id", "Acriss", "AlbumId", "Autonomia", "Color", "Combustible", "Concesionario_id", "CreatedAt", "DeletedAt", "Maletero", "MarcaId", "Matricula", "Modelo", "NumeroPlazas", "UltimaRevision", "UpdatedAt", categoria, "precioPorDia")
+VALUES (@p54, @p55, @p56, @p57, @p58, @p59, @p60, @p61, @p62, @p63, @p64, @p65, @p66, @p67, @p68, @p69, @p70, @p71)
+RETURNING "Activo", "Estado";
+INSERT INTO "Vehiculos" ("Id", "Acriss", "AlbumId", "Autonomia", "Color", "Combustible", "Concesionario_id", "CreatedAt", "DeletedAt", "Maletero", "MarcaId", "Matricula", "Modelo", "NumeroPlazas", "UltimaRevision", "UpdatedAt", categoria, "precioPorDia")
+VALUES (@p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79, @p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87, @p88, @p89)
+RETURNING "Activo", "Estado";
+INSERT INTO "Vehiculos" ("Id", "Acriss", "AlbumId", "Autonomia", "Color", "Combustible", "Concesionario_id", "CreatedAt", "DeletedAt", "Maletero", "MarcaId", "Matricula", "Modelo", "NumeroPlazas", "UltimaRevision", "UpdatedAt", categoria, "precioPorDia")
+VALUES (@p90, @p91, @p92, @p93, @p94, @p95, @p96, @p97, @p98, @p99, @p100, @p101, @p102, @p103, @p104, @p105, @p106, @p107)
+RETURNING "Activo", "Estado";
+INSERT INTO "Vehiculos" ("Id", "Acriss", "AlbumId", "Autonomia", "Color", "Combustible", "Concesionario_id", "CreatedAt", "DeletedAt", "Maletero", "MarcaId", "Matricula", "Modelo", "NumeroPlazas", "UltimaRevision", "UpdatedAt", categoria, "precioPorDia")
+VALUES (@p108, @p109, @p110, @p111, @p112, @p113, @p114, @p115, @p116, @p117, @p118, @p119, @p120, @p121, @p122, @p123, @p124, @p125)
+RETURNING "Activo", "Estado";
+INSERT INTO "Vehiculos" ("Id", "Acriss", "AlbumId", "Autonomia", "Color", "Combustible", "Concesionario_id", "CreatedAt", "DeletedAt", "Maletero", "MarcaId", "Matricula", "Modelo", "NumeroPlazas", "UltimaRevision", "UpdatedAt", categoria, "precioPorDia")
+VALUES (@p126, @p127, @p128, @p129, @p130, @p131, @p132, @p133, @p134, @p135, @p136, @p137, @p138, @p139, @p140, @p141, @p142, @p143)
+RETURNING "Activo", "Estado";
+INSERT INTO "Vehiculos" ("Id", "Acriss", "AlbumId", "Autonomia", "Color", "Combustible", "Concesionario_id", "CreatedAt", "DeletedAt", "Maletero", "MarcaId", "Matricula", "Modelo", "NumeroPlazas", "UltimaRevision", "UpdatedAt", categoria, "precioPorDia")
+VALUES (@p144, @p145, @p146, @p147, @p148, @p149, @p150, @p151, @p152, @p153, @p154, @p155, @p156, @p157, @p158, @p159, @p160, @p161)
+RETURNING "Activo", "Estado";
+2026-12-04 14:27:32.802 [ERR] An exception occurred in the database while saving changes for context type 'APIAlquilerVehiculos.Entities.AppDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23503: insert or update on table "Vehiculos" violates foreign key constraint "FK_Vehiculos_Albums_AlbumId"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "Vehiculos" violates foreign key constraint "FK_Vehiculos_Albums_AlbumId"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: Vehiculos
+    ConstraintName: FK_Vehiculos_Albums_AlbumId
+    File: ri_triggers.c
+    Line: 2599
+    Routine: ri_ReportViolation
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23503: insert or update on table "Vehiculos" violates foreign key constraint "FK_Vehiculos_Albums_AlbumId"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "Vehiculos" violates foreign key constraint "FK_Vehiculos_Albums_AlbumId"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: Vehiculos
+    ConstraintName: FK_Vehiculos_Albums_AlbumId
+    File: ri_triggers.c
+    Line: 2599
+    Routine: ri_ReportViolation
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-12-04 14:31:51.967 [INF] Iniciando aplicación...
+2026-12-04 14:31:52.021 [INF] Configurando servicios...
+2026-12-04 14:31:52.022 [INF] Configurando servicios...
+2026-12-04 14:31:52.034 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:31:52.035 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:31:52.035 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:31:52.038 [INF] Configurando la conexión a Redis...
+2026-12-04 14:31:52.150 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:31:52.154 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:31:52.348 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:31:53.003 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:31:53.005 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:31:53.006 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:31:53.007 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:31:53.949 [INF] Todas las marcas seed ya existen.
+2026-12-04 14:31:53.955 [INF] Todas las pólizas seed ya existen.
+2026-12-04 14:31:54.232 [INF] Se han creado 9 vehículos seed.
+2026-12-04 14:31:54.376 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 14:31:54.405 [INF] Se han creado 4 extras seed.
+2026-12-04 14:31:54.430 [INF] Se han creado 2 recargos seed.
+2026-12-04 14:31:54.570 [INF] Worker de envío de correos iniciado.
+2026-12-04 14:31:54.570 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:31:54.610 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:31:55.037 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 14:32:11.675 [INF] Storage service inicializado en: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\uploads
+2026-12-04 14:32:11.809 [ERR] Excepción no manejada. ErrorId: 6ebd3e02
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.AñadirImagen(String id, String imagen, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 302
+   at APIAlquilerVehiculos.Controllers.VehiculosController.AddImagen(String id, IFormFile imagen, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\VehiculoControler.cs:line 202
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-04 14:32:52.275 [ERR] Excepción no manejada. ErrorId: 7b51a3bb
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Mappers.Vehiculos.VehiculoMapper.ToResponseDto(Vehiculo vehiculo) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Mappers\Vehiculos\VehiculosMapper.cs:line 50
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.<>c.<GetPaginatedVehiculosAsync>b__13_0(Vehiculo m) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 243
+   at System.Linq.Enumerable.ListSelectIterator`2.Fill(ReadOnlySpan`1 source, Span`1 destination, Func`2 func)
+   at System.Linq.Enumerable.ListSelectIterator`2.ToList()
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.GetPaginatedVehiculosAsync(Int32 pageNumber, Int32 pageSize, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 243
+   at APIAlquilerVehiculos.Controllers.VehiculosController.GetAll(CancellationToken ct, Int32 currentPage, Int32 pageSize) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\VehiculoControler.cs:line 29
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-04 14:32:54.576 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:32:54.754 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:33:54.578 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:33:54.782 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:34:53.636 [INF] Iniciando aplicación...
+2026-12-04 14:34:53.691 [INF] Configurando servicios...
+2026-12-04 14:34:53.692 [INF] Configurando servicios...
+2026-12-04 14:34:53.704 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:34:53.705 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:34:53.705 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:34:53.707 [INF] Configurando la conexión a Redis...
+2026-12-04 14:34:53.809 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:34:53.812 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:34:53.999 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:34:54.704 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:34:54.708 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:34:54.708 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:34:54.709 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:34:55.616 [INF] Todas las marcas seed ya existen.
+2026-12-04 14:34:55.621 [INF] Todas las pólizas seed ya existen.
+2026-12-04 14:34:55.647 [INF] Todos los vehículos seed ya existen.
+2026-12-04 14:34:55.841 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 14:34:55.846 [INF] Todos los extras seed ya existen.
+2026-12-04 14:34:55.853 [INF] Todos los recargos seed ya existen.
+2026-12-04 14:34:55.976 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:34:55.977 [INF] Worker de envío de correos iniciado.
+2026-12-04 14:34:56.006 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:34:56.428 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 14:35:01.690 [INF] Storage service inicializado en: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\uploads
+2026-12-04 14:35:45.414 [ERR] Excepción no manejada. ErrorId: 3625c335
+System.Text.Json.JsonException: A possible object cycle was detected. This can either be due to a cycle or if the object depth is larger than the maximum allowed depth of 32. Consider using ReferenceHandler.Preserve on JsonSerializerOptions to support cycles. Path: $.Items.Fotos.Album.Imagenes.Album.Imagenes.Album.Imagenes.Album.Imagenes.Album.Imagenes.Album.Imagenes.Album.Imagenes.Album.Imagenes.Album.Imagenes.Id.
+   at System.Text.Json.ThrowHelper.ThrowJsonException_SerializerCycleDetected(Int32 maxDepth)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Converters.ListOfTConverter`2.OnWriteResume(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryWrite(Utf8JsonWriter writer, TCollection value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonPropertyInfo`1.GetMemberAndWriteJson(Object obj, WriteStack& state, Utf8JsonWriter writer)
+   at System.Text.Json.Serialization.Converters.ObjectDefaultConverter`1.OnTryWrite(Utf8JsonWriter writer, T value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.TryWrite(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.JsonConverter`1.WriteCore(Utf8JsonWriter writer, T& value, JsonSerializerOptions options, WriteStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.SerializeAsync(PipeWriter pipeWriter, T rootValue, Int32 flushThreshold, CancellationToken cancellationToken, Object rootValueBoxed)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.SerializeAsync(PipeWriter pipeWriter, T rootValue, Int32 flushThreshold, CancellationToken cancellationToken, Object rootValueBoxed)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.SerializeAsync(PipeWriter pipeWriter, T rootValue, Int32 flushThreshold, CancellationToken cancellationToken, Object rootValueBoxed)
+   at Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter.WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding selectedEncoding)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-04 14:35:55.988 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:35:56.148 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:36:55.996 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:36:56.180 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:37:12.463 [INF] Iniciando aplicación...
+2026-12-04 14:37:12.507 [INF] Configurando servicios...
+2026-12-04 14:37:12.509 [INF] Configurando servicios...
+2026-12-04 14:37:12.521 [INF] Configurando servicios en segundo plano...
+2026-12-04 14:37:12.521 [INF] Configurando el almacenamiento de archivos...
+2026-12-04 14:37:12.522 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-04 14:37:12.524 [INF] Configurando la conexión a Redis...
+2026-12-04 14:37:12.621 [INF] Conexión a Redis configurada correctamente.
+2026-12-04 14:37:12.624 [INF] Configurando la conexión a Cassandra...
+2026-12-04 14:37:12.788 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-04 14:37:13.403 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:37:13.407 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:37:13.407 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:37:13.408 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-04 14:37:14.405 [INF] Todas las marcas seed ya existen.
+2026-12-04 14:37:14.419 [INF] Todas las pólizas seed ya existen.
+2026-12-04 14:37:14.448 [INF] Todos los vehículos seed ya existen.
+2026-12-04 14:37:14.649 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-04 14:37:14.655 [INF] Todos los extras seed ya existen.
+2026-12-04 14:37:14.674 [INF] Todos los recargos seed ya existen.
+2026-12-04 14:37:14.830 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-04 14:37:14.831 [INF] Worker de envío de correos iniciado.
+2026-12-04 14:37:14.855 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-04 14:37:15.243 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-04 14:37:19.084 [INF] Storage service inicializado en: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\uploads
+=======
 >>>>>>> 88fb95ae1adcfd33bb8d173e16ffff03f4c21156
 2026-12-04 14:57:42.801 [INF] Iniciando aplicación...
 2026-12-04 14:57:42.856 [INF] Configurando servicios...
@@ -937,6 +1625,9 @@ System.InvalidOperationException: An exception has been raised that is likely du
 2026-12-04 15:14:13.026 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
 2026-12-04 15:14:13.116 [INF] Estadísticas de reservas calculadas para 01/12/2026.
 2026-12-04 15:14:13.117 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+<<<<<<< HEAD
+>>>>>>> 139e1e89393027a544fb62773e3ebcdfa7ff5ec5
+=======
 2026-12-04 16:49:22.520 [INF] Iniciando aplicación...
 2026-12-04 16:49:22.780 [INF] Configurando servicios...
 2026-12-04 16:49:22.787 [INF] Configurando servicios...
@@ -965,3 +1656,4 @@ System.InvalidOperationException: An exception has been raised that is likely du
 2026-12-04 16:49:49.751 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
 2026-12-04 16:49:52.306 [WRN] The WebRootPath was not found: C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
 2026-12-04 16:50:12.168 [WRN] No existe este email marquetele@gmail.com
+>>>>>>> f3c78fdf490cefc2f37cb217fb4ae191eae51f3d

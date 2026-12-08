@@ -488,7 +488,9 @@ public class ClientesRepositoryTest
             Id = "deUKZ4KCd9J",
             MarcaId = marca.Id,
             Modelo = "Corolla",
-            Matricula = "1234ABC"
+            Matricula = "1234ABC",
+            AlbumId = 1,
+            Album = new()
         };
         await _db.Vehiculos.AddAsync(vehiculo);
 
