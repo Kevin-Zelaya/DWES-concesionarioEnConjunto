@@ -28,7 +28,7 @@ public class ClienteController(IClienteService service) : ControllerBase
         Summary = "Obtener todos los clientes",
         Description = "Devuelve una lista paginada de clientes con filtros opcionales",
         OperationId = "GetAllAsync",
-        Tags = new[] { "Clientes" }
+        Tags = new[] { "Cliente" }
     )]
     //[SwaggerRequestExample(typeof(FunkoFilterDto), typeof(FunkoFilterExample))] 
     [SwaggerResponse(200, "Lista de clientes obtenida correctamente", typeof(List<ClienteDto>))]
@@ -60,7 +60,7 @@ public class ClienteController(IClienteService service) : ControllerBase
         Summary = "Obtener todos los funkos",
         Description = "Devuelve una lista paginada de funkos con filtros opcionales",
         OperationId = "GetAllAsync",
-        Tags = new[] { "Clientes" }
+        Tags = new[] { "Cliente" }
     )]
     //[SwaggerRequestExample(typeof(FunkoFilterDto), typeof(FunkoFilterExample))] 
     [SwaggerResponse(200, "Lista de funkos obtenida", typeof(List<ClienteDto>))]
@@ -88,7 +88,7 @@ public class ClienteController(IClienteService service) : ControllerBase
         Summary = "Actualización de los datos de un cliente",
         Description = "Devuelve los datos del cliente y del usuario cliente actualizados",
         OperationId = "UpdateAsync",
-        Tags = new[] { "Clientes" }
+        Tags = new[] { "Cliente" }
     )]
     //[SwaggerRequestExample(typeof(UpdateClienteDto), typeof(UpdateClienteExample))] 
     [SwaggerResponse(200, "Cliente actualizado correctamente", typeof(ClienteDto))]
@@ -120,7 +120,7 @@ public class ClienteController(IClienteService service) : ControllerBase
         Summary = "Eliminar un cliente",
         Description = "Realiza la baja de un cliente a partir de su identificador",
         OperationId = "DeleteAsync",
-        Tags = new[] { "Clientes" }
+        Tags = new[] { "Cliente" }
     )]
     [SwaggerResponse(204, "Cliente eliminado correctamente")]
     [SwaggerResponse(401, "No autenticado")]

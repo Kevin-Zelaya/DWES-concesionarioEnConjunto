@@ -27,7 +27,7 @@ public class AuthController (IAuthService authService) : ControllerBase
         Summary = "Registra un usuario cliente nuevo",
         Description = "Devuelve los datos del usuario y cliente registrados",
         OperationId = "Signup",
-        Tags = new[] { "Usuarios" }
+        Tags = new[] { "Auth" }
     )]
     //[SwaggerRequestExample(typeof(SignupDto), typeof(SignupRequestExample))]
     [SwaggerResponse(201, "Datos del usuario", typeof(UsuarioResponseDto))]
@@ -50,7 +50,7 @@ public class AuthController (IAuthService authService) : ControllerBase
         Summary = "Inicia sesión de un usuario ya registrado",
         Description = "Devuelve el Token con informacion del usuario y el ID del usuario",
         OperationId = "Login",
-        Tags = new[] { "Usuarios" }
+        Tags = new[] { "Auth" }
     )]
     //[SwaggerRequestExample(typeof(LoginDto), typeof(LoginRequestExample))]
     [SwaggerResponse(200, "Token y su fecha de expiración y datos del usuario", typeof(AuthResponseDto))]
@@ -73,7 +73,7 @@ public class AuthController (IAuthService authService) : ControllerBase
         Summary = "Recupera la contraseña perdida sustituyendola por otra nueva",
         Description = "Devuelve un mensaje y se envia un email con la nueva contraseña",
         OperationId = "Contraseña",
-        Tags = new[] { "Usuarios" }
+        Tags = new[] { "Auth" }
     )]
     //[SwaggerRequestExample(typeof(LoginDto), typeof(LoginRequestExample))]
     [SwaggerResponse(200, "Mensaje de envio de correo con la contraseña", typeof(string))]
@@ -97,7 +97,7 @@ public class AuthController (IAuthService authService) : ControllerBase
         Summary = "Perfil de datos del usuario",
         Description = "Devuelve el usuario autenticado actual",
         OperationId = "GetCurrent",
-        Tags = new[] { "Usuarios" }
+        Tags = new[] { "Auth" }
     )]
     [SwaggerResponse(200, "Datos del usuario y fecha de creación y de inicio de sesión", typeof(UsuarioResponseDto))]
     [SwaggerResponse(404, "Usuario no encontrado")]
@@ -120,7 +120,7 @@ public class AuthController (IAuthService authService) : ControllerBase
         Summary = "Cambio de contraseña",
         Description = "Devuelve un NoContent indicando que si se cambio la contraseña",
         OperationId = "UpdatePasswordAsync",
-        Tags = new[] { "Usuarios" }
+        Tags = new[] { "Auth" }
     )]
     [SwaggerResponse(204, "Contraseña actualizada correctamente")]
     [SwaggerResponse(404, "Usuario no encontrado")]

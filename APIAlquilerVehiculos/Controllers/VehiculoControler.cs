@@ -192,7 +192,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> AddImagen([FromRoute]string id, [FromForm] IFormFile imagen, CancellationToken ct)
+    public async Task<IActionResult> AddImagen([FromRoute]string id, [FromForm] FormFile imagen, CancellationToken ct)
     {
         var imagenResult = await storage.SaveFileAsync(imagen, "imagenes");
         
