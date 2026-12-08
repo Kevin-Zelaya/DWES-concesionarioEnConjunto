@@ -42,7 +42,8 @@ public class ReservaService(
     IReservaEventoService _reservaEventoService,
     INotificationEmailService _notificationEmailService,
     IUsuarioService _usuarioService,
-    IPagoService _pagoService
+    IPagoService _pagoService,
+    IFacturaService _facturaService
 ) : IReservaService
 {
     // =========================================================
@@ -174,9 +175,10 @@ public class ReservaService(
 
             // Asociamos las líneas y devolvemos el resultado
             reservaTS.Lineas = lineasCreadas.Value;
-
-            // Envio de email de notificación al cliente sobre la nueva reserva
-            await NotificarByEmailCambioEstadoAsync(reservaTS, reservaTS.Estado, ct);
+            // Generamos la factura a partir de la reserva
+            var factura = _facturaService.GenerarFacturaPdf(reservaTS);
+            // Envio de email de notificación al cliente sobre la nueva reserva, con  el archivo pdf de la factura 
+            await NotificarByEmailCambioEstadoAsync(reservaTS, reservaTS.Estado, ct, factura);
 
             return Result.Success<ReservaDto, DomainError>(reservaTS.ToDto())
                 .Tap(r => _logger.LogInformation(
@@ -1565,7 +1567,9 @@ public class ReservaService(
     private async Task NotificarByEmailCambioEstadoAsync(
         Reserva reserva,
         Estado nuevoEstado,
-        CancellationToken ct = default)
+        CancellationToken ct = default,
+        byte[]? Attachment = null,
+        string? AttachmentFileName = null)
     {
         Console.WriteLine($"Notificando por correo electrónico el cambio de estado de la reserva {reserva.CodigoRefencia} a {nuevoEstado}.");
         // obtenemos el cliente para obtener su nombre y el usuario para obtener su email
@@ -1651,7 +1655,9 @@ public class ReservaService(
                 campos["Titulo"],
                 campos["MensajeEstado"],
                 campos["Mensaje"],
-                TipoAviso: Enum.Parse<TipoAvisoEmail>(campos["tipoAviso"])) // El estado permite darle un diseño diferente
-        );
+                TipoAviso: Enum.Parse<TipoAvisoEmail>(campos["tipoAviso"])),
+                ct,
+                Attachment,
+                AttachmentFileName);
     }
 }

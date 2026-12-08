@@ -108,6 +108,51 @@ public class FileSystemStorageService : IStorageService
         }
     }
 
+    public Task<Result<string, DomainError>> SaveBytesAsync(
+        byte[] content,
+        string filename,
+        string folder)
+    {
+        if (content is null || content.Length == 0)
+            return Task.FromResult(
+                Result.Failure<string, DomainError>(
+                    new DomainError("El archivo está vacío.", HttpStatusCode.BadRequest)));
+
+        if (content.Length > _maxFileSize)
+            return Task.FromResult(
+                Result.Failure<string, DomainError>(
+                    new DomainError("El archivo supera el tamaño máximo permitido.", HttpStatusCode.BadRequest)));
+
+        if (System.IO.Path.GetExtension(filename).ToLowerInvariant() != ".pdf")
+            return Task.FromResult(
+                Result.Failure<string, DomainError>(
+                    new DomainError("Solo se permiten archivos PDF.", HttpStatusCode.BadRequest)));
+
+        try
+        {
+            var safeFilename = System.IO.Path.GetFileName(filename);
+
+            var folderPath = System.IO.Path.Combine(_rootPath, folder);
+            Directory.CreateDirectory(folderPath);
+
+            var filePath = System.IO.Path.Combine(folderPath, safeFilename);
+
+            File.WriteAllBytes(filePath, content);
+
+            var relativePath = GetRelativePath(safeFilename, folder);
+
+            return Task.FromResult(
+                Result.Success<string, DomainError>(relativePath));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error guardando archivo PDF");
+
+            return Task.FromResult(
+                Result.Failure<string, DomainError>(StorageError.ErrorGuardando()));
+        }
+    }
+
     /// <summary>
     /// Elimina un archivo físico del servidor de forma segura basándose en su nombre o ruta relativa.
     /// </summary>

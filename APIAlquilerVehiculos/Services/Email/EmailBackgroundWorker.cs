@@ -24,7 +24,9 @@ public class EmailBackgroundWorker(
                 var resultado = await emailService.SendEmailAsync(
                     mensaje.ToEmail,
                     mensaje.Subject,
-                    mensaje.BodyHtml);
+                    mensaje.BodyHtml,
+                    mensaje.Pdf,
+                    mensaje.AttachmentFileName);
 
                 if (resultado.IsFailure)
                 {

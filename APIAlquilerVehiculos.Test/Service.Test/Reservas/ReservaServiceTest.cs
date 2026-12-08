@@ -38,6 +38,8 @@ public class ReservaServiceTests
     private Mock<IUsuarioService> _usuarioService = null!;
     private Mock<IPagoService> _pagoService = null!;
     private IncidenciaService _incidenciaService = null!;
+    private Mock<IFacturaService> _facturaService = null!;
+
 
     private ReservaService _service = null!;
 
@@ -59,6 +61,8 @@ public class ReservaServiceTests
         _usuarioService = new Mock<IUsuarioService>();
         _pagoService = new Mock<IPagoService>();
         _incidenciaService = new IncidenciaService();
+        _facturaService = new Mock<IFacturaService>();
+        
 
         _service = new ReservaService(
             _repository.Object,
@@ -75,8 +79,10 @@ public class ReservaServiceTests
             _reservaEventoService.Object,
             _notificationEmailService.Object,
             _usuarioService.Object,
-            _pagoService.Object
+            _pagoService.Object,
+            _facturaService.Object
         );
+
     }
 
 

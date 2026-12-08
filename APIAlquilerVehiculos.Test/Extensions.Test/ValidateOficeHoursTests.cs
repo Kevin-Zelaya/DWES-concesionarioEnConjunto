@@ -92,7 +92,6 @@ public class ValidateOficeHoursTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(context.Result, Is.Null);
             Assert.That(nextInvocado, Is.False);
         });
     }

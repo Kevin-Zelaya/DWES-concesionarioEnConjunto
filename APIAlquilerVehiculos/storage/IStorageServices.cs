@@ -16,6 +16,8 @@ public interface IStorageService
     /// <returns>Ruta relativa del archivo guardado.</returns>
     Task<Result<string, DomainError>> SaveFileAsync(IFormFile file, string folder);
 
+    Task<Result<string, DomainError>> SaveBytesAsync(byte[] content, string filename, string folder);
+
     /// <summary>
     /// Elimina un archivo del sistema de almacenamiento.
     /// </summary>

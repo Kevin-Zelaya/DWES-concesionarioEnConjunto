@@ -4724,12 +4724,17 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
 
         string? contraGenerada = null;
         _notificationEmailMock
-            .Setup(e => e.EnviarAsync(It.IsAny<IEmailNotificacionDto>(), It.IsAny<CancellationToken>()))
-            .Callback<IEmailNotificacionDto, CancellationToken>((dto, _) =>
-            {
-                if (dto is RecuperaContrasenaEmailDto recDto)
-                    contraGenerada = recDto.ContraNueva;
-            })
+            .Setup(e => e.EnviarAsync(
+                It.IsAny<IEmailNotificacionDto>(),
+                It.IsAny<CancellationToken>(),
+                It.IsAny<byte[]>(),
+                It.IsAny<string>()))
+            .Callback<IEmailNotificacionDto, CancellationToken, byte[], string>(
+                (dto, _, _, _) =>
+                {
+                    if (dto is RecuperaContrasenaEmailDto recDto)
+                        contraGenerada = recDto.ContraNueva;
+                })
             .Returns(Task.CompletedTask);
 
         // Act
@@ -4768,12 +4773,17 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
 
         var contrasenasGeneradas = new List<string>();
         _notificationEmailMock
-            .Setup(e => e.EnviarAsync(It.IsAny<IEmailNotificacionDto>(), It.IsAny<CancellationToken>()))
-            .Callback<IEmailNotificacionDto, CancellationToken>((dto, _) =>
-            {
-                if (dto is RecuperaContrasenaEmailDto recDto)
-                    contrasenasGeneradas.Add(recDto.ContraNueva);
-            })
+            .Setup(e => e.EnviarAsync(
+                It.IsAny<IEmailNotificacionDto>(),
+                It.IsAny<CancellationToken>(),
+                It.IsAny<byte[]>(),
+                It.IsAny<string>()))
+            .Callback<IEmailNotificacionDto, CancellationToken, byte[], string>(
+                (dto, _, _, _) =>
+                {
+                    if (dto is RecuperaContrasenaEmailDto recDto)
+                        contrasenasGeneradas.Add(recDto.ContraNueva);
+                })
             .Returns(Task.CompletedTask);
 
         // Act
