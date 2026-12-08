@@ -1,0 +1,406 @@
+2026-12-08 18:47:23.566 [INF] Iniciando aplicación...
+2026-12-08 18:47:23.626 [INF] Configurando servicios...
+2026-12-08 18:47:23.627 [INF] Configurando servicios...
+2026-12-08 18:47:23.647 [INF] Configurando servicios en segundo plano...
+2026-12-08 18:47:23.647 [INF] Configurando el almacenamiento de archivos...
+2026-12-08 18:47:23.648 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-08 18:47:23.656 [INF] Configurando la conexión a Redis...
+2026-12-08 18:47:23.756 [INF] Conexión a Redis configurada correctamente.
+2026-12-08 18:47:23.764 [INF] Configurando la conexión a Cassandra...
+2026-12-08 18:47:24.258 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-08 18:47:24.932 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-08 18:47:24.935 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-08 18:47:24.936 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-08 18:47:24.937 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-08 18:47:25.980 [INF] Todas las marcas seed ya existen.
+2026-12-08 18:47:25.986 [INF] Todas las pólizas seed ya existen.
+2026-12-08 18:47:26.014 [INF] Todos los vehículos seed ya existen.
+2026-12-08 18:47:26.197 [INF] No existe la carpeta de imágenes seed C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-08 18:47:26.204 [INF] Todos los extras seed ya existen.
+2026-12-08 18:47:26.211 [INF] Todos los recargos seed ya existen.
+2026-12-08 18:47:26.380 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:47:26.381 [INF] Worker de envío de correos iniciado.
+2026-12-08 18:47:26.386 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:47:26.422 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:47:26.821 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:47:26.822 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:47:26.916 [WRN] The WebRootPath was not found: C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-08 18:48:26.389 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:48:26.616 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:48:26.826 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:48:27.019 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:48:27.020 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:49:26.403 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:49:26.680 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:49:27.032 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:49:27.230 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:49:27.232 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:49:57.027 [INF] Usuario 3 ha iniciado sesion
+2026-12-08 18:50:23.309 [INF] Storage service inicializado en: C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\uploads
+2026-12-08 18:50:26.413 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:50:26.695 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:50:27.244 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:50:27.364 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:50:27.365 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:51:26.420 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:51:26.715 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:51:27.368 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:51:27.492 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:51:27.494 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:52:12.996 [INF] Usuario 5 ha iniciado sesion
+2026-12-08 18:52:26.435 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:52:26.735 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:52:27.498 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:52:27.624 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:52:27.625 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:52:35.599 [ERR] Excepción no manejada. ErrorId: ffb8a08f
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Mappers.Vehiculos.VehiculoMapper.ToResponseDto(Vehiculo vehiculo) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Mappers\Vehiculos\VehiculosMapper.cs:line 51
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.GetByMatriculaAsync(String matricula, DateTime inicio, CancellationToken ct, Nullable`1 final) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 127
+   at APIAlquilerVehiculos.Controllers.VehiculosController.GetByMatricula(String matricula, DateTime recogida, CancellationToken ct, Nullable`1 devolucion) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Controllers\VehiculoControler.cs:line 79
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-08 18:53:26.439 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:53:26.830 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:53:27.638 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:53:27.752 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:53:27.753 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:54:26.450 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:54:26.840 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:54:27.759 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:54:27.919 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:54:27.920 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:55:26.455 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:55:26.858 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:55:27.929 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:55:28.065 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:55:28.066 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:56:26.461 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:56:26.882 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:56:28.081 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:56:28.199 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:56:28.203 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:57:26.483 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:57:26.891 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:57:28.218 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:57:28.415 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:57:28.416 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:58:26.495 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:58:26.901 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:58:28.429 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:58:28.542 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:58:28.544 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:59:26.504 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 18:59:26.927 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 18:59:28.559 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 18:59:28.677 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 18:59:28.678 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 18:59:49.557 [ERR] Excepción no manejada. ErrorId: 6e0d9d8f
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Mappers.Vehiculos.VehiculoMapper.ToResponseDto(Vehiculo vehiculo) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Mappers\Vehiculos\VehiculosMapper.cs:line 51
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.GetByMatriculaAsync(String matricula, DateTime inicio, CancellationToken ct, Nullable`1 final) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 127
+   at APIAlquilerVehiculos.Controllers.VehiculosController.GetByMatricula(String matricula, DateTime recogida, CancellationToken ct, Nullable`1 devolucion) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Controllers\VehiculoControler.cs:line 79
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-08 18:59:50.636 [ERR] Excepción no manejada. ErrorId: 1d6eeafb
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Mappers.Vehiculos.VehiculoMapper.ToResponseDto(Vehiculo vehiculo) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Mappers\Vehiculos\VehiculosMapper.cs:line 51
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.GetByMatriculaAsync(String matricula, DateTime inicio, CancellationToken ct, Nullable`1 final) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 127
+   at APIAlquilerVehiculos.Controllers.VehiculosController.GetByMatricula(String matricula, DateTime recogida, CancellationToken ct, Nullable`1 devolucion) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Controllers\VehiculoControler.cs:line 79
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-08 19:00:17.292 [ERR] Excepción no manejada. ErrorId: 8fe38387
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Mappers.Vehiculos.VehiculoMapper.ToResponseDto(Vehiculo vehiculo) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Mappers\Vehiculos\VehiculosMapper.cs:line 51
+   at APIAlquilerVehiculos.Services.Vehiculo.VehiculoService.GetByMatriculaAsync(String matricula, DateTime inicio, CancellationToken ct, Nullable`1 final) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Services\Vehiculo\VehiculoService.cs:line 127
+   at APIAlquilerVehiculos.Controllers.VehiculosController.GetByMatricula(String matricula, DateTime recogida, CancellationToken ct, Nullable`1 devolucion) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Controllers\VehiculoControler.cs:line 79
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-08 19:00:26.519 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:00:26.941 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:00:28.683 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:00:28.795 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:00:28.796 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:01:26.522 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:01:26.957 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:01:28.808 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:01:28.927 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:01:28.929 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:02:26.534 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:02:26.970 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:02:28.945 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:02:29.145 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:02:29.145 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:03:26.536 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:03:26.990 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:03:29.156 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:03:29.392 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:03:29.394 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:04:26.539 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:04:27.007 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:04:29.396 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:04:29.500 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:04:29.501 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:05:26.541 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:05:27.023 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:05:29.503 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:05:29.594 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:05:29.597 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:06:26.557 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:06:27.039 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:06:29.618 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:06:29.735 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:06:29.736 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:07:26.571 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:07:27.066 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:07:29.746 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:07:29.919 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:07:29.920 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:08:26.573 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:08:27.086 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:08:29.924 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:08:30.045 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:08:30.046 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:09:26.578 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:09:27.124 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:09:30.062 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:09:30.183 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:09:30.185 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:10:26.593 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:10:27.135 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:10:30.188 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:10:30.302 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:10:30.304 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:11:26.610 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:11:27.156 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:11:30.332 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:11:30.683 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:11:30.685 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:12:26.622 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:12:27.182 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:12:30.693 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:12:30.901 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:12:30.902 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:13:26.624 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:13:27.203 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:13:30.905 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:13:31.013 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:13:31.014 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:14:26.626 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:14:27.218 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:14:31.016 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:14:31.108 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:14:31.108 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:15:26.641 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:15:27.233 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:15:31.123 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:15:31.216 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:15:31.217 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:16:26.643 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:16:27.254 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:16:31.222 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:16:31.388 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:16:31.389 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:17:26.654 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:17:27.263 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:17:31.393 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:17:31.548 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:17:31.549 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:18:26.664 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:18:27.271 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:18:31.550 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:18:31.636 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:18:31.637 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:19:26.665 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:19:27.291 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:19:31.642 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:19:31.726 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:19:31.726 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:20:26.674 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:20:27.313 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:20:31.728 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:20:31.816 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:20:31.817 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:21:26.679 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:21:27.319 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:21:31.832 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:21:31.921 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:21:31.922 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:22:26.692 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:22:27.330 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:22:31.930 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:22:32.096 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:22:32.097 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:23:26.697 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:23:27.347 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:23:32.110 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:23:32.225 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:23:32.226 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:24:26.701 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:24:27.372 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:24:32.229 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:24:32.371 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:24:32.372 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:25:26.706 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:25:27.390 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:25:32.381 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:25:32.483 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:25:32.485 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:26:26.710 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:26:27.406 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:26:32.493 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:26:32.595 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:26:32.596 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:27:26.715 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:27:27.427 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:27:32.605 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:27:32.773 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:27:32.774 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:28:26.725 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:28:27.444 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:28:32.786 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:28:32.881 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:28:32.882 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:29:26.739 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:29:27.472 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:29:32.896 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:29:32.993 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:29:32.993 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:30:26.747 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:30:27.494 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:30:32.996 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:30:33.083 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:30:33.084 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:31:26.752 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:31:27.516 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:31:33.098 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:31:33.183 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:31:33.184 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:32:26.756 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:32:27.523 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:32:33.194 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:32:33.368 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:32:33.369 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:33:26.761 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:33:27.541 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:33:33.379 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:33:33.466 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:33:33.467 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:34:26.777 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:34:27.563 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:34:33.475 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:34:33.557 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:34:33.558 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:35:26.782 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:35:27.577 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:35:33.565 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:35:33.689 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:35:33.690 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:36:26.796 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:36:27.591 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:36:33.695 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:36:33.803 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:36:33.806 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:37:26.811 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:37:27.609 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:37:33.822 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:37:33.997 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:37:33.999 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:38:26.825 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:38:27.619 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:38:34.000 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:38:34.101 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:38:34.102 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:39:26.832 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:39:27.643 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:39:34.115 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:39:34.197 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:39:34.198 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:40:26.838 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:40:27.660 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:40:34.204 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:40:34.292 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:40:34.293 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:41:26.853 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:41:27.678 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:41:34.296 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:41:34.389 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:41:34.389 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:42:26.855 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:42:27.696 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:42:34.401 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:42:34.599 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:42:34.601 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:43:26.863 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:43:27.708 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:43:34.604 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:43:34.754 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:43:34.755 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:44:26.881 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:44:27.736 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:44:34.767 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:44:34.899 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:44:34.900 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:45:26.892 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:45:27.748 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:45:34.912 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:45:34.987 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:45:34.988 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:46:26.899 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:46:27.767 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:46:34.998 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:46:35.132 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:46:35.134 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-08 19:47:26.915 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-08 19:47:27.773 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-08 19:47:35.147 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-08 19:47:35.309 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-08 19:47:35.310 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.

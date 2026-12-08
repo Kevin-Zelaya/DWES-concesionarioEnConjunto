@@ -1,18 +1,10 @@
 info:
-  name: LoginAdmin
+  name: GetAll
   type: http
-  seq: 6
+  seq: 3
 
 http:
-  method: POST
-  url: http://{{host}}:{{port}}/api/auth/login
-  body:
-    type: json
-    data: |-
-      {
-        "email": "admin@alquiler.com",
-        "contraseña": "Admin123@"
-      }
+  method: GET
   url: ""
   auth: inherit
 

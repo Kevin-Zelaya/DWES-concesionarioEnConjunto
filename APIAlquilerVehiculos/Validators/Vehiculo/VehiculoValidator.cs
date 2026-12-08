@@ -75,6 +75,7 @@ public class VehiculoValidator : AbstractValidator<VehiculoCreateDto>
             "B" or "C" or "D" => (categoria == CategoriaEnum.Hatchback),
             "W" => (categoria == CategoriaEnum.Familiar),
             "V" or "K" or "H" => (categoria == CategoriaEnum.Furgoneta),
+            "M" => (categoria == CategoriaEnum.Monovolumen),
             "L" => (categoria == CategoriaEnum.Sedan),
             "T" or "N" => (categoria == CategoriaEnum.Descapotable),
             "F" or "G" => (categoria == CategoriaEnum.Suv),
