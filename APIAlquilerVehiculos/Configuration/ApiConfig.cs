@@ -1,3 +1,5 @@
+namespace APIAlquilerVehiculos.Configuration;
+
 /// <summary>
 /// Configuración de la API
 /// </summary>

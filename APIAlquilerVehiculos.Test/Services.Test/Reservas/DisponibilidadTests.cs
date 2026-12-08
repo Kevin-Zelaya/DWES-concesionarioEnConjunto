@@ -1,9 +1,9 @@
-using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using Moq;
-using NUnit.Framework;
+
+namespace APIAlquilerVehiculos.Test.Services.Test.Reservas;
 
 [TestFixture]
 public class DisponibilidadServiceTests

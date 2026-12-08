@@ -1,7 +1,7 @@
 using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models;
 using Moq;
-using NUnit.Framework;
+
+namespace APIAlquilerVehiculos.Test.Services.Test.Reservas;
 
 [TestFixture]
 public class ExtraServiceTests
@@ -61,12 +61,12 @@ public class ExtraServiceTests
         });
 
         _extraRepositoryMock.Verify(r => r.CreateAsync(
-            It.Is<Extra>(e =>
-                e.Nombre == request.Nombre &&
-                e.Descripcion == request.Descripcion &&
-                e.Precio == request.Precio &&
-                e.Activa),
-            It.IsAny<CancellationToken>()),
+                It.Is<Extra>(e =>
+                    e.Nombre == request.Nombre &&
+                    e.Descripcion == request.Descripcion &&
+                    e.Precio == request.Precio &&
+                    e.Activa),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -222,13 +222,13 @@ public class ExtraServiceTests
         });
 
         _extraRepositoryMock.Verify(r => r.UpdateAsync(
-            1,
-            It.Is<Extra>(e =>
-                e.Nombre == request.Nombre &&
-                e.Descripcion == request.Descripcion &&
-                e.Precio == request.Precio &&
-                e.Activa == request.Activa),
-            It.IsAny<CancellationToken>()),
+                1,
+                It.Is<Extra>(e =>
+                    e.Nombre == request.Nombre &&
+                    e.Descripcion == request.Descripcion &&
+                    e.Precio == request.Precio &&
+                    e.Activa == request.Activa),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -260,9 +260,9 @@ public class ExtraServiceTests
         Assert.That(result.Error, Is.InstanceOf<NotFoundError>());
 
         _extraRepositoryMock.Verify(r => r.UpdateAsync(
-            99,
-            It.IsAny<Extra>(),
-            It.IsAny<CancellationToken>()),
+                99,
+                It.IsAny<Extra>(),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 

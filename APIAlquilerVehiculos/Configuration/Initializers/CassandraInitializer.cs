@@ -1,6 +1,4 @@
 
-using Cassandra;
-
 namespace APIAlquilerVehiculos.Configuration.Initializers;
 
 /// <summary>

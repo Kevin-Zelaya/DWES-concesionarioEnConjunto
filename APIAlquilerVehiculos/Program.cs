@@ -4,22 +4,13 @@ using APIAlquilerVehiculos.GraphQL.Types;
 using APIAlquilerVehiculos.Infrastructure;
 using APIAlquilerVehiculos.Infrastructure.AutenticationJWTAutorization;
 using APIAlquilerVehiculos.Seed;
-using APIAlquilerVehiculos.Services;
-using APIAlquilerVehiculos.Services.Auth;
-using APIAlquilerVehiculos.Validators.Auth;
 using FluentValidation;
 using FluentValidation.AspNetCore;
-using HotChocolate;
-using HotChocolate.AspNetCore;
-using HotChocolate.Types;
 using Microsoft.Extensions.Options;
 using Serilog;
 using APIAlquilerVehiculos.Configuration;
-using APIAlquilerVehiculos.Repositories.Marcas;
-using APIAlquilerVehiculos.Services.Marcas;
 using APIAlquilerVehiculos.Configuration.Initializers;
 using APIAlquilerVehiculos.Extensions;
-using APIAlquilerVehiculos.Validators.Auth.Documentos;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -1,54 +1,56 @@
-using APIAlquilerVehiculos.Errors.Common;
-using CSharpFunctionalExtensions;
 using Moq;
-using NUnit.Framework;
+
+namespace APIAlquilerVehiculos.Test.Services.Test.Reservas;
 
 [TestFixture]
-public class PolizaServiceTests
+public class RecargoServiceTests
 {
-    private Mock<IPolizaRepository> _repositoryMock = null!;
-    private PolizaService _service = null!;
+    private Mock<IRecargoRepository> _repositoryMock = null!;
+    private RecargoService _service = null!;
 
     [SetUp]
     public void SetUp()
     {
-        _repositoryMock = new Mock<IPolizaRepository>();
-        _service = new PolizaService(_repositoryMock.Object);
+        _repositoryMock = new Mock<IRecargoRepository>();
+        _service = new RecargoService(_repositoryMock.Object);
     }
 
     // =========================
     // Helpers
     // =========================
 
-    private static Poliza CrearPolizaValida()
+    private static Recargo CrearRecargoValido()
     {
-        return new Poliza
+        return new Recargo
         {
             Id = 1,
-            Nombre = "Seguro a todo riesgo",
-            Descripcion = "Cobertura completa del vehículo",
-            IncrementoDiario = 15m,
+            Nombre = "Conductor adicional",
+            Descripcion = "Recargo por conductor adicional",
+            TipoPrecio = default,
+            Importe = 15m,
             Activa = true
         };
     }
 
-    private static PolizaCreateRequestDto CrearRequestCreate()
+    private static RecargoCreateRequestDto CrearRequestCreate()
     {
-        return new PolizaCreateRequestDto
+        return new RecargoCreateRequestDto
         {
-            Nombre = "Seguro a todo riesgo",
-            Descripcion = "Cobertura completa del vehículo",
-            IncrementoDiario = 15m
+            Nombre = "Conductor adicional",
+            Descripcion = "Recargo por conductor adicional",
+            TipoPrecio = default,
+            Importe = 15m
         };
     }
 
-    private static PolizaUpdateRequestDto CrearRequestUpdate()
+    private static RecargoUpdateRequestDto CrearRequestUpdate()
     {
-        return new PolizaUpdateRequestDto
+        return new RecargoUpdateRequestDto
         {
-            Nombre = "Seguro premium",
-            Descripcion = "Cobertura premium del vehículo",
-            IncrementoDiario = 25m
+            Nombre = "Conductor adicional actualizado",
+            Descripcion = "Descripción actualizada",
+            TipoPrecio = default,
+            Importe = 20m
         };
     }
 
@@ -61,13 +63,13 @@ public class PolizaServiceTests
     {
         // Arrange
         var request = CrearRequestCreate();
-        var poliza = CrearPolizaValida();
+        var recargo = CrearRecargoValido();
 
         _repositoryMock
             .Setup(r => r.CreateAsync(
-                It.IsAny<Poliza>(),
+                It.IsAny<Recargo>(),
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync(poliza);
+            .ReturnsAsync(recargo);
 
         // Act
         var result = await _service.CreateAsync(request);
@@ -77,20 +79,19 @@ public class PolizaServiceTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(result.Value.Id, Is.EqualTo(poliza.Id));
-            Assert.That(result.Value.Nombre, Is.EqualTo(poliza.Nombre));
-            Assert.That(result.Value.Descripcion, Is.EqualTo(poliza.Descripcion));
-            Assert.That(result.Value.IncrementoDiario, Is.EqualTo(poliza.IncrementoDiario));
+            Assert.That(result.Value.Id, Is.EqualTo(recargo.Id));
+            Assert.That(result.Value.Nombre, Is.EqualTo(recargo.Nombre));
+            Assert.That(result.Value.Importe, Is.EqualTo(recargo.Importe));
             Assert.That(result.Value.Activa, Is.True);
         });
 
         _repositoryMock.Verify(r => r.CreateAsync(
-            It.Is<Poliza>(p =>
-                p.Nombre == request.Nombre &&
-                p.Descripcion == request.Descripcion &&
-                p.IncrementoDiario == request.IncrementoDiario &&
-                p.Activa),
-            It.IsAny<CancellationToken>()),
+                It.Is<Recargo>(x =>
+                    x.Nombre == request.Nombre &&
+                    x.Descripcion == request.Descripcion &&
+                    x.Importe == request.Importe &&
+                    x.Activa),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -99,17 +100,17 @@ public class PolizaServiceTests
     // =========================
 
     [Test]
-    public async Task GetByIdAsync_WhenPolizaExists_ReturnsSuccess()
+    public async Task GetByIdAsync_WhenRecargoExists_ReturnsSuccess()
     {
         // Arrange
         const long id = 1;
-        var poliza = CrearPolizaValida();
+        var recargo = CrearRecargoValido();
 
         _repositoryMock
             .Setup(r => r.GetByIdAsync(
                 id,
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync(poliza);
+            .ReturnsAsync(recargo);
 
         // Act
         var result = await _service.GetByIdAsync(id);
@@ -120,20 +121,20 @@ public class PolizaServiceTests
         Assert.Multiple(() =>
         {
             Assert.That(result.Value.Id, Is.EqualTo(id));
-            Assert.That(result.Value.Nombre, Is.EqualTo(poliza.Nombre));
-            Assert.That(result.Value.Descripcion, Is.EqualTo(poliza.Descripcion));
-            Assert.That(result.Value.IncrementoDiario, Is.EqualTo(poliza.IncrementoDiario));
-            Assert.That(result.Value.Activa, Is.EqualTo(poliza.Activa));
+            Assert.That(result.Value.Nombre, Is.EqualTo(recargo.Nombre));
+            Assert.That(result.Value.Descripcion, Is.EqualTo(recargo.Descripcion));
+            Assert.That(result.Value.Importe, Is.EqualTo(recargo.Importe));
+            Assert.That(result.Value.Activa, Is.EqualTo(recargo.Activa));
         });
 
         _repositoryMock.Verify(r => r.GetByIdAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
     [Test]
-    public async Task GetByIdAsync_WhenPolizaDoesNotExist_ReturnsFailure()
+    public async Task GetByIdAsync_WhenRecargoDoesNotExist_ReturnsFailure()
     {
         // Arrange
         const long id = 999;
@@ -142,7 +143,7 @@ public class PolizaServiceTests
             .Setup(r => r.GetByIdAsync(
                 id,
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync((Poliza?)null);
+            .ReturnsAsync((Recargo?)null);
 
         // Act
         var result = await _service.GetByIdAsync(id);
@@ -152,8 +153,8 @@ public class PolizaServiceTests
         Assert.That(result.Error, Is.Not.Null);
 
         _repositoryMock.Verify(r => r.GetByIdAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -162,25 +163,26 @@ public class PolizaServiceTests
     // =========================
 
     [Test]
-    public async Task GetAllAsync_WhenPolizasExist_ReturnsSuccessWithPolizas()
+    public async Task GetAllAsync_WhenRecargosExist_ReturnsSuccessWithRecargos()
     {
         // Arrange
-        var polizas = new List<Poliza>
+        var recargos = new List<Recargo>
         {
-            CrearPolizaValida(),
+            CrearRecargoValido(),
             new()
             {
                 Id = 2,
-                Nombre = "Seguro básico",
-                Descripcion = "Cobertura básica del vehículo",
-                IncrementoDiario = 5m,
+                Nombre = "Limpieza especial",
+                Descripcion = "Limpieza del vehículo",
+                TipoPrecio = default,
+                Importe = 25m,
                 Activa = true
             }
         };
 
         _repositoryMock
             .Setup(r => r.GetAllAsync(It.IsAny<CancellationToken>()))
-            .ReturnsAsync(polizas);
+            .ReturnsAsync(recargos);
 
         // Act
         var result = await _service.GetAllAsync();
@@ -191,23 +193,23 @@ public class PolizaServiceTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(result.Value[0].Nombre, Is.EqualTo("Seguro a todo riesgo"));
-            Assert.That(result.Value[1].Nombre, Is.EqualTo("Seguro básico"));
-            Assert.That(result.Value[1].IncrementoDiario, Is.EqualTo(5m));
+            Assert.That(result.Value[0].Nombre, Is.EqualTo("Conductor adicional"));
+            Assert.That(result.Value[1].Nombre, Is.EqualTo("Limpieza especial"));
+            Assert.That(result.Value[1].Importe, Is.EqualTo(25m));
         });
 
         _repositoryMock.Verify(r => r.GetAllAsync(
-            It.IsAny<CancellationToken>()),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
     [Test]
-    public async Task GetAllAsync_WhenNoPolizasExist_ReturnsSuccessWithEmptyList()
+    public async Task GetAllAsync_WhenNoRecargosExist_ReturnsSuccessWithEmptyList()
     {
         // Arrange
         _repositoryMock
             .Setup(r => r.GetAllAsync(It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new List<Poliza>());
+            .ReturnsAsync(new List<Recargo>());
 
         // Act
         var result = await _service.GetAllAsync();
@@ -222,27 +224,28 @@ public class PolizaServiceTests
     // =========================
 
     [Test]
-    public async Task UpdateAsync_WhenPolizaExists_ReturnsSuccess()
+    public async Task UpdateAsync_WhenRecargoExists_ReturnsSuccess()
     {
         // Arrange
         const long id = 1;
         var request = CrearRequestUpdate();
 
-        var poliza = new Poliza
+        var recargo = new Recargo
         {
             Id = id,
             Nombre = request.Nombre,
             Descripcion = request.Descripcion,
-            IncrementoDiario = request.IncrementoDiario,
+            TipoPrecio = request.TipoPrecio,
+            Importe = request.Importe,
             Activa = true
         };
 
         _repositoryMock
             .Setup(r => r.UpdateAsync(
                 id,
-                It.IsAny<Poliza>(),
+                It.IsAny<Recargo>(),
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync(poliza);
+            .ReturnsAsync(recargo);
 
         // Act
         var result = await _service.UpdateAsync(id, request);
@@ -255,22 +258,21 @@ public class PolizaServiceTests
             Assert.That(result.Value.Id, Is.EqualTo(id));
             Assert.That(result.Value.Nombre, Is.EqualTo(request.Nombre));
             Assert.That(result.Value.Descripcion, Is.EqualTo(request.Descripcion));
-            Assert.That(result.Value.IncrementoDiario, Is.EqualTo(request.IncrementoDiario));
-            Assert.That(result.Value.Activa, Is.True);
+            Assert.That(result.Value.Importe, Is.EqualTo(request.Importe));
         });
 
         _repositoryMock.Verify(r => r.UpdateAsync(
-            id,
-            It.Is<Poliza>(p =>
-                p.Nombre == request.Nombre &&
-                p.Descripcion == request.Descripcion &&
-                p.IncrementoDiario == request.IncrementoDiario),
-            It.IsAny<CancellationToken>()),
+                id,
+                It.Is<Recargo>(x =>
+                    x.Nombre == request.Nombre &&
+                    x.Descripcion == request.Descripcion &&
+                    x.Importe == request.Importe),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
     [Test]
-    public async Task UpdateAsync_WhenPolizaDoesNotExist_ReturnsFailure()
+    public async Task UpdateAsync_WhenRecargoDoesNotExist_ReturnsFailure()
     {
         // Arrange
         const long id = 999;
@@ -279,9 +281,9 @@ public class PolizaServiceTests
         _repositoryMock
             .Setup(r => r.UpdateAsync(
                 id,
-                It.IsAny<Poliza>(),
+                It.IsAny<Recargo>(),
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync((Poliza?)null);
+            .ReturnsAsync((Recargo?)null);
 
         // Act
         var result = await _service.UpdateAsync(id, request);
@@ -291,9 +293,9 @@ public class PolizaServiceTests
         Assert.That(result.Error, Is.Not.Null);
 
         _repositoryMock.Verify(r => r.UpdateAsync(
-            id,
-            It.IsAny<Poliza>(),
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<Recargo>(),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -302,7 +304,7 @@ public class PolizaServiceTests
     // =========================
 
     [Test]
-    public async Task DeleteAsync_WhenPolizaExists_ReturnsSuccess()
+    public async Task DeleteAsync_WhenRecargoExists_ReturnsSuccess()
     {
         // Arrange
         const long id = 1;
@@ -321,13 +323,13 @@ public class PolizaServiceTests
         Assert.That(result.Value, Is.True);
 
         _repositoryMock.Verify(r => r.DeleteAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
     [Test]
-    public async Task DeleteAsync_WhenPolizaDoesNotExist_ReturnsFailure()
+    public async Task DeleteAsync_WhenRecargoDoesNotExist_ReturnsFailure()
     {
         // Arrange
         const long id = 999;
@@ -346,8 +348,8 @@ public class PolizaServiceTests
         Assert.That(result.Error, Is.Not.Null);
 
         _repositoryMock.Verify(r => r.DeleteAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 }
