@@ -1,3 +1,4 @@
+using APIAlquilerVehiculos.Configuration;
 using Serilog;
 using StackExchange.Redis;
 
