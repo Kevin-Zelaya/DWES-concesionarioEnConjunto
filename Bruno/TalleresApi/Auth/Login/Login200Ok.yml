@@ -15,6 +15,16 @@ http:
       }
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const data = res.getBody();
+
+        if (data && data.token) {
+          bru.setVar("tokenoperario", data.token);
+        }
+
 settings:
   encodeUrl: true
   timeout: 0

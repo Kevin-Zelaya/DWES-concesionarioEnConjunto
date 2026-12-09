@@ -356,6 +356,7 @@ public static class CatalogoSeeder
                 "Toyota",
                 new Vehiculo
                 {
+                    Id = "18OWq5Pj9g2",
                     Matricula = "1234BCD",
                     Modelo = "Corolla",
                     Acriss = "ILAH",

@@ -18,7 +18,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Obtiene todos los vehículos paginados
     /// </summary>
     [HttpGet]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     [ProducesResponseType(typeof(List<VehiculoResponseDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(
@@ -47,7 +47,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Obtiene el catálogo de todos los vehiculos disponibles y el precio según las fechas
     /// </summary>
     [HttpGet("catalogo")]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [ProducesResponseType(typeof(List<VehiculoCatalogoResponseDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetCatalogo([FromQuery] DateTime recogida, [FromQuery] CategoriaEnum? categoria = null , [FromQuery] DateTime? devolucion = null, [FromQuery] int pageSize = 10, [FromQuery] int currentPage = 1, CancellationToken ct = default)
@@ -70,7 +70,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Obtiene un vehículo por matrícula
     /// </summary>
     [HttpGet("matricula/{matricula}")]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario},{Roles.Cliente}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -87,7 +87,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Obtiene un vehículo por id
     /// </summary>
     [HttpGet("{id}")]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -105,7 +105,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Crea un vehículo
     /// </summary>
     [HttpPost]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -129,7 +129,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Actualiza un vehículo
     /// </summary>
     [HttpPut("{id}")]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -147,7 +147,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Actualiza un el estado de un vehículo
     /// </summary>
     [HttpPut("{id}/{estado}")]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -169,7 +169,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Elimina un vehículo
     /// </summary>
     [HttpDelete("{id}")]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -187,7 +187,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Añade una imagen a un vehículo
     /// </summary>
     [HttpPut("{id}/imagenes")]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -210,7 +210,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Elimina una imagen de un vehículo
     /// </summary>
     [HttpDelete("{id}/imagenes/{imagen}")]
-    [ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
