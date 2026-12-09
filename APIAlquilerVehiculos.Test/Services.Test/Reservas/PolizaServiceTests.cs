@@ -1,7 +1,6 @@
-using APIAlquilerVehiculos.Errors.Common;
-using CSharpFunctionalExtensions;
 using Moq;
-using NUnit.Framework;
+
+namespace APIAlquilerVehiculos.Test.Services.Test.Reservas;
 
 [TestFixture]
 public class PolizaServiceTests
@@ -85,12 +84,12 @@ public class PolizaServiceTests
         });
 
         _repositoryMock.Verify(r => r.CreateAsync(
-            It.Is<Poliza>(p =>
-                p.Nombre == request.Nombre &&
-                p.Descripcion == request.Descripcion &&
-                p.IncrementoDiario == request.IncrementoDiario &&
-                p.Activa),
-            It.IsAny<CancellationToken>()),
+                It.Is<Poliza>(p =>
+                    p.Nombre == request.Nombre &&
+                    p.Descripcion == request.Descripcion &&
+                    p.IncrementoDiario == request.IncrementoDiario &&
+                    p.Activa),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -127,8 +126,8 @@ public class PolizaServiceTests
         });
 
         _repositoryMock.Verify(r => r.GetByIdAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -152,8 +151,8 @@ public class PolizaServiceTests
         Assert.That(result.Error, Is.Not.Null);
 
         _repositoryMock.Verify(r => r.GetByIdAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -197,7 +196,7 @@ public class PolizaServiceTests
         });
 
         _repositoryMock.Verify(r => r.GetAllAsync(
-            It.IsAny<CancellationToken>()),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -260,12 +259,12 @@ public class PolizaServiceTests
         });
 
         _repositoryMock.Verify(r => r.UpdateAsync(
-            id,
-            It.Is<Poliza>(p =>
-                p.Nombre == request.Nombre &&
-                p.Descripcion == request.Descripcion &&
-                p.IncrementoDiario == request.IncrementoDiario),
-            It.IsAny<CancellationToken>()),
+                id,
+                It.Is<Poliza>(p =>
+                    p.Nombre == request.Nombre &&
+                    p.Descripcion == request.Descripcion &&
+                    p.IncrementoDiario == request.IncrementoDiario),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -291,9 +290,9 @@ public class PolizaServiceTests
         Assert.That(result.Error, Is.Not.Null);
 
         _repositoryMock.Verify(r => r.UpdateAsync(
-            id,
-            It.IsAny<Poliza>(),
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<Poliza>(),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -321,8 +320,8 @@ public class PolizaServiceTests
         Assert.That(result.Value, Is.True);
 
         _repositoryMock.Verify(r => r.DeleteAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -346,8 +345,8 @@ public class PolizaServiceTests
         Assert.That(result.Error, Is.Not.Null);
 
         _repositoryMock.Verify(r => r.DeleteAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 }

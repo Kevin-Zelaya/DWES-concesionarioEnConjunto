@@ -37,6 +37,9 @@ public sealed record ForbiddenError(string Message) : DomainError(Message, HttpS
 
     public static ForbiddenError ResourceAccessDenied(string resource) =>
         new($"No tiene acceso a este {resource}");
+    
+    public static ForbiddenError InactiveAcount(string message) =>
+        new(message);
 }
 
 /// <summary>
