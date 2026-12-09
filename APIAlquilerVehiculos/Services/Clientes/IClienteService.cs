@@ -39,14 +39,6 @@ public interface IClienteService
     /// <param name="principal">Contexto de la seguridad para buscar el usuario que inició sesión</param>
     /// <returns>Devuelve los datos del cliente ta actualizados</returns>
     Task<Result<ClienteDto, DomainError>> UpdateAsync(ClaimsPrincipal principal, long id, UpdateClienteDto updatedCliente, CancellationToken cancellationToken = default);
-
-    /// <summary>
-    /// Actualiza el estado del cliente, renovandolo
-    /// </summary>
-    /// <param name="id">Identificador del cliente a renovar</param>
-    /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
-    /// <returns>Devuelve los datos del cliente ta actualizados</returns>
-    Task<Result<ClienteDto, DomainError>> UpdatePartialAsync(long id, CancellationToken cancellationToken = default);
     
     /// <summary>
     /// Da de baja a un cliente en específico

@@ -2,6 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using APIAlquilerVehiculos.Models.Reservas;
 using APIAlquilerVehiculos.Models.Usuarios;
+using APIAlquilerVehiculos.storage;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Serilog;
@@ -248,6 +249,39 @@ public class ReservaController(
         return response.IsSuccess
             ? Ok(response.Value)
             : response.Error.ToHttpResult<PaginatedResouce<Reserva>>();
+    }
+    
+    /// <summary>
+    /// Descarga la factura PDF de una reserva del cliente autenticado mediante su código de referencia.
+    /// </summary>
+    /// <param name="codigo">Código de referencia de la reserva.</param>
+    /// <param name="ct">Token de cancelación de la operación.</param>
+    /// <returns>Archivo PDF de la factura solicitada.</returns>
+    [HttpGet("me/reserva/{codigo}/factura")]
+    [Authorize(Roles = $"{Roles.Cliente}")]
+    [SwaggerOperation(
+        Summary = "Descargar factura de una reserva",
+        Description = "Devuelve el archivo PDF de la factura asociada a una reserva perteneciente al cliente autenticado."
+    )]
+    [SwaggerResponse(200, "Factura descargada correctamente.", typeof(FileContentResult))]
+    [SwaggerResponse(400, "El código de referencia no es válido.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para consultar esta factura.")]
+    [SwaggerResponse(404, "No se ha encontrado la reserva o su factura.")]
+    public async Task<IActionResult> GetFacturaByCodigoDeReferencia(
+        string codigo,
+        CancellationToken ct = default)
+    {
+        // Obtiene el identificador del usuario almacenado en el claim Subject del JWT.
+        if (!long.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Sub), out var id))
+            return Unauthorized();
+
+        var response = await _service.GetFacturaByCodigo(id, codigo, ct);
+
+        if (response.IsSuccess)
+            return File(response.Value, "application/pdf", $"Factura-{codigo}.pdf");
+
+        return (IActionResult)response.Error.ToHttpResult<byte[]>().Result!;
     }
 
     [HttpGet("me/{id:long}")]

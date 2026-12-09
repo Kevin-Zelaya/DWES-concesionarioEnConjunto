@@ -29,7 +29,7 @@ public class UsuarioController(IUsuarioService service) : ControllerBase
         Summary = "Obtener todos los usuarios",
         Description = "Devuelve una lista paginada de usuarios.",
         OperationId = "GetUsuariosPaginadosAsync",
-        Tags = new[] { "Usuarios" }
+        Tags = new[] { "Usuario" }
     )]
     [SwaggerResponse(200, "Lista de usuarios obtenida correctamente", typeof(PaginatedResouce<UsuarioDto>))]
     [SwaggerResponse(400, "Parámetros de búsqueda inválidos")]
@@ -61,7 +61,7 @@ public class UsuarioController(IUsuarioService service) : ControllerBase
         Summary = "Obtener usuario por ID",
         Description = "Devuelve el detalle de un usuario a partir de su identificador.",
         OperationId = "GetUsuarioByIdAsync",
-        Tags = new[] { "Usuarios" }
+        Tags = new[] { "Usuario" }
     )]
     [SwaggerResponse(200, "Detalle del usuario obtenido correctamente", typeof(UsuarioDetalleDto))]
     [SwaggerResponse(401, "No autenticado")]
@@ -88,7 +88,7 @@ public class UsuarioController(IUsuarioService service) : ControllerBase
         Summary = "Actualización del estado de un usurio",
         Description = "Devuelve el usuario renovado",
         OperationId = "UpdatePartialAsync",
-        Tags = new[] { "Usuarios" }
+        Tags = new[] { "Usuario" }
     )]
     //[SwaggerRequestExample(typeof(UpdateClienteDto), typeof(UpdateClienteExample))] 
     [SwaggerResponse(200, "Usuario reactivado correctamente", typeof(UsuarioDetalleDto))]

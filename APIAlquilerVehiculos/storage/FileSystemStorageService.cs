@@ -108,48 +108,58 @@ public class FileSystemStorageService : IStorageService
         }
     }
 
-    public Task<Result<string, DomainError>> SaveBytesAsync(
+    public async Task<Result<string, DomainError>> SaveBytesAsync(
         byte[] content,
         string filename,
         string folder)
     {
         if (content is null || content.Length == 0)
-            return Task.FromResult(
-                Result.Failure<string, DomainError>(
-                    new DomainError("El archivo está vacío.", HttpStatusCode.BadRequest)));
+            return Result.Failure<string, DomainError>(
+                new DomainError("El archivo está vacío.", HttpStatusCode.BadRequest));
 
         if (content.Length > _maxFileSize)
-            return Task.FromResult(
-                Result.Failure<string, DomainError>(
-                    new DomainError("El archivo supera el tamaño máximo permitido.", HttpStatusCode.BadRequest)));
+            return Result.Failure<string, DomainError>(
+                new DomainError("El archivo supera el tamaño máximo permitido.", HttpStatusCode.BadRequest));
 
-        if (System.IO.Path.GetExtension(filename).ToLowerInvariant() != ".pdf")
-            return Task.FromResult(
-                Result.Failure<string, DomainError>(
-                    new DomainError("Solo se permiten archivos PDF.", HttpStatusCode.BadRequest)));
+        if (string.IsNullOrWhiteSpace(filename) ||
+            System.IO.Path.GetExtension(filename).ToLowerInvariant() != ".pdf")
+            return Result.Failure<string, DomainError>(
+                new DomainError("Solo se permiten archivos PDF.", HttpStatusCode.BadRequest));
 
         try
         {
             var safeFilename = System.IO.Path.GetFileName(filename);
 
-            var folderPath = System.IO.Path.Combine(_rootPath, folder);
+            var folderPath = System.IO.Path.GetFullPath(System.IO.Path.Combine(_rootPath, folder));
             Directory.CreateDirectory(folderPath);
 
-            var filePath = System.IO.Path.Combine(folderPath, safeFilename);
+            var filePath = System.IO.Path.GetFullPath(System.IO.Path.Combine(folderPath, safeFilename));
 
-            File.WriteAllBytes(filePath, content);
+            // Comprobamos que el archivo pertenece a la carpeta de destino.
+            if (!filePath.StartsWith(
+                    folderPath + System.IO.Path.DirectorySeparatorChar,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return Result.Failure<string, DomainError>(
+                    new DomainError("Ruta de archivo no válida.", HttpStatusCode.BadRequest));
+            }
+
+            // Si existe, se sobrescribe. Si no existe, se crea.
+            await File.WriteAllBytesAsync(filePath, content);
 
             var relativePath = GetRelativePath(safeFilename, folder);
 
-            return Task.FromResult(
-                Result.Success<string, DomainError>(relativePath));
+            _logger.LogInformation(
+                "Archivo PDF guardado o actualizado: {FilePath}",
+                relativePath);
+
+            return Result.Success<string, DomainError>(relativePath);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error guardando archivo PDF");
 
-            return Task.FromResult(
-                Result.Failure<string, DomainError>(StorageError.ErrorGuardando()));
+            return Result.Failure<string, DomainError>(StorageError.ErrorGuardando());
         }
     }
 
@@ -208,6 +218,50 @@ public class FileSystemStorageService : IStorageService
         if (filename.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
             filename = filename[prefix.Length..];
         return System.IO.Path.Combine(_rootPath, filename);
+    }
+
+    public async Task<Result<byte[], DomainError>> ReadBytesAsync(
+        string filename,
+        string folder)
+    {
+        if (string.IsNullOrWhiteSpace(filename))
+            return Result.Failure<byte[], DomainError>(
+                new DomainError("Nombre de archivo no válido.", HttpStatusCode.BadRequest));
+
+        if (System.IO.Path.GetExtension(filename).ToLowerInvariant() != ".pdf")
+            return Result.Failure<byte[], DomainError>(
+                new DomainError("Solo se permiten archivos PDF.", HttpStatusCode.BadRequest));
+
+        try
+        {
+            var safeFilename = System.IO.Path.GetFileName(filename);
+
+            var folderPath = System.IO.Path.GetFullPath(System.IO.Path.Combine(_rootPath, folder));
+            var filePath = System.IO.Path.GetFullPath(System.IO.Path.Combine(folderPath, safeFilename));
+
+            if (!filePath.StartsWith(
+                    folderPath + System.IO.Path.DirectorySeparatorChar,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return Result.Failure<byte[], DomainError>(
+                    new DomainError("Ruta de archivo no válida.", HttpStatusCode.BadRequest));
+            }
+
+            if (!File.Exists(filePath))
+                return Result.Failure<byte[], DomainError>(
+                    new DomainError("La factura no existe.", HttpStatusCode.NotFound));
+
+            var content = await File.ReadAllBytesAsync(filePath);
+
+            return Result.Success<byte[], DomainError>(content);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error leyendo archivo PDF");
+
+            return Result.Failure<byte[], DomainError>(
+                StorageError.ErrorGuardando());
+        }
     }
 
     /// <summary>

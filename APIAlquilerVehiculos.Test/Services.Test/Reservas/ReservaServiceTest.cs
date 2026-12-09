@@ -1,9 +1,21 @@
-using APIAlquilerVehiculos.DTOs.Pagos;
+using Microsoft.Extensions.Logging;
+using Moq;
+using NUnit.Framework;
+using APIAlquilerVehiculos.Services.Reservas;
+using APIAlquilerVehiculos.Services.Email;
+using APIAlquilerVehiculos.Services.Cassandra;
+using APIAlquilerVehiculos.Repositories.Clientes;
+using APIAlquilerVehiculos.Repositories.Vehiculos;
+using APIAlquilerVehiculos.Services.Usuarios;
+using APIAlquilerVehiculos.Services.Pagos;
+using APIAlquilerVehiculos.Models.Reservas;
+using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Dtos.Usuarios;
-using APIAlquilerVehiculos.Entities.Cassandra;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Errors.Usuarios;
+using CSharpFunctionalExtensions;
 using APIAlquilerVehiculos.Models;
+using APIAlquilerVehiculos.Models.Imagenes;
 using APIAlquilerVehiculos.Models.Enums;
 using APIAlquilerVehiculos.Models.Imagenes;
 using APIAlquilerVehiculos.Models.Reservas;
@@ -18,9 +30,11 @@ using APIAlquilerVehiculos.Services.Usuarios;
 using CSharpFunctionalExtensions;
 using Microsoft.Extensions.Logging;
 using Moq;
+using APIAlquilerVehiculos.DTOs.Pagos;
+using APIAlquilerVehiculos.Entities.Cassandra;
+using APIAlquilerVehiculos.storage;
 
 namespace APIAlquilerVehiculos.Test.Services.Test.Reservas;
-
 [TestFixture]
 public class ReservaServiceTests
 {
@@ -106,7 +120,7 @@ public class ReservaServiceTests
     }
     private static (
         List<Reserva> items, int count, int totalPages, bool HasPreviousPage, bool HasNextPage
-        ) CrearRespuestaPaginada()
+    ) CrearRespuestaPaginada()
     {
         return (
             new List<Reserva>
@@ -1829,10 +1843,10 @@ public class ReservaServiceTests
         Assert.That(result.IsSuccess, Is.True);
 
         _pagoService.Verify(p => p.CrearPagoAsync(
-                reserva.Id,
-                reserva.PrecioTotal,
-                TipoOperacionPago.PagoInicial,
-                It.IsAny<CancellationToken>()),
+            reserva.Id,
+            reserva.PrecioTotal,
+            TipoOperacionPago.PagoInicial,
+            It.IsAny<CancellationToken>()),
             Times.Once);
 
         _unitOfWork.Verify(u => u.SaveChangesAsync(), Times.Once);
@@ -2429,7 +2443,7 @@ public class ReservaServiceTests
                 reserva.CodigoRefencia!,
                 It.Is<ReservaUpdateStatusRequestDto>(
                     x => x.Estado == Estado.EnCurso &&
-                         x.RowVersion == reserva.RowVersion),
+                        x.RowVersion == reserva.RowVersion),
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync((Reserva?)null);
 
@@ -2476,7 +2490,7 @@ public class ReservaServiceTests
                 reserva.CodigoRefencia!,
                 It.Is<ReservaUpdateStatusRequestDto>(
                     x => x.Estado == Estado.EnCurso &&
-                         x.RowVersion == reserva.RowVersion),
+                        x.RowVersion == reserva.RowVersion),
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(response);
 
@@ -2588,7 +2602,7 @@ public class ReservaServiceTests
                 reserva.CodigoRefencia!,
                 It.Is<ReservaUpdateStatusRequestDto>(
                     x => x.Estado == Estado.Finalizada &&
-                         x.RowVersion == reserva.RowVersion),
+                        x.RowVersion == reserva.RowVersion),
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync((Reserva?)null);
 
@@ -3562,13 +3576,13 @@ public class ReservaServiceTests
                 incidencias.Values,
                 Has.Some.Matches<IncidenciaReserva>(
                     i => i.ReservaId == reserva1.Id &&
-                         i.Tipo == TipoIncidencia.VehiculoNoDisponible));
+                        i.Tipo == TipoIncidencia.VehiculoNoDisponible));
 
             Assert.That(
                 incidencias.Values,
                 Has.Some.Matches<IncidenciaReserva>(
                     i => i.ReservaId == reserva2.Id &&
-                         i.Tipo == TipoIncidencia.VehiculoNoDisponible));
+                        i.Tipo == TipoIncidencia.VehiculoNoDisponible));
         });
     }
 

@@ -38,7 +38,7 @@ public interface IStorageService
     /// <param name="filename">Nombre del archivo o ruta relativa.</param>
     /// <returns>Ruta completa en el sistema de archivos.</returns>
     string GetFullPath(string filename);
-
+    Task<Result<byte[], DomainError>> ReadBytesAsync(string filename, string folder);
     /// <summary>
     /// Genera una ruta relativa formateada para almacenar en BD.
     /// </summary>

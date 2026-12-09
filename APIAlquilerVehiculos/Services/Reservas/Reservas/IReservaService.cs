@@ -56,7 +56,14 @@ public interface IReservaService
     /// <param name="ct">Token para cancelar la operación.</param>
     /// <returns>El resultado de la consulta con la lista de reservas o un error de dominio.</returns>
     Task<Result<List<ReservaDto>, DomainError>> GetAllReservasAsync(CancellationToken ct = default);
-
+    /// <summary>
+    /// Obtiene el archivo PDF de la factura asociada a una reserva mediante su código de referencia, comprobando que pertenece al usuario indicado.
+    /// </summary>
+    /// <param name="userId">Identificador del usuario que solicita la factura.</param>
+    /// <param name="codigo">Código de referencia de la reserva.</param>
+    /// <param name="ct">Token de cancelación de la operación.</param>
+    /// <returns>Un resultado con los bytes del archivo PDF o un error de dominio si no se encuentra o no se autoriza el acceso.</returns>
+    Task<Result<byte[], DomainError>> GetFacturaByCodigo(long userId, string codigo, CancellationToken ct = default);
     /// <summary>
     /// Obtiene las reservas de forma paginada.
     /// </summary>

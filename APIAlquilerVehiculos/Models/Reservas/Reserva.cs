@@ -55,5 +55,6 @@ public enum Estado
     Finalizada,
     Caducada,
     Cancelada,
-    NoPresentado
+    NoPresentado,
+    Modificada // permite controlar un reenvio de factura y notificación
 }

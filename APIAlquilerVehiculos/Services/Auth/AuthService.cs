@@ -206,7 +206,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
              (user.Trabajador is null || !user.Trabajador.IsActivo)))
         {
             logger.LogWarning("Intento de login de cuenta desactivada {UserId}", user.Id);
-            return Result.Failure<AuthResponseDto, DomainError>(AuthErrors.InactiveAccount());
+            return Result.Failure<AuthResponseDto, DomainError>(AuthErrors.InactiveAccount("La cuenta de usuario se encuentra desactivada"));
         }
 
         var result = await signInManager.CheckPasswordSignInAsync(user, request.Contraseña, lockoutOnFailure: true);
