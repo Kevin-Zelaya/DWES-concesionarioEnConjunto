@@ -1,8 +1,6 @@
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using CSharpFunctionalExtensions;
 using Moq;
-using NUnit.Framework;
+
+namespace APIAlquilerVehiculos.Test.Services.Test.Reservas;
 
 [TestFixture]
 public class RecargoServiceTests
@@ -88,12 +86,12 @@ public class RecargoServiceTests
         });
 
         _repositoryMock.Verify(r => r.CreateAsync(
-            It.Is<Recargo>(x =>
-                x.Nombre == request.Nombre &&
-                x.Descripcion == request.Descripcion &&
-                x.Importe == request.Importe &&
-                x.Activa),
-            It.IsAny<CancellationToken>()),
+                It.Is<Recargo>(x =>
+                    x.Nombre == request.Nombre &&
+                    x.Descripcion == request.Descripcion &&
+                    x.Importe == request.Importe &&
+                    x.Activa),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -130,8 +128,8 @@ public class RecargoServiceTests
         });
 
         _repositoryMock.Verify(r => r.GetByIdAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -155,8 +153,8 @@ public class RecargoServiceTests
         Assert.That(result.Error, Is.Not.Null);
 
         _repositoryMock.Verify(r => r.GetByIdAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -201,7 +199,7 @@ public class RecargoServiceTests
         });
 
         _repositoryMock.Verify(r => r.GetAllAsync(
-            It.IsAny<CancellationToken>()),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -264,12 +262,12 @@ public class RecargoServiceTests
         });
 
         _repositoryMock.Verify(r => r.UpdateAsync(
-            id,
-            It.Is<Recargo>(x =>
-                x.Nombre == request.Nombre &&
-                x.Descripcion == request.Descripcion &&
-                x.Importe == request.Importe),
-            It.IsAny<CancellationToken>()),
+                id,
+                It.Is<Recargo>(x =>
+                    x.Nombre == request.Nombre &&
+                    x.Descripcion == request.Descripcion &&
+                    x.Importe == request.Importe),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -295,9 +293,9 @@ public class RecargoServiceTests
         Assert.That(result.Error, Is.Not.Null);
 
         _repositoryMock.Verify(r => r.UpdateAsync(
-            id,
-            It.IsAny<Recargo>(),
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<Recargo>(),
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -325,8 +323,8 @@ public class RecargoServiceTests
         Assert.That(result.Value, Is.True);
 
         _repositoryMock.Verify(r => r.DeleteAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -350,8 +348,8 @@ public class RecargoServiceTests
         Assert.That(result.Error, Is.Not.Null);
 
         _repositoryMock.Verify(r => r.DeleteAsync(
-            id,
-            It.IsAny<CancellationToken>()),
+                id,
+                It.IsAny<CancellationToken>()),
             Times.Once);
     }
 }
