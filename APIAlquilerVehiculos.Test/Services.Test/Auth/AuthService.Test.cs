@@ -2488,7 +2488,7 @@ public async Task Login_ClienteInactivo_DevuelveInactiveAccountYNoVerificaPasswo
 
     // Assert
     Assert.That(result.IsFailure, Is.True);
-    Assert.That(result.Error.Message, Is.EqualTo(AuthErrors.InactiveAccount().Message));
+    Assert.That(result.Error.Message, Is.EqualTo(AuthErrors.InactiveAccount("").Message));
     _signInManagerMock.Verify(
         s => s.CheckPasswordSignInAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<bool>()),
         Times.Never);
@@ -2581,7 +2581,7 @@ public async Task Login_TrabajadorInactivo_DevuelveInactiveAccountYNoVerificaPas
 
     // Assert
     Assert.That(result.IsFailure, Is.True);
-    Assert.That(result.Error.Message, Is.EqualTo(AuthErrors.InactiveAccount().Message));
+    Assert.That(result.Error.Message, Is.EqualTo(AuthErrors.InactiveAccount("").Message));
     _signInManagerMock.Verify(
         s => s.CheckPasswordSignInAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<bool>()),
         Times.Never);

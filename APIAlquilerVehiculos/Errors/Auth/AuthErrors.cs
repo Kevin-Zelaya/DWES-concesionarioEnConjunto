@@ -31,8 +31,8 @@ public static class AuthErrors
     public static UnauthorizedError InvalidPassword() =>
         UnauthorizedError.InvalidPassword();
 
-    public static UnauthorizedError InactiveAccount() =>
-        UnauthorizedError.InactiveAccount();
+    public static ForbiddenError InactiveAccount(string message) =>
+        ForbiddenError.InactiveAcount(message);
 
     // 404 Not Found
     public static NotFoundError UserNotFound(long id) =>
