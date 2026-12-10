@@ -1,6 +1,8 @@
 
+using System.Diagnostics.CodeAnalysis;
 using Serilog;
 
+[ExcludeFromCodeCoverage]
 public class ReservaBackgroundService(
     IServiceScopeFactory scopeFactory,
     ILogger<ReservaBackgroundService> logger

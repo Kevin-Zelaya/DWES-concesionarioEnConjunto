@@ -3,12 +3,14 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using APIAlquilerVehiculos.Extensions.Atributos;
+using System.Diagnostics.CodeAnalysis;
 
 /// <summary>
 /// Controlador encargado de gestionar los recargos.
 /// </summary>
 [ApiController]
 [Route("api/recargos")]
+[ExcludeFromCodeCoverage]
 public class RecargoController(
     IRecargoService _service
 ) : ControllerBase

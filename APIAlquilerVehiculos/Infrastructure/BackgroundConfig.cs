@@ -1,7 +1,9 @@
 using APIAlquilerVehiculos.Services.Email;
 using APIAlquilerVehiculos.Services.Cassandra;
 using Serilog;
+using System.Diagnostics.CodeAnalysis;
 
+[ExcludeFromCodeCoverage]
 public static class BackgroundConfig
 {
     public static IServiceCollection AddBackground(

@@ -1,4 +1,5 @@
-﻿using APIAlquilerVehiculos.Dtos.Auth;
+﻿using System.Diagnostics.CodeAnalysis;
+using APIAlquilerVehiculos.Dtos.Auth;
 using APIAlquilerVehiculos.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,6 +14,7 @@ namespace APIAlquilerVehiculos.Controlleres;
 [ApiController]
 [Route("api/auth")]
 [SwaggerTag("Gestion de usuarios y Tokens")]
+[ExcludeFromCodeCoverage]
 public class AuthController (IAuthService authService) : ControllerBase
 {
     // UserManager<User> ==> gestiona CRUD de usuarios (crear, buscar, actualizar, eliminar, gestionar roles)

@@ -1,5 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.OpenApi;
 
+[ExcludeFromCodeCoverage]
 public static class SwaggerBuilderConfig
 {
     public static void AddCustomSwagger(

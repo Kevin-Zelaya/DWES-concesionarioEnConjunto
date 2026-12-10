@@ -1,5 +1,6 @@
 ﻿using System.Net;
 using APIAlquilerVehiculos.Errors.Common;
+using APIAlquilerVehiculos.Models.Enums;
 
 namespace APIAlquilerVehiculos.Errors.Vehiculo;
 
@@ -50,4 +51,9 @@ public sealed record VehiculoErrors(string mensaje, HttpStatusCode StatusCode): 
     /// <returns>devuelve el error</returns>
     public static VehiculoErrors InvalidCombustible(string combustible) =>
         new($"El combustible {combustible} es invalido", HttpStatusCode.BadRequest);
+
+        public static ConflictError TransicionEstadoNoValida(EstadoEnum estadoActual, EstadoEnum nuevoEstado)
+    {
+        return new ConflictError($"No se permite cambiar el estado del vehículo {estadoActual} a {nuevoEstado}.", HttpStatusCode.Conflict);
+    }
 }

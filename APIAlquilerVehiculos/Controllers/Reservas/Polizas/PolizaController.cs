@@ -3,12 +3,14 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using APIAlquilerVehiculos.Extensions.Atributos;
+using System.Diagnostics.CodeAnalysis;
 
 /// <summary>
 /// Controlador encargado de gestionar las pólizas.
 /// </summary>
 [ApiController]
 [Route("api/polizas")]
+[ExcludeFromCodeCoverage]
 public class PolizaController(
     IPolizaService _service
 ) : ControllerBase

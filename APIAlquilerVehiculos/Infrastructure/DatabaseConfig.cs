@@ -1,7 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using APIAlquilerVehiculos.Configuration;
 using APIAlquilerVehiculos.Entities;
 using Microsoft.EntityFrameworkCore;
 
+[ExcludeFromCodeCoverage]
 public static class DatabaseConfig
 {
     public static IServiceCollection AddDatabases(

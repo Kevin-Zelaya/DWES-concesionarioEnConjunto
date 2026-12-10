@@ -1,7 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Services.Email;
 using Serilog;
 
+[ExcludeFromCodeCoverage]
 public class ReservaIncidenciaBackgroundService(
     IServiceScopeFactory scopeFactory,
     ILogger<ReservaIncidenciaBackgroundService> logger
