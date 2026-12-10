@@ -17,6 +17,7 @@ using CSharpFunctionalExtensions;
 using System.Net;
 using APIAlquilerVehiculos.storage;
 using APIAlquilerVehiculos.Errors;
+using APIAlquilerVehiculos.Errors.Vehiculo;
 
 namespace APIAlquilerVehiculos.Services.Reservas;
 
@@ -61,6 +62,13 @@ public class ReservaService(
         if (cliente is null)
             return Result.Failure<ReservaDto, DomainError>(
                 NotFoundError.FromResource("Cliente", reserva.ClienteId.ToString()));
+
+        // RF-13: la edad se evalúa el día de la recogida, no el día de la reserva.
+        // Un cliente de 17 años puede reservar si cumple 18 antes de recoger el vehículo.
+        if (!cliente.EsMayorDeEdadEnFecha(fechaRecogida))
+            return Result.Failure<ReservaDto, DomainError>(
+                ReservaErrors.EdadInsuficienteEnRecogida()); 
+
         // Obtenemos el usuario para enviarle notificaciones
         var usuario = await _usuarioService.GetByIdAsync(reserva.ClienteId, ct);
 
@@ -93,7 +101,8 @@ public class ReservaService(
                 reservaTS.FechaRecogida,
                 reservaTS.FechaDevolucion,
                 ct: ct);
-
+            if(disponibilidad.Value.Estado == EstadoEnum.EnMantenimiento || disponibilidad.Value.Estado == EstadoEnum.Retirado)
+                return Result.Failure<ReservaDto, DomainError>(VehiculoErrors.TransicionEstadoNoValida(disponibilidad.Value.Estado, EstadoEnum.EnAlquiler));
             if (disponibilidad.IsFailure)
             {
                 await _unitOfWork.RollbackTransactionAsync(ct);
@@ -107,6 +116,7 @@ public class ReservaService(
                 vehiculo,
                 Reserva.CalcularDiasAlquiler(reserva.FechaRecogida, reserva.FechaDevolucion),
                 cliente,
+                fechaRecogida,
                 ct);
 
             if (lineasFactorizadas.IsFailure)
@@ -228,13 +238,22 @@ public class ReservaService(
         Models.Vehiculo vehiculo,
         int dias,
         Cliente cliente,
+        DateTime fechaRecogida,
         CancellationToken ct = default)
     {
         var lineasFd = new List<LineaReserva>
         {
             CrearLineaVehiculo(vehiculo, dias)
         };
-        if (cliente.CalcularEdad() < 25)
+        // RF-13: el recargo de conductor joven se decide por la edad del cliente
+        // el día de la recogida. Si tiene menos de 25 ese día, el recargo se aplica
+        // a TODO el alquiler aunque cumpla 25 años durante él.
+        // Ejemplo numérico: vehículo a 80 €/día durante 3 días y cliente de 24 años
+        // en la recogida que cumple 25 el segundo día:
+        //   Vehículo:        80 € × 3 días        = 240,00 €
+        //   Recargo joven:   80 € × 25 % × 3 días =  60,00 €
+        //   Total:                                = 300,00 €
+        if (cliente.CalcularEdadEnFecha(fechaRecogida) < 25)
         {
             var lj = await CrearLineaJoven(vehiculo.precioPorDia, dias, ct);
             lineasFd.Add(lj);
@@ -1301,7 +1320,7 @@ public class ReservaService(
                 new
                 {
                     NuevoVehiculoId = request.VehiculoId,
-                    disponibilidad.Value.Marca,
+                    Marca = disponibilidad.Value.Marca?.Nombre,
                     disponibilidad.Value.Modelo,
                     disponibilidad.Value.categoria,
                     maletero = disponibilidad.Value.Maletero,
@@ -1677,6 +1696,11 @@ public class ReservaService(
                 campos["MensajeEstado"] = "Su reserva ha finalizado.";
                 campos["Mensaje"] = "Gracias por utilizar nuestro servicio. Esperamos verle pronto.";
                 campos["tipoAviso"] = TipoAvisoEmail.Info.ToString();
+
+                Attachment = QrGenerator.GenerarQr(
+                    $"https://tu-dominio.com/reservas/{reserva.CodigoRefencia}");
+
+                AttachmentFileName = "reserva-qr.png";
                 break;
             case Estado.Cancelada:
                 campos["Titulo"] = "Reserva Cancelada";

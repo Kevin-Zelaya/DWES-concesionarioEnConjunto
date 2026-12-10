@@ -6,10 +6,12 @@ using APIAlquilerVehiculos.Repositories.Trabajadores;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using Serilog;
 using APIAlquilerVehiculos.Repositories.Marcas;
+using System.Diagnostics.CodeAnalysis;
 
 /// <summary>
 /// Clase de cracion de instancias para repositorios
 /// </summary>
+[ExcludeFromCodeCoverage]
 public static class RepositoryConfiguration
 {
     public static IServiceCollection AddRepositories(

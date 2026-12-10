@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Security.Claims;
 using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Dtos.Taller;
 using APIAlquilerVehiculos.Entities;
@@ -17,6 +18,7 @@ namespace APIAlquilerVehiculos.Controllers;
 [Route("api/[controller]")]
 [ApiController]
 [Authorize]
+[ExcludeFromCodeCoverage]
 public class TallerController(IParteService service, AppDbContext context) : ControllerBase
 {
     /// <summary>

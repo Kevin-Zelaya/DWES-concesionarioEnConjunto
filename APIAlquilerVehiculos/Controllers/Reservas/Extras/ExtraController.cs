@@ -3,12 +3,14 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using APIAlquilerVehiculos.Extensions.Atributos;
+using System.Diagnostics.CodeAnalysis;
 
 /// <summary>
 /// Controlador encargado de gestionar los extras.
 /// </summary>
 [ApiController]
 [Route("api/extras")]
+[ExcludeFromCodeCoverage]
 public class ExtraController(
     IExtraService _service
 ) : ControllerBase

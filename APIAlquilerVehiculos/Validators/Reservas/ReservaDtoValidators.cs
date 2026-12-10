@@ -1,7 +1,7 @@
-
 using FluentValidation;
 
-public class CreateReservaRequestDtoValidator : AbstractValidator<ReservaCreateRequestDto>
+public class CreateReservaRequestDtoValidator
+    : AbstractValidator<ReservaCreateRequestDto>
 {
     public CreateReservaRequestDtoValidator()
     {
@@ -19,18 +19,19 @@ public class CreateReservaRequestDtoValidator : AbstractValidator<ReservaCreateR
 
         RuleFor(x => x.FechaRecogida)
             .NotEmpty()
-            .WithMessage("La fecha de recogida es obligatoria.");
+            .WithMessage("La fecha de recogida es obligatoria.")
+            .Must(fecha => fecha >= DateTime.UtcNow.AddMinutes(30))
+            .WithMessage("La recogida debe realizarse al menos 30 minutos en el futuro.");
 
         RuleFor(x => x.FechaDevolucion)
             .NotEmpty()
-            .Must((reserva, fechaDevolucion) =>
-                fechaDevolucion >= reserva.FechaRecogida.AddHours(24))
-            .WithMessage("La fecha de devolución debe ser al menos 24 horas posterior a la fecha de recogida.");
-        RuleFor(x => x.FechaDevolucion)
-            .NotEmpty()
-            .Must((reserva, fechaDevolucion) =>
-                fechaDevolucion <= reserva.FechaRecogida.AddDays(30))
-            .WithMessage("La fecha de devolución deber ser como máximo de 30 días.");
+            .WithMessage("La fecha de devolución es obligatoria.")
+            .Must((reserva, fecha) =>
+                fecha >= reserva.FechaRecogida.AddHours(24))
+            .WithMessage("La fecha de devolución debe ser al menos 24 horas posterior a la fecha de recogida.")
+            .Must((reserva, fecha) =>
+                fecha <= reserva.FechaRecogida.AddDays(30))
+            .WithMessage("La fecha de devolución no puede superar los 30 días desde la recogida.");
 
         RuleFor(x => x.Lineas)
             .NotNull()
@@ -39,19 +40,22 @@ public class CreateReservaRequestDtoValidator : AbstractValidator<ReservaCreateR
     }
 }
 
-
-public class ReservaUpdateFechaRequestDtoValidator : AbstractValidator<ReservaUpdateFechaRequestDto>
+public class ReservaUpdateFechaRequestDtoValidator
+    : AbstractValidator<ReservaUpdateFechaRequestDto>
 {
     public ReservaUpdateFechaRequestDtoValidator()
     {
         RuleFor(x => x.FechaRecogida)
             .NotEmpty()
-            .WithMessage("La fecha de recogida es obligatoria.");
+            .WithMessage("La fecha de recogida es obligatoria.")
+            .Must(fecha => fecha >= DateTime.UtcNow.AddMinutes(30))
+            .WithMessage("La recogida debe realizarse al menos 30 minutos en el futuro.");
 
         RuleFor(x => x.FechaDevolucion)
             .NotEmpty()
-            .Must((reserva, fechaDevolucion) =>
-                fechaDevolucion >= reserva.FechaRecogida.AddHours(24))
+            .WithMessage("La fecha de devolución es obligatoria.")
+            .Must((reserva, fecha) =>
+                fecha >= reserva.FechaRecogida.AddHours(24))
             .WithMessage("La fecha de devolución debe ser al menos 24 horas posterior a la fecha de recogida.");
 
         RuleFor(x => x.RowVersion)
@@ -59,4 +63,3 @@ public class ReservaUpdateFechaRequestDtoValidator : AbstractValidator<ReservaUp
             .WithMessage("La versión del registro es obligatoria.");
     }
 }
-

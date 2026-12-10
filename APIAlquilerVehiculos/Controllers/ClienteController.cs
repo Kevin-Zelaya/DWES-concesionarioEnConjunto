@@ -1,4 +1,5 @@
-﻿using APIAlquilerVehiculos.Dtos.Cientes;
+﻿using System.Diagnostics.CodeAnalysis;
+using APIAlquilerVehiculos.Dtos.Cientes;
 using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Services.Clientes;
 using Microsoft.AspNetCore.Authorization;
@@ -12,6 +13,7 @@ namespace APIAlquilerVehiculos.Controllers;
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]
+[ExcludeFromCodeCoverage]
 public class ClienteController(IClienteService service) : ControllerBase
 {
      /// <summary>

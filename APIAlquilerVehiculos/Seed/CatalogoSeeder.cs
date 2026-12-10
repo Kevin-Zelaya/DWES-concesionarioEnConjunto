@@ -192,142 +192,6 @@ public static class CatalogoSeeder
     }
 
     /// <summary>
-    /// Crea álbumes para los vehículos de ejemplo y registra sus imágenes, si están disponibles.
-    /// Los archivos se leen desde Seed/ImagenesVehiculos/{matricula}.
-    /// </summary>
-    public static async Task SeedImagenesVehiculosAsync(
-        IServiceProvider services,
-        ILogger logger)
-    {
-        var db = services.GetRequiredService<AppDbContext>();
-        var environment = services.GetRequiredService<IWebHostEnvironment>();
-        var configuration = services.GetRequiredService<IConfiguration>();
-        var matriculasSeed = new[]
-        {
-            "1234BCD", "2345BCD", "3456BCD", "4567BCD", "5678BCD",
-            "6789BCD", "7890BCD", "8901BCD", "9012BCD"
-        };
-
-        var vehiculos = await db.Vehiculos
-            .Where(v => matriculasSeed.Contains(v.Matricula))
-            .ToListAsync();
-
-        if (vehiculos.Count == 0)
-        {
-            logger.LogInformation("No se encontraron vehículos seed para asociar imágenes.");
-            return;
-        }
-
-        var albumIds = vehiculos
-            .Where(v => v.AlbumId != 0)
-            .Select(v => v.AlbumId)
-            .Distinct()
-            .ToArray();
-        var albums = await db.Albums
-            .Include(a => a.Imagenes)
-            .Where(a => albumIds.Contains(a.Id))
-            .ToDictionaryAsync(a => a.Id);
-        var nuevosAlbums = new List<(Vehiculo Vehiculo, Album Album)>();
-
-        foreach (var vehiculo in vehiculos)
-        {
-            if (vehiculo.AlbumId != 0 && albums.ContainsKey(vehiculo.AlbumId))
-                continue;
-
-            var nuevoAlbum = new Album
-            {
-                Active = true,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
-            db.Albums.Add(nuevoAlbum);
-            nuevosAlbums.Add((vehiculo, nuevoAlbum));
-        }
-
-        if (nuevosAlbums.Count > 0)
-        {
-            await db.SaveChangesAsync();
-
-            foreach (var (vehiculo, album) in nuevosAlbums)
-            {
-                vehiculo.AlbumId = album.Id;
-                albums.Add(album.Id, album);
-            }
-
-            await db.SaveChangesAsync();
-        }
-
-        var sourceRoot = System.IO.Path.Combine(
-            environment.ContentRootPath,
-            "Seed",
-            "ImagenesVehiculos");
-        if (!Directory.Exists(sourceRoot))
-        {
-            logger.LogInformation(
-                "No existe la carpeta de imágenes seed {Carpeta}; se han preparado los álbumes de vehículos.",
-                sourceRoot);
-            return;
-        }
-
-        var webRoot = environment.WebRootPath ?? environment.ContentRootPath;
-        var uploadPath = configuration["Storage:UploadPath"] ?? "uploads";
-        var destinationRoot = System.IO.Path.Combine(webRoot, uploadPath, "imagenes");
-        var uploadPathUrl = uploadPath.Replace('\\', '/').Trim('/');
-        var extensionesPermitidas = new HashSet<string>(
-            [".jpg", ".jpeg", ".png", ".gif"],
-            StringComparer.OrdinalIgnoreCase);
-        var imagenesNuevas = 0;
-
-        foreach (var vehiculo in vehiculos)
-        {
-            var carpetaVehiculo = System.IO.Path.Combine(sourceRoot, vehiculo.Matricula);
-            if (!Directory.Exists(carpetaVehiculo))
-                continue;
-
-            var album = albums[vehiculo.AlbumId];
-            foreach (var archivoOrigen in Directory.GetFiles(carpetaVehiculo).Order())
-            {
-                var extension = System.IO.Path.GetExtension(archivoOrigen);
-                if (!extensionesPermitidas.Contains(extension))
-                {
-                    logger.LogWarning(
-                        "Se omite el archivo seed {Archivo}: extensión no permitida.",
-                        archivoOrigen);
-                    continue;
-                }
-
-                var nombreArchivo = $"{vehiculo.Matricula}_{System.IO.Path.GetFileName(archivoOrigen)}";
-                var rutaRelativa = $"/{uploadPathUrl}/imagenes/{nombreArchivo}";
-                var rutaDestino = System.IO.Path.Combine(destinationRoot, nombreArchivo);
-
-                Directory.CreateDirectory(destinationRoot);
-                File.Copy(archivoOrigen, rutaDestino, overwrite: true);
-
-                if (album.Imagenes.Any(i =>
-                        string.Equals(i.FileName, rutaRelativa, StringComparison.OrdinalIgnoreCase)))
-                    continue;
-
-                var ahora = DateTime.UtcNow;
-                album.Imagenes.Add(new Imagen
-                {
-                    FileName = rutaRelativa,
-                    Active = true,
-                    CreatedAt = ahora,
-                    UpdatedAt = ahora
-                });
-                imagenesNuevas++;
-            }
-        }
-
-        if (imagenesNuevas > 0)
-            await db.SaveChangesAsync();
-
-        logger.LogInformation(
-            "Seed de imágenes de vehículos completado: {Cantidad} imágenes nuevas registradas.",
-            imagenesNuevas);
-    }
-
-    /// <summary>
     /// Comprueba qué vehículos existen e inserta los que faltan.
     /// </summary>
     private static async Task EnsureVehiculosExistAsync(
@@ -356,6 +220,7 @@ public static class CatalogoSeeder
                 "Toyota",
                 new Vehiculo
                 {
+                    Id = "18OWq5Pj9g2",
                     Matricula = "1234BCD",
                     Modelo = "Corolla",
                     Acriss = "ILAH",
@@ -366,7 +231,6 @@ public static class CatalogoSeeder
                     Maletero = 470,
                     NumeroPlazas = 5,
                     Autonomia = 800,
-                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-2),
                     Activo = true
@@ -386,7 +250,6 @@ public static class CatalogoSeeder
                     Maletero = 384,
                     NumeroPlazas = 5,
                     Autonomia = 900,
-                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-3),
                     Activo = true
@@ -406,7 +269,6 @@ public static class CatalogoSeeder
                     Maletero = 466,
                     NumeroPlazas = 5,
                     Autonomia = 500,
-                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-1),
                     Activo = true
@@ -426,7 +288,6 @@ public static class CatalogoSeeder
                     Maletero = 533,
                     NumeroPlazas = 5,
                     Autonomia = 750,
-                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-2),
                     Activo = true
@@ -446,7 +307,6 @@ public static class CatalogoSeeder
                     Maletero = 650,
                     NumeroPlazas = 5,
                     Autonomia = 1000,
-                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-4),
                     Activo = true
@@ -466,7 +326,6 @@ public static class CatalogoSeeder
                     Maletero = 440,
                     NumeroPlazas = 4,
                     Autonomia = 700,
-                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-2),
                     Activo = true
@@ -486,7 +345,6 @@ public static class CatalogoSeeder
                     Maletero = 215,
                     NumeroPlazas = 4,
                     Autonomia = 650,
-                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-3),
                     Activo = true
@@ -506,7 +364,6 @@ public static class CatalogoSeeder
                     Maletero = 718,
                     NumeroPlazas = 7,
                     Autonomia = 950,
-                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-1),
                     Activo = true
@@ -526,9 +383,388 @@ public static class CatalogoSeeder
                     Maletero = 3000,
                     NumeroPlazas = 3,
                     Autonomia = 850,
-                    Album = CrearAlbumSeed(ahora),
                     Estado = EstadoEnum.Disponible,
                     UltimaRevision = ahora.AddMonths(-2),
+                    Activo = true
+                }
+            ),
+            (
+                "Toyota",
+                new Vehiculo
+                {
+                    Matricula = "1122DFG",
+                    Modelo = "Yaris",
+                    Acriss = "EDAH",
+                    categoria = CategoriaEnum.Hatchback,
+                    precioPorDia = 38m,
+                    Color = "Rojo",
+                    Combustible = CombustibleEnum.Hibrido,
+                    Maletero = 286,
+                    NumeroPlazas = 5,
+                    Autonomia = 900,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-1),
+                    Activo = true
+                }
+            ),
+            (
+                "Toyota",
+                new Vehiculo
+                {
+                    Matricula = "2233FGH",
+                    Modelo = "RAV4",
+                    Acriss = "IFAH",
+                    categoria = CategoriaEnum.Suv,
+                    precioPorDia = 68m,
+                    Color = "Azul",
+                    Combustible = CombustibleEnum.Hibrido,
+                    Maletero = 580,
+                    NumeroPlazas = 5,
+                    Autonomia = 1000,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-2),
+                    Activo = true
+                }
+            ),
+            (
+                "Toyota",
+                new Vehiculo
+                {
+                    Matricula = "3344GHJ",
+                    Modelo = "Hilux",
+                    Acriss = "IPBD",
+                    categoria = CategoriaEnum.PickUpp,
+                    precioPorDia = 80m,
+                    Color = "Blanco",
+                    Combustible = CombustibleEnum.Diesel,
+                    Maletero = 1000,
+                    NumeroPlazas = 5,
+                    Autonomia = 900,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-3),
+                    Activo = true
+                }
+            ),
+            (
+                "SEAT",
+                new Vehiculo
+                {
+                    Matricula = "4455HJK",
+                    Modelo = "León",
+                    Acriss = "CDMV",
+                    categoria = CategoriaEnum.Hatchback,
+                    precioPorDia = 42m,
+                    Color = "Blanco",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 380,
+                    NumeroPlazas = 5,
+                    Autonomia = 850,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-2),
+                    Activo = true
+                }
+            ),
+            (
+                "SEAT",
+                new Vehiculo
+                {
+                    Matricula = "5566JKL",
+                    Modelo = "Ateca",
+                    Acriss = "IFMV",
+                    categoria = CategoriaEnum.Suv,
+                    precioPorDia = 55m,
+                    Color = "Gris",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 510,
+                    NumeroPlazas = 5,
+                    Autonomia = 800,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-4),
+                    Activo = true
+                }
+            ),
+            (
+                "Volkswagen",
+                new Vehiculo
+                {
+                    Matricula = "6677KLM",
+                    Modelo = "Golf",
+                    Acriss = "CDMV",
+                    categoria = CategoriaEnum.Hatchback,
+                    precioPorDia = 45m,
+                    Color = "Gris",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 381,
+                    NumeroPlazas = 5,
+                    Autonomia = 850,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-1),
+                    Activo = true
+                }
+            ),
+            (
+                "Audi",
+                new Vehiculo
+                {
+                    Matricula = "7788LMN",
+                    Modelo = "A4",
+                    Acriss = "PLAD",
+                    categoria = CategoriaEnum.Sedan,
+                    precioPorDia = 75m,
+                    Color = "Gris",
+                    Combustible = CombustibleEnum.Diesel,
+                    Maletero = 460,
+                    NumeroPlazas = 5,
+                    Autonomia = 1000,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-3),
+                    Activo = true
+                }
+            ),
+            (
+                "Audi",
+                new Vehiculo
+                {
+                    Matricula = "8899MNP",
+                    Modelo = "TT",
+                    Acriss = "PEAV",
+                    categoria = CategoriaEnum.Coupe,
+                    precioPorDia = 95m,
+                    Color = "Blanco",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 305,
+                    NumeroPlazas = 4,
+                    Autonomia = 750,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-2),
+                    Activo = true
+                }
+            ),
+            (
+                "BMW",
+                new Vehiculo
+                {
+                    Matricula = "9900NPR",
+                    Modelo = "Z4",
+                    Acriss = "PTAV",
+                    categoria = CategoriaEnum.Descapotable,
+                    precioPorDia = 110m,
+                    Color = "Azul",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 281,
+                    NumeroPlazas = 2,
+                    Autonomia = 700,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-1),
+                    Activo = true
+                }
+            ),
+            (
+                "Mercedes-Benz",
+                new Vehiculo
+                {
+                    Matricula = "1357PRS",
+                    Modelo = "Clase C",
+                    Acriss = "PLAV",
+                    categoria = CategoriaEnum.Sedan,
+                    precioPorDia = 85m,
+                    Color = "Gris",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 455,
+                    NumeroPlazas = 5,
+                    Autonomia = 900,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-2),
+                    Activo = true
+                }
+            ),
+            (
+                "Mercedes-Benz",
+                new Vehiculo
+                {
+                    Matricula = "2468RST",
+                    Modelo = "Clase V",
+                    Acriss = "LMAD",
+                    categoria = CategoriaEnum.Monovolumen,
+                    precioPorDia = 115m,
+                    Color = "Blanco",
+                    Combustible = CombustibleEnum.Diesel,
+                    Maletero = 1030,
+                    NumeroPlazas = 7,
+                    Autonomia = 850,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-3),
+                    Activo = true
+                }
+            ),
+            (
+                "Ford",
+                new Vehiculo
+                {
+                    Matricula = "3579STV",
+                    Modelo = "Mustang",
+                    Acriss = "LSAV",
+                    categoria = CategoriaEnum.Deportivo,
+                    precioPorDia = 140m,
+                    Color = "Azul",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 408,
+                    NumeroPlazas = 4,
+                    Autonomia = 550,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-1),
+                    Activo = true
+                }
+            ),
+            (
+                "Ford",
+                new Vehiculo
+                {
+                    Matricula = "4680TVW",
+                    Modelo = "Ranger",
+                    Acriss = "FPBD",
+                    categoria = CategoriaEnum.PickUpp,
+                    precioPorDia = 85m,
+                    Color = "Naranja",
+                    Combustible = CombustibleEnum.Diesel,
+                    Maletero = 1200,
+                    NumeroPlazas = 5,
+                    Autonomia = 850,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-2),
+                    Activo = true
+                }
+            ),
+            (
+                "Peugeot",
+                new Vehiculo
+                {
+                    Matricula = "5791VWX",
+                    Modelo = "208",
+                    Acriss = "EDAV",
+                    categoria = CategoriaEnum.Hatchback,
+                    precioPorDia = 36m,
+                    Color = "Amarillo",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 311,
+                    NumeroPlazas = 5,
+                    Autonomia = 800,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-4),
+                    Activo = true
+                }
+            ),
+            (
+                "Hyundai",
+                new Vehiculo
+                {
+                    Matricula = "6802WXY",
+                    Modelo = "Tucson",
+                    Acriss = "IFAH",
+                    categoria = CategoriaEnum.Suv,
+                    precioPorDia = 62m,
+                    Color = "Marrón",
+                    Combustible = CombustibleEnum.Hibrido,
+                    Maletero = 558,
+                    NumeroPlazas = 5,
+                    Autonomia = 850,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-1),
+                    Activo = true
+                }
+            ),
+            (
+                "Hyundai",
+                new Vehiculo
+                {
+                    Matricula = "7913XYZ",
+                    Modelo = "Ioniq 5",
+                    Acriss = "PFAE",
+                    categoria = CategoriaEnum.Suv,
+                    precioPorDia = 72m,
+                    Color = "Gris",
+                    Combustible = CombustibleEnum.Electrico,
+                    Maletero = 527,
+                    NumeroPlazas = 5,
+                    Autonomia = 480,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-2),
+                    Activo = true
+                }
+            ),
+            (
+                "Kia",
+                new Vehiculo
+                {
+                    Matricula = "8024BCF",
+                    Modelo = "Sportage",
+                    Acriss = "IFAV",
+                    categoria = CategoriaEnum.Suv,
+                    precioPorDia = 60m,
+                    Color = "Blanco",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 587,
+                    NumeroPlazas = 5,
+                    Autonomia = 800,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-1),
+                    Activo = true
+                }
+            ),
+            (
+                "Škoda",
+                new Vehiculo
+                {
+                    Matricula = "9135CDG",
+                    Modelo = "Octavia Combi",
+                    Acriss = "IWMD",
+                    categoria = CategoriaEnum.Familiar,
+                    precioPorDia = 50m,
+                    Color = "Rojo",
+                    Combustible = CombustibleEnum.Diesel,
+                    Maletero = 640,
+                    NumeroPlazas = 5,
+                    Autonomia = 1050,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-3),
+                    Activo = true
+                }
+            ),
+            (
+                "Volvo",
+                new Vehiculo
+                {
+                    Matricula = "1246DFH",
+                    Modelo = "V60",
+                    Acriss = "PWAD",
+                    categoria = CategoriaEnum.Familiar,
+                    precioPorDia = 70m,
+                    Color = "Gris",
+                    Combustible = CombustibleEnum.Diesel,
+                    Maletero = 529,
+                    NumeroPlazas = 5,
+                    Autonomia = 1000,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-2),
+                    Activo = true
+                }
+            ),
+            (
+                "Honda",
+                new Vehiculo
+                {
+                    Matricula = "2357FGJ",
+                    Modelo = "Civic",
+                    Acriss = "CLAV",
+                    categoria = CategoriaEnum.Sedan,
+                    precioPorDia = 48m,
+                    Color = "Gris",
+                    Combustible = CombustibleEnum.Gasolina,
+                    Maletero = 420,
+                    NumeroPlazas = 5,
+                    Autonomia = 750,
+                    Estado = EstadoEnum.Disponible,
+                    UltimaRevision = ahora.AddMonths(-1),
                     Activo = true
                 }
             )
@@ -556,22 +792,74 @@ public static class CatalogoSeeder
             vehiculo.Concesionario_id = concesionarioId;
             vehiculo.CreatedAt = ahora;
 
+            // Cada vehículo seed tiene su propio álbum con la foto que ya está en wwwroot/seed/vehiculos.
+            // No se copia ningún archivo: la imagen solo guarda la ruta pública del que ya existe.
+            vehiculo.Album = CrearAlbumSeed(vehiculo.Matricula, ahora);
+
             vehiculosNuevos.Add(vehiculo);
         }
 
         if (vehiculosNuevos.Count == 0)
         {
             logger.LogInformation("Todos los vehículos seed ya existen.");
-            return;
+        }
+        else
+        {
+            // Guardar vehículos junto con sus álbumes e imágenes (EF inserta las tres tablas)
+            await db.Vehiculos.AddRangeAsync(vehiculosNuevos);
+            await db.SaveChangesAsync();
+
+            logger.LogInformation(
+                "Se han creado {Cantidad} vehículos seed.",
+                vehiculosNuevos.Count);
         }
 
-        // Guardar vehículos y álbumes relacionados
-        await db.Vehiculos.AddRangeAsync(vehiculosNuevos);
+        // Los vehículos seed que ya estaban en la BD de antes no pasan por el bucle anterior:
+        // nos aseguramos de que su álbum también tenga la foto.
+        await EnsureImagenesSeedAsync(
+            db,
+            logger,
+            vehiculosSeed.Select(s => s.Vehiculo.Matricula).ToList());
+    }
+
+    /// <summary>
+    /// Añade la imagen seed a los vehículos seed que ya existían en la BD y no la tienen.
+    /// Solo inserta filas en la tabla Imagenes; no copia ni toca ningún archivo.
+    /// </summary>
+    private static async Task EnsureImagenesSeedAsync(
+        AppDbContext db,
+        ILogger logger,
+        List<string> matriculasSeed)
+    {
+        var vehiculos = await db.Vehiculos
+            .Include(v => v.Album)
+            .ThenInclude(a => a.Imagenes)
+            .Where(v => matriculasSeed.Contains(v.Matricula))
+            .ToListAsync();
+
+        var ahora = DateTime.UtcNow;
+        var imagenesNuevas = 0;
+
+        foreach (var vehiculo in vehiculos)
+        {
+            var imagen = CrearImagenSeed(vehiculo.Matricula, ahora);
+
+            // Si el álbum ya tiene esa foto, no la duplicamos
+            if (vehiculo.Album.Imagenes.Any(i => i.FileName == imagen.FileName))
+                continue;
+
+            vehiculo.Album.Imagenes.Add(imagen);
+            imagenesNuevas++;
+        }
+
+        if (imagenesNuevas == 0)
+            return;
+
         await db.SaveChangesAsync();
 
         logger.LogInformation(
-            "Se han creado {Cantidad} vehículos seed.",
-            vehiculosNuevos.Count);
+            "Se han añadido {Cantidad} imágenes seed a vehículos que ya existían.",
+            imagenesNuevas);
     }
 
 
@@ -653,14 +941,44 @@ public static class CatalogoSeeder
             polizasNuevas.Count);
     }
 
-    private static Album CrearAlbumSeed(DateTime ahora)
+    /// <summary>
+    /// Carpeta pública (dentro de wwwroot) donde están las fotos de los vehículos seed.
+    /// Está fuera de "uploads" para que InitializeStorage no la vacíe al arrancar en desarrollo.
+    /// </summary>
+    private const string CarpetaImagenesSeed = "/seed/vehiculos";
+
+    /// <summary>
+    /// Crea el álbum seed de un vehículo con su imagen ya incluida.
+    /// </summary>
+    /// <param name="matricula">Matrícula del vehículo; da nombre al archivo de la foto.</param>
+    /// <param name="ahora">Fecha de creación común a todo el seed.</param>
+    private static Album CrearAlbumSeed(string matricula, DateTime ahora)
     {
         return new Album
         {
             Active = true,
             CreatedAt = ahora,
             UpdatedAt = ahora,
-            Imagenes = new List<Imagen>()
+            Imagenes = new List<Imagen>
+            {
+                CrearImagenSeed(matricula, ahora)
+            }
+        };
+    }
+
+    /// <summary>
+    /// Crea el registro de la foto seed de un vehículo.
+    /// FileName apunta al archivo existente wwwroot/seed/vehiculos/{matricula}.jpg,
+    /// que UseStaticFiles sirve en la URL /seed/vehiculos/{matricula}.jpg.
+    /// </summary>
+    private static Imagen CrearImagenSeed(string matricula, DateTime ahora)
+    {
+        return new Imagen
+        {
+            FileName = $"{CarpetaImagenesSeed}/{matricula}.jpg",
+            Active = true,
+            CreatedAt = ahora,
+            UpdatedAt = ahora
         };
     }
 

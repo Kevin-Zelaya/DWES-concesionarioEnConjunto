@@ -5,7 +5,15 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}/imagenes"
+  url: http://{{host}}:{{port}}/api/vehiculos/4VSS-IgcSm5/imagenes
+  body:
+    type: multipart-form
+    data:
+      - name: imagen
+        type: file
+        value:
+          - C:\Users\NIZAR\Pictures\alien .png
+        contentType: image/png
   auth: inherit
 
 settings:

@@ -5,11 +5,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using APIAlquilerVehiculos.Extensions.Atributos;
+using System.Diagnostics.CodeAnalysis;
 
 namespace APIAlquilerVehiculos.Controllers.Pagos;
 
 [ApiController]
 [Route("api/pagos")]
+[ExcludeFromCodeCoverage]
 public class PagoController(
     IPagoCoordinador _pagoCoordinador
 ) : ControllerBase

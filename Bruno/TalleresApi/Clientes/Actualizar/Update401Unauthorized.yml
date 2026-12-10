@@ -5,8 +5,17 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/cliente/6"
-  auth: inherit
+  url: http://{{host}}:{{port}}/api/cliente/6
+  auth:
+    type: bearer
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 401 Unauthorized cuando el usuario no está autenticado", function () {
+            expect(res.getStatus()).to.equal(401);
+        });
 
 settings:
   encodeUrl: true

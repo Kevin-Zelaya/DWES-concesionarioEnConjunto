@@ -5,7 +5,17 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/vehiculos/catalogo?recogida=2027-01-15T10:00:00&devolucion=2027-01-18T10:00:00&categoria=Sedan"
+  url: http://{{host}}:{{port}}/api/vehiculos/catalogo?recogida=2027-01-15T10:00:00&devolucion=2027-01-18T09:00:00&categoria=familiar
+  params:
+    - name: recogida
+      value: 2027-01-15T10:00:00
+      type: query
+    - name: devolucion
+      value: 2027-01-18T09:00:00
+      type: query
+    - name: categoria
+      value: familiar
+      type: query
   auth: inherit
 
 settings:

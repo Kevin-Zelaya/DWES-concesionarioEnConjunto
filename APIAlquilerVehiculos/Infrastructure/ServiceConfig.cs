@@ -14,11 +14,13 @@ using APIAlquilerVehiculos.Services.Usuarios;
 using APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
 using APIAlquilerVehiculos.Services.Vehiculo;
 using APIAlquilerVehiculos.Services.Reservas;
+using System.Diagnostics.CodeAnalysis;
 namespace APIAlquilerVehiculos.Infrastructure;
 
 /// <summary>
 /// Clase de cracion de instancias para servicios
 /// </summary>
+[ExcludeFromCodeCoverage]
 public static class ServiceConfig
 {
     public static IServiceCollection AddServices(

@@ -1,12 +1,40 @@
 info:
   name: Update409Conflict
   type: http
-  seq: 5
+  seq: 1
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/cliente/2"
+  url: http://{{host}}:{{port}}/api/cliente/3
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Carmen",
+        "apellidos": "Ortega Fernández",
+        "email": "cliente@alquiler.com",
+        "telefono": "684014085",
+        "fechaNacimiento": "2005-10-22",
+        "dni": "56789012B",
+        "nie": null,
+        "pasaporte": null,
+        "numeroPermisoConducir": null
+      }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 409 Conflict cuando el usuario ya existe", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(409);
+            expect(response).to.deep.equal({
+                message: "Ya existe un Usuario con el valor 'cliente@alquiler.com'",
+                statusCode: "Conflict"
+            });
+        });
 
 settings:
   encodeUrl: true

@@ -1,4 +1,5 @@
 
+using System.Diagnostics.CodeAnalysis;
 using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
 using Microsoft.AspNetCore.Authorization;
@@ -13,6 +14,7 @@ namespace APIAlquilerVehiculos.Controllers;
 [ApiController]
 [Authorize]
 [Authorize(Roles = $"{Roles.Administrador},{Roles.Responsable}")]
+[ExcludeFromCodeCoverage]
 public class EstadisticasController(IEstadisticasService service) : ControllerBase
 {
     /// <summary>

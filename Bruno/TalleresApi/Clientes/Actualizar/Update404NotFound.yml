@@ -5,8 +5,36 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/cliente/1"
+  url: http://{{host}}:{{port}}/api/cliente/-1
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Carmen",
+        "apellidos": "Ortega Fernández",
+        "email": "marcos.jodar1@educa.madrid.org",
+        "telefono": "684014085",
+        "fechaNacimiento": "2005-10-22",
+        "dni": "56789012B",
+        "nie": null,
+        "pasaporte": null,
+        "numeroPermisoConducir": null
+      }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 404 NotFound cuando no existe el cliente", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(404);
+            expect(response).to.deep.equal({
+                message: "No existe Cliente con id -1",
+                statusCode: "NotFound"
+            });
+        });
 
 settings:
   encodeUrl: true

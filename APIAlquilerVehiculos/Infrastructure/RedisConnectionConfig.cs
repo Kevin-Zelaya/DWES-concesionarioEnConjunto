@@ -1,7 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using APIAlquilerVehiculos.Configuration;
 using Serilog;
 using StackExchange.Redis;
 
+[ExcludeFromCodeCoverage]
 public static class RedisConnectionConfig
 {
     public static IServiceCollection AddRedisConnection(

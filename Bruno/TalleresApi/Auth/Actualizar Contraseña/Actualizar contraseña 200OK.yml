@@ -1,0 +1,24 @@
+info:
+  name: Actualizar contraseña 200OK
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://{{host}}:{{port}}/api/auth/me/cambio-contrasena
+  body:
+    type: json
+    data: |-
+      {
+        "contrasenaAntigua" : "Contra123@",
+        "contrasenaNueva" : "Prueba12$",
+        "confirmarContrasena" : "Prueba12$"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

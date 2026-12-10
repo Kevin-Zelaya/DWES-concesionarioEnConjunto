@@ -5,8 +5,38 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/cliente/2"
-  auth: inherit
+  url: http://{{host}}:{{port}}/api/cliente/2
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Carmen",
+        "apellidos": "Ortega Fernández",
+        "email": "marcos.jodar1@educa.madrid.org",
+        "telefono": "684014085",
+        "fechaNacimiento": "2005-10-22",
+        "dni": "56789012B",
+        "nie": null,
+        "pasaporte": null,
+        "numeroPermisoConducir": null
+      }
+  auth:
+    type: bearer
+    token: "{{tokencliente}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 403 Forbidden al intentar actualizar otro cliente", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(403);
+            expect(response).to.deep.equal({
+                message: "No tiene permisos suficientes para actualizar otros clientes.",
+                statusCode: "Forbidden"
+            });
+        });
 
 settings:
   encodeUrl: true

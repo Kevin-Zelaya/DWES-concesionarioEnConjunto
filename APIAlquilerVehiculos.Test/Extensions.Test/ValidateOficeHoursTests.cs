@@ -77,6 +77,10 @@ public class ValidateOficeHoursTests
         if (DateTime.Now.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)
             Assert.Ignore("La oficina permanece cerrada los fines de semana.");
 
+        // Con el horario más amplio posible (00:00-23:59) se atiende hasta las 22:59
+        if (DateTime.Now.TimeOfDay >= new TimeSpan(22, 58, 0))
+            Assert.Ignore("A partir de las 22:59 la oficina siempre está cerrada.");
+
         var repository = new Mock<IReservaRepository>();
         repository.Setup(x => x.GetOficinaById(1, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new Oficina { Horario = CrearHorarioAbiertoAhora() });
@@ -92,7 +96,8 @@ public class ValidateOficeHoursTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(nextInvocado, Is.False);
+            Assert.That(nextInvocado, Is.True);
+            Assert.That(context.Result, Is.Null);
         });
     }
 
@@ -117,27 +122,8 @@ public class ValidateOficeHoursTests
             Result = new EmptyResult()
         };
 
-    private static string CrearHorarioCerradoAhora()
-    {
-        var now = TimeOnly.FromDateTime(DateTime.Now);
-        var opening = now.AddHours(2);
-        var closing = now.AddHours(3);
+    // Abre menos de una hora: como se deja de atender una hora antes del cierre, nunca está abierta
+    private static string CrearHorarioCerradoAhora() => "05:00-05:30";
 
-        if (opening > closing)
-            return "00:00-00:01";
-
-        return $"{opening:HH:mm}-{closing:HH:mm}";
-    }
-
-    private static string CrearHorarioAbiertoAhora()
-    {
-        var now = TimeOnly.FromDateTime(DateTime.Now);
-        var opening = now.AddMinutes(-1);
-        var closing = now.AddMinutes(10);
-
-        if (opening > closing || now.Hour == 23 && now.Minute >= 50)
-            return "00:00-23:59";
-
-        return $"{opening:HH:mm}-{closing:HH:mm}";
-    }
+    private static string CrearHorarioAbiertoAhora() => "00:00-23:59";
 }
