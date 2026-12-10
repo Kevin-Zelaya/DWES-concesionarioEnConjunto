@@ -28,6 +28,9 @@ services:
     container_name: postgres_db_production
     restart: unless-stopped
 
+    ports:
+      - "5433:5432"
+
     environment:
       POSTGRES_DB: conceciorio_db
       POSTGRES_USER: admin

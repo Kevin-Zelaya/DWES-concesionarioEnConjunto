@@ -415,30 +415,6 @@ public class ReservaController(
             : response.Error.ToHttpResult<Reserva>();
     }
 
-    [HttpPatch("{codigo}/estado")]
-    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable}")]
-    [SwaggerOperation(
-        Summary = "Actualizar el estado de una reserva",
-        Description = "Modifica el estado de una reserva."
-    )]
-    [SwaggerResponse(200, "Estado actualizado correctamente.", typeof(Reserva))]
-    [SwaggerResponse(400, "El estado proporcionado no es válido.")]
-    [SwaggerResponse(401, "No autenticado.")]
-    [SwaggerResponse(403, "No tienes permisos para modificar el estado.")]
-    [SwaggerResponse(404, "Reserva no encontrada.")]
-    public async Task<ActionResult<Reserva>> UpdateStatus(
-        [SwaggerParameter("Código de referencia de la reserva.")]
-        string codigo,
-        [FromBody] ReservaUpdateStatusRequestDto request,
-        CancellationToken ct = default)
-    {
-        var response = await _service.UpdateStatusAsync(codigo, request, ct);
-
-        return response.IsSuccess
-            ? Ok(response.Value)
-            : response.Error.ToHttpResult<Reserva>();
-    }
-
     [HttpPatch("{codigo}/vehiculo")]
     [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable}")]
     [SwaggerOperation(
