@@ -5,8 +5,26 @@ info:
 
 http:
   method: GET
-  url: http://{{host}}:{{port}}/api/auth/login
+  url: http://{{host}}:{{port}}/api/auth/me
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 200 OK al obtener los datos del usuario autenticado", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(200);
+            expect(response).to.deep.equal({
+                id: 4,
+                email: "mecanico@alquiler.com",
+                telefono: "600000004",
+                rol: "Mecanico",
+                trabajadorId: 3,
+                createdAt: "2026-12-04T12:18:28.819146Z"
+            });
+        });
 
 settings:
   encodeUrl: true

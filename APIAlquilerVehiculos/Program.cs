@@ -57,6 +57,13 @@ builder.Services.AddControllers(options =>
             new JsonStringEnumConverter()
         );
     });;
+// ======= Configuración de la API ==========
+// Enlaza la sección "Api" de appsettings con ApiConfig.
+// Sin esto, IOptions<ApiConfig> devuelve los valores por defecto de la clase
+// (shouldRecreateDb = false) aunque appsettings.Development.json diga true.
+builder.Services.AddOptions<ApiConfig>()
+    .Bind(builder.Configuration.GetSection(ApiConfig.SectionName));
+
 // Configuración de QuestPDF
 QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
 // ======= Infraestructura ==========
@@ -160,10 +167,6 @@ using (var scope = app.Services.CreateScope())
         scope.ServiceProvider,
         logger,
         1
-    );
-    await CatalogoSeeder.SeedImagenesVehiculosAsync(
-        scope.ServiceProvider,
-        logger
     );
     await CatalogoSeeder.SeedExtrasAsync(
         scope.ServiceProvider,

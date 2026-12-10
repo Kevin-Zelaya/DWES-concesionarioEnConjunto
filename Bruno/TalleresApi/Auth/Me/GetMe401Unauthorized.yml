@@ -6,9 +6,15 @@ info:
 http:
   method: GET
   url: http://{{host}}:{{port}}/api/auth/me
-  auth:
-    type: bearer
-    token: me da que no soy un token
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 401 Unauthorized cuando el usuario no está autenticado", function () {
+            expect(res.getStatus()).to.equal(401);
+        });
 
 settings:
   encodeUrl: true

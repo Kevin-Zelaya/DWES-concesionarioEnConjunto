@@ -5,15 +5,15 @@ info:
 
 http:
   method: PUT
-  url: http://{{host}}:{{port}}/api/vehiculos/18OWq5Pj9g2/imagenes
+  url: http://{{host}}:{{port}}/api/vehiculos/4VSS-IgcSm5/imagenes
   body:
     type: multipart-form
     data:
       - name: imagen
         type: file
         value:
-          - C:\Users\kenrr\Pictures\WhatsApp Image 2026-05-25 at 19.00.29.jpeg
-        contentType: image/jpeg
+          - C:\Users\NIZAR\Pictures\alien .png
+        contentType: image/png
   auth: inherit
 
 settings:

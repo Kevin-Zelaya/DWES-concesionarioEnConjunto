@@ -1320,7 +1320,7 @@ public class ReservaService(
                 new
                 {
                     NuevoVehiculoId = request.VehiculoId,
-                    disponibilidad.Value.Marca,
+                    Marca = disponibilidad.Value.Marca?.Nombre,
                     disponibilidad.Value.Modelo,
                     disponibilidad.Value.categoria,
                     maletero = disponibilidad.Value.Maletero,

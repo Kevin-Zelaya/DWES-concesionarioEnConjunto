@@ -6,7 +6,27 @@ info:
 http:
   method: POST
   url: http://{{host}}:{{port}}/api/auth/login/contrasena
+  body:
+    type: json
+    data: |-
+      {
+        "email": "eles@gmail.com"
+      }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 404 NotFound cuando el correo no está registrado", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(404);
+            expect(response).to.deep.equal({
+                message: "Este correo no se encuentra registrado",
+                statusCode: "NotFound"
+            });
+        });
 
 settings:
   encodeUrl: true

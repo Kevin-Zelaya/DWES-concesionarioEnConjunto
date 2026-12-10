@@ -1,4 +1,5 @@
 ﻿using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Imagenes;
 
 namespace APIAlquilerVehiculos.Dtos.Vehiculo;
 
@@ -15,6 +16,11 @@ public class VehiculoCatalogoResponseDto
     public decimal valoracion { get; set; }
     
     public long MarcaId { get; set; }
+
+    /// <summary>
+    /// Nombre de la marca del vehiculo
+    /// </summary>
+    public string Marca { get; set; } = string.Empty;
 
     public string Modelo { get; set; } = string.Empty;
 
@@ -35,6 +41,11 @@ public class VehiculoCatalogoResponseDto
     public double Autonomia { get; set; }
 
     public long Imagenes { get; set; }
+
+    /// <summary>
+    /// Fotos del vehiculo
+    /// </summary>
+    public List<Imagen> Fotos { get; set; } = [];
 
     public EstadoEnum Estado { get; set; }
 

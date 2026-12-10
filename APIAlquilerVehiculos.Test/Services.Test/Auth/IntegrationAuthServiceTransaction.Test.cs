@@ -37,6 +37,7 @@ private PostgreSqlContainer _postgresContainer = null!;
     private Mock<IConfiguration> _configurationMock = null!;
     private Mock<ICache> _cacheMock = null!;
     private Mock<INotificationEmailService> _notificationEmailMock = null!;
+    
     private AuthService _service = null!;
 
     [OneTimeSetUp]

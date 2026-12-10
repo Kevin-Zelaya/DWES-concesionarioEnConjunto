@@ -5,6 +5,7 @@ using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using Microsoft.EntityFrameworkCore;
+using Moq;
 using Testcontainers.PostgreSql;
 
 namespace APIAlquilerVehiculos.Test.Repository.Test;
@@ -21,6 +22,7 @@ public class VehiculosRepository_Test
 
     private AppDbContext _context = null!;
     private VehiculoRepository _repository = null!;
+    private Mock<INotificationService> _notificationMock = null!;
     private long _marcaId;
 
     [OneTimeSetUp]
@@ -54,7 +56,8 @@ public class VehiculosRepository_Test
 
         _marcaId = marca.Id;
 
-        _repository = new VehiculoRepository(_context);
+        _notificationMock = new Mock<INotificationService>();
+        _repository = new VehiculoRepository(_context, _notificationMock.Object);
     }
 
     [TearDown]
@@ -205,7 +208,35 @@ public class VehiculosRepository_Test
 
         var result = await _repository.GetByMatriculaAsync("AAA0001");
 
-        Assert.That(result?.Id, Is.EqualTo("vehiculo001"));
+        Assert.Multiple(() =>
+        {
+            Assert.That(result?.Id, Is.EqualTo("vehiculo001"));
+            Assert.That(result?.Marca?.Nombre, Is.EqualTo("Volkswagen"));
+            Assert.That(result?.Album, Is.Not.Null);
+        });
+    }
+
+    [Test]
+    public async Task Consultas_ConMarcaDadaDeBaja_SiguenDevolviendoElVehiculo()
+    {
+        await AddVehiculosAsync(
+            CrearVehiculo("vehiculo001", "AAA0001"));
+
+        var marca = await _context.Marcas.SingleAsync();
+        marca.Activo = false;
+        await _context.SaveChangesAsync();
+        _context.ChangeTracker.Clear();
+
+        var todos = await _repository.GetAllAsync();
+        var porId = await _repository.GetByIdAsync("vehiculo001");
+        var porMatricula = await _repository.GetByMatriculaAsync("AAA0001");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(todos, Has.Count.EqualTo(1));
+            Assert.That(porId?.Marca?.Nombre, Is.EqualTo("Volkswagen"));
+            Assert.That(porMatricula?.Marca?.Nombre, Is.EqualTo("Volkswagen"));
+        });
     }
 
     [Test]
@@ -341,6 +372,8 @@ public class VehiculosRepository_Test
         {
             Assert.That(result?.Estado, Is.EqualTo(EstadoEnum.EnAlquiler));
             Assert.That(result?.UpdatedAt, Is.Not.Null);
+            Assert.That(result?.Marca?.Nombre, Is.EqualTo("Volkswagen"));
+            Assert.That(result?.Album, Is.Not.Null);
             Assert.That(stored.Estado, Is.EqualTo(EstadoEnum.EnAlquiler));
         });
     }
@@ -430,7 +463,84 @@ public class VehiculosRepository_Test
         Assert.That(result, Is.False);
     }
 
+    // NOTIFICACIONES
+
+    [Test]
+    public async Task CreateAsync_NotificaALosAdministradores()
+    {
+        var creado = await _repository.CreateAsync(CrearVehiculo("vehiculo001", "AAA0001"));
+
+        VerificarNotificacion("Creado", creado.Id!);
+    }
+
+    [Test]
+    public async Task UpdateAsync_NotificaALosAdministradores()
+    {
+        // Usamos el álbum que ya tiene guardado
+        var existing = CrearVehiculo("vehiculo001", "AAA0001");
+        await AddVehiculosAsync(existing);
+        existing.Color = "Azul";
+
+        await _repository.UpdateAsync(existing);
+
+        VerificarNotificacion("Actualizado", "vehiculo001");
+    }
+
+    [Test]
+    public async Task UpdateEstado_NotificaALosAdministradores()
+    {
+        await AddVehiculosAsync(CrearVehiculo("vehiculo001", "AAA0001"));
+
+        await _repository.UpdateEstado("vehiculo001", EstadoEnum.EnAlquiler);
+
+        VerificarNotificacion("Actualizado", "vehiculo001");
+    }
+
+    [Test]
+    public async Task UpdateEstado_DentroDeUnaTransaccion_NoNotifica()
+    {
+        await AddVehiculosAsync(CrearVehiculo("vehiculo001", "AAA0001"));
+        await using var transaccion = await _context.Database.BeginTransactionAsync();
+
+        await _repository.UpdateEstado("vehiculo001", EstadoEnum.EnAlquiler);
+
+        _notificationMock.VerifyNoOtherCalls();
+    }
+
+    [Test]
+    public async Task DeleteAsync_NotificaConLaMatriculaOriginal()
+    {
+        await AddVehiculosAsync(CrearVehiculo("vehiculo001", "AAA0001"));
+
+        await _repository.DeleteAsync("vehiculo001");
+
+        VerificarNotificacion("Eliminado", "vehiculo001");
+    }
+
+    [Test]
+    public async Task SiElVehiculoNoExiste_NoNotifica()
+    {
+        await _repository.UpdateAsync(CrearVehiculo("no-existe", "AAA0001"));
+        await _repository.UpdateEstado("no-existe", EstadoEnum.EnAlquiler);
+        await _repository.DeleteAsync("no-existe");
+
+        _notificationMock.VerifyNoOtherCalls();
+    }
+
     // HELPERS
+
+    private void VerificarNotificacion(string accion, string id)
+    {
+        _notificationMock.Verify(
+            x => x.NotifyAdminsAsync(It.Is<ResourceNotification<string>>(n =>
+                n.Resource == "Vehiculo" &&
+                n.Action == accion &&
+                n.ResourceId == id &&
+                n.Message!.Contains("AAA0001") &&
+                !n.Message.Contains("ELIMINADO"))),
+            Times.Once);
+        _notificationMock.VerifyNoOtherCalls();
+    }
 
     private async Task AddVehiculosAsync(params Vehiculo[] vehiculos)
     {

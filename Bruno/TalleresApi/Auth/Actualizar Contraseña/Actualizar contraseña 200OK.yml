@@ -14,9 +14,7 @@ http:
         "contrasenaNueva" : "Prueba12$",
         "confirmarContrasena" : "Prueba12$"
       }
-  auth:
-    type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3IiwiZW1haWwiOiJtYXJjb3Muam9kYXIxQGVkdWNhLm1hZHJpZC5vcmciLCJqdGkiOiJhNjQ4ZjY0Zi0xZmIyLTQ1M2ItYmZjZi0wNTZhNWQyODA1NmMiLCJpYXQiOjE3OTY1MTQzNjksInJvbGUiOiJDbGllbnRlIiwibmJmIjoxNzk2NTE0MzY5LCJleHAiOjE3OTY1MjE1NjksImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.hNm2oNf1R5TMDey2cylvWeQ8CB7DWvESVCf1KPrHy9A
+  auth: inherit
 
 settings:
   encodeUrl: true

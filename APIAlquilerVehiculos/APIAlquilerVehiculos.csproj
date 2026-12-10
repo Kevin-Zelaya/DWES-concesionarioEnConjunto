@@ -7,13 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Content Include="Seed\ImagenesVehiculos\**\*">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-        </Content>
-    </ItemGroup>
-
-    <ItemGroup>
         <PackageReference Include="CassandraCSharpDriver" Version="3.23.0" />
         <PackageReference Include="CSharpFunctionalExtensions" Version="3.7.0" />
         <PackageReference Include="FluentValidation" Version="12.2.0" />

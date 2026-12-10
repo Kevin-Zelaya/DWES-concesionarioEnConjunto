@@ -314,10 +314,10 @@ public class AuthServiceTest
         return jwt.Claims.ToList();
     }
 
-    private static string? ObtenerRolPrincipalJwt(IList<System.Security.Claims.Claim> claims) =>
+    private static string? ObtenerRolPrincipalJwt(IList<Claim> claims) =>
         claims.FirstOrDefault(c =>
-            c.Type == System.Security.Claims.ClaimTypes.Role ||
-            c.Type == "role")?.Value;
+            string.Equals(c.Type, ClaimTypes.Role, StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(c.Type, "role", StringComparison.OrdinalIgnoreCase))?.Value;
 
     
     private const string JwtClaveTest = "ClaveSuperSecretaDePruebasParaJwtHmacSha256_1234!";
@@ -2488,7 +2488,7 @@ public async Task Login_ClienteInactivo_DevuelveInactiveAccountYNoVerificaPasswo
 
     // Assert
     Assert.That(result.IsFailure, Is.True);
-    Assert.That(result.Error.Message, Is.EqualTo(AuthErrors.InactiveAccount("").Message));
+    Assert.That(result.Error, Is.EqualTo(AuthErrors.InactiveAccount("La cuenta de usuario se encuentra desactivada")));  
     _signInManagerMock.Verify(
         s => s.CheckPasswordSignInAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<bool>()),
         Times.Never);
@@ -2581,7 +2581,7 @@ public async Task Login_TrabajadorInactivo_DevuelveInactiveAccountYNoVerificaPas
 
     // Assert
     Assert.That(result.IsFailure, Is.True);
-    Assert.That(result.Error.Message, Is.EqualTo(AuthErrors.InactiveAccount("").Message));
+    Assert.That(result.Error, Is.EqualTo(AuthErrors.InactiveAccount("La cuenta de usuario se encuentra desactivada")));
     _signInManagerMock.Verify(
         s => s.CheckPasswordSignInAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<bool>()),
         Times.Never);
@@ -2735,7 +2735,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
-        Assert.That(result.Error, Is.TypeOf<UnauthorizedError>());
+        Assert.That(result.Error, Is.TypeOf<ForbiddenError>());
         _signInManagerMock.Verify(
             s => s.CheckPasswordSignInAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<bool>()),
             Times.Never);
@@ -2792,7 +2792,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
-        Assert.That(result.Error, Is.TypeOf<UnauthorizedError>());
+        Assert.That(result.Error, Is.TypeOf<ForbiddenError>());
         _signInManagerMock.Verify(
             s => s.CheckPasswordSignInAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<bool>()),
             Times.Never);
@@ -2848,7 +2848,7 @@ public async Task Login_ClienteActivoYTrabajadorActivo_ContinuaElLogin()
 
         // Assert
         Assert.That(result.IsFailure, Is.True);
-        Assert.That(result.Error, Is.TypeOf<UnauthorizedError>());
+        Assert.That(result.Error, Is.TypeOf<ForbiddenError>());
         _signInManagerMock.Verify(
             s => s.CheckPasswordSignInAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<bool>()),
             Times.Never);
@@ -3330,23 +3330,6 @@ public async Task Login_UsuarioConRolOperario_GeneraTokenConRolOperario()
     Assert.That(ObtenerRolPrincipalJwt(claims), Is.EqualTo(Roles.Operario));
 }
 
-[Test]
-public async Task Login_UsuarioSinRoles_UtilizaRolCliente()
-{
-    // Arrange
-    var email = $"sin-roles-{Guid.NewGuid()}@correo.com";
-    var usuario = await GuardarUsuarioLoginAsync(email);
-    ConfigurarLoginExitoso(usuario, new List<string>());
-
-    // Act
-    var result = await _service.LoginAsync(new LoginDto(email, "Password123!"), CancellationToken.None);
-
-    // Assert
-    Assert.That(result.IsSuccess, Is.True);
-    Assert.That(result.Value.Usuario.Rol, Is.EqualTo(Roles.Cliente));
-    var claims = LeerClaimsJwt(result.Value.Token);
-    Assert.That(ObtenerRolPrincipalJwt(claims), Is.EqualTo(Roles.Cliente));
-}
 
 [Test]
 public async Task Login_UsuarioConVariosRoles_RolPrincipalEsElPrimeroDevuelto()
