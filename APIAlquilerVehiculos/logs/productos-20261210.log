@@ -1,0 +1,212 @@
+2026-12-10 16:46:11.908 [INF] Iniciando aplicación...
+2026-12-10 16:46:12.181 [INF] Configurando servicios...
+2026-12-10 16:46:12.182 [INF] Configurando servicios...
+2026-12-10 16:46:12.200 [INF] Configurando servicios en segundo plano...
+2026-12-10 16:46:12.201 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 16:46:12.202 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 16:46:12.204 [INF] Configurando la conexión a Redis...
+2026-12-10 16:46:20.415 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 16:46:20.423 [INF] Configurando la conexión a Cassandra...
+2026-12-10 16:46:35.765 [INF] Iniciando aplicación...
+2026-12-10 16:46:35.827 [INF] Configurando servicios...
+2026-12-10 16:46:35.828 [INF] Configurando servicios...
+2026-12-10 16:46:35.841 [INF] Configurando servicios en segundo plano...
+2026-12-10 16:46:35.842 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 16:46:35.843 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 16:46:35.845 [INF] Configurando la conexión a Redis...
+2026-12-10 16:47:59.262 [INF] Iniciando aplicación...
+2026-12-10 16:47:59.361 [INF] Configurando servicios...
+2026-12-10 16:47:59.363 [INF] Configurando servicios...
+2026-12-10 16:47:59.383 [INF] Configurando servicios en segundo plano...
+2026-12-10 16:47:59.384 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 16:47:59.385 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 16:47:59.387 [INF] Configurando la conexión a Redis...
+2026-12-10 16:48:03.965 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 16:48:03.974 [INF] Configurando la conexión a Cassandra...
+2026-12-10 16:48:37.826 [INF] Iniciando aplicación...
+2026-12-10 16:48:37.981 [INF] Configurando servicios...
+2026-12-10 16:48:37.983 [INF] Configurando servicios...
+2026-12-10 16:48:38.044 [INF] Configurando servicios en segundo plano...
+2026-12-10 16:48:38.045 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 16:48:38.046 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 16:48:38.052 [INF] Configurando la conexión a Redis...
+2026-12-10 16:48:40.664 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 16:48:40.675 [INF] Configurando la conexión a Cassandra...
+2026-12-10 16:51:14.956 [INF] Iniciando aplicación...
+2026-12-10 16:51:15.012 [INF] Configurando servicios...
+2026-12-10 16:51:15.014 [INF] Configurando servicios...
+2026-12-10 16:51:15.029 [INF] Configurando servicios en segundo plano...
+2026-12-10 16:51:15.029 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 16:51:15.030 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 16:51:15.032 [INF] Configurando la conexión a Redis...
+2026-12-10 16:51:15.153 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 16:51:15.162 [INF] Configurando la conexión a Cassandra...
+2026-12-10 16:51:15.596 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-10 16:51:17.255 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 16:51:17.258 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 16:51:17.259 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 16:51:17.261 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 16:51:17.262 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 16:51:17.808 [ERR] An error occurred using the connection to database 'conceciorio_db' on server 'tcp://localhost:5432'.
+2026-12-10 16:51:18.543 [INF] [DESARROLLO] Preparando directorio de almacenamiento: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 16:51:18.545 [INF] Contenido del directorio borrado
+2026-12-10 16:51:18.957 [INF] Rol creado en Identity: Cliente
+2026-12-10 16:51:18.964 [INF] Rol creado en Identity: Operario
+2026-12-10 16:51:18.969 [INF] Rol creado en Identity: Mecanico
+2026-12-10 16:51:18.974 [INF] Rol creado en Identity: Responsable
+2026-12-10 16:51:18.979 [INF] Rol creado en Identity: Administrador
+2026-12-10 16:51:19.161 [INF] Usuario seed creado: admin@alquiler.com con roles [Administrador]
+2026-12-10 16:51:19.227 [INF] Usuario seed creado: responsable@alquiler.com con roles [Operario, Responsable]
+2026-12-10 16:51:19.329 [INF] Usuario seed creado: operario@alquiler.com con roles [Operario]
+2026-12-10 16:51:19.399 [INF] Usuario seed creado: mecanico@alquiler.com con roles [Mecanico]
+2026-12-10 16:51:19.460 [INF] Usuario seed creado: cliente@alquiler.com con roles [Cliente]
+2026-12-10 16:51:19.577 [INF] Se han creado 17 marcas seed.
+2026-12-10 16:51:19.599 [INF] Se han creado 4 pólizas seed.
+2026-12-10 16:51:19.794 [INF] Se han creado 29 vehículos seed.
+2026-12-10 16:51:19.937 [INF] Se han creado 4 extras seed.
+2026-12-10 16:51:19.960 [INF] Se han creado 2 recargos seed.
+2026-12-10 16:51:20.125 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 16:51:20.126 [INF] Worker de envío de correos iniciado.
+2026-12-10 16:51:20.129 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 16:51:20.166 [INF] Storage service inicializado en: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 16:51:20.169 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 16:51:20.289 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 16:51:20.468 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 16:51:20.470 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 16:52:20.127 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 16:52:20.472 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 16:52:20.491 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 16:52:20.582 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 16:52:20.666 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 16:52:20.667 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 16:53:00.707 [INF] Usuario 3 ha iniciado sesion
+2026-12-10 16:53:10.751 [INF] [REPOSITORY-GET] Vehículo 18OWq5Pj9g2 recuperado correctamente.
+2026-12-10 16:53:10.776 [INF] Buscando usuario 5
+2026-12-10 16:53:10.839 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-12-10 16:53:10.845 [INF] [REPOSITORY-LOCK] Vehículo 18OWq5Pj9g2 bloqueado.
+2026-12-10 16:53:10.938 [INF] [SERVICE-CREATE] Se han creado 2 líneas correctamente para la reserva 1.
+2026-12-10 16:53:10.960 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoInicial", Importe: 675.00
+2026-12-10 16:53:11.239 [INF] Factura generada para la reserva 1
+2026-12-10 16:53:11.243 [INF] Archivo PDF guardado o actualizado: /uploads/facturas/GAOLUB.pdf
+2026-12-10 16:53:11.260 [INF] Buscando usuario 5
+2026-12-10 16:53:11.270 [INF] [SERVICE-CREATE] Reserva creada correctamente con ID 1 y código GAOLUB.
+2026-12-10 16:53:11.270 [INF] Enviando correo a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Intento: 1/3
+2026-12-10 16:53:11.273 [INF] Notificación Reserva - Creada enviada al grupo user-5
+2026-12-10 16:53:12.946 [INF] Correo enviado correctamente a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 16:53:20.137 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 16:53:20.560 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 16:53:20.670 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 16:53:20.727 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 16:53:20.802 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 16:53:20.803 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 16:53:46.255 [INF] Usuario 5 ha iniciado sesion
+2026-12-10 16:53:50.750 [INF] Usuario conectado: cliente@alquiler.com (ID: 5)
+2026-12-10 16:53:50.760 [INF] Usuario desconectado: null
+2026-12-10 16:53:55.793 [INF] Usuario conectado: cliente@alquiler.com (ID: 5)
+2026-12-10 16:54:20.147 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 16:54:20.586 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 16:54:20.805 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 16:54:20.862 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 16:54:20.932 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 16:54:20.933 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 16:54:37.974 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-10 16:54:38.032 [INF] Buscando usuario 5
+2026-12-10 16:54:38.050 [INF] [REPOSITORY-LOCK] Vehículo 18OWq5Pj9g2 bloqueado.
+2026-12-10 16:54:38.054 [INF] [REPOSITORY-GET] Vehículo 18OWq5Pj9g2 recuperado correctamente.
+2026-12-10 16:54:38.092 [INF] Factura generada para la reserva 1
+2026-12-10 16:54:38.093 [INF] Archivo PDF guardado o actualizado: /uploads/facturas/GAOLUB.pdf
+2026-12-10 16:54:38.096 [INF] Buscando usuario 5
+2026-12-10 16:54:38.098 [INF] Enviando correo a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Intento: 1/3
+2026-12-10 16:54:38.101 [INF] [SERVICE-UPDATE] Fechas de la reserva GAOLUB actualizadas correctamente.
+2026-12-10 16:54:38.110 [INF] Notificación Reserva - Creada enviada al grupo user-5
+2026-12-10 16:54:39.581 [INF] Correo enviado correctamente a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 16:54:39.583 [INF] Enviando correo a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Intento: 1/3
+2026-12-10 16:54:40.645 [INF] Correo enviado correctamente a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 16:55:11.523 [INF] Buscando usuario 5
+2026-12-10 16:55:11.527 [INF] [REPOSITORY-LOCK] Vehículo 18OWq5Pj9g2 bloqueado.
+2026-12-10 16:55:11.529 [INF] [REPOSITORY-GET] Vehículo 18OWq5Pj9g2 recuperado correctamente.
+2026-12-10 16:55:11.544 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: GAOLUB
+2026-12-10 16:55:11.545 [ERR] [SERVICE-UPDATE] Error al actualizar las fechas de la reserva GAOLUB.
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 212
+   at ReservaRepository.UpdateFechasAsync(String CodigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 171
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 716
+2026-12-10 16:55:11.578 [ERR] Excepción no manejada. ErrorId: b72ce611
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 212
+   at ReservaRepository.UpdateFechasAsync(String CodigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 171
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 716
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 796
+   at ReservaController.UpdateFechas(String codigo, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 411
+   at lambda_method2580(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 15
+2026-12-10 16:55:16.305 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-10 16:55:16.333 [INF] [SERVICE-GETALL] Se recuperaron 1 reservas.
+2026-12-10 16:55:20.151 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 16:55:20.603 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 16:55:20.933 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 16:55:20.981 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 16:55:21.048 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 16:55:21.049 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 16:55:49.712 [INF] Buscando usuario 5
+2026-12-10 16:55:49.715 [INF] [REPOSITORY-LOCK] Vehículo 18OWq5Pj9g2 bloqueado.
+2026-12-10 16:55:49.716 [INF] [REPOSITORY-GET] Vehículo 18OWq5Pj9g2 recuperado correctamente.
+2026-12-10 16:55:49.732 [INF] Factura generada para la reserva 1
+2026-12-10 16:55:49.733 [INF] Archivo PDF guardado o actualizado: /uploads/facturas/GAOLUB.pdf
+2026-12-10 16:55:49.736 [INF] Buscando usuario 5
+2026-12-10 16:55:49.737 [INF] Enviando correo a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Intento: 1/3
+2026-12-10 16:55:49.745 [INF] [SERVICE-UPDATE] Fechas de la reserva GAOLUB actualizadas correctamente.
+2026-12-10 16:55:49.746 [INF] Notificación Reserva - Creada enviada al grupo user-5
+2026-12-10 16:55:51.094 [INF] Correo enviado correctamente a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 16:55:51.095 [INF] Enviando correo a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Intento: 1/3
+2026-12-10 16:55:52.217 [INF] Correo enviado correctamente a cliente@alquiler.com | Asunto: 'Actualización de tu reserva GAOLUB' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 16:56:20.162 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 16:56:20.614 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 16:56:21.052 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 16:56:21.098 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 16:56:21.153 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 16:56:21.154 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 16:57:20.173 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 16:57:20.690 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 16:57:21.160 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 16:57:21.206 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 16:57:21.282 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 16:57:21.283 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 16:57:35.844 [INF] Usuario desconectado: null

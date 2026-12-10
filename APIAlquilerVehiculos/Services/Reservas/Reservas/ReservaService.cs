@@ -762,11 +762,30 @@ public class ReservaService(
                     FechaDevolucionNueva = request.FechaDevolucion
                 }
             ), ct);
+            
 
             return Result.Success<ReservaDto, DomainError>(response.ToDto())
                 .Tap(r => _logger.LogInformation(
                     "[SERVICE-UPDATE] Fechas de la reserva {Codigo} actualizadas correctamente.",
-                    r.CodigoRefencia));
+                    r.CodigoRefencia))
+                .Tap(f => {
+                    _notificationService.NotifyUserAsync(
+                        cliente.IdUsuario.ToString(),
+                        new ResourceNotification<string>
+                        {
+                            Resource = "Reserva",
+                            Action = "Modificada",
+                            ResourceId = reserva.CodigoRefencia!,
+                            Message = "Se ha modificado la fecha de su reserva",
+                            Data = new
+                            {
+                                reserva.FechaRecogida,
+                                reserva.FechaDevolucion,
+                                disponibilidad.Value.Matricula,
+                                reserva.Estado
+                            },
+                            CreatedAt = reserva.FechaCreacion
+                        });});
         }
         catch (Exception ex)
         {
@@ -1227,13 +1246,36 @@ public class ReservaService(
 
             await _reservaEventoService.RegistrarEventoAsync(evento);
 
-            // Notificar al cliente por correo electrónico sobre la cancelación
-            await NotificarByEmailCambioEstadoAsync(reserva, Estado.Cancelada, ct);
-            
+            var cliente = await _clienteRepository.FindByUserId(reserva.ClienteId, ct);
+
+            if (cliente is null)
+                return Result.Failure<ReservaDto, DomainError>(
+                    NotFoundError.FromResource("Cliente", reserva.ClienteId.ToString()));
+
+            // Obtenemos el usuario para enviarle notificaciones
+            var usuario = await _usuarioService.GetByIdAsync(reserva.ClienteId, ct);
+
             return Result.Success<ReservaDto, DomainError>(response.ToDto())
                 .Tap(r => _logger.LogInformation(
                     "[SERVICE-CANCELAR-RESERVA] Reserva {Codigo} cancelada correctamente.",
-                    r.CodigoRefencia));
+                    r.CodigoRefencia))
+                .Tap(f => {
+                    _notificationService.NotifyUserAsync(
+                        cliente.IdUsuario.ToString(),
+                        new ResourceNotification<string>
+                        {
+                            Resource = "Reserva",
+                            Action = "Reserva cancelada",
+                            ResourceId = reserva.CodigoRefencia!,
+                            Message = "TA",
+                            Data = new
+                            {
+                                reserva.FechaRecogida,
+                                reserva.FechaDevolucion,
+                                reserva.Estado
+                            },
+                            CreatedAt = reserva.FechaCreacion
+                        });});
         }
         catch (Exception ex)
         {
@@ -1361,7 +1403,25 @@ public class ReservaService(
             return Result.Success<ReservaDto, DomainError>(response.ToDto())
                 .Tap(r => _logger.LogInformation(
                     "[SERVICE-UPDATE] Vehículo de la reserva {Codigo} actualizado correctamente.",
-                    r.CodigoRefencia));
+                    r.CodigoRefencia))
+                .Tap(f => {
+                    _notificationService.NotifyUserAsync(
+                        cliente.IdUsuario.ToString(),
+                        new ResourceNotification<string>
+                        {
+                            Resource = "Reserva",
+                            Action = "Actualizada",
+                            ResourceId = reserva.CodigoRefencia!,
+                            Message = "TA",
+                            Data = new
+                            {
+                                reserva.FechaRecogida,
+                                reserva.FechaDevolucion,
+                                disponibilidad.Value.Matricula,
+                                reserva.Estado
+                            },
+                            CreatedAt = reserva.FechaCreacion
+                        });});
         }
         catch (Exception ex)
         {
