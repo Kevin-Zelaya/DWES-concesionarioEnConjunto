@@ -106,7 +106,7 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     /// Obtiene un vehículo por id
     /// </summary>
     [HttpGet("{id}")]
-    //[ValidateOficeHourAtrivute]
+    // [ValidateOficeHourAtrivute]
     [Authorize(Roles = $"{Roles.Administrador},{Roles.Mecanico},{Roles.Responsable},{Roles.Operario}")]
     [ProducesResponseType(typeof(VehiculoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

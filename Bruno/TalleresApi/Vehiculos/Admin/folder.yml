@@ -6,7 +6,4 @@ info:
 request:
   auth:
     type: bearer
-    token: "{{tokenAdmin}}"
-  variables:
-    - name: tokenAdmin
-      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBhbHF1aWxlci5jb20iLCJqdGkiOiI0MDgyODg3Yi05OTI4LTQ0ZWQtYTNjOS0xYTFkNjJlNTI1YjEiLCJpYXQiOjE3OTY4NjE5NDksInJvbGUiOiJBZG1pbmlzdHJhZG9yIiwibmJmIjoxNzk2ODYxOTQ5LCJleHAiOjE3OTY4NjkxNDksImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.UhNYQoredWTbx81GotnuDeA4ivwcSHtxCnuN00lRhjA
+    token: "{{tokenadmin}}"

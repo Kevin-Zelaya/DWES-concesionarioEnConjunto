@@ -11,9 +11,9 @@ public static class SwaggerBuilderConfig
             options.EnableAnnotations(); // Para activar documentación en los controladores
             options.SwaggerDoc("v1", new() // TODO: Doucmentar controladores con anotations
             {
-                Title = "Funko API",
+                Title = "Alquiler de Vehiculos API",
                 Version = "v1",
-                Description = "API REST para la gestión de Funkos con autenticación JWT, almacenamiento, bases de datos y notificaciones."
+                Description = "API para gestionar vehículos, usuarios y alquileres."
             });
 
             // Autenticación JWT

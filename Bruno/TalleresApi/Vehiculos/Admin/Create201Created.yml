@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/vehiculos"
+  url: http://{{host}}:{{port}}/api/vehiculos
   body:
     type: json
     data: |-
@@ -14,8 +14,8 @@ http:
         "marcaId": 4,
         "modelo": "Passat Variant",
         "acriss": "FKMD",
-        "categoria": "Furgoneta",
-        "concesionarioId": 1,
+        "categoria": "suv",
+        "concesionarioId": 2,
         "color": "Azul",
         "combustible": "Diesel",
         "maletero": 650,

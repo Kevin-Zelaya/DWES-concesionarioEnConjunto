@@ -5,7 +5,11 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/vehiculos/matricula/1234BCD?recogida=2020-01-01T10:00:00"
+  url: http://{{host}}:{{port}}/api/vehiculos/matricula/1234BCD?recogida=2020-01-01T10:00:00
+  params:
+    - name: recogida
+      value: 2020-01-01T10:00:00
+      type: query
   auth: inherit
 
 settings:
