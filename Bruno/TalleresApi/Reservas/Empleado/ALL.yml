@@ -8,6 +8,82 @@ http:
   url: http://{{host}}:{{port}}/api/reservas/all
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Debe devolver 200 OK", function () {
+            expect(res.getStatus()).to.equal(200);
+        });
+
+        test("Debe devolver un array de reservas", function () {
+            const body = res.getBody();
+
+            expect(body).to.be.an("array");
+            expect(body.length).to.be.greaterThan(0);
+        });
+
+        test("Debe devolver las reservas esperadas", function () {
+            const body = res.getBody();
+
+            expect(body[0].id).to.equal(1);
+            expect(body[1].id).to.equal(2);
+        });
+
+        test("Debe contener los códigos de referencia", function () {
+            const body = res.getBody();
+
+            expect(body[0].codigoRefencia).to.equal("EOYJRO");
+            expect(body[1].codigoRefencia).to.equal("WAY0VQ");
+        });
+
+        test("Debe devolver la categoría correcta", function () {
+            const body = res.getBody();
+
+            expect(body[0].categoria).to.equal("Descapotable");
+            expect(body[1].categoria).to.equal("Descapotable");
+        });
+
+        test("Debe devolver el estado de las reservas", function () {
+            const body = res.getBody();
+
+            expect(body[0].estado).to.equal("Caducada");
+            expect(body[1].estado).to.equal("Caducada");
+        });
+
+        test("Debe devolver los precios totales correctos", function () {
+            const body = res.getBody();
+
+            expect(body[0].precioTotal).to.equal(135);
+            expect(body[1].precioTotal).to.equal(270);
+        });
+
+        test("Cada reserva debe tener líneas y pagos", function () {
+            const body = res.getBody();
+
+            body.forEach(reserva => {
+                expect(reserva.lineas).to.be.an("array").that.is.not.empty;
+                expect(reserva.pagos).to.be.an("array").that.is.not.empty;
+            });
+        });
+
+        test("Las reservas deben tener fechas de recogida y devolución", function () {
+            const body = res.getBody();
+
+            body.forEach(reserva => {
+                expect(reserva.fechaRecogida).to.be.a("string");
+                expect(reserva.fechaDevolucion).to.be.a("string");
+            });
+        });
+
+        test("Debe devolver tres días de alquiler", function () {
+            const body = res.getBody();
+
+            body.forEach(reserva => {
+                expect(reserva.diasAlquiler).to.equal(3);
+            });
+        });
+
 settings:
   encodeUrl: true
   timeout: 0

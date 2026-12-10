@@ -5,7 +5,19 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/clinte/2"
+  url: "{{baseUrl}}/api/cliente/2"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "kenrro2003@gmail.com",
+        "telefono": "642593455",
+        "contraseña": "Contra123@",
+        "nombre": "Nicolás",
+        "apellidos": "Ortega Fernández",
+        "fecha_nacimiento": "2005-10-22",
+        "dni": "54836605M"
+      }
   auth: inherit
 
 settings:

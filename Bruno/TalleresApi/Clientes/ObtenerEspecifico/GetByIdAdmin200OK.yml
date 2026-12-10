@@ -5,10 +5,24 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/cliente/2"
-  auth:
-    type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBhbHF1aWxlci5jb20iLCJqdGkiOiIxYzhhNTRhYS0yMzQ2LTQ1M2QtODI3Zi01MDkwYzEwYTNkMTkiLCJpYXQiOjE3OTU2ODg5MTksInJvbGUiOiJBZG1pbmlzdHJhZG9yIiwibmJmIjoxNzk1Njg4OTE5LCJleHAiOjE3OTU2OTYxMTksImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.IAayZKY_EL8Eunx_CO5TS-YWYvjddvTJ5aNccsc4Bzg
+  url: "{{baseUrl}}/api/cliente/1"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Status 200 y datos del cliente correctos", function() {
+            const data = res.getBody();
+            
+            expect(res.getStatus()).to.equal(200);
+            expect(data.id).to.equal(1);
+            expect(data.nombre).to.equal("Ana");
+            expect(data.email).to.equal("cliente@alquiler.com");
+            expect(data.dni).to.equal("12345678Z");
+            expect(data.isActivo).to.be.true;
+            expect(data.nie).to.be.null;
+          });
 
 settings:
   encodeUrl: true
