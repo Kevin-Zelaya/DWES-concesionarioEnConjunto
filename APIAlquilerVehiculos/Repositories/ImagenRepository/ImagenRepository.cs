@@ -67,7 +67,7 @@ public class ImagenRepository(AppDbContext context, IStorageService storage) : I
         
         var imagen = new Imagen
         {
-            FileName = storage.GetRelativePath(filename, "imagenes"),
+            FileName = filename,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow,
             DeletedAt = null,

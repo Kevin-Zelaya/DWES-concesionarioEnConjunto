@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://{{host}}:{{port}}/api/vehiculos/18OWq5Pj9g2
+  url: http://{{host}}:{{port}}/api/vehiculos/4VSS-IgcSm5
   auth: inherit
 
 settings:
