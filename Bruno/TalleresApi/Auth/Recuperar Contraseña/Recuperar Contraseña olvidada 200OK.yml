@@ -14,6 +14,24 @@ http:
       }
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Recuperación de contraseña: devuelve 200 OK y confirma el envío del correo", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(200);
+
+            expect(response).to.be.a("string");
+
+            expect(response).to.equal(
+                "Se ha enviado a tu correo electronico la nueva contraseña"
+            );
+
+            expect(response).to.include("Se ha enviado a tu correo electronico");
+        });
+
 settings:
   encodeUrl: true
   timeout: 0

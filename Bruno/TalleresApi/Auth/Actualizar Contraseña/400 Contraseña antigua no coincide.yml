@@ -6,7 +6,39 @@ info:
 http:
   method: POST
   url: http://{{host}}:{{port}}/api/auth/me/cambio-contrasena
+  body:
+    type: json
+    data: |-
+      {
+        "contrasenaAntigua" : "Prueba12$",
+        "contrasenaNueva" : "Clie1234@",
+        "confirmarContrasena" : "Clie1234@"
+      }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 400 BadRequest cuando la contraseña antigua no coincide", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(400);
+
+            expect(response).to.have.property("message");
+            expect(response.message).to.equal("Errores de validación de contraseñas");
+
+            expect(response).to.have.property("statusCode");
+            expect(response.statusCode).to.equal("BadRequest");
+
+            expect(response.errors).to.have.property("ContraseñaAntigua");
+            expect(response.errors["ContraseñaAntigua"]).to.deep.equal([
+                "La contraseña antigua no coincide"
+            ]);
+
+            expect(response.errors).to.not.have.property("ContrasenaNueva");
+            expect(response.errors).to.not.have.property("Confirmacion");
+        });
 
 settings:
   encodeUrl: true

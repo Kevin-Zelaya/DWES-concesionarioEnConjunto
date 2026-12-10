@@ -8,17 +8,52 @@ http:
   url: http://{{host}}:{{port}}/api/auth/signup
   body:
     type: json
-    data: |-
-      {
-        "email": "nicolasortegaf22@gmail.com",
-        "telefono": "684014085",
-        "contraseña": "Contra123@",
-        "nombre": "Nicolás",
-        "apellidos": "Ortega Fernández",
-        "fecha_nacimiento": "2005-10-21",
-        "dni": "54836605M"
+    data: |2-
+       {
+          "email": "marqueteles@gmail.com",
+          "telefono": "684014085",
+          "contraseña": "Contra123@",
+          "nombre": "Nicolás",
+          "apellidos": "Ortega Fernández",
+          "fecha_nacimiento": "2005-10-22",
+          "dni": "54836605M"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Registra correctamente un nuevo cliente", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(201);
+
+            expect(response).to.be.an("object");
+
+            expect(response).to.include({
+                id: 6,
+                email: "marqueteles@gmail.com",
+                telefono: "684014085",
+                rol: "Cliente",
+                clienteId: 2
+            });
+
+            expect(new Date(response.createdAt).getTime()).to.not.be.NaN;
+
+            expect(response).to.have.all.keys(
+                "id",
+                "email",
+                "telefono",
+                "rol",
+                "clienteId",
+                "createdAt"
+            );
+
+            expect(response).to.not.have.property("contraseña");
+            expect(response).to.not.have.property("password");
+            expect(response).to.not.have.property("passwordHash");
+        });
 
 settings:
   encodeUrl: true

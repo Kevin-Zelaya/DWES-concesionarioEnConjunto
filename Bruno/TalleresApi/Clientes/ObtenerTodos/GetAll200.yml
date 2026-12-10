@@ -5,15 +5,97 @@ info:
 
 http:
   method: GET
-  url: http://{{host}}:{{port}}/api/cliente?page=1&pageSize=1
+  url: http://{{host}}:{{port}}/api/cliente?page=1&pageSize=9&incluirInactivos=true
   params:
     - name: page
       value: "1"
       type: query
     - name: pageSize
-      value: "1"
+      value: "9"
+      type: query
+    - name: incluirInactivos
+      value: "true"
       type: query
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Obtiene el listado de clientes: devuelve 200 OK con los datos esperados", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(200);
+
+            expect(response).to.be.an("array");
+            expect(response).to.have.lengthOf(2);
+
+            const clienteAna = response.find(cliente => cliente.id === 1);
+            expect(clienteAna).to.exist;
+
+            expect(clienteAna).to.include({
+                id: 1,
+                idUsuario: 5,
+                nombre: "Ana",
+                apellidos: "Fernández Pérez",
+                email: "cliente@alquiler.com",
+                telefono: "600000005",
+                dni: "12345678Z",
+                isActivo: true
+            });
+
+            expect(clienteAna.nie).to.be.null;
+            expect(clienteAna.pasaporte).to.be.null;
+            expect(clienteAna.numeroPermisoConducir).to.be.null;
+            expect(clienteAna.updatedAt).to.be.null;
+            expect(clienteAna.deletedAt).to.be.null;
+
+            expect(new Date(clienteAna.fechaNacimiento).getTime()).to.not.be.NaN;
+            expect(new Date(clienteAna.createdAt).getTime()).to.not.be.NaN;
+
+            const clienteCarmen = response.find(cliente => cliente.id === 3);
+            expect(clienteCarmen).to.exist;
+
+            expect(clienteCarmen).to.include({
+                id: 3,
+                idUsuario: 7,
+                nombre: "Carmen",
+                apellidos: "Ortega Fernández",
+                email: "marcos.jodar1@educa.madrid.org",
+                telefono: "684014085",
+                dni: "56789012B",
+                isActivo: true
+            });
+
+            expect(clienteCarmen.nie).to.be.null;
+            expect(clienteCarmen.pasaporte).to.be.null;
+            expect(clienteCarmen.numeroPermisoConducir).to.be.null;
+            expect(clienteCarmen.deletedAt).to.be.null;
+
+            expect(new Date(clienteCarmen.fechaNacimiento).getTime()).to.not.be.NaN;
+            expect(new Date(clienteCarmen.createdAt).getTime()).to.not.be.NaN;
+            expect(new Date(clienteCarmen.updatedAt).getTime()).to.not.be.NaN;
+
+            response.forEach(cliente => {
+                expect(cliente).to.have.all.keys(
+                    "id",
+                    "idUsuario",
+                    "nombre",
+                    "apellidos",
+                    "email",
+                    "telefono",
+                    "fechaNacimiento",
+                    "dni",
+                    "nie",
+                    "pasaporte",
+                    "numeroPermisoConducir",
+                    "createdAt",
+                    "updatedAt",
+                    "isActivo",
+                    "deletedAt"
+                );
+            });
+        });
 
 settings:
   encodeUrl: true

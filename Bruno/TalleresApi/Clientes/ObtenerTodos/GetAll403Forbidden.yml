@@ -13,7 +13,21 @@ http:
     - name: pageSize
       value: "1"
       type: query
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{tokencliente}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 403 Forbidden cuando el usuario no tiene permisos para consultar el listado de clientes", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(403);
+
+            expect(response).to.exist;
+        });
 
 settings:
   encodeUrl: true

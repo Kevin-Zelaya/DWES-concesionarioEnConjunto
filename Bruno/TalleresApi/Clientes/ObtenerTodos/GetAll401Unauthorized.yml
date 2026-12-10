@@ -17,6 +17,21 @@ http:
     type: bearer
     token: ""
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 401 Unauthorized cuando se intenta cambiar la contraseña sin autenticación", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(401);
+
+            expect(response).to.exist;
+
+            expect(response).to.not.have.property("token");
+            expect(response).to.not.have.property("usuario");
+        });
+
 settings:
   encodeUrl: true
   timeout: 0

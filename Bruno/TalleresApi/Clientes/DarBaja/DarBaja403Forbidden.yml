@@ -5,8 +5,37 @@ info:
 
 http:
   method: DELETE
-  url: http://{{host}}:{{port}}/api/cliente/2
-  auth: inherit
+  url: http://{{host}}:{{port}}/api/cliente/3
+  auth:
+    type: bearer
+    token: "{{tokencliente}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 403 Forbidden cuando un cliente intenta dar de baja a otro cliente", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(403);
+
+            expect(response).to.be.an("object");
+
+            expect(response).to.include({
+                message: "No tiene permisos suficientes para dar de baja otros clientes.",
+                statusCode: "Forbidden"
+            });
+
+            expect(response).to.have.all.keys(
+                "message",
+                "statusCode"
+            );
+
+            expect(response).to.not.have.property("id");
+            expect(response).to.not.have.property("email");
+            expect(response).to.not.have.property("isActivo");
+            expect(response).to.not.have.property("deletedAt");
+        });
 
 settings:
   encodeUrl: true

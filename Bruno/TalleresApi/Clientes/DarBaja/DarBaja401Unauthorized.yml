@@ -8,6 +8,22 @@ http:
   url: http://{{host}}:{{port}}/api/cliente/2
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 401 Unauthorized cuando se intenta actualizar un cliente sin autenticación", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(401);
+
+            expect(response).to.exist;
+
+            expect(response).to.not.have.property("id");
+            expect(response).to.not.have.property("email");
+            expect(response).to.not.have.property("token");
+        });
+
 settings:
   encodeUrl: true
   timeout: 0

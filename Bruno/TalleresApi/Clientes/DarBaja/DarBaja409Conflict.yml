@@ -1,0 +1,41 @@
+info:
+  name: DarBaja409Conflict
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://{{host}}:{{port}}/api/cliente/3
+  auth:
+    type: bearer
+    token: "{{tokenadmin}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 409 Conflict al intentar dar de baja un cliente que ya está inactivo", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(409);
+
+            expect(response).to.be.an("object");
+
+            expect(response).to.include({
+                message: "El cliente con id 3 ya está dado de baja",
+                statusCode: "Conflict"
+            });
+
+            expect(response).to.have.all.keys("message", "statusCode");
+
+            expect(response).to.not.have.property("id");
+            expect(response).to.not.have.property("isActivo");
+            expect(response).to.not.have.property("deletedAt");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

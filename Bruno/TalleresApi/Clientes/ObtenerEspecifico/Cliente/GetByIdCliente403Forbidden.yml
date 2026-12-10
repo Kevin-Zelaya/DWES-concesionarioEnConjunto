@@ -1,0 +1,45 @@
+info:
+  name: GetByIdCliente403Forbidden
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://{{host}}:{{port}}/api/cliente/3
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Debe devolver un estado 403 Forbidden", function() {
+           expect(res.getStatus()).to.equal(403);  });
+
+        test("Devuelve 403 Forbidden cuando un cliente intenta consultar los datos de otro cliente", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(403);
+
+            expect(response).to.be.an("object");
+
+            expect(response).to.include({
+                message: "No tiene permisos suficientes para buscar otros clientes.",
+                statusCode: "Forbidden"
+            });
+
+            expect(response).to.have.all.keys(
+                "message",
+                "statusCode"
+            );
+
+            expect(response).to.not.have.property("id");
+            expect(response).to.not.have.property("email");
+            expect(response).to.not.have.property("dni");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

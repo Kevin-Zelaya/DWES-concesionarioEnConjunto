@@ -6,7 +6,49 @@ info:
 http:
   method: POST
   url: http://{{host}}:{{port}}/api/auth/me/cambio-contrasena
+  body:
+    type: json
+    data: |-
+      {
+        "contrasenaAntigua" : "Prueba12",
+        "contrasenaNueva" : "Clie1234",
+        "confirmarContrasena" : ""
+      }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 400 BadRequest cuando las contraseñas no cumplen las validaciones", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(400);
+
+            expect(response).to.include({
+                type: "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+                title: "One or more validation errors occurred.",
+                status: 400
+            });
+
+            expect(response.errors).to.have.property("Confirmacion");
+            expect(response.errors.Confirmacion).to.include(
+                "La confirmación de la contraseña es obligatoria"
+            );
+            expect(response.errors.Confirmacion).to.include(
+                "La contraseña debe tener al menos 8 caracteres"
+            );
+
+            expect(response.errors.ContrasenaNueva).to.include(
+                "La contraseña debe contener al menos un carácter especial."
+            );
+
+            expect(response.errors["ContraseñaAntigua"]).to.include(
+                "La contraseña debe contener al menos un carácter especial."
+            );
+
+            expect(response.traceId).to.be.a("string").and.not.empty;
+        });
 
 settings:
   encodeUrl: true

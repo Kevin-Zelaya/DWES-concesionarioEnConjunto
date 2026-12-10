@@ -1,0 +1,68 @@
+info:
+  name: GetByIdCliente200OK
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: http://{{host}}:{{port}}/api/cliente/1
+  auth:
+    type: bearer
+    token: "{{tokencliente}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Un cliente puede consultar su propia ficha: devuelve 200 OK", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(200);
+
+            expect(response).to.be.an("object");
+
+            expect(response).to.include({
+                id: 1,
+                idUsuario: 5,
+                nombre: "Ana",
+                apellidos: "Fernández Pérez",
+                email: "cliente@alquiler.com",
+                telefono: "600000005",
+                dni: "12345678Z",
+                isActivo: true
+            });
+
+            expect(response.nie).to.be.null;
+            expect(response.pasaporte).to.be.null;
+            expect(response.numeroPermisoConducir).to.be.null;
+            expect(response.updatedAt).to.be.null;
+            expect(response.deletedAt).to.be.null;
+
+            expect(new Date(response.fechaNacimiento).getTime()).to.not.be.NaN;
+            expect(new Date(response.createdAt).getTime()).to.not.be.NaN;
+
+            expect(response).to.have.all.keys(
+                "id",
+                "idUsuario",
+                "nombre",
+                "apellidos",
+                "email",
+                "telefono",
+                "fechaNacimiento",
+                "dni",
+                "nie",
+                "pasaporte",
+                "numeroPermisoConducir",
+                "createdAt",
+                "updatedAt",
+                "isActivo",
+                "deletedAt"
+            );
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

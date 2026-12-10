@@ -6,7 +6,20 @@ info:
 http:
   method: GET
   url: http://{{host}}:{{port}}/api/usuario
-  auth: inherit
+  auth:
+    type: bearer
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 401 Unauthorized al consultar usuarios sin autenticación", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(401);
+
+            expect(response).to.be.oneOf([null, ""]);
+        });
 
 settings:
   encodeUrl: true

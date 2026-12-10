@@ -10,11 +10,27 @@ http:
     type: json
     data: |-
       {
-        "contrasenaAntigua" : "Contra123@",
-        "contrasenaNueva" : "Prueba12$",
-        "confirmarContrasena" : "Prueba12$"
+        "contrasenaAntigua" : "Prueba12$",
+        "contrasenaNueva" : "Clie1234@",
+        "confirmarContrasena" : "Clie1234@"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Cambio de contraseña correcto: devuelve 204 No Content", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(204);
+
+            expect(response).to.be.oneOf([null, ""]);
+
+            expect(res.getHeader("Content-Length")).to.satisfy(function (value) {
+                return value === undefined || value === "0";
+            });
+        });
 
 settings:
   encodeUrl: true
