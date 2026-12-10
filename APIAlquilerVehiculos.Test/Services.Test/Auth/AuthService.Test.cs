@@ -1963,6 +1963,111 @@ public class AuthServiceTest
         Assert.That(clienteEnBd!.IdUsuario, Is.EqualTo(result.Value.Id));
         Assert.That(clienteEnBd.Dni, Is.EqualTo("87654321X"));
     }
+    
+    // +++++++++++++++++++++++++++++++++++++++ ENVÍO DE CORREO EN SIGNUP ++++++++++++++++++++++++++++++++++
+    
+    [Test]
+    public async Task Signup_RegistroCorrecto_EnviaCorreoBienvenidaConEmailYNombreDelCliente()
+    {
+        // Arrange
+        var request = CrearSignupDto(dni: "11223344A");
+        var emailNormalizado = request.Email.Trim().ToLowerInvariant();
+    
+        // Act
+        var result = await _service.SignupAsync(request, CancellationToken.None);
+    
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(
+                It.Is<NuevoClienteDto>(dto =>
+                    dto.EmailDestino == emailNormalizado &&
+                    dto.NombreCliente == request.Nombre),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+    
+    [Test]
+    public async Task Signup_FallaEnvioCorreoBienvenida_NoRevierteElRegistroYDevuelveSuccess()
+    {
+        // Arrange
+        var request = CrearSignupDto(dni: "22334455B");
+        var emailNormalizado = request.Email.Trim().ToLowerInvariant();
+    
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<NuevoClienteDto>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new InvalidOperationException("Error SMTP simulado"));
+    
+        // Act
+        var result = await _service.SignupAsync(request, CancellationToken.None);
+    
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Value.Email, Is.EqualTo(emailNormalizado));
+    
+        var usuarioGuardado = await _dbContext.Users.FirstOrDefaultAsync(u => u.Email == emailNormalizado);
+        Assert.That(usuarioGuardado, Is.Not.Null);
+    }
+    
+    [Test]
+    public async Task Signup_FallaCreacionUsuarioEnIdentity_NoEnviaCorreoBienvenida()
+    {
+        // Arrange
+        var request = CrearSignupDto(dni: "33445566C");
+    
+        _userManagerMock
+            .Setup(u => u.CreateAsync(It.IsAny<Usuario>(), It.IsAny<string>()))
+            .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Error al crear usuario" }));
+    
+        // Act
+        var result = await _service.SignupAsync(request, CancellationToken.None);
+    
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(It.IsAny<NuevoClienteDto>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+    
+    [Test]
+    public async Task Signup_FallaAsignacionRol_NoEnviaCorreoBienvenida()
+    {
+        // Arrange
+        var request = CrearSignupDto(dni: "44556677D");
+    
+        _userManagerMock
+            .Setup(u => u.AddToRoleAsync(It.IsAny<Usuario>(), Roles.Cliente))
+            .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Error al asignar rol" }));
+    
+        // Act
+        var result = await _service.SignupAsync(request, CancellationToken.None);
+    
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(It.IsAny<NuevoClienteDto>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+    
+    [Test]
+    public async Task Signup_ValidacionFallida_NoEnviaCorreoBienvenida()
+    {
+        // Arrange
+        var request = CrearSignupDto(dni: "55667788E");
+    
+        _validatorMock
+            .Setup(v => v.ValidateAsync(request, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ValidationResult(new[] { new ValidationFailure("Email", "Email inválido") }));
+    
+        // Act
+        var result = await _service.SignupAsync(request, CancellationToken.None);
+    
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(It.IsAny<NuevoClienteDto>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
     #endregion
 
     #region TEST LOGIN
@@ -4357,6 +4462,765 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
     
     #endregion
 
+    #region TEST RECUPERAR_CONTRASEÑA
+    [Test]
+    public async Task RecuperarContrasena_EmailConEspaciosAlrededor_HaceTrimYEncuentraUsuario()
+    {
+        // Arrange
+        var email = $"trim-recup-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        var request = new RecuperarContrasenaDto($"   {email}   ");
+
+        // Act
+        var result = await _service.RecuperarContrasena(request, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        _userManagerMock.Verify(u => u.FindByEmailAsync(email), Times.Once);
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(
+                It.Is<RecuperaContrasenaEmailDto>(dto => dto.EmailDestino == email),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_EmailNoExisteEnUserManager_DevuelveEmailNotFound()
+    {
+        // Arrange
+        var email = $"no-existe-{Guid.NewGuid()}@correo.com";
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync((Usuario?)null);
+
+        var request = new RecuperarContrasenaDto(email);
+
+        // Act
+        var result = await _service.RecuperarContrasena(request, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.EqualTo(AuthErrors.EmailNotFound()));
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(It.IsAny<RecuperaContrasenaEmailDto>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_UsuarioNoEncontradoEnDbContext_DevuelveEmailNotFound()
+    {
+        // Arrange: FindByEmailAsync devuelve un usuario cuyo Id no existe en _dbContext.Users
+        var email = $"solo-mock-{Guid.NewGuid()}@correo.com";
+        var usuarioFantasma = new Usuario
+        {
+            Id = 999999,
+            UserName = email,
+            Email = email,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuarioFantasma);
+
+        var request = new RecuperarContrasenaDto(email);
+
+        // Act
+        var result = await _service.RecuperarContrasena(request, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.EqualTo(AuthErrors.EmailNotFound()));
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(It.IsAny<RecuperaContrasenaEmailDto>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_UsuarioConCliente_UsaNombreDelClienteEnEmail()
+    {
+        // Arrange
+        var email = $"nombre-cliente-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = "username_fallback",
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = "USERNAME_FALLBACK",
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow,
+            Cliente = new Cliente
+            {
+                Nombre = "Laura",
+                Apellidos = "Sánchez",
+                Dni = $"{Guid.NewGuid().ToString("N")[..8]}Z",
+                FechaNacimiento = new DateTime(1992, 4, 15, 0, 0, 0, DateTimeKind.Utc),
+                NumeroPermisoConducir = "PERM999",
+                CreatedAt = DateTime.UtcNow,
+                IsActivo = true
+            }
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        // Act
+        var result = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(
+                It.Is<RecuperaContrasenaEmailDto>(dto => dto.NombreCliente == "Laura"),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_UsuarioSinClienteConTrabajador_UsaNombreDelTrabajadorEnEmail()
+    {
+        // Arrange
+        var email = $"nombre-trabajador-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = "username_fallback",
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = "USERNAME_FALLBACK",
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow,
+            Trabajador = new Trabajador
+            {
+                Nombre = "Roberto",
+                Apellidos = "Díaz",
+                Dni = $"{Guid.NewGuid().ToString("N")[..8]}X",
+                TipoTrabajador = TipoTrabajador.Mecanico,
+                CreatedAt = DateTime.UtcNow,
+                IsActivo = true
+            }
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        // Act
+        var result = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(
+                It.Is<RecuperaContrasenaEmailDto>(dto => dto.NombreCliente == "Roberto"),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_UsuarioSinClienteNiTrabajador_UsaUserNameEnEmail()
+    {
+        // Arrange
+        var email = $"nombre-username-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = "UsuarioSinFicha",
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = "USUARIOSINFICHA",
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        // Act
+        var result = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(
+                It.Is<RecuperaContrasenaEmailDto>(dto => dto.NombreCliente == "UsuarioSinFicha"),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_UsuarioSinFichasNiUserName_UsaAdminPorDefectoEnEmail()
+    {
+        // Arrange
+        var email = $"nombre-admin-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = null,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        // Act
+        var result = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(
+                It.Is<RecuperaContrasenaEmailDto>(dto => dto.NombreCliente == "Admin"),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_NuevaContrasenaGenerada_CumpleLongitudYComplejidadRequerida()
+    {
+        // Arrange
+        var email = $"pass-compleja-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        string? contraGenerada = null;
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<IEmailNotificacionDto>(), It.IsAny<CancellationToken>()))
+            .Callback<IEmailNotificacionDto, CancellationToken>((dto, _) =>
+            {
+                if (dto is RecuperaContrasenaEmailDto recDto)
+                    contraGenerada = recDto.ContraNueva;
+            })
+            .Returns(Task.CompletedTask);
+
+        // Act
+        var result = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(contraGenerada, Is.Not.Null);
+        Assert.That(contraGenerada!.Length, Is.InRange(8, 12));
+        Assert.That(contraGenerada.Any(char.IsDigit), Is.True);
+        Assert.That(contraGenerada.Any(char.IsLower), Is.True);
+        Assert.That(contraGenerada.Any(char.IsUpper), Is.True);
+        Assert.That(contraGenerada.Any(c => "!@#$€%&?".Contains(c)), Is.True);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_DosLlamadasConsecutivas_GeneranContrasenasDiferentes()
+    {
+        // Arrange
+        var email = $"pass-diff-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        var contrasenasGeneradas = new List<string>();
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<IEmailNotificacionDto>(), It.IsAny<CancellationToken>()))
+            .Callback<IEmailNotificacionDto, CancellationToken>((dto, _) =>
+            {
+                if (dto is RecuperaContrasenaEmailDto recDto)
+                    contrasenasGeneradas.Add(recDto.ContraNueva);
+            })
+            .Returns(Task.CompletedTask);
+
+        // Act
+        var result1 = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+        var result2 = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+
+        // Assert
+        Assert.That(result1.IsSuccess, Is.True);
+        Assert.That(result2.IsSuccess, Is.True);
+        Assert.That(contrasenasGeneradas, Has.Count.EqualTo(2));
+        Assert.That(contrasenasGeneradas[0], Is.Not.EqualTo(contrasenasGeneradas[1]));
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_UsuarioValido_GeneraTokenYReseteaPasswordEnUserManager()
+    {
+        // Arrange
+        var email = $"reset-identity-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+        _userManagerMock
+            .Setup(u => u.GeneratePasswordResetTokenAsync(usuario))
+            .ReturnsAsync("token-reset-unico");
+
+        // Act
+        var result = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        _userManagerMock.Verify(u => u.GeneratePasswordResetTokenAsync(usuario), Times.Once);
+        _userManagerMock.Verify(
+            u => u.ResetPasswordAsync(usuario, "token-reset-unico", It.Is<string>(p => !string.IsNullOrWhiteSpace(p))),
+            Times.Once);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_ResetPasswordFalla_DevuelveErrorServerYNoEnviaEmail()
+    {
+        // Arrange
+        var email = $"reset-falla-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+        _userManagerMock
+            .Setup(u => u.ResetPasswordAsync(usuario, It.IsAny<string>(), It.IsAny<string>()))
+            .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Error al resetear clave" }));
+
+        // Act
+        var result = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.EqualTo(AuthErrors.ErrorServer("No se pudo restablecer la contraseña")));
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(It.IsAny<RecuperaContrasenaEmailDto>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_TodoCorrecto_EnviaEmailConDatosCorrectosYDevuelveMensajeExito()
+    {
+        // Arrange
+        var email = $"recup-ok-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow,
+            Cliente = new Cliente
+            {
+                Nombre = "Marcos",
+                Apellidos = "Ruiz",
+                Dni = $"{Guid.NewGuid().ToString("N")[..8]}Z",
+                FechaNacimiento = new DateTime(1998, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                NumeroPermisoConducir = "PERM001",
+                CreatedAt = DateTime.UtcNow,
+                IsActivo = true
+            }
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        // Act
+        var result = await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Value, Is.EqualTo("Se ha enviado a tu correo electronico la nueva contraseña"));
+        _notificationEmailMock.Verify(
+            e => e.EnviarAsync(
+                It.Is<RecuperaContrasenaEmailDto>(dto =>
+                    dto.EmailDestino == email &&
+                    dto.NombreCliente == "Marcos" &&
+                    !string.IsNullOrWhiteSpace(dto.ContraNueva)),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_FallaEnvioDeEmail_PropagaExcepcion()
+    {
+        // Arrange
+        var email = $"recup-smtp-err-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        _notificationEmailMock
+            .Setup(e => e.EnviarAsync(It.IsAny<RecuperaContrasenaEmailDto>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new InvalidOperationException("Fallo en servidor de correo"));
+
+        // Act & Assert
+        Assert.ThrowsAsync<InvalidOperationException>(async () =>
+            await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), CancellationToken.None));
+    }
+    
+
+    #endregion
+
+    #region UPDATEPASSWORD
+
+        [Test]
+    public async Task UpdatePasswordAsync_PrincipalSinClaims_DevuelveUserNotFound()
+    {
+        // Arrange
+        var principalSinClaims = new ClaimsPrincipal(new ClaimsIdentity());
+        var dto = CrearUsuarioContrasenaDto();
+
+        // Act
+        var result = await _service.UpdatePasswordAsync(principalSinClaims, dto, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.EqualTo(AuthErrors.UserNotFound()));
+        _userManagerMock.Verify(
+            u => u.ChangePasswordAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<string>()),
+            Times.Never);
+    }
+
+    [Test]
+    public async Task UpdatePasswordAsync_ClaimSubValidoEnLugarDeNameIdentifier_EncuentraUsuario()
+    {
+        // Arrange
+        var email = $"update-sub-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        var principalConSub = CrearPrincipal(usuario.Id, usarSub: true);
+        var dto = CrearUsuarioContrasenaDto();
+
+        // Act
+        var result = await _service.UpdatePasswordAsync(principalConSub, dto, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        _userManagerMock.Verify(
+            u => u.ChangePasswordAsync(
+                It.Is<Usuario>(u => u.Id == usuario.Id),
+                dto.ContraseñaAntigua,
+                dto.ContrasenaNueva),
+            Times.Once);
+    }
+
+    [Test]
+    public async Task UpdatePasswordAsync_ClaimConIdNoNumerico_DevuelveUserNotFound()
+    {
+        // Arrange
+        var claims = new[] { new Claim(ClaimTypes.NameIdentifier, "no-es-un-numero") };
+        var principalInvalido = new ClaimsPrincipal(new ClaimsIdentity(claims, "TestAuth"));
+        var dto = CrearUsuarioContrasenaDto();
+
+        // Act
+        var result = await _service.UpdatePasswordAsync(principalInvalido, dto, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.EqualTo(AuthErrors.UserNotFound()));
+    }
+
+    [Test]
+    public async Task UpdatePasswordAsync_UsuarioNoExisteEnBd_DevuelveUserNotFound()
+    {
+        // Arrange
+        const long idInexistente = 987654321;
+        var principal = CrearPrincipal(idInexistente);
+        var dto = CrearUsuarioContrasenaDto();
+
+        // Act
+        var result = await _service.UpdatePasswordAsync(principal, dto, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.EqualTo(AuthErrors.UserNotFound(idInexistente)));
+        _userManagerMock.Verify(
+            u => u.CheckPasswordAsync(It.IsAny<Usuario>(), It.IsAny<string>()),
+            Times.Never);
+    }
+
+    [Test]
+    public async Task UpdatePasswordAsync_DtoInvalido_DevuelveValidationErrorYNoCompruebaPassword()
+    {
+        // Arrange
+        var email = $"update-val-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        var dto = CrearUsuarioContrasenaDto(nueva: "123", confirmacion: "123");
+        _validatorCambioPassMock
+            .Setup(v => v.ValidateAsync(dto, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ValidationResult(new[]
+            {
+                new ValidationFailure(nameof(dto.ContrasenaNueva), "La contraseña no cumple los requisitos mínimos")
+            }));
+
+        var principal = CrearPrincipal(usuario.Id);
+
+        // Act
+        var result = await _service.UpdatePasswordAsync(principal, dto, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.TypeOf<ValidationError>());
+        _userManagerMock.Verify(
+            u => u.CheckPasswordAsync(It.IsAny<Usuario>(), It.IsAny<string>()),
+            Times.Never);
+    }
+
+    [Test]
+    public async Task UpdatePasswordAsync_ContrasenaAntiguaIncorrecta_DevuelveValidationErrorPasswords()
+    {
+        // Arrange
+        var email = $"update-antigua-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        var dto = CrearUsuarioContrasenaDto(antigua: "ClaveErronea1!");
+        _userManagerMock
+            .Setup(u => u.CheckPasswordAsync(It.Is<Usuario>(u => u.Id == usuario.Id), dto.ContraseñaAntigua))
+            .ReturnsAsync(false);
+
+        var principal = CrearPrincipal(usuario.Id);
+
+        // Act
+        var result = await _service.UpdatePasswordAsync(principal, dto, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.TypeOf<ValidationError>());
+        var validationError = (ValidationError)result.Error;
+        Assert.That(validationError.Errors, Contains.Key(nameof(dto.ContraseñaAntigua)));
+        Assert.That(
+            validationError.Errors[nameof(dto.ContraseñaAntigua)],
+            Does.Contain("La contraseña antigua no coincide"));
+        _userManagerMock.Verify(
+            u => u.ChangePasswordAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<string>()),
+            Times.Never);
+    }
+
+    [Test]
+    public async Task UpdatePasswordAsync_ContrasenaNuevaYConfirmacionNoCoinciden_DevuelveValidationErrorPasswords()
+    {
+        // Arrange
+        var email = $"update-confirm-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        var dto = CrearUsuarioContrasenaDto(nueva: "NuevaPass123!", confirmacion: "OtraPass456!");
+        var principal = CrearPrincipal(usuario.Id);
+
+        // Act
+        var result = await _service.UpdatePasswordAsync(principal, dto, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.TypeOf<ValidationError>());
+        var validationError = (ValidationError)result.Error;
+        Assert.That(validationError.Errors, Contains.Key(nameof(dto.Confirmacion)));
+        Assert.That(
+            validationError.Errors[nameof(dto.Confirmacion)],
+            Does.Contain("La nueva contraseña y la confirmación no coinciden"));
+        _userManagerMock.Verify(
+            u => u.ChangePasswordAsync(It.IsAny<Usuario>(), It.IsAny<string>(), It.IsAny<string>()),
+            Times.Never);
+    }
+
+    [Test]
+    public async Task UpdatePasswordAsync_ChangePasswordFallaEnIdentity_DevuelveValidationErrorPasswordsConErroresIdentity()
+    {
+        // Arrange
+        var email = $"update-identity-err-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        var dto = CrearUsuarioContrasenaDto();
+        _userManagerMock
+            .Setup(u => u.ChangePasswordAsync(
+                It.Is<Usuario>(u => u.Id == usuario.Id),
+                dto.ContraseñaAntigua,
+                dto.ContrasenaNueva))
+            .ReturnsAsync(IdentityResult.Failed(new IdentityError
+            {
+                Code = "PasswordTooWeak",
+                Description = "La contraseña ha sido utilizada anteriormente"
+            }));
+
+        var principal = CrearPrincipal(usuario.Id);
+
+        // Act
+        var result = await _service.UpdatePasswordAsync(principal, dto, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error, Is.TypeOf<ValidationError>());
+        var validationError = (ValidationError)result.Error;
+        Assert.That(validationError.Errors, Contains.Key(nameof(dto.ContrasenaNueva)));
+        Assert.That(
+            validationError.Errors[nameof(dto.ContrasenaNueva)],
+            Does.Contain("La contraseña ha sido utilizada anteriormente"));
+    }
+
+    [Test]
+    public async Task UpdatePasswordAsync_DatosValidos_ActualizaPasswordYDevuelveUnitResultSuccess()
+    {
+        // Arrange
+        var email = $"update-ok-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        var dto = CrearUsuarioContrasenaDto();
+        var principal = CrearPrincipal(usuario.Id);
+
+        // Act
+        var result = await _service.UpdatePasswordAsync(principal, dto, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        _userManagerMock.Verify(
+            u => u.CheckPasswordAsync(It.Is<Usuario>(u => u.Id == usuario.Id), dto.ContraseñaAntigua),
+            Times.Once);
+        _userManagerMock.Verify(
+            u => u.ChangePasswordAsync(
+                It.Is<Usuario>(u => u.Id == usuario.Id),
+                dto.ContraseñaAntigua,
+                dto.ContrasenaNueva),
+            Times.Once);
+    }
+
+    #endregion
+
     #region TEST GETCURRENTUSER
     private static System.Security.Claims.ClaimsPrincipal CrearClaimsPrincipal(
         params System.Security.Claims.Claim[] claims)
@@ -5353,5 +6217,99 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
         Assert.That(textoSerializado, Does.Not.Contain(hashSensible));
         Assert.That(textoSerializado, Does.Not.Contain(stampSensible));
     }
+    #endregion
+
+    #region TEST CANCELLTOKEN
+
+    [Test]
+    public void SignupAsync_CancellationTokenCancelado_LanzaOperationCanceledException()
+    {
+        // Arrange
+        var request = CrearSignupDto(dni: "66778899F");
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+
+        _validatorMock
+            .Setup(v => v.ValidateAsync(request, It.IsAny<CancellationToken>()))
+            .Returns((SignupDto _, CancellationToken ct) =>
+            {
+                ct.ThrowIfCancellationRequested();
+                return Task.FromResult(new ValidationResult());
+            });
+
+        // Act & Assert
+        Assert.ThrowsAsync<OperationCanceledException>(async () =>
+            await _service.SignupAsync(request, cts.Token));
+    }
+
+    [Test]
+    public void LoginAsync_CancellationTokenCancelado_LanzaOperationCanceledException()
+    {
+        // Arrange
+        var request = new LoginDto($"cancel-login-{Guid.NewGuid()}@correo.com", "Password123!");
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+
+        // Act & Assert
+        Assert.ThrowsAsync<OperationCanceledException>(async () =>
+            await _service.LoginAsync(request, cts.Token));
+    }
+
+    [Test]
+    public async Task RecuperarContrasena_CancellationTokenCancelado_LanzaOperationCanceledException()
+    {
+        // Arrange
+        var email = $"cancel-recup-{Guid.NewGuid()}@correo.com";
+        var usuario = new Usuario
+        {
+            UserName = email,
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
+            NormalizedUserName = email.ToUpperInvariant(),
+            EmailConfirmed = true,
+            CreatedAt = DateTime.UtcNow
+        };
+        _dbContext.Users.Add(usuario);
+        await _dbContext.SaveChangesAsync();
+
+        _userManagerMock
+            .Setup(u => u.FindByEmailAsync(email))
+            .ReturnsAsync(usuario);
+
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+
+        // Act & Assert
+        Assert.ThrowsAsync<OperationCanceledException>(async () =>
+            await _service.RecuperarContrasena(new RecuperarContrasenaDto(email), cts.Token));
+    }
+
+    [Test]
+    public void GetCurrentUserAsync_CancellationTokenCancelado_LanzaOperationCanceledException()
+    {
+        // Arrange
+        var principal = CrearPrincipal(123);
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+
+        // Act & Assert
+        Assert.ThrowsAsync<OperationCanceledException>(async () =>
+            await _service.GetCurrentUserAsync(principal, cts.Token));
+    }
+
+    [Test]
+    public void UpdatePasswordAsync_CancellationTokenCancelado_LanzaOperationCanceledException()
+    {
+        // Arrange
+        var principal = CrearPrincipal(123);
+        var dto = CrearUsuarioContrasenaDto();
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+
+        // Act & Assert
+        Assert.ThrowsAsync<OperationCanceledException>(async () =>
+            await _service.UpdatePasswordAsync(principal, dto, cts.Token));
+    }
+
     #endregion
 }

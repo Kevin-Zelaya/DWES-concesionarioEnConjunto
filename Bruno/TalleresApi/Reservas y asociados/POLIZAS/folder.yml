@@ -1,9 +1,0 @@
-info:
-  name: POLIZAS
-  type: folder
-  seq: 3
-
-request:
-  auth:
-    type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBhbHF1aWxlci5jb20iLCJqdGkiOiI2OTBkNWQ4NS0zMmE0LTQwNzItODg2My0xYTk4Yjk5OGNjNWUiLCJpYXQiOjE3OTY0ODEzNDEsInJvbGUiOiJBZG1pbmlzdHJhZG9yIiwibmJmIjoxNzk2NDgxMzQxLCJleHAiOjE3OTY0ODg1NDEsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.ORrhEO8sROvNfGAKvY4dd_KMFiIuJV6FLLvmqRBlPdY

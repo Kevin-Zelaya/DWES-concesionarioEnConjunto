@@ -763,6 +763,7 @@ public class ReservaRepositoryTests
             NumeroPlazas = 5,
             Autonomia = 600,
             Album = CrearAlbumValido(),
+            AlbumId = 1,
             Estado = EstadoEnum.Disponible,
             UltimaRevision = DateTime.UtcNow,
             Activo = true,
