@@ -8,6 +8,28 @@ http:
   url: http://{{host}}:{{port}}/api/usuario/77
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 404 Not Found cuando el usuario no existe", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(404);
+
+            expect(response).to.be.an("object");
+
+            expect(response).to.include({
+                message: "No existe Usuario con id 77",
+                statusCode: "NotFound"
+            });
+
+            expect(response).to.have.all.keys("message", "statusCode");
+
+            expect(response).to.not.have.property("id");
+            expect(response).to.not.have.property("email");
+        });
+
 settings:
   encodeUrl: true
   timeout: 0

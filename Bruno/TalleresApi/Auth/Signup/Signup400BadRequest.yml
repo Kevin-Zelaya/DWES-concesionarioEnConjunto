@@ -16,9 +16,30 @@ http:
         "nombre": "Nicolás",
         "apellidos": "Ortega Fernández",
         "fecha_nacimiento": "2005-10-22",
-        "dni": "12345432K"
+        "dni": "567890"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 400 BadRequest cuando el DNI no es válido", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(400);
+            expect(response).to.include({
+                type: "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+                title: "One or more validation errors occurred.",
+                status: 400
+            });
+
+            expect(response.errors.Dni).to.deep.equal([
+                "El DNI no es válido. Debe tener 8 dígitos y la letra de control correcta."
+            ]);
+
+            expect(response.traceId).to.be.a("string");
+        });
 
 settings:
   encodeUrl: true

@@ -5,8 +5,125 @@ info:
 
 http:
   method: GET
-  url: http://{{host}}:{{port}}/api/usuario
+  url: http://{{host}}:{{port}}/api/usuario?pageNumber=1&pageSize=5
+  params:
+    - name: pageNumber
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Obtiene el listado paginado de usuarios correctamente", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(200);
+
+            expect(response).to.be.an("object");
+            expect(response).to.include.all.keys(
+                "items",
+                "count",
+                "totalPages",
+                "hasPreviusPage",
+                "hasNextPage"
+            );
+
+            expect(response.items).to.be.an("array");
+            expect(response.items).to.have.lengthOf(5);
+
+            expect(response.count).to.equal(7);
+            expect(response.totalPages).to.equal(2);
+            expect(response.hasPreviusPage).to.equal(false);
+            expect(response.hasNextPage).to.equal(true);
+
+            const administrador = response.items.find(u => u.id === 1);
+            expect(administrador).to.exist;
+            expect(administrador).to.include({
+                email: "admin@alquiler.com",
+                nombre: "",
+                apellidos: "",
+                telefono: "600000001",
+                rol: "Administrador",
+                tipoUsuario: "Usuario",
+                isActivo: true
+            });
+
+            const responsable = response.items.find(u => u.id === 2);
+            expect(responsable).to.exist;
+            expect(responsable).to.include({
+                email: "responsable@alquiler.com",
+                nombre: "Carlos",
+                apellidos: "García López",
+                rol: "Operario",
+                tipoUsuario: "Trabajador",
+                isActivo: true
+            });
+
+            const operario = response.items.find(u => u.id === 3);
+            expect(operario).to.exist;
+            expect(operario).to.include({
+                email: "operario@alquiler.com",
+                nombre: "Lucía",
+                apellidos: "Martínez Ruiz",
+                rol: "Operario",
+                tipoUsuario: "Trabajador",
+                isActivo: true
+            });
+
+            const mecanico = response.items.find(u => u.id === 4);
+            expect(mecanico).to.exist;
+            expect(mecanico).to.include({
+                email: "mecanico@alquiler.com",
+                nombre: "Miguel",
+                apellidos: "Sánchez Torres",
+                rol: "Mecanico",
+                tipoUsuario: "Trabajador",
+                isActivo: true
+            });
+
+            const cliente = response.items.find(u => u.id === 5);
+            expect(cliente).to.exist;
+            expect(cliente).to.include({
+                email: "cliente@alquiler.com",
+                nombre: "Ana",
+                apellidos: "Fernández Pérez",
+                rol: "Cliente",
+                tipoUsuario: "Cliente",
+                isActivo: false
+            });
+
+            response.items.forEach(usuario => {
+                expect(usuario).to.have.all.keys(
+                    "id",
+                    "email",
+                    "nombre",
+                    "apellidos",
+                    "telefono",
+                    "rol",
+                    "tipoUsuario",
+                    "isActivo",
+                    "createdAt"
+                );
+
+                expect(usuario.id).to.be.a("number");
+                expect(usuario.email).to.be.a("string").and.not.empty;
+                expect(usuario.nombre).to.be.a("string");
+                expect(usuario.apellidos).to.be.a("string");
+                expect(usuario.telefono).to.be.a("string");
+                expect(usuario.rol).to.be.a("string");
+                expect(usuario.tipoUsuario).to.be.a("string");
+                expect(usuario.isActivo).to.be.a("boolean");
+                expect(new Date(usuario.createdAt).getTime()).to.not.be.NaN;
+
+                expect(usuario).to.not.have.property("password");
+                expect(usuario).to.not.have.property("passwordHash");
+            });
+        });
 
 settings:
   encodeUrl: true

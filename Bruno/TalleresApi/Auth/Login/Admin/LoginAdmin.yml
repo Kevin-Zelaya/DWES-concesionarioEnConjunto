@@ -25,6 +25,46 @@ runtime:
           bru.setVar("tokenadmin", data.token);
         }
 
+        test("Login correcto de un administrador: devuelve 200 OK y un token JWT", function () {
+            const response = res.getBody();
+
+            // Comprobar que la petición se ha procesado correctamente.
+            expect(res.getStatus()).to.equal(200);
+
+            // Comprobar la estructura de la respuesta.
+            expect(response).to.have.property("token");
+            expect(response).to.have.property("expiresAt");
+            expect(response).to.have.property("usuario");
+            // Comprobar que se ha generado un JWT con el formato esperado.
+            expect(response.token).to.be.a("string").and.not.empty;
+            expect(response.token.split(".")).to.have.lengthOf(3);
+
+            // Comprobar que la fecha de expiración es válida.
+            const fechaExpiracion = new Date(response.expiresAt);
+            expect(fechaExpiracion.getTime()).to.not.be.NaN;
+
+            //  Comprobar los datos del administrador.
+            expect(response.usuario).to.include({
+                id: 1,
+                email: "admin@alquiler.com",
+                telefono: "600000001",
+                rol: "Administrador"
+            });
+
+            //Comprobar que la fecha de creación es válida.
+            const fechaCreacion = new Date(response.usuario.createdAt);
+            expect(fechaCreacion.getTime()).to.not.be.NaN;
+
+            //Comprobar que no se devuelve información de autenticación sensible.
+            expect(response.usuario).to.not.have.property("password");
+            expect(response.usuario).to.not.have.property("passwordHash");
+            expect(response.usuario).to.not.have.property("passwordHash");
+
+            // Comprobar que no se devuelve un trabajador o cliente asociado.
+            expect(response.usuario).to.not.have.property("trabajadorId");
+            expect(response.usuario).to.not.have.property("clienteId");
+        });
+
 settings:
   encodeUrl: true
   timeout: 0

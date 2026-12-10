@@ -20,6 +20,20 @@ http:
       }
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 409 Conflict cuando el email del usuario ya existe", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(409);
+            expect(response).to.deep.equal({
+                message: "Ya existe un Usuario con el valor 'mecanico@alquiler.com'",
+                statusCode: "Conflict"
+            });
+        });
+
 settings:
   encodeUrl: true
   timeout: 0

@@ -5,22 +5,76 @@ info:
 
 http:
   method: PUT
-  url: http://{{host}}:{{port}}/api/cliente/2
+  url: http://{{host}}:{{port}}/api/cliente/3
   body:
     type: json
     data: |-
       {
-        "nombre": "Carmen",
+        "nombre": "Carme",
         "apellidos": "Ortega Fernández",
-        "email": "",
+        "email": "marcos.jodar1@educa.madrid.org",
         "telefono": "684014085",
-        "fechaNacimiento": "2005-10-22",
+        "fechaNacimiento": "2005-10-22T00:00:00Z",
         "dni": "56789012B",
         "nie": null,
         "pasaporte": null,
         "numeroPermisoConducir": null
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Actualiza correctamente un cliente: devuelve 200 OK con los datos modificados", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(200);
+
+            expect(response).to.be.an("object");
+
+            expect(response).to.include({
+                id: 3,
+                idUsuario: 7,
+                nombre: "Carme",
+                apellidos: "Ortega Fernández",
+                email: "marcos.jodar1@educa.madrid.org",
+                telefono: "684014085",
+                dni: "56789012B",
+                isActivo: true
+            });
+
+            expect(response.fechaNacimiento).to.equal("2005-10-22T00:00:00Z");
+
+            expect(response.nie).to.be.null;
+            expect(response.pasaporte).to.be.null;
+            expect(response.numeroPermisoConducir).to.be.null;
+            expect(response.deletedAt).to.be.null;
+
+            expect(new Date(response.createdAt).getTime()).to.not.be.NaN;
+            expect(new Date(response.updatedAt).getTime()).to.not.be.NaN;
+
+            expect(new Date(response.updatedAt).getTime())
+                .to.be.greaterThan(new Date(response.createdAt).getTime());
+
+            expect(response).to.have.all.keys(
+                "id",
+                "idUsuario",
+                "nombre",
+                "apellidos",
+                "email",
+                "telefono",
+                "fechaNacimiento",
+                "dni",
+                "nie",
+                "pasaporte",
+                "numeroPermisoConducir",
+                "createdAt",
+                "updatedAt",
+                "isActivo",
+                "deletedAt"
+            );
+        });
 
 settings:
   encodeUrl: true

@@ -19,6 +19,35 @@ runtime:
   scripts:
     - type: tests
       code: |-
+        test("Login correcto de un operario: devuelve 200 OK y un token JWT", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(200);
+
+            expect(response).to.have.property("token");
+            expect(response).to.have.property("expiresAt");
+            expect(response).to.have.property("usuario");
+
+            expect(response.token).to.be.a("string").and.not.empty;
+            expect(response.token.split(".")).to.have.lengthOf(3);
+
+            expect(new Date(response.expiresAt).getTime()).to.not.be.NaN;
+
+            expect(response.usuario).to.include({
+                id: 3,
+                email: "operario@alquiler.com",
+                telefono: "600000003",
+                rol: "Operario",
+                trabajadorId: 2
+            });
+
+            expect(new Date(response.usuario.createdAt).getTime()).to.not.be.NaN;
+
+            expect(response.usuario).to.not.have.property("password");
+            expect(response.usuario).to.not.have.property("passwordHash");
+            expect(response.usuario).to.not.have.property("clienteId");
+        });
+
         const data = res.getBody();
 
         if (data && data.token) {

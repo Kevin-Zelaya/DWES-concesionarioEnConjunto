@@ -8,6 +8,24 @@ http:
   url: http://{{host}}:{{port}}/api/auth/me
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 200 OK al obtener los datos del usuario autenticado", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(200);
+            expect(response).to.deep.equal({
+                id: 2,
+                email: "responsable@alquiler.com",
+                telefono: "600000002",
+                rol: "Operario",
+                trabajadorId: 1,
+                createdAt: "2026-12-04T12:18:28.636397Z"
+            });
+        });
+
 settings:
   encodeUrl: true
   timeout: 0
