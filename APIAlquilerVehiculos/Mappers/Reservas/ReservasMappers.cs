@@ -62,8 +62,8 @@ public static class ReservasMappers
             reserva.Categoria,
             reserva.VehiculoId!,
             reserva.FechaCreacion,
-            reserva.FechaRecogida,
-            reserva.FechaDevolucion,
+            reserva.FechaRecogida.ConvertirUtcAMadrid(),
+            reserva.FechaDevolucion.ConvertirUtcAMadrid(),
             reserva.CalcularDiasAlquiler(),
             reserva.Estado,
             reserva.Lineas.Select(l => l.ToDto()).ToList(),
@@ -73,6 +73,7 @@ public static class ReservasMappers
             RowVersion: reserva.RowVersion
         );
     }
+
 
     public static LineaReservaDto ToDto(this LineaReserva linea)
     {

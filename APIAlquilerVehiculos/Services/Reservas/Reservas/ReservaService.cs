@@ -92,8 +92,8 @@ public class ReservaService(
     {
         _logger.LogDebug("[SERVICE-CREATE] Intentando crear una reserva.");
         // para compatiblidad con fechas especificas transformamos los datatime 
-        var fechaRecogida= DateTime.SpecifyKind(reserva.FechaRecogida, DateTimeKind.Local).ToUniversalTime();
-        var fechaDevolucion = DateTime.SpecifyKind(reserva.FechaDevolucion, DateTimeKind.Local).ToUniversalTime();
+        var fechaRecogidaUtc = reserva.FechaRecogida.ConvertirMadridAUtc();
+        var fechaDevolucionUtc = reserva.FechaDevolucion.ConvertirMadridAUtc();
         // Comprobamos si existe el cliente
         var cliente = await _clienteRepository.FindByUserId(reserva.ClienteId, ct);
 
@@ -103,7 +103,7 @@ public class ReservaService(
 
         // RF-13: la edad se evalúa el día de la recogida, no el día de la reserva.
         // Un cliente de 17 años puede reservar si cumple 18 antes de recoger el vehículo.
-        if (!cliente.EsMayorDeEdadEnFecha(fechaRecogida))
+        if (!cliente.EsMayorDeEdadEnFecha(fechaRecogidaUtc))
             return Result.Failure<ReservaDto, DomainError>(
                 ReservaErrors.EdadInsuficienteEnRecogida()); 
 
@@ -118,8 +118,8 @@ public class ReservaService(
                 NotFoundError.FromResource("Oficina", "1"));
 
         // Comprobamos que las fechas estén dentro del horario de atención
-        if (!oficina.EstaDentroDelHorario(fechaRecogida) ||
-            !oficina.EstaDentroDelHorario(fechaDevolucion))
+        if (!oficina.EstaDentroDelHorario(fechaRecogidaUtc) ||
+            !oficina.EstaDentroDelHorario(fechaDevolucionUtc))
             return Result.Failure<ReservaDto, DomainError>(
                 ReservaErrors.HorarioNoValido());
 
@@ -128,6 +128,8 @@ public class ReservaService(
         // Mapear ek request a entidad
         var reservaTS = reserva.ToEntity(TrabajadorId);
         reservaTS.ClienteId = cliente.Id;
+        reservaTS.FechaCreacion = fechaRecogidaUtc;
+        reservaTS.FechaDevolucion = fechaDevolucionUtc;
         try
         {
             // Bloqueamos el vehículo para evitar modificaciones simultáneas
@@ -140,9 +142,9 @@ public class ReservaService(
             var lineasFactorizadas = await FactorizarLineas(
                 reserva.Lineas,
                 vehiculo,
-                Reserva.CalcularDiasAlquiler(reserva.FechaRecogida, reserva.FechaDevolucion),
+                Reserva.CalcularDiasAlquiler(fechaRecogidaUtc, fechaDevolucionUtc),
                 cliente,
-                fechaRecogida,
+                fechaDevolucionUtc,
                 ct);
 
             if (lineasFactorizadas.IsFailure)

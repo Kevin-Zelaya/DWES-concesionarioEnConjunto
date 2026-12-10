@@ -9,10 +9,6 @@ public class CreateReservaRequestDtoValidator
             .GreaterThan(0)
             .WithMessage("El cliente es obligatorio.");
 
-        RuleFor(x => x.Categoria)
-            .IsInEnum()
-            .WithMessage("La categoría seleccionada no es válida.");
-
         RuleFor(x => x.VehiculoId)
             .NotEmpty()
             .WithMessage("El vehículo es obligatorio.");
