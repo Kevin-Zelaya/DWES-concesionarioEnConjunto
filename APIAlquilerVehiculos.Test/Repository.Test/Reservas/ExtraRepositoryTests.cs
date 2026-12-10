@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Models.Enums;
 using Microsoft.EntityFrameworkCore;

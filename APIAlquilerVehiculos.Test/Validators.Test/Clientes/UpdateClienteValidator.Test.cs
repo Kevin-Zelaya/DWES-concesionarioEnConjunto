@@ -1,7 +1,9 @@
-﻿using APIAlquilerVehiculos.Dtos.Cientes;
+﻿using System;
+using APIAlquilerVehiculos.Dtos.Cientes;
 using APIAlquilerVehiculos.Validators.Clientes;
 using FluentAssertions;
 using FluentValidation.TestHelper;
+using NUnit.Framework;
 
 namespace APIAlquilerVehiculos.Test.Validators.Test.Clientes;
 

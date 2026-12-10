@@ -1,6 +1,8 @@
+using System;
 using APIAlquilerVehiculos.Dtos.Auth;
 using FluentAssertions;
 using FluentValidation.TestHelper;
+using NUnit.Framework;
 using AuthSignupDtoValidator = APIAlquilerVehiculos.Validators.Auth.SignupDtoValidator;
 
 namespace APIAlquilerVehiculos.Test.Validators.Test.Auth;
