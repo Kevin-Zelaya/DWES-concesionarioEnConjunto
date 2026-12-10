@@ -1,11 +1,11 @@
 info:
-  name: Delete204NoContent
+  name: Delete204Ok
   type: http
-  seq: 11
+  seq: 12
 
 http:
   method: DELETE
-  url: http://{{host}}:{{port}}/api/vehiculos/2rhmWtqPZ5v
+  url: http://{{host}}:{{port}}/api/vehiculos/ijtwbD9c6LD
   auth: inherit
 
 settings:

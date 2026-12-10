@@ -25,6 +25,7 @@ public static class VehiculoMapper
             Matricula = vehiculo.Matricula,
             valoracion = valoracionMedia,
             MarcaId = vehiculo.MarcaId,
+            Marca = vehiculo.Marca?.Nombre ?? string.Empty,
             Modelo = vehiculo.Modelo,
             Acriss = vehiculo.Acriss,
             Categoria = vehiculo.categoria,
@@ -36,7 +37,8 @@ public static class VehiculoMapper
             Autonomia = vehiculo.Autonomia,
             Imagenes = vehiculo.AlbumId,
             Estado = vehiculo.Estado,
-            PrecioDeAlquilerSegunfechas = precioSegunFechas
+            PrecioDeAlquilerSegunfechas = precioSegunFechas,
+            Fotos = vehiculo.Album.Imagenes
         };
     }
 
@@ -52,6 +54,7 @@ public static class VehiculoMapper
             Id = vehiculo.Id,
             Matricula = vehiculo.Matricula,
             MarcaId = vehiculo.MarcaId,
+            Marca = vehiculo.Marca?.Nombre ?? string.Empty,
             Modelo = vehiculo.Modelo,
             Acriss = vehiculo.Acriss,
             Categoria = vehiculo.categoria,

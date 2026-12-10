@@ -1,5 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using APIAlquilerVehiculos.Models.Usuarios;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 using Serilog;
@@ -11,7 +12,7 @@ public class CocheHubs : Hub
     {
         var userId = Context.User?.FindFirstValue(JwtRegisteredClaimNames.Sub);
         var email = Context.User?.FindFirstValue(JwtRegisteredClaimNames.Email);
-        var isAdmin = Context.User?.IsInRole("ADMIN") ?? false;
+        var isAdmin = Context.User?.IsInRole(Roles.Administrador) ?? false;
 
         // Añadimos al usuario a su grupo personal
         if (!string.IsNullOrEmpty(userId))

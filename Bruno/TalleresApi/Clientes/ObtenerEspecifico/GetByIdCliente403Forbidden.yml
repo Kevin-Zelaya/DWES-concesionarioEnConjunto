@@ -10,6 +10,13 @@ http:
     type: bearer
     token: "{{tokencliente}}"
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Debe devolver un estado 403 Forbidden", function() {
+           expect(res.getStatus()).to.equal(403);  });
+
 settings:
   encodeUrl: true
   timeout: 0

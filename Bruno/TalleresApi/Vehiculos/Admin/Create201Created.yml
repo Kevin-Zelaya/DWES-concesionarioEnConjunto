@@ -10,11 +10,11 @@ http:
     type: json
     data: |-
       {
-        "matricula": "5687DWD",
+        "matricula": "9807XCZ",
         "marcaId": 4,
         "modelo": "Passat Variant",
         "acriss": "FKMD",
-        "categoria": "suv",
+        "categoria": "furgoneta",
         "concesionarioId": 2,
         "color": "Azul",
         "combustible": "Diesel",
