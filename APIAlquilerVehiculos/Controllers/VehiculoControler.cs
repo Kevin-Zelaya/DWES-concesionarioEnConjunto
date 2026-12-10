@@ -239,7 +239,7 @@ public class VehiculosController(
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> AddImagen(
         [FromRoute] string id,
-        [FromForm] IFormFile imagen,
+        [FromForm] FormFile imagen,
         CancellationToken ct = default)
     {
         var imagenResult = await storage.SaveFileAsync(imagen, "imagenes");
