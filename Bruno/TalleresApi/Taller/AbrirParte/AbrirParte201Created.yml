@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: AbrirParte201Created
   type: http
   seq: 1
@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "vehiculoId": "veh00000001",
+        "vehiculoId": "KSZYKhJ9Ybc",
         "descripcion": "Revisión periódica de frenos y cambio de aceite"
       }
   auth: inherit

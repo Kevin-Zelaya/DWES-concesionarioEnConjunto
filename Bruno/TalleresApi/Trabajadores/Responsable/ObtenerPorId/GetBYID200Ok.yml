@@ -1,5 +1,5 @@
 info:
-  name: GetAll200Ok
+  name: GetBYID200Ok
   type: http
   seq: 1
 

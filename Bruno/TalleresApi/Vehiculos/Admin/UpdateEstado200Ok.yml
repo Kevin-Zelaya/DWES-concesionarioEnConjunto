@@ -9,7 +9,9 @@ http:
   body:
     type: json
     data: |-
-      {}
+      {
+        "estadoEnum": "Disponible"
+      }
   auth: inherit
 
 settings:

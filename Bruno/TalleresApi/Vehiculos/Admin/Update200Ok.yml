@@ -5,7 +5,7 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}"
+  url: "{{baseUrl}}/api/vehiculos/18OWq5Pj9g2"
   body:
     type: json
     data: |-
@@ -23,7 +23,7 @@ http:
         "autonomia": 1000,
         "precioPorDia": 60,
         "activo": true
-      }
+      } 
   auth: inherit
 
 settings:
