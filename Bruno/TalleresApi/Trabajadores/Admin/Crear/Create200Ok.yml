@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/trabajador/"
+  url: http://{{host}}:{{port}}/api/trabajador/
   body:
     type: json
     data: |-

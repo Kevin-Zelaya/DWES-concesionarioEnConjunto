@@ -5,7 +5,7 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}/EnMantenimiento"
+  url: http://{{host}}:{{port}}/api/vehiculos/{{vehiculoId}}/EnMantenimiento
   body:
     type: json
     data: |-

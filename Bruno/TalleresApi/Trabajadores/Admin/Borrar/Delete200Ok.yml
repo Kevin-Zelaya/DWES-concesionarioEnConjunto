@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/api/trabajador/4"
+  url: http://{{host}}:{{port}}/api/trabajador/4
   auth: inherit
 
 settings:
