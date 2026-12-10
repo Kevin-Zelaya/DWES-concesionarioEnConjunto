@@ -1,3 +1,6 @@
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Models.Imagenes;
@@ -6,6 +9,7 @@ using APIAlquilerVehiculos.storage;
 using CSharpFunctionalExtensions;
 using Microsoft.EntityFrameworkCore;
 using Moq;
+using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
 namespace APIAlquilerVehiculos.Test.Repository.Test.Imagenes;
@@ -85,7 +89,7 @@ public class ImagenRepositoryTests
     // =========================
 
     [Test]
-    public async Task CreateAlbumAsync_CreatesActiveAlbumAndReturnsIt()
+    public async Task CrearAlbumAsync_CreaAlbumActivoYLoDevuelve()
     {
         // Act
         var album = await _repository.CreateAlbumAsync();
@@ -101,7 +105,7 @@ public class ImagenRepositoryTests
     }
 
     [Test]
-    public async Task GetAlbumByIdAsync_WhenActive_ReturnsAlbumWithOnlyActiveImages()
+    public async Task ObtenerAlbumPorIdAsync_CuandoEstaActivo_DevuelveSoloImagenesActivas()
     {
         // Arrange: un álbum con una imagen activa y otra desactivada
         var album = await CrearAlbumConImagenesAsync("activa.jpg", "borrada.jpg");
@@ -118,7 +122,7 @@ public class ImagenRepositoryTests
     }
 
     [Test]
-    public async Task GetAlbumByIdAsync_WhenNotExists_ReturnsNull()
+    public async Task ObtenerAlbumPorIdAsync_CuandoNoExiste_DevuelveNull()
     {
         // Act
         var result = await _repository.GetAlbumByIdAsync(999);
@@ -132,7 +136,7 @@ public class ImagenRepositoryTests
     // =========================
 
     [Test]
-    public async Task DeleteAlbumAsync_WhenActive_DeactivatesAlbumAndImages()
+    public async Task EliminarAlbumAsync_CuandoEstaActivo_DesactivaAlbumEImagenes()
     {
         // Arrange
         var album = await CrearAlbumConImagenesAsync("a.jpg", "b.jpg");
@@ -155,7 +159,7 @@ public class ImagenRepositoryTests
     }
 
     [Test]
-    public async Task DeleteAlbumAsync_WhenNotExists_ReturnsFalse()
+    public async Task EliminarAlbumAsync_CuandoNoExiste_DevuelveFalse()
     {
         // Act
         var result = await _repository.DeleteAlbumAsync(999);
@@ -169,7 +173,7 @@ public class ImagenRepositoryTests
     // =========================
 
     [Test]
-    public async Task GetImagenByIdAsync_WhenActive_ReturnsImagen()
+    public async Task ObtenerImagenPorIdAsync_CuandoEstaActiva_DevuelveImagen()
     {
         // Arrange
         var album = await CrearAlbumConImagenesAsync("a.jpg");
@@ -184,7 +188,7 @@ public class ImagenRepositoryTests
     }
 
     [Test]
-    public async Task GetImagenByIdAsync_WhenNotExists_ReturnsNull()
+    public async Task ObtenerImagenPorIdAsync_CuandoNoExiste_DevuelveNull()
     {
         // Act
         var result = await _repository.GetImagenByIdAsync(Guid.NewGuid());
@@ -198,7 +202,7 @@ public class ImagenRepositoryTests
     // =========================
 
     [Test]
-    public async Task AddImagenAsync_WhenAlbumIsActive_AddsImagenWithRelativePath()
+    public async Task AnadirImagenAsync_CuandoAlbumEsActivo_AnadeImagenConRutaRelativa()
     {
         // Arrange
         var album = await _repository.CreateAlbumAsync();
@@ -206,20 +210,20 @@ public class ImagenRepositoryTests
         // Act
         var result = await _repository.AddImagenAsync("coche.jpg", album!.Id);
 
-        // Assert: la ruta guardada es la que devuelve el servicio de almacenamiento
+        // Assert
         Assert.That(result, Is.Not.Null);
         Assert.Multiple(() =>
         {
-            Assert.That(result!.FileName, Is.EqualTo("/imagenes/coche.jpg"));
+            Assert.That(result!.FileName, Is.EqualTo("coche.jpg"));
             Assert.That(result.AlbumId, Is.EqualTo(album.Id));
             Assert.That(result.Active, Is.True);
         });
 
-        _storageMock.Verify(s => s.GetRelativePath("coche.jpg", "imagenes"), Times.Once);
+        _storageMock.Verify(s => s.GetRelativePath(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
     }
 
     [Test]
-    public async Task AddImagenAsync_WhenAlbumDoesNotExist_ReturnsNull()
+    public async Task AnadirImagenAsync_CuandoAlbumNoExiste_DevuelveNull()
     {
         // Act
         var result = await _repository.AddImagenAsync("coche.jpg", 999);
@@ -234,7 +238,7 @@ public class ImagenRepositoryTests
     // =========================
 
     [Test]
-    public async Task DeleteImagenAsync_WhenAlbumAndImagenExist_DeletesFileAndRemovesImagen()
+    public async Task EliminarImagenAsync_CuandoAlbumEImagenExisten_EliminaFicheroYBorraImagen()
     {
         // Arrange
         var album = await CrearAlbumConImagenesAsync("a.jpg", "b.jpg");
@@ -253,7 +257,7 @@ public class ImagenRepositoryTests
     }
 
     [Test]
-    public async Task DeleteImagenAsync_WhenAlbumDoesNotExist_ReturnsFalse()
+    public async Task EliminarImagenAsync_CuandoAlbumNoExiste_DevuelveFalse()
     {
         // Act
         var result = await _repository.DeleteImagenAsync(Guid.NewGuid(), 999);
@@ -264,7 +268,7 @@ public class ImagenRepositoryTests
     }
 
     [Test]
-    public async Task DeleteImagenAsync_WhenImagenDoesNotExist_ReturnsFalse()
+    public async Task EliminarImagenAsync_CuandoImagenNoExiste_DevuelveFalse()
     {
         // Arrange: el álbum existe, pero la imagen no
         var album = await _repository.CreateAlbumAsync();

@@ -1,5 +1,10 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+﻿using System;
+using System.Collections.Generic;
+using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
 using System.Security.Claims;
+using System.Threading;
+using System.Threading.Tasks;
 using APIAlquilerVehiculos.Dtos.Auth;
 using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Entities;
@@ -20,9 +25,10 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
 using Npgsql;
+using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Services.Test;
+namespace APIAlquilerVehiculos.Test.Services.Test.Auth;
 
 [TestFixture]
 public class AuthServiceTest

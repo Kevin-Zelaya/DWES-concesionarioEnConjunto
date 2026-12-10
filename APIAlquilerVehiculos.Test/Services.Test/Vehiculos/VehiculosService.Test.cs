@@ -1,4 +1,7 @@
+using System;
 using System.Net;
+using System.Threading;
+using System.Threading.Tasks;
 using APIAlquilerVehiculos.Dtos.Vehiculo;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Imagenes;
@@ -9,6 +12,7 @@ using APIAlquilerVehiculos.Repositories.Taller;
 using APIAlquilerVehiculos.Repositories.Vehiculos;
 using APIAlquilerVehiculos.Services.Vehiculo;
 using Moq;
+using NUnit.Framework;
 
 namespace APIAlquilerVehiculos.Test.Services.Test.Vehiculos;
 
@@ -34,7 +38,6 @@ public class VehiculoServiceTests
         _imagenRepositoryMock = new Mock<IImagenRepository>();
         _marcaRepositoryMock = new Mock<IMarcaRepository>();
 
-        // Por defecto existen la oficina y la marca 1. Cada test lo cambia si lo necesita
         _reservaRepositoryMock
             .Setup(x => x.GetOficinaById(1, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new Oficina { Horario = "08:00-20:00" });
@@ -204,7 +207,6 @@ public class VehiculoServiceTests
 
         var result = await _service.GetCatalogosAsync(ProximoLunes(), pageSice: 2);
 
-        // 3 vehículos en 2 páginas: el total debe ser 3
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(result.Value.Item1, Has.Count.EqualTo(2));
         Assert.That(result.Value.Item2, Is.EqualTo(3));
@@ -261,8 +263,7 @@ public class VehiculoServiceTests
     [Test]
     public async Task GetCatalogosAsync_EnJuevesSinDevolucion_CalculaTreintaDias()
     {
-        // Jueves + 30 días cae en sábado, pero esa fecha no la ha elegido el usuario
-        var jueves = ProximoLunes().AddDays(3);
+        var jueves = ProximoJueves();
         var vehiculo = CrearVehiculo();
         _repositoryMock.Setup(x => x.GetAllAsync(It.IsAny<CancellationToken>()))
             .ReturnsAsync([vehiculo]);
@@ -358,12 +359,11 @@ public class VehiculoServiceTests
     [Test]
     public async Task GetByMatriculaAsync_EnJuevesSinDevolucion_CalculaTreintaDias()
     {
-        // Jueves + 30 días cae en sábado, pero esa fecha no la ha elegido el usuario
         var vehiculo = CrearVehiculo();
         ConfigurarVehiculoPorMatricula(vehiculo);
 
         var result = await _service.GetByMatriculaAsync(
-            vehiculo.Matricula, ProximoLunes().AddDays(3));
+            vehiculo.Matricula, ProximoJueves());
 
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(result.Value.PrecioPorDia, Is.EqualTo(1500m));
@@ -395,10 +395,11 @@ public class VehiculoServiceTests
             Times.Never);
     }
 
-    [TestCase(5, 7)] // recogida en sábado
-    [TestCase(0, 5)] // devolución en sábado
-    [TestCase(0, 0)] // menos de 24 horas
-    [TestCase(0, 31)] // más de 30 días
+    [TestCase(0, -1, TestName = "GetByMatricula_DevolucionAntesDeRecogida")]
+    [TestCase(5, 7, TestName = "GetByMatricula_RecogidaEnSabado")]
+    [TestCase(0, 5, TestName = "GetByMatricula_DevolucionEnSabado")]
+    [TestCase(0, 0, TestName = "GetByMatricula_MenosDe24Horas")]
+    [TestCase(0, 31, TestName = "GetByMatricula_MasDe30Dias")]
     public async Task GetByMatriculaAsync_ConFechasNoPermitidas_DevuelveFallo(
         int diaRecogida, int diaDevolucion)
     {
@@ -1055,6 +1056,95 @@ public class VehiculoServiceTests
         VerificarBorradoDeCache();
     }
 
+    [Test]
+    public async Task UpdateEstadoAsync_ConVehiculoActivoYEstadoNoRetirado_GuardaEnCache()
+    {
+        var existente = CrearVehiculo();
+        existente.Activo = true;
+        var actualizado = CrearVehiculo();
+        actualizado.Activo = true;
+        actualizado.Estado = EstadoEnum.EnAlquiler;
+
+        _repositoryMock.Setup(x => x.GetByIdAsync(
+                VehiculoId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existente);
+        _parteRepositoryMock.Setup(x => x.TieneParteAbiertoAsync(
+                VehiculoId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        _reservaRepositoryMock.Setup(x => x.ExistenReservasActivasAsync(
+                existente, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        _repositoryMock.Setup(x => x.UpdateEstado(
+                VehiculoId, EstadoEnum.EnAlquiler, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(actualizado);
+
+        var result = await _service.UpdateEstado(VehiculoId, EstadoEnum.EnAlquiler);
+
+        Assert.That(result.IsSuccess, Is.True);
+        _cacheMock.Verify(
+            x => x.SetAsync(
+                VehiculoCacheKeys.PorId(VehiculoId),
+                It.Is<VehiculoResponseDto>(v => v.Estado == EstadoEnum.EnAlquiler),
+                VehiculoCacheKeys.Duracion),
+            Times.Once);
+        VerificarListadosInvalidados();
+    }
+
+    [Test]
+    [Ignore("Bug del servicio: UpdateAsync llama GetByIdAsync(id) sin propagar el CancellationToken. Quitar Ignore cuando se corrija.")]
+    public async Task UpdateAsync_PropagaElCancellationTokenALRepositorio()
+    {
+        using var cts = new CancellationTokenSource();
+        var ct = cts.Token;
+        ConfigurarVehiculoPorId();
+
+        await _service.UpdateAsync(VehiculoId, CrearUpdateDto("9876XYZ"), ct);
+
+        _repositoryMock.Verify(
+            x => x.GetByIdAsync(VehiculoId, ct),
+            Times.Once);
+        _repositoryMock.Verify(
+            x => x.UpdateAsync(It.IsAny<Vehiculo>(), ct),
+            Times.Once);
+    }
+
+    [Test]
+    [Ignore("Bug del servicio: DeleteAsync llama TieneParteAbiertoAsync(id) y DeleteAsync(id) sin propagar el CancellationToken. Quitar Ignore cuando se corrija.")]
+    public async Task DeleteAsync_PropagaElCancellationTokenALRepositorio()
+    {
+        using var cts = new CancellationTokenSource();
+        var ct = cts.Token;
+        ConfigurarVehiculoPorId();
+        ConfigurarSinRestriccionesDeBaja();
+        _repositoryMock.Setup(x => x.DeleteAsync(VehiculoId, ct)).ReturnsAsync(true);
+
+        await _service.DeleteAsync(VehiculoId, ct);
+
+        _repositoryMock.Verify(x => x.DeleteAsync(VehiculoId, ct), Times.Once);
+        _parteRepositoryMock.Verify(x => x.TieneParteAbiertoAsync(VehiculoId, ct), Times.Once);
+    }
+
+    [Test]
+    [Ignore("El servicio muta el DTO de entrada en UpdateAsync (dto.X ??= exist.X). Quitar Ignore cuando se refactorice para mapear sin tocar el DTO.")]
+    public async Task UpdateAsync_NoMutaElDtoDeEntrada()
+    {
+        ConfigurarVehiculoPorId();
+        var dto = new VehiculoUpdateDto
+        {
+            Matricula = null,
+            Modelo = null,
+            Color = "Verde"
+        };
+
+        await _service.UpdateAsync(VehiculoId, dto);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(dto.Matricula, Is.Null, "El servicio no debe rellenar el DTO de entrada.");
+            Assert.That(dto.Modelo, Is.Null, "El servicio no debe rellenar el DTO de entrada.");
+        });
+    }
+
     private void VerificarListadosInvalidados() =>
         _cacheMock.Verify(x => x.RemoveAsync(VehiculoCacheKeys.Version), Times.Once);
 
@@ -1068,9 +1158,6 @@ public class VehiculoServiceTests
         VerificarListadosInvalidados();
     }
 
-    /// <summary>
-    /// Un lunes futuro a las 10:00, para que la oficina esté abierta sea cual sea el día en que se ejecuten los tests.
-    /// </summary>
     private static DateTime ProximoLunes()
     {
         var fecha = DateTime.Today.AddDays(7);
@@ -1079,6 +1166,8 @@ public class VehiculoServiceTests
 
         return DateTime.SpecifyKind(fecha.AddHours(10), DateTimeKind.Unspecified);
     }
+
+    private static DateTime ProximoJueves() => ProximoLunes().AddDays(3);
 
     private void ConfigurarSinOficina() =>
         _reservaRepositoryMock

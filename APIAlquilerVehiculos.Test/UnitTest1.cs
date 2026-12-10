@@ -1,4 +1,6 @@
-﻿namespace APIAlquilerVehiculos.Test;
+﻿using NUnit.Framework;
+
+namespace APIAlquilerVehiculos.Test;
 
 public class Tests
 {

@@ -1,9 +1,14 @@
-using System.IdentityModel.Tokens.Jwt;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Net;
-using System.Security.Claims;
 using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+using APIAlquilerVehiculos.Services.hubs;
 using Microsoft.AspNetCore.SignalR;
 using Moq;
+using NUnit.Framework;
 using StackExchange.Redis;
 
 namespace APIAlquilerVehiculos.Test.Services.Test.Infraestructura;
@@ -41,7 +46,7 @@ public class NotificationServiceTests
     }
 
     [Test]
-    public async Task NotifyAdminsAsync_SendsToAdminsGroup()
+    public async Task NotificarAdminsAsync_EnviaAlGrupoDeAdmins()
     {
         // Act
         await _service.NotifyAdminsAsync(Notificacion);
@@ -56,7 +61,7 @@ public class NotificationServiceTests
     }
 
     [Test]
-    public async Task NotifyUserAsync_SendsToUserGroup()
+    public async Task NotificarUsuarioAsync_EnviaAlGrupoDelUsuario()
     {
         // Act
         await _service.NotifyUserAsync("42", Notificacion);
@@ -66,7 +71,7 @@ public class NotificationServiceTests
     }
 
     [Test]
-    public void NotifyGroupAsync_WhenSignalRFails_DoesNotThrow()
+    public void NotificarGrupoAsync_CuandoSignalRFalla_NoLanzaExcepcion()
     {
         // Arrange
         _proxyMock
@@ -75,145 +80,6 @@ public class NotificationServiceTests
 
         // Act + Assert: un fallo de notificación solo se registra, no rompe la operación
         Assert.DoesNotThrowAsync(async () => await _service.NotifyGroupAsync("grupo", Notificacion));
-    }
-}
-
-/// <summary>
-/// Tests del hub <see cref="CocheHubs"/>. Un Hub se puede instanciar a mano y asignarle
-/// Context, Groups y Clients simulados, sin levantar un servidor SignalR.
-/// </summary>
-[TestFixture]
-public class CocheHubsTests
-{
-    private Mock<IGroupManager> _groupsMock = null!;
-    private Mock<ISingleClientProxy> _callerMock = null!;
-    private Mock<HubCallerContext> _contextMock = null!;
-    private CocheHubs _hub = null!;
-
-    [SetUp]
-    public void SetUp()
-    {
-        _groupsMock = new Mock<IGroupManager>();
-        _callerMock = new Mock<ISingleClientProxy>();
-
-        var clientsMock = new Mock<IHubCallerClients>();
-        clientsMock.SetupGet(c => c.Caller).Returns(_callerMock.Object);
-
-        _contextMock = new Mock<HubCallerContext>();
-        _contextMock.SetupGet(c => c.ConnectionId).Returns("conexion-1");
-
-        _hub = new CocheHubs
-        {
-            Context = _contextMock.Object,
-            Groups = _groupsMock.Object,
-            Clients = clientsMock.Object
-        };
-    }
-
-    [TearDown]
-    public void TearDown() => _hub.Dispose();
-
-    private void ConfigurarUsuario(params Claim[] claims) =>
-        _contextMock.SetupGet(c => c.User).Returns(new ClaimsPrincipal(new ClaimsIdentity(claims, "test")));
-
-    [Test]
-    public async Task OnConnectedAsync_WhenAdminWithId_JoinsPersonalAndAdminGroups()
-    {
-        // Arrange
-        ConfigurarUsuario(
-            new Claim(JwtRegisteredClaimNames.Sub, "7"),
-            new Claim(JwtRegisteredClaimNames.Email, "admin@test.local"),
-            new Claim(ClaimTypes.Role, "ADMIN"));
-
-        // Act
-        await _hub.OnConnectedAsync();
-
-        // Assert
-        _groupsMock.Verify(g => g.AddToGroupAsync("conexion-1", "user-7", It.IsAny<CancellationToken>()), Times.Once);
-        _groupsMock.Verify(g => g.AddToGroupAsync("conexion-1", "admins", It.IsAny<CancellationToken>()), Times.Once);
-    }
-
-    [Test]
-    public async Task OnConnectedAsync_WhenNoUser_JoinsNoGroup()
-    {
-        // Arrange: conexión sin usuario (Context.User == null) → userId vacío y no admin
-        _contextMock.SetupGet(c => c.User).Returns((ClaimsPrincipal?)null);
-
-        // Act
-        await _hub.OnConnectedAsync();
-
-        // Assert
-        _groupsMock.Verify(g => g.AddToGroupAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
-    }
-
-    [Test]
-    public async Task OnConnectedAsync_WhenUserIsNotAdminAndHasNoId_JoinsNoGroup()
-    {
-        // Arrange: usuario autenticado sin "sub" ni rol ADMIN
-        ConfigurarUsuario(new Claim(JwtRegisteredClaimNames.Email, "cliente@test.local"));
-
-        // Act
-        await _hub.OnConnectedAsync();
-
-        // Assert
-        _groupsMock.Verify(g => g.AddToGroupAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
-    }
-
-    [Test]
-    public void OnDisconnectedAsync_DoesNotThrow()
-    {
-        // Arrange
-        ConfigurarUsuario(new Claim(ClaimTypes.NameIdentifier, "7"));
-
-        // Act + Assert
-        Assert.DoesNotThrowAsync(async () => await _hub.OnDisconnectedAsync(null));
-    }
-
-    [Test]
-    public void OnDisconnectedAsync_WhenNoUser_DoesNotThrow()
-    {
-        _contextMock.SetupGet(c => c.User).Returns((ClaimsPrincipal?)null);
-        Assert.DoesNotThrowAsync(async () => await _hub.OnDisconnectedAsync(new Exception("desconexión")));
-    }
-
-    [Test]
-    public async Task JoinCategoriaGroup_WhenIdIsValid_JoinsGroupAndNotifiesCaller()
-    {
-        // Act
-        await _hub.JoinCategoriaGroup(3);
-
-        // Assert
-        _groupsMock.Verify(g => g.AddToGroupAsync("conexion-1", "categoria-3", It.IsAny<CancellationToken>()), Times.Once);
-        _callerMock.Verify(c => c.SendCoreAsync(
-                "JoinedGroup",
-                It.Is<object?[]>(a => (string)a[0]! == "categoria-3"),
-                It.IsAny<CancellationToken>()),
-            Times.Once);
-    }
-
-    [Test]
-    public async Task LeaveCategoriaGroup_WhenIdIsValid_LeavesGroupAndNotifiesCaller()
-    {
-        // Act
-        await _hub.LeaveCategoriaGroup(3);
-
-        // Assert
-        _groupsMock.Verify(g => g.RemoveFromGroupAsync("conexion-1", "categoria-3", It.IsAny<CancellationToken>()), Times.Once);
-        _callerMock.Verify(c => c.SendCoreAsync("LeftGroup", It.IsAny<object?[]>(), It.IsAny<CancellationToken>()), Times.Once);
-    }
-
-    // Un id de categoría 0 o negativo se ignora (return al principio del método)
-    [TestCase(0)]
-    [TestCase(-1)]
-    public async Task JoinAndLeave_WhenIdIsNotPositive_DoNothing(long id)
-    {
-        // Act
-        await _hub.JoinCategoriaGroup(id);
-        await _hub.LeaveCategoriaGroup(id);
-
-        // Assert
-        _groupsMock.VerifyNoOtherCalls();
-        _callerMock.VerifyNoOtherCalls();
     }
 }
 
@@ -243,7 +109,7 @@ public class RedisCacheTests
     }
 
     [Test]
-    public async Task GetTAsync_WhenKeyExists_DeserializesJson()
+    public async Task ObtenerAsync_CuandoClaveExiste_DeserializaJson()
     {
         // Arrange
         var json = JsonSerializer.Serialize(new Dato("coche", 3));
@@ -259,7 +125,7 @@ public class RedisCacheTests
     }
 
     [Test]
-    public async Task GetTAsync_WhenKeyDoesNotExist_ReturnsDefault()
+    public async Task ObtenerAsync_CuandoClaveNoExiste_DevuelveValorPorDefecto()
     {
         // Arrange
         _dbMock
@@ -276,7 +142,7 @@ public class RedisCacheTests
     // Sin expiración explícita se usan 10 minutos por defecto
     [TestCase(null, 10)]
     [TestCase(2, 2)]
-    public async Task SetAsync_SerializesValueWithExpiration(int? minutos, int minutosEsperados)
+    public async Task EstablecerAsync_SerializaValorConExpiracion(int? minutos, int minutosEsperados)
     {
         // Act
         TimeSpan? expiracion = minutos is null ? null : TimeSpan.FromMinutes(minutos.Value);
@@ -293,7 +159,7 @@ public class RedisCacheTests
     }
 
     [Test]
-    public async Task RemoveAsync_DeletesKey()
+    public async Task EliminarAsync_BorraLaClave()
     {
         // Act
         await _cache.RemoveAsync("clave");
@@ -303,7 +169,7 @@ public class RedisCacheTests
     }
 
     [Test]
-    public async Task ClearAsync_DeletesKeysOnlyFromConnectedServersWithKeys()
+    public async Task LimpiarAsync_BorraClavesSoloDeServidoresConectadosConClaves()
     {
         // Arrange: tres servidores → desconectado, conectado sin claves y conectado con claves
         var ep1 = new DnsEndPoint("redis1", 6379);

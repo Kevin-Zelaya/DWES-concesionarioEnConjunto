@@ -19,6 +19,7 @@ using APIAlquilerVehiculos.Repositories.Marcas;
 using APIAlquilerVehiculos.Services.Marcas;
 using APIAlquilerVehiculos.Configuration.Initializers;
 using APIAlquilerVehiculos.Extensions;
+using APIAlquilerVehiculos.Services.hubs;
 using APIAlquilerVehiculos.Validators.Auth.Documentos;
 
 var builder = WebApplication.CreateBuilder(args);

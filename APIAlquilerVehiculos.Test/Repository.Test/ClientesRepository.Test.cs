@@ -1,4 +1,6 @@
-﻿using APIAlquilerVehiculos.Dtos.Cientes;
+﻿using System;
+using System.Threading.Tasks;
+using APIAlquilerVehiculos.Dtos.Cientes;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
@@ -7,6 +9,7 @@ using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Repositories.Clientes;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
 namespace APIAlquilerVehiculos.Test.Repository.Test;
