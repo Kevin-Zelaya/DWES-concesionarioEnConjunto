@@ -1,0 +1,77 @@
+2026-12-10 02:39:54.997 [INF] Iniciando aplicación...
+2026-12-10 02:39:56.010 [INF] Configurando servicios...
+2026-12-10 02:39:56.011 [INF] Configurando servicios...
+2026-12-10 02:39:56.086 [INF] Configurando servicios en segundo plano...
+2026-12-10 02:39:56.100 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 02:39:56.110 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 02:39:56.445 [INF] Configurando la conexión a Redis...
+2026-12-10 02:39:56.797 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 02:39:57.152 [INF] Configurando la conexión a Cassandra...
+2026-12-10 02:39:58.656 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-10 02:40:05.210 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 02:40:05.231 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 02:40:05.255 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 02:40:05.274 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 02:40:05.298 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 02:40:06.558 [ERR] Failed executing DbCommand (86ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-10 02:40:09.797 [INF] Rol creado en Identity: Cliente
+2026-12-10 02:40:09.852 [INF] Rol creado en Identity: Operario
+2026-12-10 02:40:09.871 [INF] Rol creado en Identity: Mecanico
+2026-12-10 02:40:09.891 [INF] Rol creado en Identity: Responsable
+2026-12-10 02:40:09.904 [INF] Rol creado en Identity: Administrador
+2026-12-10 02:40:10.573 [INF] Usuario seed creado: admin@alquiler.com con roles [Administrador]
+2026-12-10 02:40:10.797 [INF] Usuario seed creado: responsable@alquiler.com con roles [Operario, Responsable]
+2026-12-10 02:40:11.118 [INF] Usuario seed creado: operario@alquiler.com con roles [Operario]
+2026-12-10 02:40:11.356 [INF] Usuario seed creado: mecanico@alquiler.com con roles [Mecanico]
+2026-12-10 02:40:11.530 [INF] Usuario seed creado: cliente@alquiler.com con roles [Cliente]
+2026-12-10 02:40:11.877 [INF] Se han creado 17 marcas seed.
+2026-12-10 02:40:12.021 [INF] Se han creado 4 pólizas seed.
+2026-12-10 02:40:12.576 [INF] Se han creado 9 vehículos seed.
+2026-12-10 02:40:12.993 [INF] No existe la carpeta de imágenes seed C:\Users\sergi\Desktop\Asignaturas-Daw\Entorno-Servicio\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-10 02:40:13.100 [INF] Se han creado 4 extras seed.
+2026-12-10 02:40:13.198 [INF] Se han creado 2 recargos seed.
+2026-12-10 02:40:13.728 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 02:40:13.730 [INF] Worker de envío de correos iniciado.
+2026-12-10 02:40:13.755 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 02:40:13.897 [INF] Storage service inicializado en: C:\Users\sergi\Desktop\Asignaturas-Daw\Entorno-Servicio\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 02:40:13.903 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 02:40:14.302 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 02:40:14.303 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 02:41:13.785 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 02:41:14.315 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 02:41:14.319 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 02:41:14.534 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 02:41:14.538 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 02:42:13.811 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 02:42:14.460 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 02:42:14.544 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 02:42:14.696 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 02:42:14.698 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 02:43:13.824 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 02:43:14.521 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 02:43:14.714 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 02:43:14.827 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 02:43:14.827 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 02:44:13.835 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 02:44:14.535 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 02:44:14.841 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 02:44:14.925 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 02:44:14.926 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 02:45:13.837 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 02:45:14.558 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 02:45:14.929 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 02:45:15.016 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 02:45:15.017 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 02:46:13.854 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 02:46:14.632 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 02:46:15.021 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 02:46:15.110 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 02:46:15.111 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 02:47:13.871 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 02:47:14.653 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 02:47:15.118 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 02:47:15.202 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 02:47:15.202 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
