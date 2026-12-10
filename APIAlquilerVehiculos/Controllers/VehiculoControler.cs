@@ -155,7 +155,6 @@ public class VehiculosController(IVehiculoService service, IStorageService stora
     public async Task<IActionResult> Update(
         string id,
         EstadoEnum estado,
-        [FromBody] VehiculoUpdateDto dto,
         CancellationToken ct = default)
     {
         var result = await service.UpdateEstado(id, estado, ct);
