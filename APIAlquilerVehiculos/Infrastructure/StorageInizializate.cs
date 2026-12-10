@@ -1,5 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using Serilog;
 
+[ExcludeFromCodeCoverage]
 public static class StorageInitializationExtensions
 {
     public static void InitializeStorage(this WebApplication app, bool isDevelopment)

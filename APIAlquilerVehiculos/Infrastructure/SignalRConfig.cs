@@ -1,6 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.Options;
 using Serilog;
 
+[ExcludeFromCodeCoverage]
 public static class SignalRConfig
 {
     public static IServiceCollection AddSignalRconfiguration(

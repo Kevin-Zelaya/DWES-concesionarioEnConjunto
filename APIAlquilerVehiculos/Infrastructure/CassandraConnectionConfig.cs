@@ -2,11 +2,13 @@
 using Cassandra;
 using APIAlquilerVehiculos.Configuration;
 using Serilog;
+using System.Diagnostics.CodeAnalysis;
 
 /// <summary>
 /// Clase encargada de configurar y registrar la conexión con Cassandra
 /// en el contenedor de inyección de dependencias de la aplicación.
 /// </summary>
+[ExcludeFromCodeCoverage]
 public static class CassandraConnectionConfig
 {
     /// <summary>

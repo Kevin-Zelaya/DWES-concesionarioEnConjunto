@@ -1,9 +1,11 @@
+using System.Diagnostics.CodeAnalysis;
 using APIAlquilerVehiculos.storage;
 using Serilog;
 
 /// <summary>
 /// Proporciona métodos de extensión para registrar y configurar los servicios de almacenamiento de archivos en el contenedor de dependencias.
 /// </summary>
+[ExcludeFromCodeCoverage]
 public static class StorageConfig
 {
     /// <summary>

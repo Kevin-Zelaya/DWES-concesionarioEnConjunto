@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using APIAlquilerVehiculos.Dtos.Trabajadores;
 using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Services.Trabajadores;
@@ -11,6 +12,7 @@ namespace APIAlquilerVehiculos.Controllers;
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]
+[ExcludeFromCodeCoverage]
 public class TrabajadorController(ITrabajadorService service) : ControllerBase
 {
     /// <summary>

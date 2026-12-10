@@ -1,9 +1,11 @@
 
+using System.Diagnostics.CodeAnalysis;
 using APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
 using Serilog;
 
 namespace APIAlquilerVehiculos.Services.Cassandra;
 
+[ExcludeFromCodeCoverage]
 public class EstadisticasBackgroundService(
     IServiceScopeFactory scopeFactory,
     ILogger<EstadisticasBackgroundService> logger

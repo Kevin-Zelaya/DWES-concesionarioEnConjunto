@@ -17,6 +17,7 @@ using CSharpFunctionalExtensions;
 using System.Net;
 using APIAlquilerVehiculos.storage;
 using APIAlquilerVehiculos.Errors;
+using APIAlquilerVehiculos.Errors.Vehiculo;
 
 namespace APIAlquilerVehiculos.Services.Reservas;
 
@@ -66,7 +67,7 @@ public class ReservaService(
         // Un cliente de 17 años puede reservar si cumple 18 antes de recoger el vehículo.
         if (!cliente.EsMayorDeEdadEnFecha(fechaRecogida))
             return Result.Failure<ReservaDto, DomainError>(
-                ReservaErrors.EdadInsuficienteEnRecogida());
+                ReservaErrors.EdadInsuficienteEnRecogida()); 
 
         // Obtenemos el usuario para enviarle notificaciones
         var usuario = await _usuarioService.GetByIdAsync(reserva.ClienteId, ct);
@@ -100,7 +101,8 @@ public class ReservaService(
                 reservaTS.FechaRecogida,
                 reservaTS.FechaDevolucion,
                 ct: ct);
-
+            if(disponibilidad.Value.Estado == EstadoEnum.EnMantenimiento || disponibilidad.Value.Estado == EstadoEnum.Retirado)
+                return Result.Failure<ReservaDto, DomainError>(VehiculoErrors.TransicionEstadoNoValida(disponibilidad.Value.Estado, EstadoEnum.EnAlquiler));
             if (disponibilidad.IsFailure)
             {
                 await _unitOfWork.RollbackTransactionAsync(ct);
@@ -1694,6 +1696,11 @@ public class ReservaService(
                 campos["MensajeEstado"] = "Su reserva ha finalizado.";
                 campos["Mensaje"] = "Gracias por utilizar nuestro servicio. Esperamos verle pronto.";
                 campos["tipoAviso"] = TipoAvisoEmail.Info.ToString();
+
+                Attachment = QrGenerator.GenerarQr(
+                    $"https://tu-dominio.com/reservas/{reserva.CodigoRefencia}");
+
+                AttachmentFileName = "reserva-qr.png";
                 break;
             case Estado.Cancelada:
                 campos["Titulo"] = "Reserva Cancelada";

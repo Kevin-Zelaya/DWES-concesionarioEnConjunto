@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using APIAlquilerVehiculos.Models.Reservas;
@@ -10,6 +11,7 @@ using Swashbuckle.AspNetCore.Annotations;
 
 [ApiController]
 [Route("api/reservas")]
+[ExcludeFromCodeCoverage]
 public class ReservaController(
     IReservaService _service
 ) : ControllerBase

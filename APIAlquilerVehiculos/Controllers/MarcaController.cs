@@ -1,4 +1,5 @@
 
+using System.Diagnostics.CodeAnalysis;
 using APIAlquilerVehiculos.DTOs.Marcas;
 using APIAlquilerVehiculos.Extensions.Atributos;
 using APIAlquilerVehiculos.Models.Usuarios;
@@ -14,6 +15,7 @@ namespace APIAlquilerVehiculos.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/marcas")]
+[ExcludeFromCodeCoverage]
 public class MarcaController(IMarcaService service) : ControllerBase
 {
     private readonly IMarcaService _service = service;

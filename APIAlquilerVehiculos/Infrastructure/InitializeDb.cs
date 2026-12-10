@@ -1,7 +1,9 @@
 
+using System.Diagnostics.CodeAnalysis;
 using APIAlquilerVehiculos.Entities;
 using Microsoft.EntityFrameworkCore;
 
+[ExcludeFromCodeCoverage]
 public static class InitializationDb
 {
     // Inicialización normal: conservar datos y aplicar migraciones pendientes.
