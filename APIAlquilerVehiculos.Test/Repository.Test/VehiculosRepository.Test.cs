@@ -205,7 +205,35 @@ public class VehiculosRepository_Test
 
         var result = await _repository.GetByMatriculaAsync("AAA0001");
 
-        Assert.That(result?.Id, Is.EqualTo("vehiculo001"));
+        Assert.Multiple(() =>
+        {
+            Assert.That(result?.Id, Is.EqualTo("vehiculo001"));
+            Assert.That(result?.Marca?.Nombre, Is.EqualTo("Volkswagen"));
+            Assert.That(result?.Album, Is.Not.Null);
+        });
+    }
+
+    [Test]
+    public async Task Consultas_ConMarcaDadaDeBaja_SiguenDevolviendoElVehiculo()
+    {
+        await AddVehiculosAsync(
+            CrearVehiculo("vehiculo001", "AAA0001"));
+
+        var marca = await _context.Marcas.SingleAsync();
+        marca.Activo = false;
+        await _context.SaveChangesAsync();
+        _context.ChangeTracker.Clear();
+
+        var todos = await _repository.GetAllAsync();
+        var porId = await _repository.GetByIdAsync("vehiculo001");
+        var porMatricula = await _repository.GetByMatriculaAsync("AAA0001");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(todos, Has.Count.EqualTo(1));
+            Assert.That(porId?.Marca?.Nombre, Is.EqualTo("Volkswagen"));
+            Assert.That(porMatricula?.Marca?.Nombre, Is.EqualTo("Volkswagen"));
+        });
     }
 
     [Test]
@@ -341,6 +369,8 @@ public class VehiculosRepository_Test
         {
             Assert.That(result?.Estado, Is.EqualTo(EstadoEnum.EnAlquiler));
             Assert.That(result?.UpdatedAt, Is.Not.Null);
+            Assert.That(result?.Marca?.Nombre, Is.EqualTo("Volkswagen"));
+            Assert.That(result?.Album, Is.Not.Null);
             Assert.That(stored.Estado, Is.EqualTo(EstadoEnum.EnAlquiler));
         });
     }

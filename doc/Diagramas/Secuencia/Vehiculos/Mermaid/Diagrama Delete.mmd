@@ -1,0 +1,57 @@
+sequenceDiagram
+title Eliminar vehículo
+actor A as Administrador
+participant C as VehiculosController
+participant S as VehiculoService
+participant K as Redis (ICache)
+participant V as VehiculoRepository
+participant T as ParteRepository
+participant R as ReservaRepository
+participant I as ImagenRepository
+participant D as Base de datos
+A->>C: DELETE /api/vehiculos/{id}
+C->>S: DeleteAsync(id)
+S->>V: GetByIdAsync(id)
+V->>D: SELECT Vehiculo + Marca + Album
+D-->>V: Vehiculo o null
+V-->>S: Vehiculo o null
+break No existe el vehículo
+S-->>C: Result.Failure(NotFoundError)
+C-->>A: 404 Not Found
+end
+break El estado no es Disponible
+S-->>C: Result.Failure(ConflictError)
+C-->>A: 409 Conflict
+end
+S->>T: TieneParteAbiertoAsync(id)
+T->>D: SELECT Partes abiertos
+D-->>T: true o false
+T-->>S: true o false
+break Tiene partes abiertos
+S-->>C: Result.Failure(ConflictError)
+C-->>A: 409 Conflict
+end
+S->>R: ExistenReservasActivasAsync(vehiculo)
+R->>D: SELECT Reservas activas
+D-->>R: true o false
+R-->>S: true o false
+break Tiene reservas activas
+S-->>C: Result.Failure(ConflictError)
+C-->>A: 409 Conflict
+end
+S->>V: DeleteAsync(id)
+V->>D: UPDATE Vehiculo (borrado lógico)
+D-->>V: filas actualizadas
+V-->>S: true o false
+break No se encontró al borrar
+S-->>C: Result.Failure(NotFoundError)
+C-->>A: 404 Not Found
+end
+S->>K: RemoveAsync(vehiculo:id)
+S->>K: RemoveAsync(vehiculos:version)
+S->>I: DeleteAlbumAsync(albumId)
+I->>D: UPDATE Album + Imagenes (borrado lógico)
+D-->>I: filas actualizadas
+I-->>S: true o false
+S-->>C: UnitResult.Success
+C-->>A: 204 No Content

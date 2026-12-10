@@ -29,6 +29,7 @@ public class VehiculoMapperTests
         precioPorDia = 75.50m,
         UltimaRevision = new DateTime(2026, 5, 10, 9, 30, 0, DateTimeKind.Utc),
         Activo = true,
+        Marca = new Marca { Id = 12, Nombre = "Toyota" },
         CreatedAt = new DateTime(2026, 1, 1, 10, 0, 0, DateTimeKind.Utc),
         UpdatedAt = new DateTime(2026, 2, 1, 11, 0, 0, DateTimeKind.Utc)
     };
@@ -43,6 +44,7 @@ public class VehiculoMapperTests
         dto.Matricula.Should().Be(vehiculo.Matricula);
         dto.valoracion.Should().Be(4.7m);
         dto.MarcaId.Should().Be(vehiculo.MarcaId);
+        dto.Marca.Should().Be("Toyota");
         dto.Modelo.Should().Be(vehiculo.Modelo);
         dto.Acriss.Should().Be(vehiculo.Acriss);
         dto.Categoria.Should().Be(vehiculo.categoria);
@@ -67,6 +69,7 @@ public class VehiculoMapperTests
         dto.Id.Should().Be(vehiculo.Id);
         dto.Matricula.Should().Be(vehiculo.Matricula);
         dto.MarcaId.Should().Be(vehiculo.MarcaId);
+        dto.Marca.Should().Be("Toyota");
         dto.Modelo.Should().Be(vehiculo.Modelo);
         dto.Acriss.Should().Be(vehiculo.Acriss);
         dto.Categoria.Should().Be(vehiculo.categoria);
@@ -83,6 +86,15 @@ public class VehiculoMapperTests
         dto.Activo.Should().Be(vehiculo.Activo);
         dto.CreatedAt.Should().Be(vehiculo.CreatedAt);
         dto.UpdatedAt.Should().Be(vehiculo.UpdatedAt);
+    }
+
+    [Test]
+    public void ToResponseDto_SinMarcaCargada_DevuelveNombreVacio()
+    {
+        var vehiculo = CrearVehiculo();
+        vehiculo.Marca = null!;
+
+        vehiculo.ToResponseDto().Marca.Should().BeEmpty();
     }
 
     [Test]

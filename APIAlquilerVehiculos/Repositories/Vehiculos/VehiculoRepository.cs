@@ -23,7 +23,9 @@ public class VehiculoRepository : IVehiculosRepository
     /// <inheritdoc cref="GetAllAsync"/>
     public async Task<List<Vehiculo>> GetAllAsync(CancellationToken ct = default)
     {
-        return await _context.Vehiculos.AsNoTracking().Where(v=> v.Activo == true )
+        // IgnoreQueryFilters: para no perder los coches cuya marca esté dada de baja
+        return await _context.Vehiculos.IgnoreQueryFilters().AsNoTracking().Where(v=> v.Activo == true )
+        .Include(v => v.Marca)
         .Include(v => v.Album)
         .ThenInclude(a => a.Imagenes)
         .ToListAsync(ct);
@@ -35,7 +37,7 @@ public class VehiculoRepository : IVehiculosRepository
         (int pageNumber, int pageSize, CancellationToken ct = default)
     {
         // Obtener todos los registros disponibles
-        var query = _context.Vehiculos.AsNoTracking().Where(v => v.Activo).Include(v => v.Album).ThenInclude(a => a.Imagenes);
+        var query = _context.Vehiculos.IgnoreQueryFilters().AsNoTracking().Where(v => v.Activo).Include(v => v.Marca).Include(v => v.Album).ThenInclude(a => a.Imagenes);
 
         // Calcular el total de registros
         int count = await query.CountAsync(ct);
@@ -59,7 +61,8 @@ public class VehiculoRepository : IVehiculosRepository
     /// <inheritdoc cref="GetByIdAsync"/>
     public async Task<Vehiculo?> GetByIdAsync(string id,  CancellationToken ct = default)
     {
-        return await _context.Vehiculos.AsNoTracking()
+        return await _context.Vehiculos.IgnoreQueryFilters().AsNoTracking()
+            .Include(v => v.Marca)
             .Include(v => v.Album)
             .ThenInclude(a => a.Imagenes)
             .FirstOrDefaultAsync(v => v.Id == id && v.Activo == true,ct);
@@ -68,8 +71,10 @@ public class VehiculoRepository : IVehiculosRepository
     public async Task<List<Vehiculo>> GetByCategoriaAsync(CategoriaEnum categoria, CancellationToken ct = default)
     {
         return await _context.Vehiculos
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .Where(v => v.categoria == categoria && v.Activo)
+            .Include(v => v.Marca)
             .Include(v => v.Album)
             .ThenInclude(a => a.Imagenes)
             .ToListAsync(ct);
@@ -78,7 +83,11 @@ public class VehiculoRepository : IVehiculosRepository
     /// <inheritdoc cref="GetByMatriculaAsync"/>
     public async Task<Vehiculo?> GetByMatriculaAsync(string matricula,  CancellationToken ct = default)
     {
-        return await _context.Vehiculos.AsNoTracking().FirstOrDefaultAsync(v => v.Matricula == matricula && v.Activo == true,ct);
+        return await _context.Vehiculos.IgnoreQueryFilters().AsNoTracking()
+            .Include(v => v.Marca)
+            .Include(v => v.Album)
+            .ThenInclude(a => a.Imagenes)
+            .FirstOrDefaultAsync(v => v.Matricula == matricula && v.Activo == true, ct);
     }
 
     /// <inheritdoc cref="CreateAsync"/>
@@ -121,7 +130,12 @@ public class VehiculoRepository : IVehiculosRepository
     /// <inheritdoc cref="UpdateEstado"/>
     public async Task<Vehiculo?> UpdateEstado(string id, EstadoEnum estadoEnum,  CancellationToken ct = default)
     {
-        var response = await _context.Vehiculos.FirstOrDefaultAsync(v=> v.Id == id && v.Activo == true,ct); 
+        var response = await _context.Vehiculos
+            .IgnoreQueryFilters()
+            .Include(v => v.Marca)
+            .Include(v => v.Album)
+            .ThenInclude(a => a.Imagenes)
+            .FirstOrDefaultAsync(v => v.Id == id && v.Activo == true, ct); 
         if (response == null) return null;
 
         response.UpdatedAt = DateTime.UtcNow;

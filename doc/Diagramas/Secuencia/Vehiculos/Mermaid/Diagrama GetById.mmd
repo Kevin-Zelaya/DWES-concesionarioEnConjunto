@@ -1,0 +1,27 @@
+sequenceDiagram
+title Obtener vehículo por id
+actor A as Trabajador
+participant C as VehiculosController
+participant K as Redis (ICache)
+participant S as VehiculoService
+participant V as VehiculoRepository
+participant D as Base de datos
+A->>C: GET /api/vehiculos/{id}
+C->>K: GetTAsync(vehiculo:id)
+K-->>C: dto o null
+alt Está en la caché
+C-->>A: 200 OK
+else No está en la caché
+C->>S: GetByIdAsync(id)
+S->>V: GetByIdAsync(id)
+V->>D: SELECT Vehiculo + Marca + Album
+D-->>V: Vehiculo o null
+V-->>S: Vehiculo o null
+break No existe el vehículo
+S-->>C: Result.Failure(NotFoundError)
+C-->>A: 404 Not Found
+end
+S-->>C: Result.Success(dto)
+C->>K: SetAsync(vehiculo:id, dto, 10 min)
+C-->>A: 200 OK
+end

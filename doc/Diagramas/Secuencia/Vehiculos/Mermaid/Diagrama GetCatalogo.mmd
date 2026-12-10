@@ -1,0 +1,44 @@
+sequenceDiagram
+title Obtener el catálogo de vehículos disponibles
+actor A as Cualquier usuario
+participant C as VehiculosController
+participant S as VehiculoService
+participant R as ReservaRepository
+participant V as VehiculoRepository
+participant D as Base de datos
+A->>C: GET /api/vehiculos/catalogo?recogida&devolucion&categoria
+C->>S: GetCatalogosAsync(recogida, devolucion, categoria)
+break Página o tamaño menor que 1
+S-->>C: Result.Failure(ConflictError)
+C-->>A: 409 Conflict
+end
+break Recogida pasada, menos de 24 h o más de 30 días
+S-->>C: Result.Failure(ConflictError)
+C-->>A: 409 Conflict
+end
+S->>R: GetOficinaById(1)
+R->>D: SELECT Oficina
+D-->>R: Oficina o null
+R-->>S: Oficina o null
+break No hay oficina o está cerrada en esas fechas
+S-->>C: Result.Failure(ConflictError)
+C-->>A: 409 Conflict
+end
+S->>V: GetAllAsync()
+V->>D: SELECT Vehiculos activos
+D-->>V: Vehiculos
+V-->>S: Vehiculos
+S->>S: Filtra disponibles y categoría, ordena por precio
+loop Por cada vehículo candidato
+S->>R: ExistsReservaSolapadaAsync(id, fechas)
+R->>D: SELECT Reservas solapadas
+D-->>R: true o false
+R-->>S: true o false
+end
+break La página no existe
+S-->>C: Result.Failure(DomainError)
+C-->>A: 400 Bad Request
+end
+S->>S: Pagina y calcula el precio por los días
+S-->>C: Result.Success(página, total disponibles)
+C-->>A: 200 OK (vehículos, total, tarifa más baja y media)

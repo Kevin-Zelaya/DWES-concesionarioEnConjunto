@@ -1,0 +1,37 @@
+sequenceDiagram
+title Eliminar una imagen de un vehículo
+actor A as Administrador
+participant C as VehiculosController
+participant S as VehiculoService
+participant K as Redis (ICache)
+participant V as VehiculoRepository
+participant I as ImagenRepository
+participant F as StorageService
+participant D as Base de datos
+A->>C: DELETE /api/vehiculos/{id}/imagenes/{imagen}
+C->>S: BorrarImagen(id, imagen)
+S->>V: GetByIdAsync(id)
+V->>D: SELECT Vehiculo + Marca + Album
+D-->>V: Vehiculo o null
+V-->>S: Vehiculo o null
+break No existe el vehículo
+S-->>C: Result.Failure(NotFoundError)
+C-->>A: 404 Not Found
+end
+S->>I: DeleteImagenAsync(imagen, albumId)
+I->>D: SELECT Album e Imagen
+D-->>I: Album e Imagen o null
+opt Existen el álbum y la imagen
+I->>F: DeleteFileAsync(ruta)
+F-->>I: archivo borrado del disco
+I->>D: DELETE Imagen
+end
+I-->>S: true o false
+break No existe el álbum o la imagen
+S-->>C: Result.Failure(ConflictError)
+C-->>A: 409 Conflict
+end
+S->>K: RemoveAsync(vehiculo:id)
+S->>K: RemoveAsync(vehiculos:version)
+S-->>C: Result.Success(dto)
+C-->>A: 200 OK

@@ -50,8 +50,8 @@ public interface IVehiculoService : IService<VehiculoCreateDto, VehiculoUpdateDt
     /// <param name="ct"> Token de cancelación </param>
     /// <param name="pageSice"> Tamaño de la página </param>
     /// <param name="currentPage"> Página actual </param>
-    /// <returns> Lista de vehículos en el catálogo con sus precios correspondientes </returns>
-    public Task<Result<List<VehiculoCatalogoResponseDto>, DomainError>> GetCatalogosAsync(DateTime inicio, DateTime? final = null, CategoriaEnum? categoria = null, CancellationToken ct = default, int pageSice = 10, int currentPage = 1);
+    /// <returns> Página del catálogo con los precios y el total de vehículos disponibles </returns>
+    public Task<Result<(List<VehiculoCatalogoResponseDto>, int), DomainError>> GetCatalogosAsync(DateTime inicio, DateTime? final = null, CategoriaEnum? categoria = null, CancellationToken ct = default, int pageSice = 10, int currentPage = 1);
 
     /// <summary>
     /// Agrega una imagen a un vehículo específico.

@@ -1,0 +1,52 @@
+sequenceDiagram
+title Actualizar el estado de un vehículo
+actor A as Administrador
+participant C as VehiculosController
+participant S as VehiculoService
+participant K as Redis (ICache)
+participant V as VehiculoRepository
+participant T as ParteRepository
+participant R as ReservaRepository
+participant D as Base de datos
+A->>C: PUT /api/vehiculos/{id}/{estado}
+C->>S: UpdateEstado(id, estado)
+S->>V: GetByIdAsync(id)
+V->>D: SELECT Vehiculo + Marca + Album
+D-->>V: Vehiculo o null
+V-->>S: Vehiculo o null
+break No existe el vehículo
+S-->>C: Result.Failure(NotFoundError)
+C-->>A: 404 Not Found
+end
+opt Pasa a Disponible, Reservado, EnAlquiler o Retirado
+S->>T: TieneParteAbiertoAsync(id)
+T->>D: SELECT Partes abiertos
+D-->>T: true o false
+T-->>S: true o false
+break Tiene partes abiertos
+S-->>C: Result.Failure(ConflictError)
+C-->>A: 409 Conflict
+end
+end
+opt Pasa a Disponible, EnMantenimiento o Retirado
+S->>R: ExistenReservasActivasAsync(vehiculo)
+R->>D: SELECT Reservas activas
+D-->>R: true o false
+R-->>S: true o false
+break Tiene reservas activas
+S-->>C: Result.Failure(ConflictError)
+C-->>A: 409 Conflict
+end
+end
+S->>V: UpdateEstado(id, estado)
+V->>D: UPDATE Vehiculo
+D-->>V: Vehiculo actualizado
+V-->>S: Vehiculo actualizado
+alt El vehículo sigue activo
+S->>K: SetAsync(vehiculo:id, dto, 10 min)
+else Ha quedado inactivo
+S->>K: RemoveAsync(vehiculo:id)
+end
+S->>K: RemoveAsync(vehiculos:version)
+S-->>C: Result.Success(dto)
+C-->>A: 200 OK
