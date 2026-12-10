@@ -2,6 +2,7 @@ using APIAlquilerVehiculos.Dtos.Vehiculo;
 using APIAlquilerVehiculos.Mappers.Vehiculos;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Enums;
+using APIAlquilerVehiculos.Models.Imagenes;
 using FluentAssertions;
 
 namespace APIAlquilerVehiculos.Test.Mappers.Test.Vehiculos;
@@ -24,7 +25,7 @@ public class VehiculoMapperTests
         NumeroPlazas = 5,
         Autonomia = 650,
         AlbumId = 3,
-        Album = new(),
+        Album = new Album { Id = 3, Imagenes = [new Imagen { FileName = "/uploads/imagenes/foto.jpg" }] },
         Estado = EstadoEnum.Disponible,
         precioPorDia = 75.50m,
         UltimaRevision = new DateTime(2026, 5, 10, 9, 30, 0, DateTimeKind.Utc),
@@ -57,6 +58,7 @@ public class VehiculoMapperTests
         dto.Imagenes.Should().Be(vehiculo.AlbumId);
         dto.Estado.Should().Be(vehiculo.Estado);
         dto.PrecioDeAlquilerSegunfechas.Should().Be(151m);
+        dto.Fotos.Should().ContainSingle(f => f.FileName == "/uploads/imagenes/foto.jpg");
     }
 
     [Test]
@@ -86,6 +88,7 @@ public class VehiculoMapperTests
         dto.Activo.Should().Be(vehiculo.Activo);
         dto.CreatedAt.Should().Be(vehiculo.CreatedAt);
         dto.UpdatedAt.Should().Be(vehiculo.UpdatedAt);
+        dto.Fotos.Should().ContainSingle(f => f.FileName == "/uploads/imagenes/foto.jpg");
     }
 
     [Test]
