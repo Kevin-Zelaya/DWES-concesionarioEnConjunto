@@ -165,3 +165,1507 @@
 2026-12-10 04:37:51.126 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
 2026-12-10 04:37:51.282 [INF] Estadísticas de reservas calculadas para 01/12/2026.
 2026-12-10 04:37:51.282 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:07:55.978 [INF] Iniciando aplicación...
+2026-12-10 05:07:56.090 [INF] Configurando servicios...
+2026-12-10 05:07:56.093 [INF] Configurando servicios...
+2026-12-10 05:07:56.114 [INF] Configurando servicios en segundo plano...
+2026-12-10 05:07:56.116 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 05:07:56.117 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 05:07:56.124 [INF] Configurando la conexión a Redis...
+2026-12-10 05:07:56.345 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 05:07:56.363 [INF] Configurando la conexión a Cassandra...
+2026-12-10 05:07:58.905 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-10 05:08:00.805 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 05:08:00.811 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 05:08:00.814 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 05:08:00.816 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 05:08:00.819 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 05:08:02.990 [INF] Todas las marcas seed ya existen.
+2026-12-10 05:08:03.008 [INF] Todas las pólizas seed ya existen.
+2026-12-10 05:08:03.455 [INF] Se han creado 20 vehículos seed.
+2026-12-10 05:08:03.737 [INF] Se han añadido 9 imágenes seed a vehículos que ya existían.
+2026-12-10 05:08:03.762 [INF] Todos los extras seed ya existen.
+2026-12-10 05:08:03.781 [INF] Todos los recargos seed ya existen.
+2026-12-10 05:08:04.190 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:08:04.191 [INF] Worker de envío de correos iniciado.
+2026-12-10 05:08:04.217 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:08:04.296 [INF] Storage service inicializado en: C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 05:08:04.302 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:08:04.505 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:08:04.809 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:08:04.811 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:08:46.238 [INF] Usuario 1 ha iniciado sesion
+2026-12-10 05:08:58.029 [INF] Usuario 3 ha iniciado sesion
+2026-12-10 05:09:04.200 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:09:04.737 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:09:04.828 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:09:04.989 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:09:05.139 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:09:05.141 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:09:09.293 [INF] Obteniendo clientes paginados - Página: 1, Tamaño: 9
+2026-12-10 05:09:42.704 [INF] Obteniendo clientes paginados - Página: 1, Tamaño: 9
+2026-12-10 05:09:43.798 [INF] Obteniendo clientes paginados - Página: 1, Tamaño: 9
+2026-12-10 05:09:44.073 [INF] Obteniendo clientes paginados - Página: 1, Tamaño: 9
+2026-12-10 05:09:44.427 [INF] Obteniendo clientes paginados - Página: 1, Tamaño: 9
+2026-12-10 05:10:04.208 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:10:04.796 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:10:05.158 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:10:05.272 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:10:05.365 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:10:05.366 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:10:55.278 [INF] Buscando usuario 7
+2026-12-10 05:11:04.227 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:11:04.838 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:11:05.378 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:11:05.498 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:11:05.638 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:11:05.641 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:11:19.585 [INF] Buscando usuario 7
+2026-12-10 05:11:27.462 [INF] Buscando usuario 7
+2026-12-10 05:11:28.575 [INF] Buscando usuario 7
+2026-12-10 05:11:52.199 [INF] Buscando usuario 7
+2026-12-10 05:11:52.237 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-12-10 05:11:52.259 [INF] [REPOSITORY-LOCK] Vehículo KSZYKhJ9Ybc bloqueado.
+2026-12-10 05:11:52.349 [WRN] [REPOSITORY-GET] No se encontró el vehículo KSZYKhJ9Ybc.
+2026-12-10 05:12:04.231 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:12:04.870 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:12:05.650 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:12:05.752 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:12:05.856 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:12:05.857 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:12:19.192 [INF] [REPOSITORY-GETPAGINATED] Se recuperaron 10 vehículos de la página 1.
+2026-12-10 05:12:38.968 [INF] Buscando usuario 7
+2026-12-10 05:12:39.021 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:12:39.033 [INF] [REPOSITORY-GET] Vehículo 2hibd_BZjPK recuperado correctamente.
+2026-12-10 05:12:39.466 [INF] [SERVICE-CREATE] Se han creado 3 líneas correctamente para la reserva 1.
+2026-12-10 05:12:39.545 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoInicial", Importe: 1808.80
+2026-12-10 05:12:40.458 [INF] Factura generada para la reserva 1
+2026-12-10 05:12:40.478 [INF] Archivo PDF guardado o actualizado: /uploads/facturas/6KSFGA.pdf
+2026-12-10 05:12:40.543 [INF] Buscando usuario 7
+2026-12-10 05:12:40.571 [INF] [SERVICE-CREATE] Reserva creada correctamente con ID 1 y código 6KSFGA.
+2026-12-10 05:12:40.574 [INF] Enviando correo a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva 6KSFGA' | Intento: 1/3
+2026-12-10 05:12:40.603 [INF] Notificación Reserva - Creada enviada al grupo user-7
+2026-12-10 05:12:44.699 [INF] Correo enviado correctamente a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva 6KSFGA' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 05:13:04.245 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:13:04.899 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:13:05.872 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:13:06.075 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:13:06.217 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:13:06.219 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:14:04.265 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:14:05.137 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:14:06.232 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:14:06.365 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:14:06.522 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:14:06.526 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:15:04.274 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:15:05.186 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:15:06.543 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:15:06.736 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:15:06.915 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:15:06.917 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:16:04.323 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:16:05.199 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:16:06.923 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:16:06.987 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:16:07.111 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:16:07.114 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:16:24.404 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-10 05:16:29.845 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-10 05:16:29.922 [INF] [SERVICE-GETALL] Se recuperaron 1 reservas.
+2026-12-10 05:16:44.532 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:16:44.605 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: 6KSFGA
+2026-12-10 05:16:44.610 [ERR] [SERVICE-UPDATE] Error al actualizar el estado de la reserva 6KSFGA.
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+2026-12-10 05:16:44.726 [ERR] Excepción no manejada. ErrorId: 81f42bfc
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 903
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(String codigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 802
+   at ReservaController.UpdateStatus(String codigo, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 405
+   at lambda_method2299(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 15
+2026-12-10 05:17:03.562 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:17:03.576 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: 6KSFGA
+2026-12-10 05:17:03.578 [ERR] [SERVICE-UPDATE] Error al actualizar el estado de la reserva 6KSFGA.
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+2026-12-10 05:17:03.600 [ERR] Excepción no manejada. ErrorId: b2437fc0
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 903
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(String codigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 802
+   at ReservaController.UpdateStatus(String codigo, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 405
+   at lambda_method2299(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 15
+2026-12-10 05:17:04.356 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:17:05.228 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:17:07.123 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:17:07.226 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:17:07.307 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:17:07.311 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:17:11.998 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:17:12.008 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: 6KSFGA
+2026-12-10 05:17:12.010 [ERR] [SERVICE-UPDATE] Error al actualizar el estado de la reserva 6KSFGA.
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+2026-12-10 05:17:12.041 [ERR] Excepción no manejada. ErrorId: ef20db6a
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 903
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(String codigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 802
+   at ReservaController.UpdateStatus(String codigo, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 405
+   at lambda_method2299(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 15
+2026-12-10 05:17:22.494 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:17:22.512 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: 6KSFGA
+2026-12-10 05:17:22.516 [ERR] [SERVICE-UPDATE] Error al actualizar el estado de la reserva 6KSFGA.
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+2026-12-10 05:17:22.543 [ERR] Excepción no manejada. ErrorId: 3ffb9c4d
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 903
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(String codigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 802
+   at ReservaController.UpdateStatus(String codigo, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 405
+   at lambda_method2299(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 15
+2026-12-10 05:17:23.778 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:17:23.792 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: 6KSFGA
+2026-12-10 05:17:23.793 [ERR] [SERVICE-UPDATE] Error al actualizar el estado de la reserva 6KSFGA.
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+2026-12-10 05:17:23.808 [ERR] Excepción no manejada. ErrorId: 462c7555
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateStatusAsync(String CodigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Repositories\Reservas\Reserva\ReservaRepository.cs:line 181
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 851
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(Reserva reserva, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 903
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateStatusAsync(String codigoReferencia, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Reservas\Reservas\ReservaService.cs:line 802
+   at ReservaController.UpdateStatus(String codigo, ReservaUpdateStatusRequestDto request, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 405
+   at lambda_method2299(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 15
+2026-12-10 05:18:04.363 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:18:05.259 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:18:07.324 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:18:07.456 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:18:07.565 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:18:07.566 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:19:04.372 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:19:05.385 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:19:07.582 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:19:07.724 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:19:07.865 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:19:07.867 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:20:04.378 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:20:05.435 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:20:07.882 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:20:08.000 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:20:08.111 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:20:08.115 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:20:38.926 [INF] Buscando usuario 7
+2026-12-10 05:20:38.949 [INF] [REPOSITORY-LOCK] Vehículo 2hd_BZjPK bloqueado.
+2026-12-10 05:20:38.955 [WRN] [REPOSITORY-GET] No se encontró el vehículo 2hd_BZjPK.
+2026-12-10 05:21:04.384 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:21:05.463 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:21:08.132 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:21:08.228 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:21:08.361 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:21:08.363 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:21:22.176 [INF] Buscando usuario 7
+2026-12-10 05:21:32.166 [INF] Buscando usuario 7
+2026-12-10 05:21:40.177 [INF] Buscando usuario 7
+2026-12-10 05:21:51.156 [INF] Buscando usuario 7
+2026-12-10 05:21:52.133 [INF] Buscando usuario 7
+2026-12-10 05:22:03.534 [INF] Buscando usuario 7
+2026-12-10 05:22:03.545 [INF] [REPOSITORY-LOCK] Vehículo KSZYKhJ9Ybc bloqueado.
+2026-12-10 05:22:03.550 [WRN] [REPOSITORY-GET] No se encontró el vehículo KSZYKhJ9Ybc.
+2026-12-10 05:22:04.398 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:22:05.491 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:22:08.373 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:22:08.464 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:22:08.555 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:22:08.556 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:23:04.403 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:23:05.511 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:23:08.569 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:23:08.750 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:23:08.879 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:23:08.881 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:23:42.027 [INF] Buscando usuario 7
+2026-12-10 05:23:42.037 [INF] [REPOSITORY-LOCK] Vehículo 6KSFGA bloqueado.
+2026-12-10 05:23:42.043 [WRN] [REPOSITORY-GET] No se encontró el vehículo 6KSFGA.
+2026-12-10 05:24:01.192 [INF] Buscando usuario 7
+2026-12-10 05:24:01.203 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:24:01.210 [INF] [REPOSITORY-GET] Vehículo 2hibd_BZjPK recuperado correctamente.
+2026-12-10 05:24:04.421 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:24:05.561 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:24:08.892 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:24:09.002 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:24:09.155 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:24:09.159 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:24:19.334 [INF] Buscando usuario 7
+2026-12-10 05:25:04.435 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:25:05.600 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:25:09.174 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:25:09.365 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:25:09.589 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:25:09.590 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:26:04.444 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:26:05.628 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:26:09.604 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:26:09.685 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:26:09.816 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:26:09.822 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:27:04.454 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:27:05.671 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:27:09.830 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:27:09.904 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:27:09.978 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:27:09.980 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:28:04.467 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:28:05.692 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:28:09.983 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:28:10.165 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:28:10.376 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:28:10.378 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:29:04.473 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:29:05.709 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:29:10.384 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:29:10.486 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:29:10.611 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:29:10.626 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:30:04.478 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:30:05.745 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:30:10.639 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:30:10.711 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:30:10.807 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:30:10.808 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:30:44.198 [INF] Buscando usuario 7
+2026-12-10 05:31:04.486 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:31:05.783 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:31:10.820 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:31:10.896 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:31:11.035 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:31:11.037 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:31:11.041 [INF] Buscando usuario 7
+2026-12-10 05:31:28.452 [INF] Buscando usuario 7
+2026-12-10 05:31:28.486 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:31:28.494 [INF] [REPOSITORY-GET] Vehículo 2hibd_BZjPK recuperado correctamente.
+2026-12-10 05:31:40.240 [INF] [SERVICE-GETALL] Se recuperaron 1 reservas.
+2026-12-10 05:32:04.499 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:32:05.825 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:32:08.740 [INF] Buscando usuario 7
+2026-12-10 05:32:08.751 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:32:08.755 [INF] [REPOSITORY-GET] Vehículo 2hibd_BZjPK recuperado correctamente.
+2026-12-10 05:32:11.042 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:32:11.129 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:32:11.211 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:32:11.212 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:32:12.578 [INF] Buscando usuario 7
+2026-12-10 05:32:12.585 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 05:32:12.592 [INF] [REPOSITORY-GET] Vehículo 2hibd_BZjPK recuperado correctamente.
+2026-12-10 05:33:00.368 [INF] [REPOSITORY-GETPAGINATED] Se recuperaron 10 vehículos de la página 1.
+2026-12-10 05:33:04.516 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:33:05.846 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:33:11.213 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:33:11.294 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:33:11.374 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:33:11.375 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:34:04.542 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:34:05.886 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:34:11.392 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:34:11.496 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:34:11.622 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:34:11.626 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:34:37.760 [INF] [REPOSITORY-GETPAGINATED] Se recuperaron 2 vehículos de la página 1.
+2026-12-10 05:35:04.555 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:35:05.918 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:35:11.641 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:35:11.770 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:35:11.873 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:35:11.875 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:36:04.566 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:36:05.938 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:36:11.890 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:36:11.987 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:36:12.082 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:36:12.083 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:37:04.584 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:37:05.959 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:37:12.098 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:37:12.214 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:37:12.323 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:37:12.325 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:38:04.600 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:38:05.978 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:38:12.332 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:38:12.517 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:38:12.611 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:38:12.612 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:39:04.611 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:39:06.028 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:39:12.624 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:39:12.758 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:39:12.897 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:39:12.899 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:40:04.625 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:40:06.075 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:40:12.909 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:40:12.981 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:40:13.063 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:40:13.066 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:41:04.636 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:41:06.118 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:41:13.071 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:41:13.173 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:41:13.270 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:41:13.271 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:42:04.646 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:42:06.143 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:42:13.276 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:42:13.363 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:42:13.473 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:42:13.475 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:43:04.651 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:43:06.166 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:43:06.313 [INF] Notificación Reserva - Caducada enviada al grupo user-7
+2026-12-10 05:43:06.331 [INF] Buscando usuario 7
+2026-12-10 05:43:06.385 [INF] Enviando correo a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva 6KSFGA' | Intento: 1/3
+2026-12-10 05:43:08.696 [INF] Correo enviado correctamente a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva 6KSFGA' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 05:43:13.490 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:43:13.693 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:43:13.795 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:43:13.797 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:44:04.674 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:44:06.384 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:44:13.800 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:44:13.922 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:44:14.070 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:44:14.074 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:45:04.678 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:45:06.410 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:45:14.081 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:45:14.167 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:45:14.369 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:45:14.372 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:46:04.689 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:46:06.434 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:46:14.384 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:46:14.537 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:46:14.697 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:46:14.699 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:47:04.695 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:47:06.455 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:47:14.706 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:47:14.792 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:47:14.896 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:47:14.897 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:48:04.709 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:48:06.471 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:48:14.911 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:48:15.055 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:48:15.149 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:48:15.152 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:49:04.724 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:49:06.510 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:49:15.159 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:49:15.233 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:49:15.340 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:49:15.343 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:50:04.729 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:50:06.535 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:50:15.361 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:50:15.473 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:50:15.606 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:50:15.607 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:51:04.736 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:51:06.561 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:51:15.621 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:51:15.727 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:51:15.841 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:51:15.844 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:52:04.790 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:52:06.598 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:52:15.869 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:52:15.985 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:52:16.093 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:52:16.095 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:53:05.006 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:53:06.632 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:53:16.111 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:53:16.297 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:53:16.424 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:53:16.426 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:54:05.032 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:54:06.658 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:54:16.452 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:54:16.572 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:54:16.725 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:54:16.729 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 05:55:05.046 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 05:55:06.772 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 05:55:16.744 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 05:55:17.089 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 05:55:17.218 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 05:55:17.220 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:13:51.702 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:13:53.377 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:14:03.799 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:14:04.020 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:14:04.162 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:14:04.164 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:14:52.280 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:14:55.099 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:15:04.172 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:15:04.229 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:15:04.310 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:15:04.311 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:15:52.295 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:15:55.119 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:16:04.312 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:16:04.352 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:16:04.451 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:16:04.456 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:16:52.435 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:16:55.147 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:17:04.462 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:17:04.529 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:17:04.653 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:17:04.654 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:17:27.291 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:17:52.447 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:17:55.159 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:18:04.664 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:18:04.706 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:18:04.762 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:18:04.763 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:18:39.610 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:18:52.451 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:18:55.208 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:19:04.770 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:19:04.824 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:19:04.890 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:19:04.892 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:19:52.465 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:19:55.310 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:20:04.906 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:20:05.135 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:20:05.433 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:20:05.435 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:20:52.519 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:20:55.367 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:21:05.453 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:21:05.618 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:21:05.802 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:21:05.804 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:21:52.531 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:21:55.393 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:22:05.816 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:22:05.912 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:22:06.037 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:22:06.041 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:22:52.544 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:22:55.512 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:23:06.055 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:23:06.172 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:23:06.326 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:23:06.330 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:23:52.554 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:23:55.542 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:24:06.341 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:24:06.449 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:24:06.598 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:24:06.600 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:24:52.558 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:24:55.805 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:25:06.614 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:25:06.684 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:25:06.754 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:25:06.756 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:25:52.575 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:25:55.914 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:26:06.765 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:26:06.828 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:26:06.899 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:26:06.900 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:26:52.582 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:26:55.949 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:27:06.902 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:27:06.958 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:27:07.037 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:27:07.038 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:27:52.597 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:27:55.981 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:28:07.046 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:28:07.146 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:28:07.234 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:28:07.235 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:28:52.612 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:28:56.033 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:29:07.247 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:29:07.317 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:29:07.391 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:29:07.392 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:29:52.614 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:29:56.252 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:30:07.400 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:30:07.455 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:30:07.801 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:30:07.803 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:30:52.639 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:30:56.525 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:31:07.805 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:31:07.855 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:31:07.912 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:31:07.914 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:31:52.927 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:31:56.544 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:32:07.914 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:32:07.978 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:32:08.277 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:32:08.278 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:32:52.935 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:32:56.558 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:33:08.283 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:33:08.339 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:33:08.406 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:33:08.407 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:33:52.941 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:33:56.837 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:34:08.454 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:34:08.720 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:34:08.910 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:34:08.920 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:34:53.254 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:34:58.349 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:35:08.931 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:35:08.991 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:35:09.712 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:35:09.796 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:35:53.359 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:35:59.591 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:36:09.813 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:36:09.925 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:36:10.369 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:36:10.445 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:36:53.528 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:37:00.682 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:37:10.552 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:37:14.083 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:37:17.751 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:37:18.202 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:37:53.578 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:38:02.719 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:38:18.393 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:38:21.607 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:38:22.660 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:38:22.742 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:38:53.625 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:39:02.749 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:39:22.823 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:39:24.914 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:39:25.979 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:39:25.982 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:39:53.646 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:40:02.889 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:40:26.006 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:40:26.596 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:40:26.772 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:40:26.775 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:40:53.661 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:41:02.150 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:41:02.905 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:41:26.779 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:41:26.819 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:41:26.903 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:41:26.904 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:41:53.678 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:42:02.918 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:42:17.837 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:42:26.905 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:42:26.961 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:42:27.052 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:42:27.052 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:42:53.704 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:43:02.946 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:43:27.065 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:43:27.100 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:43:27.186 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:43:27.187 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:43:53.762 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:44:03.114 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:44:14.031 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:44:27.207 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:44:27.680 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:44:28.011 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:44:28.193 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:44:53.932 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:45:03.130 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:45:28.308 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:45:28.364 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:45:28.532 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:45:28.533 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:45:33.779 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:45:54.036 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:46:03.157 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:46:17.556 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:46:28.536 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:46:28.588 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:46:28.659 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:46:28.659 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:46:54.069 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:47:03.170 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:47:28.665 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:47:28.706 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:47:28.989 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:47:29.003 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:47:54.605 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:48:03.185 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:48:22.080 [INF] Usuario 1 ha iniciado sesion
+2026-12-10 10:48:29.018 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:48:29.174 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 10:48:36.440 [ERR] Error al calcular las estadísticas automáticamente.
+Cassandra.WriteTimeoutException: Server timeout during write query at consistency LOCALONE (0 peer(s) acknowledged the write over 1 required)
+   at Cassandra.Requests.RequestHandler.SendAsync()
+   at Cassandra.Session.Cassandra.SessionManagement.IInternalSession.ExecuteAsync(IStatement statement, IRequestOptions requestOptions)
+   at APIAlquilerVehiculos.Services.Cassandra.Estadisticas.EstadisticasService.CalcularOcupacionMesAsync(DateOnly primerDia, DateOnly ultimoDia, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Cassandra\Estadisticas\EstadisticasService.cs:line 259
+   at APIAlquilerVehiculos.Services.Cassandra.Estadisticas.EstadisticasService.CalcularEstadisticasReservasMesAsync(DateOnly mes, CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Cassandra\Estadisticas\EstadisticasService.cs:line 119
+   at APIAlquilerVehiculos.Services.Cassandra.EstadisticasBackgroundService.ExecuteAsync(CancellationToken ct) in C:\Users\Marcos\Documents\Proyectos\Back-end\C#\PracticaAlquler_de_choches\APIAlquilerVehiculos\Services\Background\EstadisticasBackgroundService.cs:line 31
+2026-12-10 10:48:36.681 [INF] [REPOSITORY-GET] No hay ningún vehículo con matrícula 9807XCZ.
+2026-12-10 10:48:36.871 [INF] [REPOSITORY-CREATE] Vehículo creado correctamente con ID n3nPv_RkICa y matrícula 9807XCZ.
+2026-12-10 10:48:36.889 [INF] Notificación Vehiculo - Creado enviada al grupo admins
+2026-12-10 10:48:54.620 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:49:03.206 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:49:26.761 [INF] [REPOSITORY-GET] Vehículo con matrícula 9807XCZ recuperado correctamente.
+2026-12-10 10:49:36.480 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:49:36.807 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:49:37.429 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:49:37.432 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:49:54.663 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:50:03.226 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:50:37.438 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:50:37.499 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:50:37.562 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:50:37.563 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:50:55.624 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:51:03.252 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:51:37.577 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:51:37.790 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:51:38.161 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:51:38.164 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:51:56.152 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:52:03.266 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:52:38.167 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:52:38.530 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:52:39.076 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:52:39.078 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:52:56.159 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:53:02.658 [INF] [REPOSITORY-GET] Vehículo con matrícula 9807XCZ recuperado correctamente.
+2026-12-10 10:53:03.308 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:53:39.087 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:53:39.148 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:53:39.222 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:53:39.224 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:53:56.165 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:54:03.417 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:54:18.506 [INF] [REPOSITORY-GET] Vehículo con matrícula 9807XCZ recuperado correctamente.
+2026-12-10 10:54:39.238 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:54:40.216 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:54:40.830 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:54:40.835 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:54:56.178 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:55:06.649 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:55:40.849 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:55:40.905 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:55:41.070 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:55:41.101 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:55:56.192 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:56:07.055 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:56:41.112 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:56:41.497 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:56:41.555 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:56:41.556 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:56:56.203 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:57:07.137 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:57:41.558 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:57:41.625 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:57:41.761 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:57:41.764 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:57:56.217 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:58:07.167 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:58:32.204 [INF] Usuario 5 ha iniciado sesion
+2026-12-10 10:58:41.779 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:58:41.816 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:58:42.202 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:58:42.298 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:58:56.221 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 10:59:07.232 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 10:59:42.305 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 10:59:42.583 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 10:59:43.051 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 10:59:43.057 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 10:59:56.405 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:00:07.250 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:00:43.074 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:00:43.124 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:00:43.199 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:00:43.200 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:00:57.068 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:01:07.351 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:01:43.323 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:01:43.546 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:01:43.827 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:01:43.829 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:01:57.152 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:02:07.365 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:02:43.836 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:02:43.890 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:02:44.108 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:02:44.109 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:02:57.665 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:03:07.481 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:03:44.123 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:03:44.162 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:03:44.239 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:03:44.240 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:03:58.749 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:04:07.502 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:04:44.251 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:04:44.382 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:04:44.479 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:04:44.480 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:04:58.759 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:05:07.520 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:05:44.492 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:05:44.821 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:05:44.955 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:05:44.990 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:05:59.815 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:06:07.633 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:06:44.997 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:06:45.172 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:06:45.431 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:06:45.688 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:07:00.161 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:07:08.701 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:07:45.973 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:07:46.555 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:07:46.786 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:07:46.790 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:08:00.816 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:08:09.113 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:08:34.842 [INF] Usuario 3 ha iniciado sesion
+2026-12-10 11:08:46.806 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:08:46.849 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:08:47.166 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:08:47.167 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:09:01.183 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:09:09.152 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:09:47.252 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:09:48.465 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:09:49.586 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:09:49.735 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:10:01.189 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:10:09.336 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:10:49.884 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:10:50.062 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:10:50.132 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:10:50.136 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:11:01.320 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:11:05.972 [INF] Buscando usuario 7
+2026-12-10 11:11:08.529 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPKKK bloqueado.
+2026-12-10 11:11:08.546 [WRN] [REPOSITORY-GET] No se encontró el vehículo 2hibd_BZjPKKK.
+2026-12-10 11:11:09.351 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:11:50.159 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:11:50.474 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:11:50.853 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:11:50.916 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:12:02.215 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:12:09.450 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:12:12.847 [INF] Buscando usuario 7
+2026-12-10 11:12:13.201 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 11:12:13.212 [INF] [REPOSITORY-GET] Vehículo 2hibd_BZjPK recuperado correctamente.
+2026-12-10 11:12:50.976 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:12:52.247 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:12:52.699 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:12:52.714 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:13:01.324 [INF] Buscando usuario 7
+2026-12-10 11:13:01.871 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 11:13:02.226 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:13:02.274 [INF] [REPOSITORY-GET] Vehículo 2hibd_BZjPK recuperado correctamente.
+2026-12-10 11:13:02.779 [INF] [SERVICE-CREATE] Se han creado 3 líneas correctamente para la reserva 2.
+2026-12-10 11:13:02.937 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoInicial", Importe: 1713.60
+2026-12-10 11:13:03.490 [INF] Factura generada para la reserva 2
+2026-12-10 11:13:03.529 [INF] Archivo PDF guardado o actualizado: /uploads/facturas/LLGG1V.pdf
+2026-12-10 11:13:03.553 [INF] Buscando usuario 7
+2026-12-10 11:13:03.574 [INF] [SERVICE-CREATE] Reserva creada correctamente con ID 2 y código LLGG1V.
+2026-12-10 11:13:03.592 [INF] Enviando correo a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva LLGG1V' | Intento: 1/3
+2026-12-10 11:13:03.606 [INF] Notificación Reserva - Creada enviada al grupo user-7
+2026-12-10 11:13:05.748 [INF] Correo enviado correctamente a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva LLGG1V' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 11:13:09.536 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:13:52.738 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:13:55.782 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:13:56.227 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:13:56.248 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:14:02.329 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:14:09.802 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:14:56.283 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:14:57.156 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:14:57.574 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:14:57.590 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:15:02.575 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:15:09.850 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:15:58.363 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:16:00.118 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:16:00.922 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:16:00.973 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:16:02.586 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:16:10.131 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:17:01.185 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:17:02.322 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:17:02.601 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:17:03.494 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:17:09.316 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:17:10.489 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:18:02.822 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:18:10.495 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:18:10.769 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:18:11.209 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:18:11.218 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:18:13.655 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:19:03.013 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:19:11.272 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:19:13.803 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:19:14.307 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:19:14.455 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:19:14.531 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:20:03.188 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:20:14.526 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:20:14.634 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:20:15.123 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:20:15.456 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:20:15.463 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:21:03.198 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:21:15.262 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:21:15.468 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:21:16.002 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:21:16.655 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:21:16.669 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:22:03.199 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:22:15.398 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:22:16.682 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:22:19.620 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:22:25.685 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:22:26.076 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:23:03.214 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:23:17.883 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:23:26.275 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:23:26.472 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:23:26.724 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:23:26.732 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:24:03.805 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:24:18.173 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:24:26.744 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:24:26.965 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:24:27.615 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:24:28.217 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:25:04.340 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:25:18.303 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:25:28.230 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:25:28.439 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:25:28.738 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:25:28.743 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:26:04.950 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:26:18.625 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:26:28.800 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:26:29.749 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:26:30.779 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:26:31.004 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:27:04.969 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:27:18.798 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:27:31.068 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:27:31.308 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:27:31.636 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:27:31.641 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:28:05.852 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:28:18.882 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:28:31.657 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:28:31.824 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:28:32.116 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:28:32.124 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:29:06.221 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:29:19.396 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:29:32.128 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:29:32.344 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:29:32.738 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:29:32.758 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:30:06.250 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:30:19.433 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:30:32.792 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:30:33.912 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:30:36.080 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:30:37.686 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:31:06.397 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:31:16.171 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-10 11:31:19.729 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:31:38.069 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:31:38.743 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:31:39.464 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:31:39.472 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:32:06.408 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:32:19.785 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:32:39.492 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:32:39.757 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:32:40.049 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:32:40.054 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:33:06.428 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:33:19.849 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:33:40.113 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:33:40.980 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:33:41.457 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:33:41.476 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:34:06.444 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:34:20.240 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:34:41.488 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:34:41.675 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:34:42.058 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:34:42.066 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:35:07.936 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:35:12.048 [INF] Usuario 4 ha iniciado sesion
+2026-12-10 11:35:20.531 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:35:42.082 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:35:43.971 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:35:45.402 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:35:45.491 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:36:09.273 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:36:23.420 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:36:45.510 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:36:45.821 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:36:46.120 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:36:46.126 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:36:48.563 [INF] Usuario 1 ha iniciado sesion
+2026-12-10 11:37:09.302 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:37:23.493 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:37:46.989 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:37:50.046 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:37:50.555 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:37:50.614 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:38:09.322 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:38:23.948 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:38:50.694 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:38:50.831 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:38:51.002 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:38:51.005 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:39:09.327 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:39:23.963 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:39:51.013 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:39:51.105 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:39:51.195 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:39:51.197 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:40:09.341 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:40:12.582 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:40:24.011 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:40:51.212 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:40:51.394 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:40:51.587 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:40:51.588 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:41:09.347 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:41:24.047 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:41:51.599 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:41:51.686 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:41:51.837 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:41:51.839 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:42:06.179 [INF] [REPOSITORY-GETPAGINATED] Se recuperaron 6 vehículos de la página 1.
+2026-12-10 11:42:09.360 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:42:24.119 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:42:42.673 [INF] Parte 1 abierto para vehículo 6677KLM por mecánico 3
+2026-12-10 11:42:51.854 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:42:51.956 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:42:52.065 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:42:52.066 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:43:09.367 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:43:24.142 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:43:24.218 [INF] Notificación Reserva - Caducada enviada al grupo user-7
+2026-12-10 11:43:24.246 [INF] Buscando usuario 7
+2026-12-10 11:43:24.266 [INF] Enviando correo a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva LLGG1V' | Intento: 1/3
+2026-12-10 11:43:25.576 [INF] Correo enviado correctamente a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva LLGG1V' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 11:43:52.078 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:43:52.135 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:43:52.229 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:43:52.232 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:44:09.378 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:44:24.277 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:44:52.237 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:44:52.348 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:44:52.425 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:44:52.427 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:45:09.393 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:45:24.300 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:45:52.435 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:45:52.584 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:45:52.656 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:45:52.657 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:46:09.398 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:46:24.348 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:46:24.418 [INF] Parte 2 abierto para vehículo 4567BCD por mecánico 3
+2026-12-10 11:46:52.664 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:46:52.779 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:46:52.886 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:46:52.887 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:47:09.412 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:47:24.364 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:47:52.894 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:47:53.028 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:47:53.184 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:47:53.187 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:48:09.419 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:48:24.393 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:48:53.191 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:48:53.259 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:48:53.327 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:48:53.328 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:49:09.422 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:49:24.412 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:49:53.345 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:49:53.476 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:49:53.571 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:49:53.573 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:50:09.437 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:50:24.438 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:50:53.589 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:50:53.745 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:50:53.837 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:50:53.839 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:51:09.445 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:51:24.477 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:51:53.849 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:51:53.956 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:51:54.060 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:51:54.062 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:52:09.454 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:52:24.524 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:52:54.072 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:52:54.143 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:52:54.272 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:52:54.274 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:53:09.460 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:53:24.570 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:53:54.292 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:53:54.393 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:53:54.521 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:53:54.525 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:54:09.469 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:54:24.602 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:54:54.538 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:54:54.647 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:54:54.811 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:54:54.814 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:55:09.481 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:55:24.622 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:55:54.821 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:55:54.963 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:55:55.119 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:55:55.122 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:56:09.484 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:56:24.659 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:56:55.128 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:56:55.226 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:56:55.300 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:56:55.304 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:57:09.487 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:57:24.702 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:57:55.307 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:57:55.393 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:57:55.522 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:57:55.526 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:58:09.502 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:58:24.745 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:58:55.536 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:58:55.645 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:58:55.733 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:58:55.735 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 11:59:09.517 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 11:59:24.769 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 11:59:55.750 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 11:59:55.877 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 11:59:55.990 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 11:59:55.993 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:00:09.522 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:00:24.800 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:00:55.997 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:00:56.216 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:00:56.304 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:00:56.305 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:01:09.529 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:01:24.841 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:01:56.322 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:01:56.381 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:01:56.486 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:01:56.489 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:02:09.536 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:02:24.869 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:02:56.496 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:02:56.616 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:02:56.786 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:02:56.789 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:03:09.543 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:03:24.894 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:03:56.807 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:03:56.909 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:03:57.001 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:03:57.003 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:04:09.560 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:04:24.914 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:04:57.021 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:04:57.126 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:04:57.205 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:04:57.206 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:05:09.571 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:05:24.938 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:05:57.209 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:05:57.356 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:05:57.469 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:05:57.470 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:06:09.579 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:06:24.966 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:06:57.486 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:06:57.580 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:06:57.659 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:06:57.661 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:07:09.593 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:07:25.028 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:07:57.664 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:07:57.774 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:07:57.888 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:07:57.891 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:08:09.603 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:08:25.055 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:08:57.907 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:08:57.984 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:08:58.075 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:08:58.078 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:09:09.612 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:09:25.082 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:09:58.086 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:09:58.164 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:09:58.241 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:09:58.242 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:10:09.624 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:10:25.101 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:10:58.246 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:10:58.417 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:10:58.541 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:10:58.544 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:11:09.628 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:11:25.121 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:11:38.376 [INF] Buscando usuario 7
+2026-12-10 12:11:38.448 [INF] [REPOSITORY-LOCK] Vehículo 2hibd_BZjPK bloqueado.
+2026-12-10 12:11:38.456 [INF] [REPOSITORY-GET] Vehículo 2hibd_BZjPK recuperado correctamente.
+2026-12-10 12:11:38.512 [INF] [SERVICE-CREATE] Se han creado 3 líneas correctamente para la reserva 3.
+2026-12-10 12:11:38.517 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoInicial", Importe: 1713.60
+2026-12-10 12:11:38.690 [INF] Factura generada para la reserva 3
+2026-12-10 12:11:38.701 [INF] Archivo PDF guardado o actualizado: /uploads/facturas/1BOOJ9.pdf
+2026-12-10 12:11:38.710 [INF] Buscando usuario 7
+2026-12-10 12:11:38.724 [INF] Enviando correo a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva 1BOOJ9' | Intento: 1/3
+2026-12-10 12:11:38.725 [INF] [SERVICE-CREATE] Reserva creada correctamente con ID 3 y código 1BOOJ9.
+2026-12-10 12:11:38.734 [INF] Notificación Reserva - Creada enviada al grupo user-7
+2026-12-10 12:11:40.490 [INF] Correo enviado correctamente a marcos.jodar1@educa.madrid.org | Asunto: 'Actualización de tu reserva 1BOOJ9' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-10 12:11:58.557 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:11:58.637 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:11:58.786 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:11:58.793 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:12:09.645 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:12:25.150 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:12:58.799 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:12:58.909 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:12:58.994 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:12:58.995 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:13:09.656 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:13:25.213 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:13:58.996 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:13:59.056 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:13:59.189 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:13:59.190 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:14:09.672 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:14:25.225 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:14:59.196 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:14:59.259 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:14:59.399 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:14:59.400 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:15:09.689 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:15:25.265 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:15:59.408 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:15:59.560 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:15:59.668 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:15:59.671 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:16:09.694 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:16:25.291 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:16:59.676 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:16:59.805 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:16:59.904 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:16:59.906 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:17:09.699 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:17:25.318 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:17:59.925 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:17:59.980 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:18:00.057 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:18:00.058 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:18:09.713 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:18:25.332 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:19:00.053 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:19:00.150 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:19:00.234 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:19:00.235 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:19:09.727 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:19:25.354 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:20:00.248 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:20:00.287 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:20:00.346 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:20:00.347 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:20:09.728 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:20:25.381 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:21:00.351 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:21:00.503 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:21:00.570 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:21:00.571 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:21:09.741 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:21:25.409 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:22:00.580 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:22:00.696 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:22:00.812 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:22:00.813 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:22:09.759 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:22:25.428 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:23:00.822 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:23:00.878 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:23:00.959 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:23:00.960 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:23:09.774 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:23:25.439 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:24:00.971 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:24:01.033 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:24:01.101 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:24:01.102 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:24:09.786 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:24:25.466 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:25:01.105 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:25:01.199 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:25:01.264 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:25:01.265 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:25:09.793 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:25:25.493 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:26:01.268 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:26:01.444 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:26:01.519 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:26:01.520 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 12:26:09.800 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 12:26:25.506 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 12:27:01.535 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 12:27:01.617 [INF] [REPOSITORY-GETALL] Se recuperaron 30 vehículos.
+2026-12-10 12:27:01.723 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 12:27:01.726 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.

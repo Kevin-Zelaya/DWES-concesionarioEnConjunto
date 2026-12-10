@@ -5,13 +5,19 @@ variables:
     description: ""
   - name: tokenAdmin
     value: ""
-    description: "Token de admin@alquiler.com (copiar de la respuesta de Auth/Login)"
+    description: Token de admin@alquiler.com (copiar de la respuesta de Auth/Login)
   - name: tokenOperario
     value: ""
-    description: "Token de operario@alquiler.com"
+    description: Token de operario@alquiler.com
   - name: tokenCliente
     value: ""
-    description: "Token de cliente@alquiler.com"
+    description: Token de cliente@alquiler.com
   - name: vehiculoId
     value: ""
-    description: "Id de un vehiculo existente (sacarlo del Create o del GetAll)"
+    description: Id de un vehiculo existente (sacarlo del Create o del GetAll)
+  - name: tokenMecanico
+    value: ""
+    description: Token de mecanico@alquiler.com
+  - name: tokenResponsable
+    value: ""
+    description: Token de responsable@alquiler.com

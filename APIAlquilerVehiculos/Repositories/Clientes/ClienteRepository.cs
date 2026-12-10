@@ -99,8 +99,7 @@ public class ClienteRepository(AppDbContext db) : IClienteRepository
         cliente.UpdatedAt = DateTime.UtcNow;
         
         await db.SaveChangesAsync(cancellationToken);
-        
-        await db.Entry(cliente).ReloadAsync(cancellationToken);
+        db.Entry(cliente);
         
         return cliente;
     }

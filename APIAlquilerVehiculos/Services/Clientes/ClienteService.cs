@@ -113,7 +113,6 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
             return Result.Failure<ClienteDto, DomainError>(ClienteErrors.Validation(validationResult.ToDictionary()));
         }
         
-        
         // Comprobaciones de unicidad en BD (Email, DNI, NIE o Pasaporte ya existentes)
         var dniNorm = updatedCliente.Dni?.Trim().ToUpperInvariant();
         var nieNorm = updatedCliente.Nie?.Trim().ToUpperInvariant();
