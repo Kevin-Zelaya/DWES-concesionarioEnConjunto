@@ -15,7 +15,7 @@ http:
         "contraseña": "Contra123@",
         "nombre": "Nicolás",
         "apellidos": "Ortega Fernández",
-        "fecha_nacimiento": "2005-10-22",
+        "fecha_nacimiento": "2005-10-21",
         "dni": "54836605M"
       }
   auth: inherit

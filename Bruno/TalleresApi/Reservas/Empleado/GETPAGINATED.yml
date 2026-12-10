@@ -5,8 +5,116 @@ info:
 
 http:
   method: GET
-  url: http://{{host}}:{{port}}/api/reservas
+  url: http://{{host}}:{{port}}/api/reservas?pageNumber=2&pageSize=10
+  params:
+    - name: pageNumber
+      value: "2"
+      type: query
+    - name: pageSize
+      value: "10"
+      type: query
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Debe devolver 200 OK", function () {
+            expect(res.getStatus()).to.equal(200);
+        });
+
+        test("Debe devolver un objeto JSON", function () {
+            const body = res.getBody();
+
+            expect(body).to.be.an("object");
+            expect(body).to.not.be.null;
+        });
+
+        test("Debe contener las propiedades de paginación", function () {
+            const body = res.getBody();
+
+            expect(body).to.have.property("items");
+            expect(body).to.have.property("count");
+            expect(body).to.have.property("totalPages");
+            expect(body).to.have.property("hasPreviusPage");
+            expect(body).to.have.property("hasNextPage");
+        });
+
+        test("La lista de reservas debe ser un array", function () {
+            const body = res.getBody();
+
+            expect(body.items).to.be.an("array");
+        });
+
+        test("El número total de páginas debe ser un número válido", function () {
+            const body = res.getBody();
+
+            expect(body.totalPages).to.be.a("number");
+            expect(body.totalPages).to.be.at.least(0);
+        });
+
+        test("Los indicadores de paginación deben ser booleanos", function () {
+            const body = res.getBody();
+
+            expect(body.hasPreviusPage).to.be.a("boolean");
+            expect(body.hasNextPage).to.be.a("boolean");
+        });
+
+        test("Cada reserva debe contener sus datos principales", function () {
+            const body = res.getBody();
+
+            body.items.forEach(reserva => {
+                expect(reserva).to.have.property("id");
+                expect(reserva).to.have.property("codigoRefencia");
+                expect(reserva).to.have.property("clienteId");
+                expect(reserva).to.have.property("categoria");
+                expect(reserva).to.have.property("vehiculoId");
+                expect(reserva).to.have.property("fechaRecogida");
+                expect(reserva).to.have.property("fechaDevolucion");
+                expect(reserva).to.have.property("estado");
+                expect(reserva).to.have.property("precioTotal");
+                expect(reserva).to.have.property("rowVersion");
+            });
+        });
+
+        test("Cada reserva debe tener líneas y pagos en formato array", function () {
+            const body = res.getBody();
+
+            body.items.forEach(reserva => {
+                expect(reserva.lineas).to.be.an("array");
+                expect(reserva.pagos).to.be.an("array");
+            });
+        });
+
+        test("Las líneas deben contener sus datos principales", function () {
+            const body = res.getBody();
+
+            body.items.forEach(reserva => {
+                reserva.lineas.forEach(linea => {
+                    expect(linea).to.have.property("id");
+                    expect(linea).to.have.property("tipo");
+                    expect(linea).to.have.property("concepto");
+                    expect(linea).to.have.property("cantidad");
+                    expect(linea).to.have.property("precioUnitario");
+                    expect(linea).to.have.property("subtotal");
+                });
+            });
+        });
+
+        test("Los pagos deben contener sus datos principales", function () {
+            const body = res.getBody();
+
+            body.items.forEach(reserva => {
+                reserva.pagos.forEach(pago => {
+                    expect(pago).to.have.property("id");
+                    expect(pago).to.have.property("reservaId");
+                    expect(pago).to.have.property("importe");
+                    expect(pago).to.have.property("divisa");
+                    expect(pago).to.have.property("estado");
+                    expect(pago).to.have.property("tipoOperacion");
+                });
+            });
+        });
 
 settings:
   encodeUrl: true
