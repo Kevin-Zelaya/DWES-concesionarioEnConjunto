@@ -8,8 +8,8 @@ http:
   url: http://{{host}}:{{port}}/api/auth/signup
   body:
     type: json
-    data: |2-
-       {
+    data: |-
+      {
           "email": "marqueteles@gmail.com",
           "telefono": "684014085",
           "contraseña": "Contra123@",

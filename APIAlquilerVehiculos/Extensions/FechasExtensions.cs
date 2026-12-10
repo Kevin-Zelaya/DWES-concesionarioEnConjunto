@@ -1,7 +1,5 @@
-/// <summary>
-/// Permite comprobar la diferencia horaria entre dos fechas agregando
-/// horas extras a la fecha de recoigida para poder validar
-/// </summary>
+using System.Runtime.InteropServices;
+
 public static class FechasExtensios
 {
     public static bool FechasValidas(
@@ -25,5 +23,35 @@ public static class FechasExtensios
     public static int DiferenciaEntreFechas(this DateTime fechaRecogida, DateTime? fechaDevolucion)
     {
         return fechaDevolucion == null ? 30 : (fechaDevolucion.Value - fechaRecogida).Days;
+    }
+
+    private static readonly TimeZoneInfo ZonaHorariaMadrid =
+        TimeZoneInfo.FindSystemTimeZoneById(
+            RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
+                ? "Romance Standard Time"
+                : "Europe/Madrid");
+
+    public static DateTime ConvertirMadridAUtc(this DateTime fecha)
+    {
+        var fechaLocal = DateTime.SpecifyKind(
+            fecha,
+            DateTimeKind.Unspecified);
+
+        if (ZonaHorariaMadrid.IsInvalidTime(fechaLocal))
+            throw new ArgumentException("La hora indicada no existe en Madrid.");
+
+        if (ZonaHorariaMadrid.IsAmbiguousTime(fechaLocal))
+            throw new ArgumentException("La hora indicada es ambigua en Madrid.");
+
+        return TimeZoneInfo.ConvertTimeToUtc(
+            fechaLocal,
+            ZonaHorariaMadrid);
+    }
+
+    public static DateTime ConvertirUtcAMadrid(this DateTime fechaUtc)
+    {
+        return TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(fechaUtc, DateTimeKind.Utc),
+            ZonaHorariaMadrid);
     }
 }

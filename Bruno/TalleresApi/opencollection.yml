@@ -20,11 +20,12 @@ request:
       value: localhost
     - name: port
       value: "5017"
+      disabled: true
     - name: port
       value: "8080"
-      disabled: true
     - name: baseUrl
       value: http://{{host}}:{{port}}
+      disabled: true
 bundled: false
 extensions:
   bruno:
