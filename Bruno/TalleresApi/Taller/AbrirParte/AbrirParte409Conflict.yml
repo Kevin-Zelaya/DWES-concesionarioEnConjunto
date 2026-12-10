@@ -1,11 +1,11 @@
-﻿info:
+info:
   name: AbrirParte409Conflict
   type: http
   seq: 4
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/Taller"
+  url: http://{{host}}:{{port}}/api/Taller
   body:
     type: json
     data: |-

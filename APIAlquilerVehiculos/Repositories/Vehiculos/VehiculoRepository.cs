@@ -78,7 +78,10 @@ public class VehiculoRepository : IVehiculosRepository
     /// <inheritdoc cref="GetByMatriculaAsync"/>
     public async Task<Vehiculo?> GetByMatriculaAsync(string matricula,  CancellationToken ct = default)
     {
-        return await _context.Vehiculos.AsNoTracking().FirstOrDefaultAsync(v => v.Matricula == matricula && v.Activo == true,ct);
+        return await _context.Vehiculos.AsNoTracking()
+            .Include(v => v.Album)
+            .ThenInclude(a => a.Imagenes)
+            .FirstOrDefaultAsync(v => v.Matricula == matricula && v.Activo == true,ct);
     }
 
     /// <inheritdoc cref="CreateAsync"/>

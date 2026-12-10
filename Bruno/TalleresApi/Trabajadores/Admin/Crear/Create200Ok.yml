@@ -1,0 +1,29 @@
+info:
+  name: Create200Ok
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://{{host}}:{{port}}/api/trabajador/
+  body:
+    type: json
+    data: |-
+      {
+        "email": "aitoraros11@gmail.com",
+        "telefono": "123456789",
+        "contraseña": "Aitoraros11!",
+        "nombre": "Aitor",
+        "apellidos": "Arostegui Navarro",
+        "dni": "48271935H",
+        "fecha_ingreso": "2005-10-22",
+        "tipo_trabajador": "Operaciones"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -5,7 +5,7 @@ info:
 
 http:
   method: PATCH
-  url: "{{baseUrl}}/api/cliente/2/reactivar"
+  url: http://{{host}}:{{port}}/api/cliente/2/reactivar
   auth: inherit
 
 settings:
