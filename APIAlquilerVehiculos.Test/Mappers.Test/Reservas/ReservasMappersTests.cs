@@ -18,7 +18,6 @@ public class ReservasMappersTests
         var dto = new ReservaCreateRequestDto(
             Lineas: new(),
             ClienteId: 20,
-            Categoria: CategoriaEnum.Coupe,
             VehiculoId: "VEH-001",
             FechaRecogida: fechaRecogida,
             FechaDevolucion: fechaDevolucion
@@ -34,7 +33,6 @@ public class ReservasMappersTests
         {
             Assert.That(resultado.ClienteId, Is.EqualTo(dto.ClienteId));
             Assert.That(resultado.TrabajadorId, Is.EqualTo(trabajadorId));
-            Assert.That(resultado.Categoria, Is.EqualTo(dto.Categoria));
             Assert.That(resultado.VehiculoId, Is.EqualTo(dto.VehiculoId));
             Assert.That(resultado.Estado, Is.EqualTo(Estado.Pendiente));
             Assert.That(resultado.Lineas, Is.Empty);
@@ -49,7 +47,6 @@ public class ReservasMappersTests
         // Arrange
         var dto = new ReservaCreateRequestDto(
             ClienteId: 20,
-            Categoria: CategoriaEnum.Coupe,
             VehiculoId: "VEH-001",
             FechaRecogida: new DateTime(2026, 12, 10),
             FechaDevolucion: new DateTime(2026, 12, 15),

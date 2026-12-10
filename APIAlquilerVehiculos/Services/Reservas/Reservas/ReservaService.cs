@@ -50,7 +50,45 @@ public class ReservaService(
 
     
     /// <inheritdoc cref="IReservaService.CreateReservaAsync(ReservaCreateRequestDto, long, CancellationToken)"/>
+    
     public async Task<Result<ReservaDto, DomainError>> CreateReservaAsync(ReservaCreateRequestDto reserva, long TrabajadorId, CancellationToken ct = default)
+    {
+        var disponibilidad = await _disponibilidadService.EstaDisponibleAsync(
+                reserva.VehiculoId!,
+                reserva.FechaRecogida,
+                reserva.FechaDevolucion,
+                ct: ct);
+        if (disponibilidad.IsFailure)
+        {
+            return Result.Failure<ReservaDto, DomainError>(disponibilidad.Error);
+        }
+        if(disponibilidad.Value.Estado == EstadoEnum.EnMantenimiento || disponibilidad.Value.Estado == EstadoEnum.Retirado)
+        {
+            return Result.Failure<ReservaDto, DomainError>(VehiculoErrors.TransicionEstadoNoValida(disponibilidad.Value.Estado, EstadoEnum.EnAlquiler));
+        }
+        return await CreateReservaAsync(reserva, TrabajadorId, disponibilidad.Value, ct);
+    }
+    public async Task<Result<ReservaDto, DomainError>> CreateReservaAsync(ReservaCreateByCategoryRequestDto reserva, long TrabajadorId, CancellationToken ct = default)
+    {
+        var todos = await _disponibilidadService.GetVehiculosDisponiblesPorCategoriaAsync(
+                reserva.Categoria,
+                reserva.FechaRecogida,
+                reserva.FechaDevolucion,
+                ct: ct);
+        if (todos.Value.Count < 1)
+        {
+            return Result.Failure<ReservaDto, DomainError>(NotFoundError.FromResource("Vehículo", reserva.Categoria.ToString()));
+        }
+        var disponibilidad = todos.Value.First();
+        if(disponibilidad.Estado == EstadoEnum.EnMantenimiento || disponibilidad.Estado == EstadoEnum.Retirado)
+        {
+            return Result.Failure<ReservaDto, DomainError>(VehiculoErrors.TransicionEstadoNoValida(disponibilidad.Estado, EstadoEnum.EnAlquiler));
+        }
+        var nuevaReserva = new ReservaCreateRequestDto(reserva.ClienteId, disponibilidad.Id!, reserva.FechaRecogida, reserva.FechaDevolucion, reserva.Lineas);
+        return await CreateReservaAsync(nuevaReserva, TrabajadorId, disponibilidad, ct);
+
+    }
+    private async Task<Result<ReservaDto, DomainError>> CreateReservaAsync(ReservaCreateRequestDto reserva, long TrabajadorId, Models.Vehiculo disponibilidad, CancellationToken ct = default)
     {
         _logger.LogDebug("[SERVICE-CREATE] Intentando crear una reserva.");
         // para compatiblidad con fechas especificas transformamos los datatime 
@@ -95,20 +133,8 @@ public class ReservaService(
             // Bloqueamos el vehículo para evitar modificaciones simultáneas
             await _vehiculoRepository.BloquearVehiculoAsync(reserva.VehiculoId!, ct);
 
-            // Comprobamos si el vehículo está disponible para las fechas indicadas
-            var disponibilidad = await _disponibilidadService.EstaDisponibleAsync(
-                reservaTS.VehiculoId!,
-                reservaTS.FechaRecogida,
-                reservaTS.FechaDevolucion,
-                ct: ct);
-            if(disponibilidad.Value.Estado == EstadoEnum.EnMantenimiento || disponibilidad.Value.Estado == EstadoEnum.Retirado)
-                return Result.Failure<ReservaDto, DomainError>(VehiculoErrors.TransicionEstadoNoValida(disponibilidad.Value.Estado, EstadoEnum.EnAlquiler));
-            if (disponibilidad.IsFailure)
-            {
-                await _unitOfWork.RollbackTransactionAsync(ct);
-                return Result.Failure<ReservaDto, DomainError>(disponibilidad.Error);
-            }
-            var vehiculo = disponibilidad.Value;
+            var vehiculo = disponibilidad;
+            reservaTS.Categoria = vehiculo.categoria;
 
             // Generamos las líneas de la reserva
             var lineasFactorizadas = await FactorizarLineas(
