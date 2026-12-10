@@ -1,0 +1,29 @@
+info:
+  name: Update200Ok
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: http://{{host}}:{{port}}/api/trabajador/1
+  body:
+    type: json
+    data: |-
+      {
+        "email": "aitoraros11@gmail.com",
+        "telefono": "123456789",
+        "contraseña": "Aitoraros11!",
+        "nombre": "Arroz",
+        "apellidos": "Arostegui Navarro",
+        "dni": "61604778z",
+        "fecha_ingreso": "2005-10-22",
+        "tipo_trabajador": "Operaciones"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

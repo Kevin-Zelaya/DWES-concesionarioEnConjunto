@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/clientepage=1&Size=1"
+  url: http://{{host}}:{{port}}/api/clientepage=1&Size=1
   auth:
     type: bearer
     token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBhbHF1aWxlci5jb20iLCJqdGkiOiJjZDcwZTBhOS0xMWRlLTRmODAtYjMwMi1lMmRlM2Q3Yjg3OGUiLCJpYXQiOjE3OTU2ODUxMDYsInJvbGUiOiJBZG1pbmlzdHJhZG9yIiwibmJmIjoxNzk1Njg1MTA2LCJleHAiOjE3OTU2OTIzMDYsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.aFPzwd2DsEPT26UxhaKQihymLIyVQkaEwajKllwK1Uc

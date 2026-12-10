@@ -1,11 +1,11 @@
-﻿info:
+info:
   name: CerrarParte404NotFound
   type: http
   seq: 2
 
 http:
   method: PATCH
-  url: "{{baseUrl}}/api/Taller/9999/cerrar"
+  url: http://{{host}}:{{port}}/api/Taller/9999/cerrar
   auth: inherit
 
 settings:

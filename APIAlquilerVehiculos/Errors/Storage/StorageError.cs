@@ -40,6 +40,7 @@ public static class StorageError
     /// </summary>
     public static DomainError ErrorGuardando() =>
         new InternalError("Error al guardar el archivo en el servidor");
+        
 
     /// <summary>
     /// Crea un error interno para cuando falla la eliminación física o en la nube del archivo.

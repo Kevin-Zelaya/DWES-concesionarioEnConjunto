@@ -5,12 +5,12 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/vehiculos/noexiste123"
+  url: http://{{host}}:{{port}}/api/vehiculos/noexiste123
   body:
     type: json
     data: |-
       {
-        "matricula": "5687DWD",
+        "matricula": null,
         "marcaId": 4,
         "modelo": "Passat Variant",
         "acriss": "FKMD",

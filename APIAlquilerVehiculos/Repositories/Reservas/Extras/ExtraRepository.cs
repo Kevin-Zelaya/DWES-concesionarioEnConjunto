@@ -67,6 +67,7 @@ public class ExtraRepository(AppDbContext context) : IExtraRepository
     {
         // Buscamos el extra
         var extra = await context.Extras
+            .IgnoreQueryFilters()
             .FirstOrDefaultAsync(e => e.Id == id, ct);
 
         if (extra is null)

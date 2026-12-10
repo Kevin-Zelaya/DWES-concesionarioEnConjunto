@@ -1,0 +1,23 @@
+info:
+  name: PATCHVEHICULO200
+  type: http
+  seq: 12
+
+http:
+  method: PATCH
+  url: http://{{host}}:{{port}}/api/reservas/D0YKQT/vehiculo
+  body:
+    type: json
+    data: |-
+      {
+        "VehiculoId": "6ZxA0pdR1v7",
+        "rowVersion": 816
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

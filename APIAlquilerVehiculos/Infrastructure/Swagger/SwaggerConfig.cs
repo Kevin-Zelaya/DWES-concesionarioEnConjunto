@@ -44,7 +44,7 @@ public static class SwaggerConfig
             // Aplicar esquema de seguridad globalmente
             options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
             {
-                {
+                { 
                     new OpenApiSecuritySchemeReference("Bearer", document),
                     new List<string>() // Soluciona el error de asignación de tipo al requerir List<string>
                 }

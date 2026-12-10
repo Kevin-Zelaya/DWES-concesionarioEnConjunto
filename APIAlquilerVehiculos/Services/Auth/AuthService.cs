@@ -1,4 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -206,7 +206,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
              (user.Trabajador is null || !user.Trabajador.IsActivo)))
         {
             logger.LogWarning("Intento de login de cuenta desactivada {UserId}", user.Id);
-            return Result.Failure<AuthResponseDto, DomainError>(AuthErrors.InactiveAccount());
+            return Result.Failure<AuthResponseDto, DomainError>(AuthErrors.InactiveAccount("La cuenta de usuario se encuentra desactivada"));
         }
 
         var result = await signInManager.CheckPasswordSignInAsync(user, request.Contraseña, lockoutOnFailure: true);
@@ -224,9 +224,11 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
             new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
             new(JwtRegisteredClaimNames.Email, user.Email ?? string.Empty),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new(JwtRegisteredClaimNames.Iat, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64),
-            new(ClaimTypes.Role, rolPrincipal)
+            new(JwtRegisteredClaimNames.Iat, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64)
         };
+
+        foreach (var rol in roles)
+            claims.Add(new Claim(ClaimTypes.Role, rol));
 
         if (roles.Contains(Roles.Mecanico))
             claims.Add(new Claim("tipo_trabajo", "Mecanico"));

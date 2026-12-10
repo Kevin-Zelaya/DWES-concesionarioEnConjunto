@@ -5,17 +5,17 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}"
+  url: http://{{host}}:{{port}}/api/vehiculos/_z_3SNsqJNQ
   body:
     type: json
     data: |-
       {
-        "matricula": "5687DWD",
-        "marcaId": 4,
-        "modelo": "Passat Variant",
+        "matricula": null,
+        "marcaId": 3,
+        "modelo": null,
         "acriss": "FKMD",
         "categoria": "Furgoneta",
-        "concesionarioId": 1,
+        "concesionarioId": null,
         "color": "Rojo",
         "combustible": "Electrico",
         "maletero": 650,
@@ -23,7 +23,7 @@ http:
         "autonomia": 1000,
         "precioPorDia": 60,
         "activo": true
-      }
+      } 
   auth: inherit
 
 settings:

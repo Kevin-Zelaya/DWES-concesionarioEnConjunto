@@ -3141,3 +3141,782 @@ System.NullReferenceException: Object reference not set to an instance of an obj
 2026-12-06 20:58:54.291 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
 System.NullReferenceException: Object reference not set to an instance of an object.
    at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:40:29.665 [INF] Iniciando aplicación...
+2026-12-06 21:40:29.721 [INF] Configurando servicios...
+2026-12-06 21:40:29.723 [INF] Configurando servicios...
+2026-12-06 21:40:29.735 [INF] Configurando servicios en segundo plano...
+2026-12-06 21:40:29.736 [INF] Configurando el almacenamiento de archivos...
+2026-12-06 21:40:29.737 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-06 21:40:29.740 [INF] Configurando la conexión a Redis...
+2026-12-06 21:40:29.875 [INF] Conexión a Redis configurada correctamente.
+2026-12-06 21:40:29.879 [INF] Configurando la conexión a Cassandra...
+2026-12-06 21:40:30.339 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-06 21:40:31.595 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 21:40:31.599 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 21:40:31.600 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 21:40:31.601 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 21:40:33.454 [INF] Todas las marcas seed ya existen.
+2026-12-06 21:40:33.470 [INF] Todas las pólizas seed ya existen.
+2026-12-06 21:40:33.539 [INF] Todos los vehículos seed ya existen.
+2026-12-06 21:40:33.853 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-06 21:40:33.863 [INF] Todos los extras seed ya existen.
+2026-12-06 21:40:33.873 [INF] Todos los recargos seed ya existen.
+2026-12-06 21:40:34.243 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:40:34.244 [INF] Worker de envío de correos iniciado.
+2026-12-06 21:40:34.249 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:40:34.288 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:40:34.499 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-12-06 21:40:34.521 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-06 21:40:34.632 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:40:34.709 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:40:34.711 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:40:34.928 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:40:34.956 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-06 21:40:58.710 [INF] Usuario 1 ha iniciado sesion
+2026-12-06 21:41:00.987 [INF] Usuario 5 ha iniciado sesion
+2026-12-06 21:41:34.255 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:41:34.719 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:41:34.839 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:41:34.840 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:41:35.040 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:41:35.060 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:41:35.066 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:42:01.639 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-06 21:42:01.675 [INF] [SERVICE-GETPAGINATED] Se recuperaron 2 reservas del cliente 1.
+2026-12-06 21:42:34.265 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:42:34.853 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:42:34.970 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:42:34.971 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:42:35.081 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:42:35.093 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:42:35.099 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:43:34.272 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:43:34.972 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:43:35.117 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:43:35.128 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:43:35.133 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:43:35.166 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:43:35.168 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:44:34.286 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:44:35.154 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:44:35.162 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:44:35.166 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:44:35.169 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:44:35.281 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:44:35.282 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:45:34.301 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:45:35.185 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:45:35.252 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:45:35.256 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:45:35.293 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:45:35.377 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:45:35.377 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:53:11.202 [INF] Iniciando aplicación...
+2026-12-06 21:53:11.255 [INF] Configurando servicios...
+2026-12-06 21:53:11.257 [INF] Configurando servicios...
+2026-12-06 21:53:11.271 [INF] Configurando servicios en segundo plano...
+2026-12-06 21:53:11.272 [INF] Configurando el almacenamiento de archivos...
+2026-12-06 21:53:11.272 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-06 21:53:11.275 [INF] Configurando la conexión a Redis...
+2026-12-06 21:53:11.385 [INF] Conexión a Redis configurada correctamente.
+2026-12-06 21:53:11.388 [INF] Configurando la conexión a Cassandra...
+2026-12-06 21:53:11.587 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-06 21:53:12.301 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 21:53:12.304 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 21:53:12.305 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 21:53:12.306 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-06 21:53:13.266 [INF] Todas las marcas seed ya existen.
+2026-12-06 21:53:13.271 [INF] Todas las pólizas seed ya existen.
+2026-12-06 21:53:13.295 [INF] Todos los vehículos seed ya existen.
+2026-12-06 21:53:13.466 [INF] No existe la carpeta de imágenes seed F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Seed\ImagenesVehiculos; se han preparado los álbumes de vehículos.
+2026-12-06 21:53:13.471 [INF] Todos los extras seed ya existen.
+2026-12-06 21:53:13.478 [INF] Todos los recargos seed ya existen.
+2026-12-06 21:53:13.610 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:53:13.610 [INF] Worker de envío de correos iniciado.
+2026-12-06 21:53:13.613 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:53:13.647 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:53:13.757 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-12-06 21:53:13.777 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-06 21:53:13.868 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:53:13.936 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:53:13.939 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:53:14.095 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:53:14.153 [WRN] The WebRootPath was not found: F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\wwwroot. Static files may be unavailable.
+2026-12-06 21:53:41.730 [INF] Usuario 3 ha iniciado sesion
+2026-12-06 21:54:13.613 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:54:13.954 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:54:14.071 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:54:14.072 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:54:14.189 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:54:14.207 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:54:14.214 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:54:53.465 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-06 21:54:53.499 [INF] [SERVICE-GETALL] Se recuperaron 2 reservas.
+2026-12-06 21:55:13.627 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:55:14.084 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:55:14.199 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:55:14.200 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:55:14.231 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:55:14.241 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:55:14.246 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:55:38.835 [INF] Usuario 3 ha iniciado sesion
+2026-12-06 21:56:13.644 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:56:14.203 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:56:14.257 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:56:14.262 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:56:14.267 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:56:14.314 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:56:14.315 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:56:51.425 [INF] [SERVICE-GETALL] Se recuperaron 2 reservas.
+2026-12-06 21:57:13.659 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:57:14.280 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:57:14.287 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:57:14.292 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:57:14.326 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:57:14.421 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:57:14.421 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:57:40.318 [INF] Buscando usuario 5
+2026-12-06 21:57:40.494 [INF] [SERVICE-CREATE] Se han creado 2 líneas correctamente para la reserva 4.
+2026-12-06 21:57:40.503 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoInicial", Importe: 165.00
+2026-12-06 21:57:40.558 [INF] Buscando usuario 5
+2026-12-06 21:57:40.566 [INF] [SERVICE-CREATE] Reserva creada correctamente con ID 4 y código RAHU66.
+2026-12-06 21:57:40.569 [INF] Enviando correo a cliente@alquiler.com | Asunto: 'Actualización de tu reserva RAHU66' | Intento: 1/3
+2026-12-06 21:57:40.571 [INF] Notificación Reserva - Creada enviada al grupo user-5
+2026-12-06 21:57:42.337 [INF] Correo enviado correctamente a cliente@alquiler.com | Asunto: 'Actualización de tu reserva RAHU66' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-06 21:58:05.558 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-06 21:58:05.586 [INF] [SERVICE-GETPAGINATED] Se recuperaron 3 reservas del cliente 1.
+2026-12-06 21:58:13.662 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:58:14.314 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:58:14.376 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:58:14.380 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:58:14.423 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:58:14.524 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:58:14.525 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 21:59:13.666 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 21:59:14.412 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 21:59:14.417 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 21:59:14.421 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 21:59:14.536 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 21:59:14.643 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 21:59:14.644 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:00:13.675 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:00:14.440 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:00:14.446 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:00:14.451 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:00:14.658 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:00:14.756 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:00:14.756 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:00:43.759 [INF] Buscando usuario 5
+2026-12-06 22:00:43.762 [INF] [SERVICE-UPDATE] Estado de la reserva RAHU66 actualizado correctamente.
+2026-12-06 22:00:43.762 [INF] Enviando correo a cliente@alquiler.com | Asunto: 'Actualización de tu reserva RAHU66' | Intento: 1/3
+2026-12-06 22:00:47.119 [INF] Correo enviado correctamente a cliente@alquiler.com | Asunto: 'Actualización de tu reserva RAHU66' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-06 22:01:13.683 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:01:14.457 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:01:14.464 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:01:14.468 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:01:14.771 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:01:14.857 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:01:14.858 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:01:49.618 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-06 22:02:00.508 [INF] Buscando usuario 5
+2026-12-06 22:02:00.534 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: RAHU66
+2026-12-06 22:02:00.535 [ERR] [SERVICE-UPDATE] Error al actualizar las fechas de la reserva RAHU66.
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateFechasAsync(String CodigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 170
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 638
+2026-12-06 22:02:00.547 [ERR] Excepción no manejada. ErrorId: a7ac858e
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateFechasAsync(String CodigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 170
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 638
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 690
+   at ReservaController.UpdateFechas(String codigo, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 347
+   at lambda_method2121(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-06 22:02:11.081 [INF] Buscando usuario 5
+2026-12-06 22:02:11.090 [ERR] [REPOSITORY-UPDATE] Error de concurrencia, al actualizar la reserva con codigó de referencia: RAHU66
+2026-12-06 22:02:11.091 [ERR] [SERVICE-UPDATE] Error al actualizar las fechas de la reserva RAHU66.
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateFechasAsync(String CodigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 170
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 638
+2026-12-06 22:02:11.097 [ERR] Excepción no manejada. ErrorId: 4c98d46b
+Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Update.Internal.NpgsqlModificationCommandBatch.Consume(RelationalDataReader reader, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at ReservaRepository.UpdateAsync(Reserva Reserva, UInt32 RowVersion, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 211
+   at ReservaRepository.UpdateFechasAsync(String CodigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Repositories\Reservas\ReservaRepository.cs:line 170
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 638
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.UpdateFechasAsync(String codigoReferencia, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 690
+   at ReservaController.UpdateFechas(String codigo, ReservaUpdateFechaRequestDto request, CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Controllers\Reservas\Reservas\ReservaController.cs:line 347
+   at lambda_method2121(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at GlobalExceptionHandler.InvokeAsync(HttpContext context) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\MiddleWares\GlobalExceptionHandler.cs:line 13
+2026-12-06 22:02:13.694 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:02:14.484 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:02:14.493 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:02:14.498 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:02:14.873 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:02:14.992 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:02:14.992 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:02:25.300 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-06 22:02:25.330 [INF] [SERVICE-GET] Reserva RAHU66 recuperada correctamente.
+2026-12-06 22:02:58.872 [INF] Buscando usuario 5
+2026-12-06 22:02:58.884 [INF] [PAGO-SERVICE] Estado: "Reembolsado", TipoOperacion: "DevolucionParcial", Importe: 110.00
+2026-12-06 22:02:58.904 [INF] [SERVICE-UPDATE] Fechas de la reserva RAHU66 actualizadas correctamente.
+2026-12-06 22:02:58.905 [INF] Enviando correo a cliente@alquiler.com | Asunto: 'Actualización de tu reserva RAHU66' | Intento: 1/3
+2026-12-06 22:03:00.045 [INF] Correo enviado correctamente a cliente@alquiler.com | Asunto: 'Actualización de tu reserva RAHU66' | Respuesta: MailKit.Net.Smtp.SmtpSendResult
+2026-12-06 22:03:13.709 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:03:14.506 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:03:14.512 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:03:14.517 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:03:14.994 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:03:15.151 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:03:15.152 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:04:13.723 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:04:14.524 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:04:14.531 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:04:14.536 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:04:15.162 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:04:15.274 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:04:15.275 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:05:13.732 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:05:14.543 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:05:14.550 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:05:14.559 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:05:15.287 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:05:15.388 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:05:15.389 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:06:13.755 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:06:14.582 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:06:14.595 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:06:14.602 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:06:15.391 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:06:15.480 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:06:15.481 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:07:13.766 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:07:14.620 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:07:14.626 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:07:14.631 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:07:15.490 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:07:15.593 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:07:15.594 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:08:13.776 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:08:14.639 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:08:14.644 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:08:14.648 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:08:15.602 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:08:15.754 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:08:15.755 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:09:13.786 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:09:14.661 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:09:14.669 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:09:14.672 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:09:15.769 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:09:15.852 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:09:15.852 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:10:13.812 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:10:14.685 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:10:14.689 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:10:14.693 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:10:15.855 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:10:15.936 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:10:15.937 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:11:13.826 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:11:14.709 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:11:14.718 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:11:14.721 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:11:15.943 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:11:16.036 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:11:16.036 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:12:13.832 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:12:14.727 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:12:14.734 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:12:14.737 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:12:16.044 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:12:16.123 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:12:16.124 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:13:13.845 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:13:14.749 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:13:14.754 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:13:14.757 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:13:16.125 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:13:16.278 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:13:16.279 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:14:13.854 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:14:14.768 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:14:14.775 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:14:14.779 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:14:16.286 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:14:16.403 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:14:16.404 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:15:13.869 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:15:14.789 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:15:14.795 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:15:14.801 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:15:16.417 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:15:16.501 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:15:16.501 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:16:13.870 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:16:14.806 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:16:14.811 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:16:14.815 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:16:16.509 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:16:16.798 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:16:16.800 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:17:13.878 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:17:14.825 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:17:14.831 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:17:14.838 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:17:16.809 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:17:16.897 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:17:16.897 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:18:13.893 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:18:14.854 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:18:14.864 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:18:14.867 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:18:16.905 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:18:17.060 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:18:17.061 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:19:13.895 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:19:14.880 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:19:14.889 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:19:14.895 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:19:17.062 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:19:17.175 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:19:17.176 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:20:13.897 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:20:14.911 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:20:14.919 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:20:14.922 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:20:17.181 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:20:17.265 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:20:17.266 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:21:13.912 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:21:14.934 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:21:14.941 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:21:14.946 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:21:17.268 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:21:17.451 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:21:17.452 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:22:13.922 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:22:14.963 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:22:14.968 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:22:14.971 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:22:17.454 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:22:17.533 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:22:17.534 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:23:13.935 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:23:14.979 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:23:14.985 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:23:14.987 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:23:17.538 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:23:17.666 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:23:17.667 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:24:13.942 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:24:14.994 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:24:15.008 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:24:15.011 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:24:17.680 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:24:17.757 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:24:17.757 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:25:13.946 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:25:15.018 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:25:15.024 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:25:15.028 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:25:17.768 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:25:17.844 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:25:17.845 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:26:13.959 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:26:15.043 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:26:15.048 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:26:15.051 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:26:17.858 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:26:17.973 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:26:17.974 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:27:13.972 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:27:15.061 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:27:15.066 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:27:15.070 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:27:17.978 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:27:18.057 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:27:18.057 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:28:13.979 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:28:15.078 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:28:15.083 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:28:15.087 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:28:18.076 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:28:18.218 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:28:18.218 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:29:13.993 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:29:15.096 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:29:15.102 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:29:15.106 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:29:18.236 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:29:18.322 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:29:18.323 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:30:14.008 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:30:15.126 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:30:15.131 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:30:15.134 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:30:18.332 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:30:18.414 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:30:18.415 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:31:14.019 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:31:15.152 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:31:15.159 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:31:15.161 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:31:18.418 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:31:18.490 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:31:18.491 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:32:14.031 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:32:15.180 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:32:15.188 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:32:15.191 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:32:18.497 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:32:18.568 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:32:18.569 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:33:14.038 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:33:15.207 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:33:15.217 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:33:15.220 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:33:18.574 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:33:18.712 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:33:18.713 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:34:14.049 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:34:15.230 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:34:15.236 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:34:15.240 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:34:18.709 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:34:18.784 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:34:18.785 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:35:14.065 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:35:15.259 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:35:15.267 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:35:15.270 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:35:18.794 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:35:18.864 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:35:18.865 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:36:14.070 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:36:15.279 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:36:15.285 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:36:15.288 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:36:18.866 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:36:18.939 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:36:18.939 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:37:14.074 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:37:15.297 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:37:15.305 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:37:15.308 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:37:18.955 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:37:19.022 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:37:19.022 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:38:14.089 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:38:15.323 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:38:15.328 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:38:15.332 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:38:19.034 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:38:19.164 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:38:19.165 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:39:14.096 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:39:15.337 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:39:15.345 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:39:15.354 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:39:19.170 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:39:19.249 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:39:19.250 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:40:14.113 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:40:15.371 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:40:15.378 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:40:15.382 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:40:19.252 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:40:19.333 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:40:19.334 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:41:14.115 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:41:15.388 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:41:15.394 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:41:15.398 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:41:19.338 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:41:19.419 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:41:19.420 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:42:14.127 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:42:15.419 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:42:15.425 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:42:15.428 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:42:19.435 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:42:19.524 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:42:19.525 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:43:14.137 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:43:15.447 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:43:15.453 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:43:15.456 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:43:19.536 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:43:19.672 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:43:19.673 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:44:14.146 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:44:15.471 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:44:15.478 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:44:15.482 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:44:19.680 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:44:19.753 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:44:19.754 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:45:14.158 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:45:15.502 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:45:15.517 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:45:15.524 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:45:19.767 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:45:19.843 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:45:19.844 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:46:14.165 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:46:15.536 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:46:15.541 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:46:15.545 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:46:19.850 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:46:19.950 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:46:19.951 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:47:14.171 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:47:15.559 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:47:15.566 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:47:15.569 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:47:19.959 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:47:20.038 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:47:20.039 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:48:14.177 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:48:15.578 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:48:15.584 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:48:15.587 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:48:20.046 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:48:20.257 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:48:20.258 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:49:14.183 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:49:15.604 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:49:15.610 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:49:15.615 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:49:20.259 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:49:20.356 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:49:20.357 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:50:14.192 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:50:15.625 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:50:15.631 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:50:15.635 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:50:20.360 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:50:20.465 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:50:20.466 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:51:14.198 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:51:15.647 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:51:15.653 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:51:15.657 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:51:20.469 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:51:20.548 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:51:20.549 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-06 22:52:14.207 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-06 22:52:15.667 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-06 22:52:15.672 [INF] [PAGO-SERVICE] Estado: "Pendiente", TipoOperacion: "PagoAdicional", Importe: 70.00
+2026-12-06 22:52:15.676 [ERR] [BACKGROUND-RESERVAS] Error al procesar la reserva 3.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at APIAlquilerVehiculos.Services.Reservas.ReservaService.ProcesarReservasPendientesAsync(CancellationToken ct) in F:\DWES-ConcesionarioConjunto\APIAlquilerVehiculos\Services\Reservas\ReservaService.cs:line 1381
+2026-12-06 22:52:20.559 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-06 22:52:20.635 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-06 22:52:20.635 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.

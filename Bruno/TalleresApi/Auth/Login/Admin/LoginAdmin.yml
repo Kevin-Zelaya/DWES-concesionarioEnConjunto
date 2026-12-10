@@ -1,7 +1,7 @@
 info:
   name: LoginAdmin
   type: http
-  seq: 6
+  seq: 5
 
 http:
   method: POST
@@ -14,6 +14,16 @@ http:
         "contraseña": "Admin123@"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const data = res.getBody();
+
+        if (data && data.token) {
+          bru.setVar("tokenadmin", data.token);
+        }
 
 settings:
   encodeUrl: true

@@ -14,6 +14,11 @@ public class VehiculoResponseDto
 
     public long MarcaId { get; set; }
 
+    /// <summary>
+    /// Nombre de la marca del vehiculo
+    /// </summary>
+    public string Marca { get; set; } = string.Empty;
+
     public string Modelo { get; set; } = string.Empty;
 
     public string Acriss { get; set; } = string.Empty;

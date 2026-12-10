@@ -75,7 +75,7 @@ public class Vehiculo
     /// <summary>
     /// Lista de imágenes asociadas al vehículo.
     /// </summary>
-    public long AlbumId { get; set; }
+    public long AlbumId { get; set; } // imagenes
     public Album Album { get; set; } = null!;
     
     /// <summary>

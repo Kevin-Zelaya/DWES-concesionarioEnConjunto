@@ -1,6 +1,8 @@
 using APIAlquilerVehiculos.Models.Reservas;
 using APIAlquilerVehiculos.Models.Usuarios;
+using APIAlquilerVehiculos.ratings.models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 /// <summary>
 /// Configura las entidades relacionadas con reservas, líneas de reserva, extras, pólizas, recargos y pagos.
@@ -202,6 +204,22 @@ public class ReservaYRelacionadosConfigure
             // Índice para consultar los pagos de una reserva
             entity.HasIndex(p => p.ReservaId);
 
+        });
+        // ==========================================
+        // VALORACIONES
+        // ==========================================
+
+        modelbuilder.Entity<Valoracion>(builder =>
+        {
+            builder.HasKey(v => v.Id);
+
+            builder.Property(v => v.Id)
+                .ValueGeneratedOnAdd();
+
+            builder.HasOne<Reserva>()
+                .WithOne()
+                .HasForeignKey<Valoracion>(v => v.ReservaId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

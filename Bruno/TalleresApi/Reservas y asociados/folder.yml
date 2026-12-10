@@ -1,8 +1,0 @@
-info:
-  name: Reservas y asociados
-  type: folder
-
-request:
-  auth:
-    type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJvcGVyYXJpb0BhbHF1aWxlci5jb20iLCJqdGkiOiIwYTQzNDNjNC02YmEyLTRlOTAtOGViMi04NTYyMDExMjAyNGMiLCJpYXQiOjE3OTYwMzgwMDcsInJvbGUiOiJPcGVyYXJpbyIsInRpcG9fdHJhYmFqbyI6Ik9wZXJhcmlvIiwibmJmIjoxNzk2MDM4MDA3LCJleHAiOjE3OTYwNDUyMDcsImlzcyI6IkFscXVpbGVyVmVoaWN1bG9zQXBpIiwiYXVkIjoiQWxxdWlsZXJWZWhpY3Vsb3NDbGllbnQifQ.wbYFoREPlvzUwGnrajwRDub8YAicCd62oikXffU8IUE

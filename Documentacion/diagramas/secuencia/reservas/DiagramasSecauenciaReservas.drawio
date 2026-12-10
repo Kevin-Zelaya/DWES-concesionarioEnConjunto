@@ -1,0 +1,1375 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="XW_eAb-V4pINnbRM2dtu">
+    <mxGraphModel dx="5952" dy="3483" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="1FUwjVx-l1hIjh3TeUXW-39" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="335" width="100" x="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="1FUwjVx-l1hIjh3TeUXW-41" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="335" width="20" x="140" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="1FUwjVx-l1hIjh3TeUXW-42" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="335" width="100" x="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="1FUwjVx-l1hIjh3TeUXW-43" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="335" width="100" x="440" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="1FUwjVx-l1hIjh3TeUXW-45" edge="1" parent="1" source="1FUwjVx-l1hIjh3TeUXW-41" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="1FUwjVx-l1hIjh3TeUXW-39" value="POST /api/reservas(Reserva)">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="184.75" y="130" />
+            </Array>
+            <mxPoint x="120" y="130" as="sourcePoint" />
+            <mxPoint x="200" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1FUwjVx-l1hIjh3TeUXW-47" edge="1" parent="1" source="1FUwjVx-l1hIjh3TeUXW-39" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="1FUwjVx-l1hIjh3TeUXW-42" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;CreateReservaAsync()">
+          <mxGeometry relative="1" width="80" x="-0.6083" as="geometry">
+            <Array as="points">
+              <mxPoint x="299.75" y="150" />
+            </Array>
+            <mxPoint x="230" y="150" as="sourcePoint" />
+            <mxPoint x="340" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1FUwjVx-l1hIjh3TeUXW-52" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="360" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="SsIvwbtxw66js5Gp9kpJ-9" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="520" y="794" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-1" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="LineaService" vertex="1">
+          <mxGeometry height="335" width="130" x="680" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-10" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Crear reserva&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="390" x="70" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-12" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="370" width="100" x="230" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-13" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="370" width="20" x="110" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-14" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="370" width="100" x="370" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-15" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="370" width="100" x="520" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-17" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-13" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-12" value="Get /api/reservas/id">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="199.5" y="544" />
+            </Array>
+            <mxPoint x="150" y="544" as="sourcePoint" />
+            <mxPoint x="230" y="544" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-18" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-12" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-14" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;GetReservaByIdAsync()">
+          <mxGeometry relative="1" width="80" x="-0.6083" as="geometry">
+            <Array as="points">
+              <mxPoint x="349.5" y="564" />
+            </Array>
+            <mxPoint x="260" y="564" as="sourcePoint" />
+            <mxPoint x="370" y="564" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-19" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="ALT" vertex="1">
+          <mxGeometry height="200" width="710" x="110" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-20" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="390" y="704" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-21" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-14" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-15" value="GetByIdAsync()">
+          <mxGeometry relative="1" width="80" x="-0.2077" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="494.5" y="594" />
+            </Array>
+            <mxPoint x="390" y="594" as="sourcePoint" />
+            <mxPoint x="520" y="594" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-22" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-15" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-14" value="Reserva">
+          <mxGeometry relative="1" x="-0.0077" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="494.5" y="674" />
+            </Array>
+            <mxPoint x="520.5" y="594" as="sourcePoint" />
+            <mxPoint x="440.5" y="594" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-24" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-12" value="Result.Succes(Reserva)&amp;nbsp; &amp;nbsp;">
+          <mxGeometry relative="1" x="-0.1701" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="339.75" y="694" />
+            </Array>
+            <mxPoint x="400" y="694" as="sourcePoint" />
+            <mxPoint x="270" y="694" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-25" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-12" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-13" value="200 ok">
+          <mxGeometry relative="1" x="-0.4319" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="199.5" y="714" />
+            </Array>
+            <mxPoint x="280" y="734" as="sourcePoint" />
+            <mxPoint x="150" y="734" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-27" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Base de datos" vertex="1">
+          <mxGeometry height="370" width="100" x="690" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-28" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="ALT" vertex="1">
+          <mxGeometry height="100" width="710" x="110" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-29" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-15" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-27" value="SELECT Reserva Where id = id">
+          <mxGeometry relative="1" width="80" x="0.0579" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="654.5" y="614" />
+            </Array>
+            <mxPoint x="525" y="614" as="sourcePoint" />
+            <mxPoint x="655" y="614" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-30" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-27" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-15" value="Reserva">
+          <mxGeometry relative="1" x="0.2632" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="654.5" y="654" />
+            </Array>
+            <mxPoint x="660" y="654" as="sourcePoint" />
+            <mxPoint x="530" y="654" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-31" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-27" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-15" value="null">
+          <mxGeometry relative="1" x="0.1526" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="654.5" y="744" />
+            </Array>
+            <mxPoint x="660" y="744" as="sourcePoint" />
+            <mxPoint x="550" y="744" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Obtener reserva por id&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="370" x="100" y="414" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-33" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-15" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="null">
+          <mxGeometry relative="1" x="-0.251" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="484.75" y="764" />
+            </Array>
+            <mxPoint x="590" y="764" as="sourcePoint" />
+            <mxPoint x="400" y="764" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-34" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-14" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="Result.Failure(Reserva)&amp;nbsp; &amp;nbsp;">
+          <mxGeometry relative="1" x="-0.1715" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="349.75" y="784" />
+            </Array>
+            <mxPoint x="410" y="784" as="sourcePoint" />
+            <mxPoint x="280" y="784" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-35" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-12" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="404 Not found">
+          <mxGeometry relative="1" x="-0.5047" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="199.75" y="801" />
+            </Array>
+            <mxPoint x="240" y="801" as="sourcePoint" />
+            <mxPoint x="120" y="801" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-37" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="1510" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-38" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="370" width="100" x="1220" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-39" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="370" width="20" x="1100" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-40" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="370" width="100" x="1360" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-41" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="370" width="100" x="1510" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-42" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-39" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-38" value="Get /api/reservas/codigo">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="1189.5" y="140" />
+            </Array>
+            <mxPoint x="1140" y="140" as="sourcePoint" />
+            <mxPoint x="1220" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-43" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-38" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-40" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;GetReservaByCodigoAsync()">
+          <mxGeometry relative="1" width="80" x="-0.6083" as="geometry">
+            <Array as="points">
+              <mxPoint x="1339.5" y="160" />
+            </Array>
+            <mxPoint x="1250" y="160" as="sourcePoint" />
+            <mxPoint x="1360" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-44" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="ALT" vertex="1">
+          <mxGeometry height="200" width="710" x="1100" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-45" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="1380" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-46" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-40" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-41" value="GetByCodigoAsync()">
+          <mxGeometry relative="1" width="80" x="-0.1133" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1484.5" y="190" />
+            </Array>
+            <mxPoint x="1380" y="190" as="sourcePoint" />
+            <mxPoint x="1510" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-47" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-41" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-40" value="Reserva">
+          <mxGeometry relative="1" x="-0.0077" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1484.5" y="270" />
+            </Array>
+            <mxPoint x="1510.5" y="190" as="sourcePoint" />
+            <mxPoint x="1430.5" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-48" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-38" value="Result.Succes(Reserva)&amp;nbsp; &amp;nbsp;">
+          <mxGeometry relative="1" x="-0.1701" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1329.75" y="290" />
+            </Array>
+            <mxPoint x="1390" y="290" as="sourcePoint" />
+            <mxPoint x="1260" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-49" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-38" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-39" value="200 ok">
+          <mxGeometry relative="1" x="-0.4319" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1189.5" y="310" />
+            </Array>
+            <mxPoint x="1270" y="330" as="sourcePoint" />
+            <mxPoint x="1140" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-50" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Base de datos" vertex="1">
+          <mxGeometry height="370" width="100" x="1680" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-51" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="ALT" vertex="1">
+          <mxGeometry height="100" width="710" x="1100" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-52" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-41" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-50" value="&amp;nbsp; SELECT Reserva&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;Where&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; codigoreferencia= codigoreferencia&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" width="80" x="-0.2176" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1644.5" y="210" />
+            </Array>
+            <mxPoint x="1515" y="210" as="sourcePoint" />
+            <mxPoint x="1645" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-53" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-50" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-41" value="Reserva">
+          <mxGeometry relative="1" x="0.2632" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1644.5" y="250" />
+            </Array>
+            <mxPoint x="1650" y="250" as="sourcePoint" />
+            <mxPoint x="1520" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-54" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-50" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-41" value="null">
+          <mxGeometry relative="1" x="0.1526" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1644.5" y="340" />
+            </Array>
+            <mxPoint x="1650" y="340" as="sourcePoint" />
+            <mxPoint x="1540" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-55" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Obtener reserva por código&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="320" x="1125" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-56" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-41" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="null">
+          <mxGeometry relative="1" x="-0.251" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1474.75" y="360" />
+            </Array>
+            <mxPoint x="1580" y="360" as="sourcePoint" />
+            <mxPoint x="1390" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-57" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-40" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="Result.Failure(Reserva)&amp;nbsp; &amp;nbsp;">
+          <mxGeometry relative="1" x="-0.1715" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1339.75" y="380" />
+            </Array>
+            <mxPoint x="1400" y="380" as="sourcePoint" />
+            <mxPoint x="1270" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-58" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-38" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="404 Not found">
+          <mxGeometry relative="1" x="-0.5047" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1189.75" y="397" />
+            </Array>
+            <mxPoint x="1230" y="397" as="sourcePoint" />
+            <mxPoint x="1110" y="397" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-59" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="280" width="100" x="1049" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-60" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="280" width="20" x="929" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-61" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="280" width="100" x="1189" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-62" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="280" width="100" x="1339" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-63" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-60" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-59" value="Get /api/reservas/all">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="1018.5" y="650" />
+            </Array>
+            <mxPoint x="969" y="650" as="sourcePoint" />
+            <mxPoint x="1049" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-64" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-59" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-61" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;GetAllAsync()">
+          <mxGeometry relative="1" width="80" x="-0.6083" as="geometry">
+            <Array as="points">
+              <mxPoint x="1168.5" y="670" />
+            </Array>
+            <mxPoint x="1079" y="670" as="sourcePoint" />
+            <mxPoint x="1189" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-66" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="1209" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-67" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-61" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-62" value="GetAllAsync()">
+          <mxGeometry relative="1" width="80" x="-0.1133" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1313.5" y="700" />
+            </Array>
+            <mxPoint x="1209" y="700" as="sourcePoint" />
+            <mxPoint x="1339" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-68" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-62" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-61" value="Reservas">
+          <mxGeometry relative="1" x="-0.0077" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1313.5" y="780" />
+            </Array>
+            <mxPoint x="1339.5" y="700" as="sourcePoint" />
+            <mxPoint x="1259.5" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-69" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-61" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-59" value="Result.Succes(&lt;div&gt;Reservas)&amp;nbsp; &amp;nbsp;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0071" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1158.75" y="800" />
+            </Array>
+            <mxPoint x="1219" y="800" as="sourcePoint" />
+            <mxPoint x="1089" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-70" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-59" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-60" value="200 ok">
+          <mxGeometry relative="1" x="-0.4319" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1018.5" y="820" />
+            </Array>
+            <mxPoint x="1099" y="840" as="sourcePoint" />
+            <mxPoint x="969" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-71" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Base de datos" vertex="1">
+          <mxGeometry height="280" width="100" x="1509" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-73" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-62" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-71" value="&amp;nbsp; SELECT Reserva&lt;div&gt;incluye lineas&lt;/div&gt;">
+          <mxGeometry relative="1" width="80" x="-0.2176" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1473.5" y="720" />
+            </Array>
+            <mxPoint x="1344" y="720" as="sourcePoint" />
+            <mxPoint x="1474" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-74" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-71" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-62" value="Reservas">
+          <mxGeometry relative="1" x="0.2632" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1473.5" y="760" />
+            </Array>
+            <mxPoint x="1479" y="760" as="sourcePoint" />
+            <mxPoint x="1349" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-76" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Obtener todas las reservas&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="320" x="919" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-80" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="250" width="100" x="1992" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-81" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="250" width="20" x="1872" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-82" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="250" width="100" x="2132" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-83" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="250" width="100" x="2282" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-84" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-81" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-80" value="Get /api/reservas/cliente/id">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="1961.5" y="153" />
+            </Array>
+            <mxPoint x="1912" y="153" as="sourcePoint" />
+            <mxPoint x="1992" y="153" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-85" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-80" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-82" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;GetPaginatedById()">
+          <mxGeometry relative="1" width="80" x="-0.6083" as="geometry">
+            <Array as="points">
+              <mxPoint x="2111.5" y="173" />
+            </Array>
+            <mxPoint x="2022" y="173" as="sourcePoint" />
+            <mxPoint x="2132" y="173" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-86" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="2152" y="313" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-87" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-82" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-83" value="GetPaginatedById()">
+          <mxGeometry relative="1" width="80" x="-0.1133" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="2256.5" y="203" />
+            </Array>
+            <mxPoint x="2152" y="203" as="sourcePoint" />
+            <mxPoint x="2282" y="203" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-88" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-83" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-82" value="Reservas">
+          <mxGeometry relative="1" x="-0.0077" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2256.5" y="263" />
+            </Array>
+            <mxPoint x="2282.5" y="183" as="sourcePoint" />
+            <mxPoint x="2202.5" y="183" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-89" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-82" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-80" value="Result.Succes(&lt;div&gt;PaginatedResourceDto)&amp;nbsp; &amp;nbsp;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0071" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2111.5" y="287" />
+            </Array>
+            <mxPoint x="2162" y="287" as="sourcePoint" />
+            <mxPoint x="2032" y="287" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-90" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-80" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-81" value="200 ok">
+          <mxGeometry relative="1" x="-0.4319" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1961.5" y="303" />
+            </Array>
+            <mxPoint x="2042" y="323" as="sourcePoint" />
+            <mxPoint x="1912" y="323" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-91" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Base de datos" vertex="1">
+          <mxGeometry height="250" width="100" x="2452" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-92" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-83" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-91" value="&amp;nbsp; SELECT Reserva where&lt;div&gt;clienteId = clienteId&lt;/div&gt;&lt;div&gt;incluye lineas&lt;/div&gt;">
+          <mxGeometry relative="1" width="80" x="-0.2176" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="2416.5" y="213" />
+            </Array>
+            <mxPoint x="2287" y="233" as="sourcePoint" />
+            <mxPoint x="2417" y="233" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-93" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-91" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-83" value="Reservas">
+          <mxGeometry relative="1" x="0.1706" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="2416.5" y="243" />
+            </Array>
+            <mxPoint x="2422" y="243" as="sourcePoint" />
+            <mxPoint x="2292" y="243" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-94" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Obtener reservas paginadas por id del usuario&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="482" x="1850" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-95" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="250" width="100" x="1840" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-96" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="250" width="20" x="1720" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-97" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="250" width="100" x="1980" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-98" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="250" width="100" x="2130" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-99" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-96" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-95" value="Get /api/reservas/Trabajador/id">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="1809.5" y="675.0000000000002" />
+            </Array>
+            <mxPoint x="1760" y="675" as="sourcePoint" />
+            <mxPoint x="1840" y="675" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-100" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-95" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-97" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;GetPaginatedByTrabajadorId()">
+          <mxGeometry relative="1" width="80" x="-0.6083" as="geometry">
+            <Array as="points">
+              <mxPoint x="1959.5" y="695" />
+            </Array>
+            <mxPoint x="1870" y="695" as="sourcePoint" />
+            <mxPoint x="1980" y="695" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-101" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="2000" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-102" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-97" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-98" value="GetPaginatedByTrabajadorId()">
+          <mxGeometry relative="1" width="80" x="-0.1133" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="2104.5" y="725.0000000000002" />
+            </Array>
+            <mxPoint x="2000" y="725" as="sourcePoint" />
+            <mxPoint x="2130" y="725" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-103" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-98" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-97" value="Reservas">
+          <mxGeometry relative="1" x="-0.0077" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2104.5" y="785.0000000000002" />
+            </Array>
+            <mxPoint x="2130.5" y="705" as="sourcePoint" />
+            <mxPoint x="2050.5" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-104" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-97" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-95" value="Result.Succes(&lt;div&gt;PaginatedResourceDto)&amp;nbsp; &amp;nbsp;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0071" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1959.5" y="809" />
+            </Array>
+            <mxPoint x="2010" y="809" as="sourcePoint" />
+            <mxPoint x="1880" y="809" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-105" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-95" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-96" value="200 ok">
+          <mxGeometry relative="1" x="-0.4319" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1809.5" y="825" />
+            </Array>
+            <mxPoint x="1890" y="845" as="sourcePoint" />
+            <mxPoint x="1760" y="845" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-106" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Base de datos" vertex="1">
+          <mxGeometry height="250" width="100" x="2300" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-107" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-98" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-106" value="&amp;nbsp; SELECT Reserva where&lt;div&gt;TrabajadorId= TrabajadorId&lt;/div&gt;">
+          <mxGeometry relative="1" width="80" x="-0.0529" y="5" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="2264.5" y="735.0000000000002" />
+            </Array>
+            <mxPoint x="2135" y="755" as="sourcePoint" />
+            <mxPoint x="2265" y="755" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-108" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-106" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-98" value="Reservas">
+          <mxGeometry relative="1" x="0.1706" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="2264.5" y="764.9999999999998" />
+            </Array>
+            <mxPoint x="2270" y="765" as="sourcePoint" />
+            <mxPoint x="2140" y="765" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-123" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Obtener reservas paginadas por id del empleado&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="430" x="1720" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-124" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="250" width="100" x="220" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-125" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="250" width="20" x="100" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-126" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="250" width="100" x="360" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-127" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="250" width="100" x="510" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-128" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-125" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-124" value="Get /api/reservas">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="189.5" y="1105" />
+            </Array>
+            <mxPoint x="140" y="1105" as="sourcePoint" />
+            <mxPoint x="220" y="1105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-129" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-124" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-126" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;GetPaginatedAsync()">
+          <mxGeometry relative="1" width="80" x="-0.6083" as="geometry">
+            <Array as="points" />
+            <mxPoint x="250" y="1125" as="sourcePoint" />
+            <mxPoint x="360" y="1125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-130" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="380" y="1265" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-131" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-126" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-127" value="GetPaginatedAsync()">
+          <mxGeometry relative="1" width="80" x="-0.1133" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="484.5" y="1155" />
+            </Array>
+            <mxPoint x="380" y="1155" as="sourcePoint" />
+            <mxPoint x="510" y="1155" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-132" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-127" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-126" value="Reservas">
+          <mxGeometry relative="1" x="-0.0077" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="484.5" y="1215" />
+            </Array>
+            <mxPoint x="510.5" y="1135" as="sourcePoint" />
+            <mxPoint x="430.5" y="1135" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-133" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-126" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-124" value="Result.Succes(&lt;div&gt;PaginatedResourceDto)&amp;nbsp; &amp;nbsp;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0071" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="339.5" y="1239" />
+            </Array>
+            <mxPoint x="390" y="1239" as="sourcePoint" />
+            <mxPoint x="260" y="1239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-134" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-124" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-125" value="200 ok">
+          <mxGeometry relative="1" x="-0.4319" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="189.5" y="1255" />
+            </Array>
+            <mxPoint x="270" y="1275" as="sourcePoint" />
+            <mxPoint x="140" y="1275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-135" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Base de datos" vertex="1">
+          <mxGeometry height="250" width="100" x="680" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-136" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-127" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-135" value="&amp;nbsp; SELECT Reserva">
+          <mxGeometry relative="1" width="80" x="-0.0529" y="5" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="644.5" y="1165" />
+            </Array>
+            <mxPoint x="515" y="1185" as="sourcePoint" />
+            <mxPoint x="645" y="1185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-137" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-135" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-127" value="Reservas">
+          <mxGeometry relative="1" x="0.1706" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="644.5" y="1195" />
+            </Array>
+            <mxPoint x="650" y="1195" as="sourcePoint" />
+            <mxPoint x="520" y="1195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-138" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value=" " vertex="1">
+          <mxGeometry height="30" width="370" x="90" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-139" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Obtener reservas paginadas&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="430" x="100" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-140" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="250" width="100" x="1026" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-141" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="250" width="20" x="906" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-142" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="250" width="100" x="1166" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-143" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="250" width="100" x="1316" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-144" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-141" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-140" value="Patch /api/nota">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="995.5" y="1115" />
+            </Array>
+            <mxPoint x="946" y="1115" as="sourcePoint" />
+            <mxPoint x="1026" y="1115" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-145" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-140" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-142" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;GetPaginatedAsync()">
+          <mxGeometry relative="1" width="80" x="-0.6083" as="geometry">
+            <Array as="points">
+              <mxPoint x="1145.4999999999995" y="1150" />
+            </Array>
+            <mxPoint x="1056" y="1135" as="sourcePoint" />
+            <mxPoint x="1166" y="1135" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-146" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="1186" y="1275" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-147" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-142" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-143" value="GetPaginatedAsync()">
+          <mxGeometry relative="1" width="80" x="-0.1133" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1290.4999999999995" y="1165" />
+            </Array>
+            <mxPoint x="1186" y="1165" as="sourcePoint" />
+            <mxPoint x="1316" y="1165" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-148" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-143" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-142" value="Reservas">
+          <mxGeometry relative="1" x="-0.0077" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1290.4999999999995" y="1225" />
+            </Array>
+            <mxPoint x="1316.5" y="1145" as="sourcePoint" />
+            <mxPoint x="1236.5" y="1145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-149" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-142" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-140" value="Result.Succes(&lt;div&gt;PaginatedResourceDto)&amp;nbsp; &amp;nbsp;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0071" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1145.4999999999995" y="1249" />
+            </Array>
+            <mxPoint x="1196" y="1249" as="sourcePoint" />
+            <mxPoint x="1066" y="1249" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-150" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-140" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-141" value="200 ok">
+          <mxGeometry relative="1" x="-0.4319" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="995.5" y="1265" />
+            </Array>
+            <mxPoint x="1076" y="1285" as="sourcePoint" />
+            <mxPoint x="946" y="1285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-151" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Base de datos" vertex="1">
+          <mxGeometry height="250" width="100" x="1486" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-152" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-143" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="CbOgg5xbuA6FTJZdlURP-151" value="&amp;nbsp; SELECT Reserva">
+          <mxGeometry relative="1" width="80" x="-0.0529" y="5" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1450.4999999999995" y="1175" />
+            </Array>
+            <mxPoint x="1321" y="1195" as="sourcePoint" />
+            <mxPoint x="1451" y="1195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-153" edge="1" parent="1" source="CbOgg5xbuA6FTJZdlURP-151" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="CbOgg5xbuA6FTJZdlURP-143" value="Reservas">
+          <mxGeometry relative="1" x="0.1706" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1450.4999999999995" y="1205" />
+            </Array>
+            <mxPoint x="1456" y="1205" as="sourcePoint" />
+            <mxPoint x="1326" y="1205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-154" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value=" " vertex="1">
+          <mxGeometry height="30" width="370" x="896" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="CbOgg5xbuA6FTJZdlURP-155" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Actualizar nota&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="430" x="906" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-1" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="DisponibilidadService" vertex="1">
+          <mxGeometry height="335" width="110" x="560" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Email/notification" vertex="1">
+          <mxGeometry height="335" width="100" x="829" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-4" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;align=left;" target="ryO57xzoku0kVtfxnNjZ-1" value="¿Esta disponible el coche?">
+          <mxGeometry relative="1" width="80" x="-0.7495" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="430" y="170.0000000000001" />
+            </Array>
+            <mxPoint x="370" y="170" as="sourcePoint" />
+            <mxPoint x="490" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-6" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="1FUwjVx-l1hIjh3TeUXW-42" value="Esta disponible">
+          <mxGeometry relative="1" x="-0.1469" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="552.2500000000002" y="190" />
+            </Array>
+            <mxPoint x="610" y="190" as="sourcePoint" />
+            <mxPoint x="490" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-7" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" x="-0.8335" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+            <mxPoint x="750" y="380.0000000000001" as="sourcePoint" />
+            <mxPoint x="750.0000000000009" y="379.9999999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-8" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;align=left;" target="CbOgg5xbuA6FTJZdlURP-1" value="Crea lineas">
+          <mxGeometry relative="1" width="80" x="-0.2457" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="490.5" y="210" />
+            </Array>
+            <mxPoint x="368" y="210" as="sourcePoint" />
+            <mxPoint x="613" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-9" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="1FUwjVx-l1hIjh3TeUXW-42" value="Lineas creadas con subtotal">
+          <mxGeometry relative="1" x="0.087" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="620.4999999999998" y="230" />
+            </Array>
+            <mxPoint x="743" y="230" as="sourcePoint" />
+            <mxPoint x="498" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-11" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" value="CrearReserva">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="430" y="250" />
+            </Array>
+            <mxPoint x="370" y="250" as="sourcePoint" />
+            <mxPoint x="490" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="1FUwjVx-l1hIjh3TeUXW-42" value="ReservaCreada">
+          <mxGeometry relative="1" x="-0.0041" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="405" y="270" />
+            </Array>
+            <mxPoint x="490" y="270" as="sourcePoint" />
+            <mxPoint x="320" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-3" value="Notificaciones y envío de correo con factura">
+          <mxGeometry relative="1" width="80" x="-0.174" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="557.2500000000002" y="290" />
+            </Array>
+            <mxPoint x="370" y="290" as="sourcePoint" />
+            <mxPoint x="490" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-14" edge="1" parent="1" source="1FUwjVx-l1hIjh3TeUXW-42" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="1FUwjVx-l1hIjh3TeUXW-39" value="ReservaCreada">
+          <mxGeometry relative="1" x="0.1583" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="310" y="304.0000000000001" />
+            </Array>
+            <mxPoint x="533.5" y="304" as="sourcePoint" />
+            <mxPoint x="160.5" y="304" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-16" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="1FUwjVx-l1hIjh3TeUXW-41" value="201 Reserva">
+          <mxGeometry relative="1" x="-0.005" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="190" y="310" />
+            </Array>
+            <mxPoint x="250" y="310" as="sourcePoint" />
+            <mxPoint x="130" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-17" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="ALT" vertex="1">
+          <mxGeometry height="200" width="806" x="100" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-18" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="ALT" vertex="1">
+          <mxGeometry height="152" width="806" x="100" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-19" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="No está disponible">
+          <mxGeometry relative="1" x="-0.1469" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="492.5" y="350" />
+            </Array>
+            <mxPoint x="615" y="350" as="sourcePoint" />
+            <mxPoint x="370" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-20" edge="1" parent="1" source="1FUwjVx-l1hIjh3TeUXW-42" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="No está disponible">
+          <mxGeometry relative="1" x="-0.1469" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="370" y="360" />
+            </Array>
+            <mxPoint x="492.5" y="360" as="sourcePoint" />
+            <mxPoint x="247.5" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-21" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="1FUwjVx-l1hIjh3TeUXW-41" value="409 no disponible">
+          <mxGeometry relative="1" x="-0.0193" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="204.3880747368421" y="370" />
+            </Array>
+            <mxPoint x="248.59" y="370" as="sourcePoint" />
+            <mxPoint x="3.59" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-22" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="280" width="100" x="1840" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-23" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="280" width="20" x="1780" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-24" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="280" width="100" x="1960" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-25" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="280" width="100" x="2080" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-26" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-23" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-22" value="PATCH /api/reservas/codigo(Reserva)">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="1839.5" y="1025" />
+            </Array>
+            <mxPoint x="1760" y="1025" as="sourcePoint" />
+            <mxPoint x="1840" y="1025" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-27" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-22" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-24" value="UpdateFechas()">
+          <mxGeometry relative="1" width="80" x="0.0083" y="5" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1949.4999999999995" y="1045" />
+            </Array>
+            <mxPoint x="1870" y="1045" as="sourcePoint" />
+            <mxPoint x="1980" y="1045" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-28" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="2000" y="1185" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-29" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="LineaService" vertex="1">
+          <mxGeometry height="280" width="130" x="2320" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-30" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Actualizar fechas&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="390" x="1710" y="895" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-31" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="DisponibilidadService" vertex="1">
+          <mxGeometry height="280" width="110" x="2200" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-32" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Email/notification" vertex="1">
+          <mxGeometry height="280" width="100" x="2469" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-33" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;align=left;" target="ryO57xzoku0kVtfxnNjZ-31" value="¿Esta disponible el coche?">
+          <mxGeometry relative="1" width="80" x="-0.7495" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2132.25" y="1065" />
+            </Array>
+            <mxPoint x="2010" y="1065" as="sourcePoint" />
+            <mxPoint x="2130" y="1065" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-34" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-31" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-24" value="Esta disponible">
+          <mxGeometry relative="1" x="-0.1469" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2131.9999999999995" y="1085" />
+            </Array>
+            <mxPoint x="2250" y="1085" as="sourcePoint" />
+            <mxPoint x="2130" y="1085" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-35" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" x="-0.8335" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+            <mxPoint x="2390" y="1275" as="sourcePoint" />
+            <mxPoint x="2390.000000000001" y="1275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-36" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;align=left;" target="ryO57xzoku0kVtfxnNjZ-29" value="Recalcula lineas a partir de nuevas fechas">
+          <mxGeometry relative="1" width="80" x="-0.6175" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2196.25" y="1105" />
+            </Array>
+            <mxPoint x="2008" y="1105" as="sourcePoint" />
+            <mxPoint x="2253" y="1105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-37" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-24" value="Nuevas lineas">
+          <mxGeometry relative="1" x="0.087" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2196.25" y="1125" />
+            </Array>
+            <mxPoint x="2383" y="1125" as="sourcePoint" />
+            <mxPoint x="2138" y="1125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-38" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" value="UpdateFechas">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2070" y="1145" />
+            </Array>
+            <mxPoint x="2010" y="1145" as="sourcePoint" />
+            <mxPoint x="2130" y="1145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-39" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-24" value="ReservaActualizada">
+          <mxGeometry relative="1" x="-0.0041" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2069.75" y="1165" />
+            </Array>
+            <mxPoint x="2130" y="1165" as="sourcePoint" />
+            <mxPoint x="1960" y="1165" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-40" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-32" value="Notificar cambios y nueva factura">
+          <mxGeometry relative="1" width="80" x="-0.174" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2264.2499999999995" y="1185" />
+            </Array>
+            <mxPoint x="2010" y="1185" as="sourcePoint" />
+            <mxPoint x="2130" y="1185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-41" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-24" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-22" value="ReservaActualizada">
+          <mxGeometry relative="1" x="-0.0083" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1949.4999999999995" y="1199" />
+            </Array>
+            <mxPoint x="2173.5" y="1199" as="sourcePoint" />
+            <mxPoint x="1800.5" y="1199" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-42" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-23" value="200 Reserva">
+          <mxGeometry relative="1" x="-0.005" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1839.75" y="1205" />
+            </Array>
+            <mxPoint x="1890" y="1205" as="sourcePoint" />
+            <mxPoint x="1770" y="1205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-48" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="280" width="100" x="160" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-49" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="280" width="20" x="100" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-50" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="280" width="100" x="280" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-51" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="280" width="100" x="400" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-52" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-49" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-48" value="PATCH /api/reservas/codigo(Reserva)">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="159.5" y="1490" />
+            </Array>
+            <mxPoint x="80" y="1490" as="sourcePoint" />
+            <mxPoint x="160" y="1490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-53" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-48" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-50" value="UpdateVehículos">
+          <mxGeometry relative="1" width="80" x="0.0083" y="5" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="269.50000000000045" y="1510" />
+            </Array>
+            <mxPoint x="190" y="1510" as="sourcePoint" />
+            <mxPoint x="300" y="1510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-54" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="320" y="1650" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-55" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="LineaService" vertex="1">
+          <mxGeometry height="280" width="130" x="640" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-56" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="DisponibilidadService" vertex="1">
+          <mxGeometry height="280" width="110" x="520" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-57" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Email/notification" vertex="1">
+          <mxGeometry height="280" width="100" x="789" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-58" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;align=left;" target="ryO57xzoku0kVtfxnNjZ-56" value="¿Esta disponible el coche?">
+          <mxGeometry relative="1" width="80" x="-0.7495" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="452.25" y="1530" />
+            </Array>
+            <mxPoint x="330" y="1530" as="sourcePoint" />
+            <mxPoint x="450" y="1530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-59" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-56" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-50" value="Esta disponible">
+          <mxGeometry relative="1" x="-0.1469" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="452" y="1550" />
+            </Array>
+            <mxPoint x="570" y="1550" as="sourcePoint" />
+            <mxPoint x="450" y="1550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-60" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" x="-0.8335" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+            <mxPoint x="710" y="1740" as="sourcePoint" />
+            <mxPoint x="710.0000000000009" y="1740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-61" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;align=left;" target="ryO57xzoku0kVtfxnNjZ-55" value="Recalcula lineas a partir de nuevo coche">
+          <mxGeometry relative="1" width="80" x="-0.6175" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="516.25" y="1570" />
+            </Array>
+            <mxPoint x="328" y="1570" as="sourcePoint" />
+            <mxPoint x="573" y="1570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-62" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-50" value="Nuevas lineas">
+          <mxGeometry relative="1" x="0.087" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="516.25" y="1590" />
+            </Array>
+            <mxPoint x="703" y="1590" as="sourcePoint" />
+            <mxPoint x="458" y="1590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-63" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" value="UpdateFechas">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="390" y="1610" />
+            </Array>
+            <mxPoint x="330" y="1610" as="sourcePoint" />
+            <mxPoint x="450" y="1610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-64" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-50" value="ReservaActualizada">
+          <mxGeometry relative="1" x="-0.0041" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="389.75" y="1630" />
+            </Array>
+            <mxPoint x="450" y="1630" as="sourcePoint" />
+            <mxPoint x="280" y="1630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-65" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-57" value="Notificar cambios y nueva factura">
+          <mxGeometry relative="1" width="80" x="-0.174" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="584.25" y="1650" />
+            </Array>
+            <mxPoint x="330" y="1650" as="sourcePoint" />
+            <mxPoint x="450" y="1650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-66" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-50" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-48" value="ReservaActualizada">
+          <mxGeometry relative="1" x="-0.0083" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="269.50000000000045" y="1664" />
+            </Array>
+            <mxPoint x="493.5" y="1664" as="sourcePoint" />
+            <mxPoint x="120.5" y="1664" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-67" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-49" value="200 Reserva">
+          <mxGeometry relative="1" x="-0.005" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="159.75" y="1670" />
+            </Array>
+            <mxPoint x="210" y="1670" as="sourcePoint" />
+            <mxPoint x="90" y="1670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-68" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaController" vertex="1">
+          <mxGeometry height="240" width="100" x="1040" y="1390" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-69" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="240" width="20" x="980" y="1390" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-70" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaService" vertex="1">
+          <mxGeometry height="240" width="100" x="1160" y="1390" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-71" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="ReservaRepository" vertex="1">
+          <mxGeometry height="240" width="100" x="1280" y="1390" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-72" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-69" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-68" value="Delete /api/reservas/codigo(Reserva)">
+          <mxGeometry relative="1" width="80" x="-0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="1039.5" y="1480" />
+            </Array>
+            <mxPoint x="960" y="1480" as="sourcePoint" />
+            <mxPoint x="1040" y="1480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-73" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-68" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-70" value="CancelarReserva">
+          <mxGeometry relative="1" width="80" x="0.0083" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1149.5000000000005" y="1490.0000000000005" />
+            </Array>
+            <mxPoint x="1070" y="1490" as="sourcePoint" />
+            <mxPoint x="1180" y="1490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-74" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="14" width="320" x="1200" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-76" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="VehículoRepositorio" vertex="1">
+          <mxGeometry height="240" width="110" x="1400" y="1390" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-77" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="Email/notification" vertex="1">
+          <mxGeometry height="240" width="100" x="1520" y="1390" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-78" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;align=left;" target="ryO57xzoku0kVtfxnNjZ-71" value="Nuevo estado cancelado">
+          <mxGeometry relative="1" width="80" x="-0.504" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1331.25" y="1500" />
+            </Array>
+            <mxPoint x="1208" y="1500" as="sourcePoint" />
+            <mxPoint x="1328" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-79" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-71" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-70" value="Actualizado">
+          <mxGeometry relative="1" x="-0.1469" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1332" y="1520" />
+            </Array>
+            <mxPoint x="1448.5" y="1520" as="sourcePoint" />
+            <mxPoint x="1328.5" y="1520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-81" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;align=left;" target="ryO57xzoku0kVtfxnNjZ-76" value="Nuevo estado vehículo si no tiene reservas pendientes">
+          <mxGeometry relative="1" width="80" x="-1" y="-19" as="geometry">
+            <mxPoint x="-19" y="-19" as="offset" />
+            <Array as="points">
+              <mxPoint x="1397" y="1550" />
+            </Array>
+            <mxPoint x="1209.5" y="1550" as="sourcePoint" />
+            <mxPoint x="1454.5" y="1550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-85" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ryO57xzoku0kVtfxnNjZ-77" value="Notificar cambios y nueva factura">
+          <mxGeometry relative="1" width="80" x="-0.174" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1389.75" y="1580" />
+            </Array>
+            <mxPoint x="1210" y="1580" as="sourcePoint" />
+            <mxPoint x="1330" y="1580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-86" edge="1" parent="1" source="ryO57xzoku0kVtfxnNjZ-70" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-68" value="ReservaCancelada">
+          <mxGeometry relative="1" x="-0.0083" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1180" y="1590" />
+            </Array>
+            <mxPoint x="1373.5" y="1654" as="sourcePoint" />
+            <mxPoint x="1000.5" y="1654" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-87" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;" target="ryO57xzoku0kVtfxnNjZ-69" value="204 cancelada">
+          <mxGeometry relative="1" x="-0.005" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1039.75" y="1610" />
+            </Array>
+            <mxPoint x="1090" y="1610" as="sourcePoint" />
+            <mxPoint x="970" y="1610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-88" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;Actualizar vehículo&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="430" x="35" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="ryO57xzoku0kVtfxnNjZ-89" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;Cancelar reserva&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="430" x="875" y="1340" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

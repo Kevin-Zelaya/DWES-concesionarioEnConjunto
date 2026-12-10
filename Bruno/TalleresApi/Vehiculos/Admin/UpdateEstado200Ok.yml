@@ -5,11 +5,13 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}/EnMantenimiento"
+  url: http://{{host}}:{{port}}/api/vehiculos/4VSS-IgcSm5/EnMantenimiento
   body:
     type: json
     data: |-
-      {}
+      {
+        "estadoEnum": "Disponible"
+      }
   auth: inherit
 
 settings:
