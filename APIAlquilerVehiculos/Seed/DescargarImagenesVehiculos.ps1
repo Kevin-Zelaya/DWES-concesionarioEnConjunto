@@ -1,0 +1,91 @@
+# Descarga las fotos de los vehiculos de ejemplo en wwwroot/seed/vehiculos/{matricula}.jpg
+# Las fotos son de Wikimedia Commons. Autores y licencias: wwwroot/seed/vehiculos/CREDITOS.md
+# Se puede ejecutar varias veces: solo descarga las que faltan.
+
+$ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$fotos = [ordered]@{
+    '1234BCD' = 'Toyota_Corolla_%28E210%29_sedan_IMG_0378.jpg'
+    '2345BCD' = '2017_Renault_Megane_Dynamique_S_NAV_DC_1.5_Front.jpg'
+    '3456BCD' = 'Nissan_Ariya_1X7A6505.jpg'
+    '4567BCD' = 'Jeep_Wrangler_JL_FL_2.0T_Unlimited_Rubicon_5-door_Sarge_Green_Clear_Coat.jpg'
+    '5678BCD' = 'VW_Passat_Variant_R-Line_Genf_2019_1Y7A5394.jpg'
+    '6789BCD' = 'BMW_430i_%28G22%29_Washington_DC_Metro_Area%2C_USA_%281%29.jpg'
+    '7890BCD' = '2018_Mini_Cooper_Convertible_1.5_Front.jpg'
+    '8901BCD' = 'Renault_Grand_Sc%C3%A9nic_%28IV%29_%E2%80%93_f_06082025.jpg'
+    '9012BCD' = '2016_Ford_Transit_350_2.2.jpg'
+    '1122DFG' = '2020_Toyota_Yaris_Design_HEV_CVT_1.5_Front.jpg'
+    '2233FGH' = '2019_Toyota_RAV4_Excel_Hybrid_CVT_2.5_Front.jpg'
+    '3344GHJ' = '2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg'
+    '4455HJK' = '2020_SEAT_Leon_FR_TSi_Evo_1.5_Front.jpg'
+    '5566JKL' = '2017_SEAT_Ateca_Xcellence_1.4_Front.jpg'
+    '6677KLM' = '2020_Volkswagen_Golf_Style_1.5_Front.jpg'
+    '7788LMN' = 'Audi_A4_B9_sedans_%28FL%29_1X7A2441.jpg'
+    '8899MNP' = '2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Front.jpg'
+    '9900NPR' = '2019_BMW_Z4_M40i_Front.jpg'
+    '1357PRS' = 'Mercedes-Benz_W206_IMG_5796.jpg'
+    '2468RST' = 'Mercedes-Benz_V_250_d_Exclusive_AMG_Line_Lang_%28V_447%29_%E2%80%93_Frontansicht%2C_29._Juni_2016%2C_D%C3%BCsseldorf.jpg'
+    '3579STV' = '2019_Ford_Mustang_GT_5.0_facelift.jpg'
+    '4680TVW' = 'Ford_Ranger_2.0_EcoBlue_4WD_Wildtrak_X_%28IV%29_%E2%80%93_f_12102024.jpg'
+    '5791VWX' = 'Peugeot_208_PureTech_130_EAT8_Allure_GT-Line_%28II%29_%E2%80%93_f_17102021.jpg'
+    '6802WXY' = 'Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_%28IV%29_%E2%80%93_f_05072025.jpg'
+    '7913XYZ' = 'Hyundai_Ioniq_5_AWD_Techniq-Paket_%E2%80%93_f_31122024.jpg'
+    '8024BCF' = '2025_Kia_Sportage_S_front_only.jpg'
+    '9135CDG' = 'Skoda_Octavia_IV_Combi_1X7A0209.jpg'
+    '1246DFH' = '2018_Volvo_V60_Inscription_PRO_D4_Automatic_2.0.jpg'
+    '2357FGJ' = '2022_Honda_Civic_Touring_in_Lunar_Silver_Metallic%2C_Front_Left%2C_05-10-2022.jpg'
+}
+
+$agente = 'DWES-concesionario/1.0 (https://github.com/Kevin-Zelaya/DWES-concesionarioEnConjunto)'
+$raiz = Join-Path $PSScriptRoot '..\wwwroot\seed\vehiculos'
+$fallos = @()
+
+foreach ($matricula in $fotos.Keys) {
+    $destino = Join-Path $raiz "$matricula.jpg"
+
+    if (Test-Path $destino) {
+        Write-Host "$matricula ya tiene foto"
+        continue
+    }
+
+    New-Item -ItemType Directory -Force -Path $raiz | Out-Null
+    $temporal = "$destino.tmp"
+    $url = "https://commons.wikimedia.org/wiki/Special:FilePath/$($fotos[$matricula])?width=960"
+    $correcta = $false
+
+    for ($intento = 1; $intento -le 3 -and -not $correcta; $intento++) {
+        try {
+            Invoke-WebRequest -Uri $url -OutFile $temporal -UserAgent $agente -UseBasicParsing -ErrorAction Stop
+
+            # Un JPG siempre empieza por FF D8
+            $bytes = [IO.File]::ReadAllBytes($temporal)
+            if ($bytes.Length -lt 1000 -or $bytes[0] -ne 0xFF -or $bytes[1] -ne 0xD8) {
+                throw 'el archivo descargado no es un JPG'
+            }
+
+            Move-Item -Force $temporal $destino
+            $correcta = $true
+            Write-Host "$matricula descargada"
+        }
+        catch {
+            Write-Host "$matricula intento $intento fallido: $($_.Exception.Message)"
+            Start-Sleep -Seconds (5 * $intento)
+        }
+    }
+
+    if (-not $correcta) {
+        if (Test-Path $temporal) { Remove-Item $temporal }
+        $fallos += $matricula
+    }
+
+    Start-Sleep -Seconds 1
+}
+
+Write-Host ''
+if ($fallos.Count -eq 0) {
+    Write-Host "Listo: los $($fotos.Count) vehiculos tienen foto."
+}
+else {
+    Write-Host "Faltan $($fallos.Count) fotos: $($fallos -join ', '). Vuelve a ejecutar el script."
+}
