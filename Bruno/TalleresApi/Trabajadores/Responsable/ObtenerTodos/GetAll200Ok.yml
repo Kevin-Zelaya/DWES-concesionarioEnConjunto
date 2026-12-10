@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/trabajador"
+  url: http://{{host}}:{{port}}/api/trabajador
   auth: inherit
 
 settings:

@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/api/vehiculos/18OWq5Pj9g2/imagenes/01a25d17-0328-703e-89c5-4e1c58e87739"
+  url: http://{{host}}:{{port}}/api/vehiculos/18OWq5Pj9g2/imagenes/01a25d17-0328-703e-89c5-4e1c58e87739
   auth: inherit
 
 settings:

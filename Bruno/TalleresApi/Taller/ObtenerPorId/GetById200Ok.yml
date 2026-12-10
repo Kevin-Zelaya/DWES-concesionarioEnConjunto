@@ -1,11 +1,11 @@
-﻿info:
+info:
   name: GetById200Ok
   type: http
   seq: 1
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/Taller/1"
+  url: http://{{host}}:{{port}}/api/Taller/1
   auth: inherit
 
 settings:

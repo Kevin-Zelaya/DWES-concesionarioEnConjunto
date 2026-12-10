@@ -1,11 +1,11 @@
-﻿info:
+info:
   name: AbrirParte403Forbidden
   type: http
   seq: 2
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/Taller"
+  url: http://{{host}}:{{port}}/api/Taller
   body:
     type: json
     data: |-
