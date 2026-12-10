@@ -6,7 +6,9 @@ info:
 http:
   method: GET
   url: http://{{host}}:{{port}}/api/cliente/2
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{tokencliente}}"
 
 settings:
   encodeUrl: true

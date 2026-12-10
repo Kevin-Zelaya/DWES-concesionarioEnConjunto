@@ -15,6 +15,14 @@ http:
       }
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 401 Unauthorized cuando el usuario no está autenticado", function () {
+            expect(res.getStatus()).to.equal(401);
+        });
+
 settings:
   encodeUrl: true
   timeout: 0

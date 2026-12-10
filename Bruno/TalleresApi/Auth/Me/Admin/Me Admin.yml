@@ -5,8 +5,25 @@ info:
 
 http:
   method: GET
-  url: http://localhost:5175/api/auth/me
+  url: http://{{host}}:{{port}}/api/auth/me
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 200 OK al obtener los datos del usuario autenticado", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(200);
+            expect(response).to.deep.equal({
+                id: 1,
+                email: "admin@alquiler.com",
+                telefono: "600000001",
+                rol: "Administrador",
+                createdAt: "2026-12-04T12:18:28.469381Z"
+            });
+        });
 
 settings:
   encodeUrl: true

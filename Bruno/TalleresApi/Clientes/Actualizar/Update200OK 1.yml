@@ -1,0 +1,30 @@
+info:
+  name: Update200OK
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: http://{{host}}:{{port}}/api/cliente/2
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Carmen",
+        "apellidos": "Ortega Fernández",
+        "email": "",
+        "telefono": "684014085",
+        "fechaNacimiento": "2005-10-22",
+        "dni": "56789012B",
+        "nie": null,
+        "pasaporte": null,
+        "numeroPermisoConducir": null
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
