@@ -1,4 +1,6 @@
+using System;
 using System.Security.Claims;
+using System.Threading.Tasks;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.GraphQL;
 using APIAlquilerVehiculos.GraphQL.Types;
@@ -13,6 +15,7 @@ using HotChocolate;
 using HotChocolate.Execution;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
 namespace APIAlquilerVehiculos.Test.GraphQL.Test;

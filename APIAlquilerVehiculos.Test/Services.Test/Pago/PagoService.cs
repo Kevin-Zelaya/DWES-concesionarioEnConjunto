@@ -1,4 +1,7 @@
 
+using System;
+using System.Threading;
+using System.Threading.Tasks;
 using APIAlquilerVehiculos.DTOs.Pagos;
 using APIAlquilerVehiculos.Errors.Pagos;
 using APIAlquilerVehiculos.Models.Pagos;
