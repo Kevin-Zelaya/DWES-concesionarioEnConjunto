@@ -1318,3 +1318,9 @@ System.ArgumentOutOfRangeException: startIndex cannot be larger than length of s
 2026-12-10 03:45:30.403 [INF] [REPOSITORY-GETALL] Se recuperaron 12 vehículos.
 2026-12-10 03:45:30.509 [INF] Estadísticas de reservas calculadas para 01/12/2026.
 2026-12-10 03:45:30.510 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 03:46:23.614 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 03:46:24.461 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 03:46:30.515 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 03:46:30.555 [INF] [REPOSITORY-GETALL] Se recuperaron 12 vehículos.
+2026-12-10 03:46:30.616 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 03:46:30.617 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
