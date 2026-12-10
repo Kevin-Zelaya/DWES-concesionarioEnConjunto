@@ -12,6 +12,10 @@ public static class ReservaErrors
     {
         return new DomainError("La fecha y hora de recogida o devolución deben estar dentro del horario de atención de la oficina.", HttpStatusCode.BadRequest);
     }
+    public static DomainError EdadInsuficienteEnRecogida()
+    {
+        return new DomainError("El cliente debe tener al menos 18 años en la fecha de recogida del vehículo.", HttpStatusCode.BadRequest);
+    }
     public static ConflictError TransicionEstadoNoValida(Estado estadoActual, Estado nuevoEstado)
     {
         return new ConflictError($"No se permite cambiar el estado de la reserva de {estadoActual} a {nuevoEstado}.", HttpStatusCode.Conflict);
