@@ -5,11 +5,10 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/vehiculos/{{vehiculoId}}/EnMantenimiento"
+  url: "{{baseUrl}}/api/vehiculos/0uhL7S89s8p/EnMantenimiento"
   body:
     type: json
-    data: |-
-      {}
+    data: ""
   auth: inherit
 
 settings:
