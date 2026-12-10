@@ -1473,7 +1473,7 @@ public class ReservaService(
                 // Calculos de la penalización
                 var importeDevolver = reserva.PrecioTotal - (reserva.PrecioTotal / reserva.CalcularDiasAlquiler()); // se le resta un día 
                 // Creamos un pago inicial
-                var pagoResponse = await _pagoService.CrearPagoAsync(reservaActual.Id, importeDevolver, TipoOperacionPago.PagoAdicional);
+                var pagoResponse = await _pagoService.CrearPagoAsync(reservaActual.Id, importeDevolver, TipoOperacionPago.DevolucionParcial);
                 if (pagoResponse.IsFailure)
                 {
                     await _unitOfWork.RollbackTransactionAsync(ct);
@@ -1722,7 +1722,7 @@ public class ReservaService(
             case Estado.Finalizada:
                 campos["Titulo"] = "Reserva Finalizada";
                 campos["MensajeEstado"] = "Su reserva ha finalizado.";
-                campos["Mensaje"] = "Gracias por utilizar nuestro servicio. Esperamos verle pronto.";
+                campos["Mensaje"] = "Gracias por utilizar nuestro servicio. Esperamos verle pronto. Adjuntamos un código qr para que pueda dejarnos una reseña. Muchas gracias";
                 campos["tipoAviso"] = TipoAvisoEmail.Info.ToString();
 
                 Attachment = QrGenerator.GenerarQr(

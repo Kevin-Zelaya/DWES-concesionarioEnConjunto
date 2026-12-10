@@ -57,6 +57,7 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .Include(r => r.Lineas)
             .Include(r => r.Pagos)
             .Include(r => r.Vehiculo)
+            .Include(r => r.Cliente)
             .FirstOrDefaultAsync(r => r.Id == id, ct);
     }
 
@@ -318,6 +319,7 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
             .AsNoTracking()
             .Where(r => r.Estado == Estado.EnCurso &&
                         r.FechaDevolucion < fecha)
+            .Include(r => r.Lineas)
             .Include(r => r.Cliente)
             .Include(r => r.Cliente!.Usuario)
             .ToListAsync(ct);
@@ -332,6 +334,8 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
         return await _context.Reservas
         .AsNoTracking()
         .Include(r => r.Vehiculo)
+        .Include(r => r.Cliente)
+            .ThenInclude(c => c.Usuario)
         .Where(r => r.Estado == Estado.Confirmada &&
                     r.Vehiculo != null &&
                     r.Vehiculo.Estado == EstadoEnum.EnAlquiler &&
@@ -346,7 +350,7 @@ public class ReservaRepository(AppDbContext _context) : IReservaRepository
         return await _context.Reservas
             .Where(r => r.Estado == Estado.Pendiente)
             .Include(r => r.Cliente)
-            .Include(r => r.Cliente!.Usuario)
+            .ThenInclude(c => c.Usuario)
             .Include(r => r.Vehiculo)
             .ToListAsync(ct);
     }

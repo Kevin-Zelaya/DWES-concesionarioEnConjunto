@@ -1,0 +1,87 @@
+
+services:
+
+  api:
+    build:
+      context: ./APIAlquilerVehiculos
+      dockerfile: Dockerfile
+    container_name: api_alquiler_vehiculos_production
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: 8080
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      cassandra:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17
+    container_name: postgres_db_production
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: conceciorio_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+
+    volumes:
+      - postgres_data_production:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d conceciorio_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_cache_production
+    restart: unless-stopped
+
+    command: redis-server --appendonly yes
+
+    volumes:
+      - redis_data_production:/data
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  cassandra:
+    image: cassandra:5.0
+    container_name: cassandra_db_production
+    restart: unless-stopped
+
+    environment:
+      CASSANDRA_CLUSTER_NAME: AlquilerVehiculosClusterProduction
+      CASSANDRA_DC: datacenter1
+      CASSANDRA_RACK: rack1
+      CASSANDRA_RPC_ADDRESS: 0.0.0.0
+
+    volumes:
+      - cassandra_data_production:/var/lib/cassandra
+
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh localhost 9042 -e 'DESCRIBE KEYSPACES'"]
+      interval: 15s
+      timeout: 10s
+      retries: 15
+      start_period: 60s
+
+volumes:
+  postgres_data_production:
+  redis_data_production:
+  cassandra_data_production:

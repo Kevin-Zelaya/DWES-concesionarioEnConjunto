@@ -11,8 +11,7 @@ http:
     data: |-
       {
         "clienteId": 5,
-        "categoria": "Descapotable",
-        "vehiculoId": "0GmRQWUzCXQ",
+        "vehiculoId": "18OWq5Pj9g2",
         "fechaRecogida": "2027-01-11T10:00:00",
         "fechaDevolucion": "2027-01-26T19:00:00", 
         "lineas": [
