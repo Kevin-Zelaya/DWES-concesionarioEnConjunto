@@ -1,0 +1,167 @@
+2026-12-10 04:23:50.121 [INF] Iniciando aplicación...
+2026-12-10 04:23:50.214 [INF] Configurando servicios...
+2026-12-10 04:23:50.216 [INF] Configurando servicios...
+2026-12-10 04:23:50.244 [INF] Configurando servicios en segundo plano...
+2026-12-10 04:23:50.244 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 04:23:50.244 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 04:23:50.249 [INF] Configurando la conexión a Redis...
+2026-12-10 04:23:50.442 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 04:23:50.447 [INF] Configurando la conexión a Cassandra...
+2026-12-10 04:23:50.827 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-10 04:23:52.024 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:23:52.028 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:23:52.029 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:23:52.029 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:23:52.029 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:23:53.674 [INF] Todas las marcas seed ya existen.
+2026-12-10 04:23:53.682 [INF] Todas las pólizas seed ya existen.
+2026-12-10 04:23:54.243 [INF] Se han creado 20 vehículos seed.
+2026-12-10 04:23:54.253 [INF] Todos los extras seed ya existen.
+2026-12-10 04:23:54.260 [INF] Todos los recargos seed ya existen.
+2026-12-10 04:23:54.568 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 04:23:54.569 [INF] Worker de envío de correos iniciado.
+2026-12-10 04:23:54.575 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 04:23:54.612 [INF] Storage service inicializado en: C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 04:23:54.616 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 04:23:54.868 [INF] [REPOSITORY-GETALL] Se recuperaron 32 vehículos.
+2026-12-10 04:23:54.997 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 04:23:54.997 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 04:24:54.578 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 04:24:54.998 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 04:24:55.009 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 04:24:55.049 [INF] [REPOSITORY-GETALL] Se recuperaron 32 vehículos.
+2026-12-10 04:24:55.122 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 04:24:55.122 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 04:25:54.587 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 04:25:55.040 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 04:25:55.134 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 04:25:55.175 [INF] [REPOSITORY-GETALL] Se recuperaron 32 vehículos.
+2026-12-10 04:25:55.238 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 04:25:55.238 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 04:27:17.559 [INF] Iniciando aplicación...
+2026-12-10 04:27:17.608 [INF] Configurando servicios...
+2026-12-10 04:27:17.609 [INF] Configurando servicios...
+2026-12-10 04:27:17.620 [INF] Configurando servicios en segundo plano...
+2026-12-10 04:27:17.620 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 04:27:17.620 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 04:27:17.622 [INF] Configurando la conexión a Redis...
+2026-12-10 04:27:17.719 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 04:27:17.721 [INF] Configurando la conexión a Cassandra...
+2026-12-10 04:27:17.923 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-10 04:27:18.557 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:18.558 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:18.559 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:18.559 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:18.559 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:19.439 [INF] Todas las marcas seed ya existen.
+2026-12-10 04:27:19.444 [INF] Todas las pólizas seed ya existen.
+2026-12-10 04:27:19.466 [INF] Todos los vehículos seed ya existen.
+2026-12-10 04:27:19.782 [INF] Se han añadido 9 imágenes seed a vehículos que ya existían.
+2026-12-10 04:27:19.789 [INF] Todos los extras seed ya existen.
+2026-12-10 04:27:19.794 [INF] Todos los recargos seed ya existen.
+2026-12-10 04:27:19.907 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 04:27:19.908 [INF] Worker de envío de correos iniciado.
+2026-12-10 04:27:19.912 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 04:27:19.934 [INF] Storage service inicializado en: C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 04:27:19.936 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 04:27:20.038 [INF] [REPOSITORY-GETALL] Se recuperaron 32 vehículos.
+2026-12-10 04:27:20.194 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 04:27:20.194 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 04:27:36.761 [INF] [REPOSITORY-GETALL] Se recuperaron 32 vehículos.
+2026-12-10 04:27:44.405 [INF] Iniciando aplicación...
+2026-12-10 04:27:44.455 [INF] Configurando servicios...
+2026-12-10 04:27:44.456 [INF] Configurando servicios...
+2026-12-10 04:27:44.466 [INF] Configurando servicios en segundo plano...
+2026-12-10 04:27:44.467 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 04:27:44.467 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 04:27:44.468 [INF] Configurando la conexión a Redis...
+2026-12-10 04:27:44.562 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 04:27:44.564 [INF] Configurando la conexión a Cassandra...
+2026-12-10 04:27:44.731 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-10 04:27:45.331 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:45.333 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:45.333 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:45.333 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:45.333 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:27:46.190 [INF] Todas las marcas seed ya existen.
+2026-12-10 04:27:46.194 [INF] Todas las pólizas seed ya existen.
+2026-12-10 04:27:46.223 [INF] Todos los vehículos seed ya existen.
+2026-12-10 04:27:46.403 [INF] Todos los extras seed ya existen.
+2026-12-10 04:27:46.409 [INF] Todos los recargos seed ya existen.
+2026-12-10 04:27:46.523 [INF] Worker de envío de correos iniciado.
+2026-12-10 04:27:46.523 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 04:27:46.528 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 04:27:46.552 [INF] Storage service inicializado en: C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 04:27:46.554 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 04:27:46.628 [INF] [REPOSITORY-GETALL] Se recuperaron 32 vehículos.
+2026-12-10 04:27:46.800 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 04:27:46.800 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 04:30:16.220 [INF] Iniciando aplicación...
+2026-12-10 04:30:16.272 [INF] Configurando servicios...
+2026-12-10 04:30:16.273 [INF] Configurando servicios...
+2026-12-10 04:30:16.284 [INF] Configurando servicios en segundo plano...
+2026-12-10 04:30:16.285 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 04:30:16.285 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 04:30:16.287 [INF] Configurando la conexión a Redis...
+2026-12-10 04:30:16.391 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 04:30:16.393 [INF] Configurando la conexión a Cassandra...
+2026-12-10 04:30:16.567 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-10 04:30:17.180 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:30:17.182 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:30:17.182 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:30:17.182 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:30:17.182 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:30:17.698 [ERR] An error occurred using the connection to database 'conceciorio_db' on server 'tcp://localhost:5432'.
+2026-12-10 04:30:18.600 [INF] [DESARROLLO] Preparando directorio de almacenamiento: C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 04:30:18.603 [INF] Contenido del directorio borrado
+2026-12-10 04:30:18.971 [INF] Rol creado en Identity: Cliente
+2026-12-10 04:30:18.984 [INF] Rol creado en Identity: Operario
+2026-12-10 04:30:18.991 [INF] Rol creado en Identity: Mecanico
+2026-12-10 04:30:18.996 [INF] Rol creado en Identity: Responsable
+2026-12-10 04:30:19.002 [INF] Rol creado en Identity: Administrador
+2026-12-10 04:30:19.213 [INF] Usuario seed creado: admin@alquiler.com con roles [Administrador]
+2026-12-10 04:30:19.283 [INF] Usuario seed creado: responsable@alquiler.com con roles [Operario, Responsable]
+2026-12-10 04:30:19.393 [INF] Usuario seed creado: operario@alquiler.com con roles [Operario]
+2026-12-10 04:30:19.465 [INF] Usuario seed creado: mecanico@alquiler.com con roles [Mecanico]
+2026-12-10 04:30:19.530 [INF] Usuario seed creado: cliente@alquiler.com con roles [Cliente]
+2026-12-10 04:30:19.657 [INF] Se han creado 17 marcas seed.
+2026-12-10 04:30:19.683 [INF] Se han creado 4 pólizas seed.
+2026-12-10 04:30:19.889 [INF] Se han creado 29 vehículos seed.
+2026-12-10 04:30:20.068 [INF] Se han creado 4 extras seed.
+2026-12-10 04:30:20.093 [INF] Se han creado 2 recargos seed.
+2026-12-10 04:30:20.225 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 04:30:20.227 [INF] Worker de envío de correos iniciado.
+2026-12-10 04:30:20.230 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 04:30:20.253 [INF] Storage service inicializado en: C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 04:30:20.255 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 04:30:20.361 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 04:30:20.482 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 04:30:20.482 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
+2026-12-10 04:37:48.775 [INF] Iniciando aplicación...
+2026-12-10 04:37:48.825 [INF] Configurando servicios...
+2026-12-10 04:37:48.826 [INF] Configurando servicios...
+2026-12-10 04:37:48.838 [INF] Configurando servicios en segundo plano...
+2026-12-10 04:37:48.838 [INF] Configurando el almacenamiento de archivos...
+2026-12-10 04:37:48.838 [INF] Almacenamiento de archivos configurado correctamente.
+2026-12-10 04:37:48.840 [INF] Configurando la conexión a Redis...
+2026-12-10 04:37:48.935 [INF] Conexión a Redis configurada correctamente.
+2026-12-10 04:37:48.937 [INF] Configurando la conexión a Cassandra...
+2026-12-10 04:37:49.143 [INF] Conexión a Cassandra configurada correctamente.
+2026-12-10 04:37:49.751 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Oficina'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:37:49.753 [WRN] Entity 'Trabajador' has a global query filter defined and is the required end of a relationship with the entity 'Parte'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:37:49.753 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Reserva'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:37:49.753 [WRN] Entity 'Marca' has a global query filter defined and is the required end of a relationship with the entity 'Vehiculo'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:37:49.753 [WRN] Entity 'Cliente' has a global query filter defined and is the required end of a relationship with the entity 'Valoracion'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-10 04:37:50.683 [INF] Todas las marcas seed ya existen.
+2026-12-10 04:37:50.687 [INF] Todas las pólizas seed ya existen.
+2026-12-10 04:37:50.710 [INF] Todos los vehículos seed ya existen.
+2026-12-10 04:37:50.901 [INF] Todos los extras seed ya existen.
+2026-12-10 04:37:50.906 [INF] Todos los recargos seed ya existen.
+2026-12-10 04:37:51.019 [INF] [BACKGROUND-INCIDENCIAS] Iniciando comprobación de incidencias pendientes de notificar.
+2026-12-10 04:37:51.022 [INF] Worker de envío de correos iniciado.
+2026-12-10 04:37:51.025 [INF] [BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes 01/12/2026.
+2026-12-10 04:37:51.046 [INF] Storage service inicializado en: C:\Users\NIZAR\Documents\ESTUDIOS\EntornoServidor\Concesionario\DWES-concesionarioEnConjunto\APIAlquilerVehiculos\wwwroot\uploads
+2026-12-10 04:37:51.048 [INF] [BACKGROUND-RESERVAS] Iniciando comprobación de reservas pendientes.
+2026-12-10 04:37:51.126 [INF] [REPOSITORY-GETALL] Se recuperaron 29 vehículos.
+2026-12-10 04:37:51.282 [INF] Estadísticas de reservas calculadas para 01/12/2026.
+2026-12-10 04:37:51.282 [INF] [BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.
