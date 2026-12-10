@@ -1,5 +1,5 @@
 info:
-  name: Login200Ok
+  name: Login Cliente
   type: http
   seq: 1
 
@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "email": "operario@alquiler.com",
-        "contraseña": "Oper1234@"
+        "email": "admin@alquiler.com",
+        "contraseña": "Admin123@"
       }
   auth: inherit
 
@@ -22,7 +22,7 @@ runtime:
         const data = res.getBody();
 
         if (data && data.token) {
-          bru.setVar("tokenoperario", data.token);
+          bru.setVar("tokencliente", data.token);
         }
 
 settings:

@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/vehiculos/catalogo?recogida=2027-01-15T10:00:00&devolucion=2027-01-18T09:00:00&pageSize=10&currentPage=1"
+  url: http://{{host}}:{{port}}/api/vehiculos/catalogo?recogida=2027-01-15T10:00:00&devolucion=2027-01-18T09:00:00&pageSize=10&currentPage=1
   params:
     - name: recogida
       value: 2027-01-15T10:00:00

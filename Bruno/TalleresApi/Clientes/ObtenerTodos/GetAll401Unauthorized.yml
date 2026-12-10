@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/cliente?page=1&pageSize=1"
+  url: http://{{host}}:{{port}}/api/cliente?page=1&pageSize=1
   params:
     - name: page
       value: "1"
@@ -15,6 +15,7 @@ http:
       type: query
   auth:
     type: bearer
+    token: ""
 
 settings:
   encodeUrl: true

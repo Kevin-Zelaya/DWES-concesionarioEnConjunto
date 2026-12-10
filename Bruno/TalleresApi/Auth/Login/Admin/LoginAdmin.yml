@@ -1,7 +1,7 @@
 info:
-  name: LoginMecanico200Ok
+  name: LoginAdmin
   type: http
-  seq: 8
+  seq: 5
 
 http:
   method: POST
@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "email": "mecanico@alquiler.com",
-        "contraseña": "Meca1234@"
+        "email": "admin@alquiler.com",
+        "contraseña": "Admin123@"
       }
   auth: inherit
 
@@ -22,7 +22,7 @@ runtime:
         const data = res.getBody();
 
         if (data && data.token) {
-          bru.setVar("tokenmecanico", data.token);
+          bru.setVar("tokenadmin", data.token);
         }
 
 settings:

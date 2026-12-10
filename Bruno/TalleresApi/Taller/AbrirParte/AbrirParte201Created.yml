@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/Taller"
+  url: http://{{host}}:{{port}}/api/Taller
   body:
     type: json
     data: |-
