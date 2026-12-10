@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Infrastructure;
 using Microsoft.EntityFrameworkCore;

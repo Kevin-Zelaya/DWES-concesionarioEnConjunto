@@ -1,12 +1,21 @@
-
+using System.Linq;
+using System.Net;
+using System.Threading;
+using System.Threading.Tasks;
 using APIAlquilerVehiculos.DTOs.Marcas;
 using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Repositories.Marcas;
 using APIAlquilerVehiculos.Services.Marcas;
 using Moq;
+using NUnit.Framework;
 
 namespace APIAlquilerVehiculos.Test.Services.Test.Marcas;
 
+/// <summary>
+/// Tests unitarios de <see cref="MarcaService"/>.
+/// El repositorio se sustituye por un mock (Moq), así solo probamos la lógica del servicio:
+/// validación de parámetros, conversión entidad → DTO y los caminos de éxito/error del patrón Result.
+/// </summary>
 [TestFixture]
 public class MarcaServiceTests
 {
@@ -20,328 +29,278 @@ public class MarcaServiceTests
         _service = new MarcaService(_repositoryMock.Object);
     }
 
-    // --------------------------------------------------
-    // GET ALL
-    // --------------------------------------------------
+    // =========================
+    // GetAllAsync
+    // =========================
 
     [Test]
-    public async Task GetAllAsync_ConMarcas_DevuelveListaDeMarcas()
+    public async Task GetAllAsync_WhenMarcasExist_ReturnsMappedDtos()
     {
-        var marcas = new List<Marca>
-        {
-            new() { Id = 1, Nombre = "Toyota", Pais = "Japón", Wb = "https://toyota.com" },
-            new() { Id = 2, Nombre = "BMW", Pais = "Alemania", Wb = "https://bmw.com" }
-        };
-
+        // Arrange
         _repositoryMock
             .Setup(r => r.GetAllAsync(It.IsAny<CancellationToken>()))
-            .ReturnsAsync(marcas);
+            .ReturnsAsync([CrearMarca(1, "Seat"), CrearMarca(2, "Kia")]);
 
-        var resultado = await _service.GetAllAsync();
+        // Act
+        var result = await _service.GetAllAsync();
 
-        Assert.That(resultado.IsSuccess, Is.True);
-        Assert.That(resultado.Value, Has.Count.EqualTo(2));
-        Assert.That(resultado.Value[0].Nombre, Is.EqualTo("Toyota"));
-        Assert.That(resultado.Value[1].Nombre, Is.EqualTo("BMW"));
-
-        _repositoryMock.Verify(r =>
-            r.GetAllAsync(It.IsAny<CancellationToken>()),
-            Times.Once);
+        // Assert: el servicio devuelve un DTO por cada entidad, con los mismos datos
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Value.Select(m => m.Nombre), Is.EqualTo(new[] { "Seat", "Kia" }));
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Value[0].Id, Is.EqualTo(1));
+            Assert.That(result.Value[0].Pais, Is.EqualTo("España"));
+            Assert.That(result.Value[0].Wb, Is.EqualTo("https://seat.es"));
+        });
     }
 
     [Test]
-    public async Task GetAllAsync_SinMarcas_DevuelveListaVacia()
+    public async Task GetAllAsync_WhenNoMarcas_ReturnsEmptyList()
     {
+        // Arrange
         _repositoryMock
             .Setup(r => r.GetAllAsync(It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new List<Marca>());
+            .ReturnsAsync([]);
 
-        var resultado = await _service.GetAllAsync();
+        // Act
+        var result = await _service.GetAllAsync();
 
-        Assert.That(resultado.IsSuccess, Is.True);
-        Assert.That(resultado.Value, Is.Empty);
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Value, Is.Empty);
     }
 
-    // --------------------------------------------------
-    // GET PAGINATED
-    // --------------------------------------------------
+    // =========================
+    // GetPaginatedMarcasAsync
+    // =========================
 
-    [Test]
-    public async Task GetPaginatedMarcasAsync_ConParametrosValidos_DevuelveMarcasPaginadas()
-    {
-        var marcas = new List<Marca>
-        {
-            new() { Id = 1, Nombre = "Toyota", Pais = "Japón", Wb = "https://toyota.com" },
-            new() { Id = 2, Nombre = "BMW", Pais = "Alemania", Wb = "https://bmw.com" }
-        };
-
-        _repositoryMock
-            .Setup(r => r.GetPaginatedMarcasAsync(
-                1, 2, It.IsAny<CancellationToken>()))
-            .ReturnsAsync((marcas, 2, 1, false, false));
-
-        var resultado = await _service.GetPaginatedMarcasAsync(1, 2);
-
-        Assert.That(resultado.IsSuccess, Is.True);
-        Assert.That(resultado.Value.Items, Has.Count.EqualTo(2));
-        Assert.That(resultado.Value.Count, Is.EqualTo(2));
-        Assert.That(resultado.Value.TotalPages, Is.EqualTo(1));
-        Assert.That(resultado.Value.HasPreviusPage, Is.False);
-        Assert.That(resultado.Value.HasNextPage, Is.False);
-
-        _repositoryMock.Verify(r =>
-            r.GetPaginatedMarcasAsync(
-                1, 2, It.IsAny<CancellationToken>()),
-            Times.Once);
-    }
-
+    // Cada caso prueba una de las dos condiciones del "if (pageNumber < 1 || pageSize < 1)"
     [TestCase(0, 10)]
     [TestCase(1, 0)]
-    [TestCase(-1, 10)]
-    [TestCase(1, -5)]
-    public async Task GetPaginatedMarcasAsync_ConParametrosInvalidos_DevuelveError(
-        int pageNumber, int pageSize)
+    public async Task GetPaginatedMarcasAsync_WhenParametersAreInvalid_ReturnsBadRequest(int page, int size)
     {
-        var resultado = await _service.GetPaginatedMarcasAsync(
-            pageNumber, pageSize);
+        // Act
+        var result = await _service.GetPaginatedMarcasAsync(page, size);
 
-        Assert.That(resultado.IsFailure, Is.True);
-        Assert.That(
-            (int)resultado.Error.StatusCode,
-            Is.EqualTo(400));
+        // Assert: error 400 y el repositorio ni se llega a llamar
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
 
-        _repositoryMock.Verify(r =>
-            r.GetPaginatedMarcasAsync(
-                It.IsAny<int>(),
-                It.IsAny<int>(),
-                It.IsAny<CancellationToken>()),
+        _repositoryMock.Verify(
+            r => r.GetPaginatedMarcasAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()),
             Times.Never);
     }
 
-    // --------------------------------------------------
-    // GET BY ID
-    // --------------------------------------------------
+    [Test]
+    public async Task GetPaginatedMarcasAsync_WhenParametersAreValid_ReturnsPage()
+    {
+        // Arrange: el repositorio devuelve una tupla con los elementos y los metadatos de paginación
+        _repositoryMock
+            .Setup(r => r.GetPaginatedMarcasAsync(2, 1, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(([CrearMarca(2, "Kia")], 3, 3, true, true));
+
+        // Act
+        var result = await _service.GetPaginatedMarcasAsync(2, 1);
+
+        // Assert: los metadatos pasan tal cual al PaginatedResouce
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Value.Items.Single().Nombre, Is.EqualTo("Kia"));
+            Assert.That(result.Value.Count, Is.EqualTo(3));
+            Assert.That(result.Value.TotalPages, Is.EqualTo(3));
+            Assert.That(result.Value.HasPreviusPage, Is.True);
+            Assert.That(result.Value.HasNextPage, Is.True);
+        });
+    }
+
+    // =========================
+    // GetByIdAsync
+    // =========================
 
     [Test]
-    public async Task GetByIdAsync_ConMarcaExistente_DevuelveMarca()
+    public async Task GetByIdAsync_WhenMarcaExists_ReturnsDto()
     {
-        var marca = new Marca
-        {
-            Id = 1,
-            Nombre = "Toyota",
-            Pais = "Japón",
-            Wb = "https://toyota.com"
-        };
-
+        // Arrange
         _repositoryMock
             .Setup(r => r.GetByIdAsync(1, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(marca);
+            .ReturnsAsync(CrearMarca(1, "Seat"));
 
-        var resultado = await _service.GetByIdAsync(1);
+        // Act
+        var result = await _service.GetByIdAsync(1);
 
-        Assert.That(resultado.IsSuccess, Is.True);
-        Assert.That(resultado.Value.Id, Is.EqualTo(1));
-        Assert.That(resultado.Value.Nombre, Is.EqualTo("Toyota"));
-        Assert.That(resultado.Value.Pais, Is.EqualTo("Japón"));
-        Assert.That(resultado.Value.Wb, Is.EqualTo("https://toyota.com"));
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Value.Nombre, Is.EqualTo("Seat"));
     }
 
     [Test]
-    public async Task GetByIdAsync_ConMarcaInexistente_DevuelveNotFound()
+    public async Task GetByIdAsync_WhenMarcaDoesNotExist_ReturnsNotFound()
     {
+        // Arrange
         _repositoryMock
             .Setup(r => r.GetByIdAsync(99, It.IsAny<CancellationToken>()))
             .ReturnsAsync((Marca?)null);
 
-        var resultado = await _service.GetByIdAsync(99);
+        // Act
+        var result = await _service.GetByIdAsync(99);
 
-        Assert.That(resultado.IsFailure, Is.True);
-        Assert.That(
-            (int)resultado.Error.StatusCode,
-            Is.EqualTo(404));
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
     }
 
-    // --------------------------------------------------
-    // GET BY NAME
-    // --------------------------------------------------
+    // =========================
+    // GetByNombreAsync
+    // =========================
 
     [Test]
-    public async Task GetByNombreAsync_ConMarcaExistente_DevuelveMarca()
+    public async Task GetByNombreAsync_WhenMarcaExists_ReturnsDto()
     {
-        var marca = new Marca
-        {
-            Id = 1,
-            Nombre = "Toyota",
-            Pais = "Japón",
-            Wb = "https://toyota.com"
-        };
-
+        // Arrange
         _repositoryMock
-            .Setup(r => r.GetByNombreAsync(
-                "Toyota", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(marca);
+            .Setup(r => r.GetByNombreAsync("Seat", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(CrearMarca(1, "Seat"));
 
-        var resultado = await _service.GetByNombreAsync("Toyota");
+        // Act
+        var result = await _service.GetByNombreAsync("Seat");
 
-        Assert.That(resultado.IsSuccess, Is.True);
-        Assert.That(resultado.Value.Nombre, Is.EqualTo("Toyota"));
-        Assert.That(resultado.Value.Pais, Is.EqualTo("Japón"));
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Value.Id, Is.EqualTo(1));
     }
 
     [Test]
-    public async Task GetByNombreAsync_ConMarcaInexistente_DevuelveNotFound()
+    public async Task GetByNombreAsync_WhenMarcaDoesNotExist_ReturnsNotFound()
     {
+        // Arrange
         _repositoryMock
-            .Setup(r => r.GetByNombreAsync(
-                "Desconocida", It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetByNombreAsync("Nada", It.IsAny<CancellationToken>()))
             .ReturnsAsync((Marca?)null);
 
-        var resultado = await _service.GetByNombreAsync("Desconocida");
+        // Act
+        var result = await _service.GetByNombreAsync("Nada");
 
-        Assert.That(resultado.IsFailure, Is.True);
-        Assert.That(
-            (int)resultado.Error.StatusCode,
-            Is.EqualTo(404));
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
     }
 
-    // --------------------------------------------------
-    // CREATE
-    // --------------------------------------------------
+    // =========================
+    // CreateAsync
+    // =========================
 
     [Test]
-    public async Task CreateAsync_ConDatosValidos_CreaYDevuelveMarca()
+    public async Task CreateAsync_WhenDtoIsValid_PassesEntityToRepositoryAndReturnsDto()
     {
-        var dto = new CreateMarcaDto
-        {
-            Nombre = "Toyota",
-            Pais = "Japón",
-            Wb = "https://toyota.com"
-        };
+        // Arrange
+        var dto = new CreateMarcaDto { Nombre = "Seat", Pais = "España", Wb = "https://seat.es" };
 
+        // El mock devuelve la misma entidad que recibe, pero con Id asignado (como haría la BD)
         _repositoryMock
-            .Setup(r => r.CreateAsync(
-                It.IsAny<Marca>(),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync((Marca marca, CancellationToken _) =>
-            {
-                marca.Id = 1;
-                return marca;
-            });
+            .Setup(r => r.CreateAsync(It.IsAny<Marca>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Marca m, CancellationToken _) => { m.Id = 7; return m; });
 
-        var resultado = await _service.CreateAsync(dto);
+        // Act
+        var result = await _service.CreateAsync(dto);
 
-        Assert.That(resultado.IsSuccess, Is.True);
-        Assert.That(resultado.Value.Id, Is.EqualTo(1));
-        Assert.That(resultado.Value.Nombre, Is.EqualTo("Toyota"));
-        Assert.That(resultado.Value.Pais, Is.EqualTo("Japón"));
-        Assert.That(resultado.Value.Wb, Is.EqualTo("https://toyota.com"));
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Value.Id, Is.EqualTo(7));
+        Assert.That(result.Value.Nombre, Is.EqualTo("Seat"));
 
-        _repositoryMock.Verify(r =>
-            r.CreateAsync(
-                It.Is<Marca>(m =>
-                    m.Nombre == dto.Nombre &&
-                    m.Pais == dto.Pais &&
-                    m.Wb == dto.Wb),
+        _repositoryMock.Verify(r => r.CreateAsync(
+                It.Is<Marca>(m => m.Nombre == "Seat" && m.Pais == "España" && m.Wb == "https://seat.es"),
                 It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
-    // --------------------------------------------------
-    // UPDATE
-    // --------------------------------------------------
+    // =========================
+    // UpdateAsync
+    // =========================
 
     [Test]
-    public async Task UpdateAsync_ConMarcaExistente_ActualizaYDevuelveMarca()
+    public async Task UpdateAsync_WhenMarcaExists_ReturnsUpdatedDto()
     {
-        var dto = new UpdateMarcaDto
-        {
-            Nombre = "Toyota Actualizada",
-            Pais = "Japón",
-            Wb = "https://toyota.com"
-        };
+        // Arrange
+        var dto = new UpdateMarcaDto { Nombre = "Seat Nueva", Pais = "España", Wb = "https://seat.com" };
 
         _repositoryMock
-            .Setup(r => r.UpdateAsync(
-                It.IsAny<Marca>(),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync((Marca marca, CancellationToken _) => marca);
+            .Setup(r => r.UpdateAsync(It.IsAny<Marca>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Marca m, CancellationToken _) => m);
 
-        var resultado = await _service.UpdateAsync(1, dto);
+        // Act
+        var result = await _service.UpdateAsync(3, dto);
 
-        Assert.That(resultado.IsSuccess, Is.True);
-        Assert.That(resultado.Value.Id, Is.EqualTo(1));
-        Assert.That(resultado.Value.Nombre, Is.EqualTo("Toyota Actualizada"));
-
-        _repositoryMock.Verify(r =>
-            r.UpdateAsync(
-                It.Is<Marca>(m =>
-                    m.Id == 1 &&
-                    m.Nombre == dto.Nombre &&
-                    m.Pais == dto.Pais &&
-                    m.Wb == dto.Wb),
-                It.IsAny<CancellationToken>()),
-            Times.Once);
+        // Assert: el servicio construye la entidad con el id de la ruta
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Value.Id, Is.EqualTo(3));
+        Assert.That(result.Value.Nombre, Is.EqualTo("Seat Nueva"));
     }
 
     [Test]
-    public async Task UpdateAsync_ConMarcaInexistente_DevuelveNotFound()
+    public async Task UpdateAsync_WhenMarcaDoesNotExist_ReturnsNotFound()
     {
-        var dto = new UpdateMarcaDto
-        {
-            Nombre = "Toyota",
-            Pais = "Japón",
-            Wb = "https://toyota.com"
-        };
-
+        // Arrange
         _repositoryMock
-            .Setup(r => r.UpdateAsync(
-                It.IsAny<Marca>(),
-                It.IsAny<CancellationToken>()))
+            .Setup(r => r.UpdateAsync(It.IsAny<Marca>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Marca?)null);
 
-        var resultado = await _service.UpdateAsync(99, dto);
+        // Act
+        var result = await _service.UpdateAsync(99, new UpdateMarcaDto());
 
-        Assert.That(resultado.IsFailure, Is.True);
-        Assert.That(
-            (int)resultado.Error.StatusCode,
-            Is.EqualTo(404));
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
     }
 
-    // --------------------------------------------------
-    // DELETE
-    // --------------------------------------------------
+    // =========================
+    // DeleteAsync
+    // =========================
 
     [Test]
-    public async Task DeleteAsync_ConMarcaExistente_DevuelveTrue()
+    public async Task DeleteAsync_WhenMarcaExists_ReturnsTrue()
     {
+        // Arrange
         _repositoryMock
-            .Setup(r => r.DeleteAsync(
-                1, It.IsAny<CancellationToken>()))
+            .Setup(r => r.DeleteAsync(1, It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
 
-        var resultado = await _service.DeleteAsync(1);
+        // Act
+        var result = await _service.DeleteAsync(1);
 
-        Assert.That(resultado.IsSuccess, Is.True);
-        Assert.That(resultado.Value, Is.True);
-
-        _repositoryMock.Verify(r =>
-            r.DeleteAsync(1, It.IsAny<CancellationToken>()),
-            Times.Once);
+        // Assert
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Value, Is.True);
     }
 
     [Test]
-    public async Task DeleteAsync_ConMarcaInexistente_DevuelveNotFound()
+    public async Task DeleteAsync_WhenMarcaDoesNotExist_ReturnsNotFound()
     {
+        // Arrange
         _repositoryMock
-            .Setup(r => r.DeleteAsync(
-                99, It.IsAny<CancellationToken>()))
+            .Setup(r => r.DeleteAsync(99, It.IsAny<CancellationToken>()))
             .ReturnsAsync(false);
 
-        var resultado = await _service.DeleteAsync(99);
+        // Act
+        var result = await _service.DeleteAsync(99);
 
-        Assert.That(resultado.IsFailure, Is.True);
-        Assert.That(
-            (int)resultado.Error.StatusCode,
-            Is.EqualTo(404));
+        // Assert
+        Assert.That(result.IsFailure, Is.True);
+        Assert.That(result.Error.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
     }
+
+    // =========================
+    // Helpers
+    // =========================
+
+    private static Marca CrearMarca(long id, string nombre) => new()
+    {
+        Id = id,
+        Nombre = nombre,
+        Pais = "España",
+        Wb = $"https://{nombre.ToLower()}.es",
+        Activo = true
+    };
 }

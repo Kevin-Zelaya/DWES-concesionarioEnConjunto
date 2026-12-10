@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 using Serilog;
 
+namespace APIAlquilerVehiculos.Services.hubs;
+
 [Authorize]
 public class CocheHubs : Hub
 {

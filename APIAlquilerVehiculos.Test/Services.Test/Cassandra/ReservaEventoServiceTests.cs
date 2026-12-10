@@ -1,4 +1,8 @@
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using APIAlquilerVehiculos.Configuration.Initializers;
 using APIAlquilerVehiculos.Entities.Cassandra;
 using APIAlquilerVehiculos.Services.Cassandra;
