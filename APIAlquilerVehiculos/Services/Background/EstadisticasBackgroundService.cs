@@ -1,3 +1,4 @@
+
 using APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
 using Serilog;
 
@@ -21,10 +22,7 @@ public class EstadisticasBackgroundService(
 
                 var ahora = DateTime.Now;
 
-                var mesActual = new DateOnly(
-                    ahora.Year,
-                    ahora.Month,
-                    1);
+                var mesActual = new DateOnly( ahora.Year, ahora.Month,1);
 
                 Log.Information(
                     "[BACKGROUND-ESTADISTICAS] Calculando estadísticas del mes {Mes}.",
@@ -36,7 +34,6 @@ public class EstadisticasBackgroundService(
 
                 Log.Information(
                     "[BACKGROUND-ESTADISTICAS] Estadísticas actualizadas correctamente.");
-
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
@@ -48,9 +45,24 @@ public class EstadisticasBackgroundService(
                     ex,
                     "Error al calcular las estadísticas automáticamente.");
             }
-
-            // Esperar hasta la siguiente ejecución.
             await Task.Delay(TimeSpan.FromMinutes(1), ct);
+
+            /*
+            IMPLEMENTACIÓN REAL: EJECUCIÓN NOCTURNA A LAS 02:00.
+
+            Sustituir la espera de un minuto por este bloque:
+
+            var ahora = DateTime.Now;
+
+            var siguienteEjecucion = ahora.Date.AddDays(1).AddHours(2);
+            var espera = siguienteEjecucion - ahora;
+
+            Log.Information(
+                "[BACKGROUND-ESTADISTICAS] Próximo cálculo: {Fecha}",
+                siguienteEjecucion);
+
+            await Task.Delay(espera, ct);
+            */
         }
     }
 }

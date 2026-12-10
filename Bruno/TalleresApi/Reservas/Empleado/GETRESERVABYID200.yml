@@ -5,8 +5,24 @@ info:
 
 http:
   method: GET
-  url: http://{{host}}:{{port}}/api/reservas/6
+  url: http://{{host}}:{{port}}/api/reservas/3
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Debe devolver 200 o 404", function () {
+            expect([200, 404]).to.include(res.getStatus());
+        });
+
+        test("Debe devolver un cuerpo en la respuesta", function () {
+            const body = res.getBody();
+
+            expect(body).to.exist;
+            expect(body).to.not.be.null;
+            expect(body).to.be.an("object");
+        });
 
 settings:
   encodeUrl: true
