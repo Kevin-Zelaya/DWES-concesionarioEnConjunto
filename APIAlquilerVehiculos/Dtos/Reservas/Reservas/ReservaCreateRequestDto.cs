@@ -2,8 +2,14 @@ using APIAlquilerVehiculos.Models.Enums;
 
 public record ReservaCreateRequestDto(
     long ClienteId,
-    CategoriaEnum Categoria,
     string VehiculoId,
+    DateTime FechaRecogida,
+    DateTime FechaDevolucion,
+    List<LineaReservaCreateRequestDto> Lineas
+);
+public record ReservaCreateByCategoryRequestDto(
+    long ClienteId,
+    CategoriaEnum Categoria,
     DateTime FechaRecogida,
     DateTime FechaDevolucion,
     List<LineaReservaCreateRequestDto> Lineas

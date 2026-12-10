@@ -1,0 +1,32 @@
+info:
+  name: CreateReservaByCategoria201
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: http://{{host}}:{{port}}/api/reservas/categoria
+  body:
+    type: json
+    data: |-
+      {
+        "clienteId": 5,
+        "categoria": "Descapotable",
+        "fechaRecogida": "2027-01-28T10:00:00",
+        "fechaDevolucion": "2027-01-29T19:00:00", 
+        "lineas": [
+          {
+            "tipo": "Poliza",
+            "tipoId": 1,
+            "cantidad": 1
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,7 +1,7 @@
 info:
   name: PATCHESTADO200
   type: http
-  seq: 9
+  seq: 10
 
 http:
   method: PATCH

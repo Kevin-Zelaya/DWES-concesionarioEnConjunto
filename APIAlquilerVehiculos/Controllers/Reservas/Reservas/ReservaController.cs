@@ -48,6 +48,34 @@ public class ReservaController(
                 response.Value)
             : response.Error.ToHttpResult<Reserva>();
     }
+    [HttpPost("categoria")]
+    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable}")]
+    [SwaggerOperation(
+        Summary = "Crear una reserva",
+        Description = "Crea una nueva reserva."
+    )]
+    [SwaggerResponse(201, "Reserva creada correctamente.", typeof(Reserva))]
+    [SwaggerResponse(400, "Los datos proporcionados no son válidos.")]
+    [SwaggerResponse(401, "No autenticado.")]
+    [SwaggerResponse(403, "No tienes permisos para crear reservas.")]
+    [SwaggerResponse(409, "Conflicto al crear la reserva.")]
+    public async Task<ActionResult<Reserva>> CreateReservaByCategoria(
+        [FromBody] ReservaCreateByCategoryRequestDto reserva,
+        CancellationToken ct = default)
+    {
+        // Busca el id que se guarda como subject del usuario, si no lo tiene retorna un unauthorize
+        if (!long.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Sub), out var userId))
+            return Unauthorized();
+        
+        var response = await _service.CreateReservaAsync(reserva, userId, ct);
+
+        return response.IsSuccess
+            ? CreatedAtRoute(
+                "GetReservaByCodigoReferencia",
+                new { codigo = response.Value.CodigoRefencia },
+                response.Value)
+            : response.Error.ToHttpResult<Reserva>();
+    }
 
     // =========================================================
     // READ
@@ -381,30 +409,6 @@ public class ReservaController(
         CancellationToken ct = default)
     {
         var response = await _service.UpdateFechasAsync(codigo, request, ct);
-
-        return response.IsSuccess
-            ? Ok(response.Value)
-            : response.Error.ToHttpResult<Reserva>();
-    }
-
-    [HttpPatch("{codigo}/estado")]
-    [Authorize(Roles = $"{Roles.Operario},{Roles.Responsable}")]
-    [SwaggerOperation(
-        Summary = "Actualizar el estado de una reserva",
-        Description = "Modifica el estado de una reserva."
-    )]
-    [SwaggerResponse(200, "Estado actualizado correctamente.", typeof(Reserva))]
-    [SwaggerResponse(400, "El estado proporcionado no es válido.")]
-    [SwaggerResponse(401, "No autenticado.")]
-    [SwaggerResponse(403, "No tienes permisos para modificar el estado.")]
-    [SwaggerResponse(404, "Reserva no encontrada.")]
-    public async Task<ActionResult<Reserva>> UpdateStatus(
-        [SwaggerParameter("Código de referencia de la reserva.")]
-        string codigo,
-        [FromBody] ReservaUpdateStatusRequestDto request,
-        CancellationToken ct = default)
-    {
-        var response = await _service.UpdateStatusAsync(codigo, request, ct);
 
         return response.IsSuccess
             ? Ok(response.Value)

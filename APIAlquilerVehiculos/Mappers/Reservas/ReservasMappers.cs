@@ -11,8 +11,24 @@ public static class ReservasMappers
         {
             ClienteId = dto.ClienteId,
             TrabajadorId = trabajadorId,
-            Categoria = dto.Categoria,
             VehiculoId = dto.VehiculoId,
+            FechaCreacion = DateTime.UtcNow,
+            FechaRecogida = DateTime.SpecifyKind(dto.FechaRecogida, DateTimeKind.Local).ToUniversalTime(),
+            FechaDevolucion = DateTime.SpecifyKind(dto.FechaDevolucion, DateTimeKind.Local).ToUniversalTime(),
+            Estado = Estado.Pendiente,
+            Lineas = [],
+            PrecioTotal = 0m
+        };
+    }
+    public static Reserva ToEntity(
+        this ReservaCreateByCategoryRequestDto dto,
+        long? trabajadorId)
+    {
+        return new Reserva
+        {
+            ClienteId = dto.ClienteId,
+            TrabajadorId = trabajadorId,
+            Categoria = dto.Categoria,
             FechaCreacion = DateTime.UtcNow,
             FechaRecogida = DateTime.SpecifyKind(dto.FechaRecogida, DateTimeKind.Local).ToUniversalTime(),
             FechaDevolucion = DateTime.SpecifyKind(dto.FechaDevolucion, DateTimeKind.Local).ToUniversalTime(),
@@ -46,8 +62,8 @@ public static class ReservasMappers
             reserva.Categoria,
             reserva.VehiculoId!,
             reserva.FechaCreacion,
-            reserva.FechaRecogida,
-            reserva.FechaDevolucion,
+            reserva.FechaRecogida.ConvertirUtcAMadrid(),
+            reserva.FechaDevolucion.ConvertirUtcAMadrid(),
             reserva.CalcularDiasAlquiler(),
             reserva.Estado,
             reserva.Lineas.Select(l => l.ToDto()).ToList(),
@@ -57,6 +73,7 @@ public static class ReservasMappers
             RowVersion: reserva.RowVersion
         );
     }
+
 
     public static LineaReservaDto ToDto(this LineaReserva linea)
     {
